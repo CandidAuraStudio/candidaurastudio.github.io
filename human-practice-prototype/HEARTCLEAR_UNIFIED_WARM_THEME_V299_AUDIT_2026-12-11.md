@@ -3,7 +3,7 @@
 **Date:** 11 December 2026  
 **Working branch:** `fix/hc-unified-warm-theme-20261211`  
 **Application:** `human-practice-prototype/`  
-**Status:** implementation is on the working branch; automated verification and deployment are pending.
+**Status:** implemented, fast-forwarded to `main`, and deployed to GitHub Pages as HC v299 on 11 December 2026.
 
 ## Owner-approved direction
 
@@ -49,11 +49,14 @@ No new global overlay or new navigation/player was introduced. Original componen
 
 ## Verification and release status
 
-Not yet certified at the time this audit was created:
-- GitHub Actions on the working branch.
-- Final merge/fast-forward to `main`.
-- GitHub Pages deployment of v299.
-- Physical Android Chrome and installed-PWA colour review.
-- Physical iPhone Safari review.
+**Completed verification on main**
+- Commit: `55f56800671052761887bd7f52430096b21ebff0`.
+- Browser and Offline Regression #589: passed, including syntax, warm-theme and offline-cache contract, 41-screen navigation/browser checks and cached-audio seeking. [Run #589](https://github.com/CandidAuraStudio/candidaurastudio.github.io/actions/runs/48788760769).
+- Listening Cleanup QA #51: passed, including saved-audio preservation and browser checks. [Run #51](https://github.com/CandidAuraStudio/candidaurastudio.github.io/actions/runs/48788761075).
+- GitHub Pages deployment #1046: passed. [Deployment #1046](https://github.com/CandidAuraStudio/candidaurastudio.github.io/actions/runs/48788760750).
 
-Do not describe v299 as published until the main-branch deployment workflow succeeds. Physical-device checks remain separate from automated Chromium tests.
+**Not physically device-tested**
+- Android Chrome and installed PWA.
+- iPhone Safari.
+
+Automated Chromium coverage passed, but it does not certify colours on a specific physical device or clear any stale browser/PWA cache already installed there.
