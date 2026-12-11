@@ -14,7 +14,7 @@ body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail)>#hcAppLa
  flex:0 0 auto;min-width:82px!important;min-height:44px!important;
  padding:10px 12px!important;margin:0!important;
  border:0!important;border-radius:14px!important;
- background:transparent!important;color:#e0e8eb!important;
+ background:transparent!important;color:var(--hc-ui-type)!important;
  font:650 15px/1.3 system-ui!important;white-space:nowrap!important;
  letter-spacing:0!important;touch-action:manipulation;
 }
