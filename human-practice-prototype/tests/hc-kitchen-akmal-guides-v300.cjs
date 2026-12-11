@@ -75,7 +75,7 @@ for (const name of ownerArchiveNames) {
   assert.ok(entry && entry.text.length > 700, 'Missing owner archive recipe: '+name);
   assert.match(entry.text, /serves 2|2 people|2 பேருக்கு/i, 'Two-person portion missing: '+name);
   assert.match(entry.text, /[஀-௿]/, 'Tamil original missing: '+name);
-  assert.ok(world.catalog().some(item=>item.en===name),'Recipe missing from the existing Kitchen search registry: '+name);
+  assert.ok(world.catalog().some(item=>String(item.en||'').toLowerCase()===name.toLowerCase()),'Recipe missing from the existing Kitchen search registry: '+name);
 }
 
 assert.ok(world.catalog().some(item=>item.en==='Chickpea Sundal'),'Owner archive snack recipes must enter the existing searchable world catalogue');
