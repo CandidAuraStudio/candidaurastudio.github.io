@@ -9,6 +9,7 @@ on:
       - 'human-practice-prototype/sw.js'
       - 'tests/hc-mind-*'
       - 'tests/hc-mind-ui-archived.cjs'
+      - 'tests/hc-mind-ui-archived.cjs'
       - 'tests/hc-explore.test.cjs'
   push:
     branches: [main, 'fix/**', feature/hc-mind-evidence]
@@ -19,6 +20,7 @@ on:
       - 'human-practice-prototype/index.html'
       - 'human-practice-prototype/sw.js'
       - 'tests/hc-mind-*'
+      - 'tests/hc-mind-ui-archived.cjs'
       - 'tests/hc-explore.test.cjs'
 permissions:
   contents: read
