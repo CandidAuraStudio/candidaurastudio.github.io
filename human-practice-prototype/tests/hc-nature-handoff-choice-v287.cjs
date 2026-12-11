@@ -7,6 +7,10 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8');
+const sw=fs.readFileSync(path.resolve(__dirname,'../sw.js'),'utf8');
+const appVersion=html.match(/serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/)?.[1];
+assert.ok(appVersion,'Versioned HeartClear service worker must be registered');
+assert.match(sw,new RegExp("const APP_CACHE='heartclear-v"+appVersion+"'"));
 const blockStart=html.indexOf('let hcAftercareCueSpoken=false;');
 const blockEnd=html.indexOf('function syncNature(){',blockStart);
 assert(blockStart>0&&blockEnd>blockStart,'One aftercare handoff block');
@@ -23,8 +27,7 @@ test('aftercare keeps the original guided source and only offers optional nature
  assert.match(html,/if\(playbackPhase==='handoff'\)\{hcBeginNatureAfterGuidance\(\);return;\}/);
  assert.match(html,/if\(playbackPhase==='nature'\|\|playbackPhase==='handoff'\)/);
  assert.match(html,/#hcAftercareCueBtn\[hidden\],#hcAftercareMinimizeBtn\[hidden\]\{display:none!important\}/);
- assert.match(html,/HeartClear · HC v293/);
- assert.match(html,/sw\.js\?v=293/);
+
 });
 function build(){
  const elements=new Map();
