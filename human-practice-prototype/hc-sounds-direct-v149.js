@@ -52,7 +52,7 @@ style.textContent=[
 '#soundLab #hcSacredQuickV149 button small{font-size:11px;color:#d7e0e3}',
 '#soundLab #hcSacredQuickV149 button:focus-visible,#hcMixCard .hc-mix-edit:focus-visible{outline:2px solid white;outline-offset:3px}',
 '#sacred .hc-sacred-instant{margin:11px 0 14px;display:grid;gap:7px}',
-'#sacred .hc-sacred-instant button{width:100%;min-height:48px;border:1px solid rgba(230,240,245,.37);border-radius:12px;background:var(--hc-ui-surface);color:white;padding:10px 12px;text-align:left;font:inherit;font-size:14px;display:flex;align-items:center;justify-content:space-between}',
+'#sacred .hc-sacred-instant button{width:100%;min-height:48px;border:1px solid rgba(81,67,51,.37);border-radius:12px;background:var(--hc-ui-surface);color:white;padding:10px 12px;text-align:left;font:inherit;font-size:14px;display:flex;align-items:center;justify-content:space-between}',
 '#sacred .hc-sacred-instant small{display:block;color:var(--hc-ui-secondary);font-size:11px;margin-top:4px}',
 '#sacred .hub-hero{padding-bottom:4px}',
 '#sacred .hub-hero h2{font-size:25px}',
