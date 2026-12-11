@@ -32,7 +32,7 @@ assert.match(html,/if\(!window\.hcLocalListeningAudio\?\.has\(item\.key\)\)retur
 assert.doesNotMatch(html,/Add your MP3\/WAV once/,'No mini-library upload prompt');
 assert.doesNotMatch(html,/else openHcDriveMedia\(item\.key\);/,'No misleading video substitution');
 assert.match(html,/hc-listening-local-audio-v290\.js\?v=293/);
-assert.match(html,/hc-listening-hub-v254\.js\?v=293/);
+assert.match(html,/hc-listening-hub-v254\.js\?v=301/);
 const SW_REGISTER_PREFIX="navigator.serviceWorker.register('./sw.js?v=";
 const registrationIndex=html.indexOf(SW_REGISTER_PREFIX);
 assert.ok(registrationIndex>=0,'A versioned service worker must be registered');
