@@ -15,15 +15,15 @@ let minimized=true;
 const style=document.createElement('style');style.id='hcOmMiniStyleV252';
 style.textContent=`
 #hcOmMiniV252[hidden]{display:none!important}
-#hcOmMiniV252{box-sizing:border-box;position:fixed;z-index:520;bottom:calc(98px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(432px,calc(100vw - 18px));padding:12px 13px;border:1px solid #9fa8ac;border-radius:22px;background:#0b1218;color:#fff;box-shadow:0 8px 35px #000a;font:14px/1.35 system-ui,-apple-system,Arial,sans-serif}
+#hcOmMiniV252{box-sizing:border-box;position:fixed;z-index:520;bottom:calc(98px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(432px,calc(100vw - 18px));padding:12px 13px;border:1px solid var(--hc-ui-border);border-radius:22px;background:var(--hc-ui-bg);color:#fff;box-shadow:0 8px 35px #000a;font:14px/1.35 system-ui,-apple-system,Arial,sans-serif}
 #hcOmMiniV252 *{box-sizing:border-box;min-width:0}
 #hcOmMiniV252 .hcom-top{display:flex;gap:10px;align-items:center}
 #hcOmMiniV252 .hcom-identity{flex:1;min-width:0}
 #hcOmMiniV252 .hcom-identity strong{display:block;font-size:15px;line-height:1.25;white-space:normal}
 #hcOmMiniV252 .hcom-identity small{display:block;margin-top:4px;color:#ccd4d8;font-size:12px}
-#hcOmMiniV252 button{appearance:none;flex:none;width:43px;height:43px;min-height:43px!important;padding:0!important;border:1px solid #778b96;border-radius:12px;background:#192c38;color:#fff;font:700 20px system-ui;cursor:pointer;touch-action:manipulation}
-#hcOmMiniV252 button#hcomToggle{width:48px;height:48px;border-color:#eee;background:#eee;color:#10202a;font-size:22px}
-#hcOmMiniV252 .hcom-wave{display:flex;align-items:center;justify-content:center;gap:4px;height:35px;padding:5px 12px;margin:7px 0 4px;background:#12242c;border-radius:12px;overflow:hidden}
+#hcOmMiniV252 button{appearance:none;flex:none;width:43px;height:43px;min-height:43px!important;padding:0!important;border:1px solid var(--hc-ui-border);border-radius:12px;background:var(--hc-ui-surface);color:#fff;font:700 20px system-ui;cursor:pointer;touch-action:manipulation}
+#hcOmMiniV252 button#hcomToggle{width:48px;height:48px;border-color:#eee;background:#eee;color:var(--hc-ui-contrast);font-size:22px}
+#hcOmMiniV252 .hcom-wave{display:flex;align-items:center;justify-content:center;gap:4px;height:35px;padding:5px 12px;margin:7px 0 4px;background:var(--hc-ui-bg);border-radius:12px;overflow:hidden}
 #hcOmMiniV252 .hcom-wave i{display:block;width:4px;flex:none;height:40%;border-radius:5px;background:#ddd;transform-origin:center}
 #hcOmMiniV252 .hcom-wave i:nth-child(5n+1){height:28%}
 #hcOmMiniV252 .hcom-wave i:nth-child(5n+2){height:80%}
@@ -35,10 +35,10 @@ style.textContent=`
 @keyframes hcomPulse{from{transform:scaleY(.38)}to{transform:scaleY(1)}}
 #hcOmMiniV252 .hcom-progress{display:flex;align-items:center;gap:8px;font-size:11px;color:#dae1e3;font-variant-numeric:tabular-nums}
 #hcOmMiniV252 #hcomSeek{flex:1;min-width:0;max-width:100%;height:20px;accent-color:#eee}
-#hcOmMiniV252 #hcomStatus{font-size:11px;color:#c5d2d7;margin-top:4px;min-height:15px;overflow-wrap:anywhere}
+#hcOmMiniV252 #hcomStatus{font-size:11px;color:var(--hc-ui-secondary);margin-top:4px;min-height:15px;overflow-wrap:anywhere}
 #hcOmMiniV252 .hcom-fallback{margin-top:7px;display:flex;justify-content:space-between;gap:8px}
 #hcOmMiniV252 .hcom-fallback[hidden]{display:none!important}
-#hcOmMiniV252 .hcom-fallback button{width:auto;height:auto;min-height:38px!important;padding:7px 12px!important;font:600 12px system-ui;color:#fff;background:#223b47}
+#hcOmMiniV252 .hcom-fallback button{width:auto;height:auto;min-height:38px!important;padding:7px 12px!important;font:600 12px system-ui;color:#fff;background:var(--hc-ui-surface)}
 #hcOmMiniV252 button:focus-visible,#hcOmMiniV252 input:focus-visible{outline:3px solid #fff!important;outline-offset:2px!important}
 body.hc-om-mini-open #globalMini{display:none!important}
 @media(prefers-reduced-motion:reduce){#hcOmMiniV252 .hcom-wave i{animation:none!important}}
