@@ -2451,7 +2451,7 @@ html.hc-booting .hc-boot-screen{
 </head>
 <body>
 <div class="hc-boot-screen" role="status" aria-label="Loading HeartClear">
- <img src="./icon.svg" width="70" height="70" alt="" aria-hidden="true">
+ <img src="./icon.svg?v=297" width="70" height="70" alt="" aria-hidden="true">
  <span>HeartClear</span>
 </div>
 <script id="hcBootSafety">
@@ -2500,9 +2500,7 @@ window.setTimeout(function(){
 <div class="app-shell-top" id="appTopBar">
   <div class="brand-lockup">
     <div class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-        <path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <img src="./icon.svg?v=297" width="34" height="34" alt="">
     </div>
     <div class="brand-copy"><strong>HeartClear</strong><span id="topContext">Home</span></div>
   </div>
@@ -2521,6 +2519,8 @@ window.setTimeout(function(){
       const el=document.getElementById('timeGreeting');if(el)el.textContent=greeting;
     })();
   </script>
+
+  <section class="hc-home-calendar-month" id="hcHomeCalendarMonth" hidden aria-label="English and Tamil calendar"></section>
 
   <section class="hc-simple-start" aria-label="Start listening">
     <span class="kicker">LISTEN NOW</span>
@@ -3840,7 +3840,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v296</div>
+    <div class="app-version">HeartClear · HC v297</div>
   </div>
 </section>
 
@@ -9761,7 +9761,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=296');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=297');
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
       if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
@@ -9858,7 +9858,9 @@ const heartclearAutoInstallPrompt=false;
 <script src="./hc-home-core-paths-v259.js?v=295"></script>
 <link rel="stylesheet" href="./hc-unified-visual-v259.css?v=267">
 <link rel="stylesheet" href="./hc-home-visible-v268.css?v=295">
+<link rel="stylesheet" href="./hc-home-tamil-calendar-v297.css?v=297">
 <script src="./hc-home-visible-v268.js?v=293"></script>
+<script src="./hc-home-tamil-calendar-v297.js?v=297"></script>
 
 <link rel="stylesheet" href="./hc-design-unified-v279.css?v=284" onload="document.documentElement.classList.remove('hc-booting')" onerror="document.documentElement.classList.remove('hc-booting')">
 </body>
