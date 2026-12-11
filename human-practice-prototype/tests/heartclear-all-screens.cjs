@@ -12,11 +12,24 @@ const assert=require('node:assert/strict');
   await page.locator('#home.active').waitFor();
   const screens=await page.locator('.screen[id]').evaluateAll(nodes=>nodes.map(n=>n.id));
   assert.ok(screens.length>=35,'Expected all app screens to be registered');
-  for(const id of screens.filter(id=>id!=='hcReels')){
+  for(const id of screens.filter(id=>id!=='hcReels'&&id!=='hcDriveMedia')){
    console.log('CHECK ROUTE',width,id);
    const status=await page.evaluate(id=>{try{show(id);return document.getElementById(id).classList.contains('active')}catch(e){return String(e)}},id);
    assert.equal(status,true,'Screen failed: '+id+'; '+status);
   }
+  const driveRoute=await page.evaluate(()=>{
+    show('hcDriveMedia');
+    return {
+      driveActive:document.getElementById('hcDriveMedia')?.classList.contains('active'),
+      soundLabActive:document.getElementById('soundLab')?.classList.contains('active'),
+      preview:document.getElementById('hcDriveVideoFrame')?.getAttribute('src')||'',
+      dockHidden:document.getElementById('hcOneTapDrive')?.hidden
+    };
+  });
+  assert.equal(driveRoute.driveActive,false,'Legacy Drive video screen must not open');
+  assert.equal(driveRoute.soundLabActive,true,'Legacy Drive route must return to the native audio area');
+  assert.ok(!/drive\\.google\\.com/.test(driveRoute.preview),'Drive video iframe must remain blank');
+  assert.equal(driveRoute.dockHidden,true,'Drive video dock must remain hidden');
   await page.evaluate(()=>show('home'));
   // v243: content must remain readable, not squeezed by global full-width
   // select/input styles. Test in both mobile and desktop browsers.
