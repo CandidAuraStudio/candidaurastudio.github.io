@@ -45,3 +45,14 @@ Automated Chromium checks do not prove behaviour on a physical Android or iPhone
 - Later Tamil-calendar years beyond the included reference table are labelled approximate.
 
 **Release conclusion:** HC v297 is committed to main, the automated browser and preservation checks passed, and GitHub Pages deployment succeeded. Physical-device behaviour is not certified.
+
+
+## v299 private ambient audio importer
+
+- Adds a private, local-only My Private Audio area to All Listening.
+- Supports native audio-only ambient/music files; original file bytes, extension and filename are retained in a separate IndexedDB object store.
+- Uses the existing Sound Lab player, universal mini-player and saved-position mechanism.
+- Rejects video containers rather than silently converting or labelling them as audio.
+- The ambient importer refuses file names and folder paths identifying Sandy, guided breathing, breath-holding, retention or related guided practices.
+- Existing saved IndexedDB `audio` data and `heartclear-media-v1` remain intact.
+- Google Drive live inventory is not certified: the Drive connector is disabled by the administrator in the current ChatGPT environment. No Drive file was touched.
