@@ -3840,7 +3840,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v299</div>
+    <div class="app-version">HeartClear · HC v300</div>
   </div>
 </section>
 
@@ -9766,7 +9766,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=299');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=300');
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
       if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
@@ -9849,6 +9849,7 @@ const heartclearAutoInstallPrompt=false;
 <script src="./hc-flow-v220.js?v=299"></script>
 <script src="./hc-meditation-navigation-v237.js?v=237"></script>
 <script src="./hc-kitchen-language-v234.js?v=299"></script>
+<script src="./hc-kitchen-akmal-guides-v300.js?v=300"></script>
 <link rel="stylesheet" href="./hc-cinema-v239.css?v=299">
 <script src="./hc-cinema-v239.js?v=284"></script>
 <link rel="stylesheet" href="./hc-content-stability-v243.css?v=299">
