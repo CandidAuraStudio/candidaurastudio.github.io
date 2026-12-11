@@ -140,17 +140,17 @@ function addLesson(card,i){
  body.append(note);outer.append(body);card.append(outer);
 }
 const css=document.createElement('style');css.textContent=[
-'#hcMonthlyKitchen .hc-kitchen-lesson{border:1px solid #4c5b62;border-radius:10px;padding:0;margin-top:9px;background:#14222a}',
+'#hcMonthlyKitchen .hc-kitchen-lesson{border:1px solid var(--hc-ui-border);border-radius:10px;padding:0;margin-top:9px;background:var(--hc-ui-bg)}',
 '#hcMonthlyKitchen .hc-kitchen-lesson>summary{min-height:43px;padding:11px;color:#fff;font-size:12px;font-weight:600;list-style:none}',
 '#hcMonthlyKitchen .hc-kitchen-lesson summary::-webkit-details-marker{display:none}',
-'#hcMonthlyKitchen .hc-kitchen-lesson-inner{border-top:1px solid #46545b;padding:12px}',
+'#hcMonthlyKitchen .hc-kitchen-lesson-inner{border-top:1px solid var(--hc-ui-border);padding:12px}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner strong{display:block;font-size:13px;margin:8px 0}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner p{font-size:12px;color:#dbe6eb;line-height:1.7;margin:5px 0 11px}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner p[lang=ta]{line-height:1.95}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner label{display:block;margin:10px 0 6px;font-weight:650}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner select{display:block;width:100%;max-width:100%;white-space:normal}',
-'#hcMonthlyKitchen .hc-kitchen-swap{min-height:43px;background:#213a48;color:#fff;padding:10px;border:1px solid #91aab4;border-radius:9px;font-size:12px}',
-'#hcMonthlyKitchen .hc-kitchen-hint{border-top:1px solid #4d626b;padding-top:9px}',
+'#hcMonthlyKitchen .hc-kitchen-swap{min-height:43px;background:var(--hc-ui-surface);color:#fff;padding:10px;border:1px solid var(--hc-ui-border);border-radius:9px;font-size:12px}',
+'#hcMonthlyKitchen .hc-kitchen-hint{border-top:1px solid var(--hc-ui-border);padding-top:9px}',
 '#hcMonthlyKitchen .hc-kitchen-tip{color:#f0dcc1!important}'
 ].join('\n');document.head.append(css);
 function refresh(){
