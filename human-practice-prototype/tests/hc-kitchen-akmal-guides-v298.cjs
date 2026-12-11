@@ -36,7 +36,7 @@ const appWindow={
   },
   HCKitchenSearchGuide:{
     personal:[{en:'Pepper chicken',ta:'மிளகுக் கோழி',source:'personal'}],
-    detail:()=>({en:'Pepper chicken',ta:'மிளகுக் கோழி',text:'Earlier no-milk note: half a chicken and 1½ teaspoons of black pepper.'})
+    detail:()=>({en:'Pepper chicken',ta:'மிளகுக் கோழி',text:'Earlier no-milk version: half a chicken, onion, tomato, ginger, garlic, curry leaves, chilli, turmeric, cumin and 1½ teaspoons pepper. Fry aromatics with chicken, add water and cook through; finish with pepper.'})
   }
 };
 vm.runInNewContext(source,{window:appWindow});
@@ -63,7 +63,7 @@ const pepper=appWindow.HCKitchenSearchGuide.detail('Pepper chicken','மிள�
 assert.equal(pepper.en,'Pepper Chicken');
 assert.match(pepper.text,/74°C/,'Pepper chicken search must use the detailed cooking guide');
 assert.match(pepper.text,/half a chicken/,'The earlier personal pepper chicken method must remain visible');
-assert.match(pepper.text,/1½ teaspoons of black pepper/,'The earlier pepper quantity must remain visible');
+assert.match(pepper.text,/1½ teaspoons pepper/,'The earlier pepper quantity must remain visible');
 assert.match(pepper.text,/practical estimates, not a verbatim record/i,'Adapted two-person quantities must be labelled honestly');
 
 const pancakes=appWindow.HCKitchenUniversal.detail('Pancakes');
