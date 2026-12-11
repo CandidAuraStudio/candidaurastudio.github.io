@@ -39,6 +39,51 @@ const assert=require('node:assert/strict');
   // even when audio is playing or a sacred recording was previously open.
   await page.locator('#hcFlowDockListen').click();
   assert.equal(await page.locator('#hcListening.active').count(),1,'Headphones must open All Listening, not active media screen');
+  const breathN=8000*6,breathWav=Buffer.alloc(44+breathN*2);
+  breathWav.write('RIFF',0);breathWav.writeUInt32LE(36+breathN*2,4);breathWav.write('WAVE',8);
+  breathWav.write('fmt ',12);breathWav.writeUInt32LE(16,16);breathWav.writeUInt16LE(1,20);
+  breathWav.writeUInt16LE(1,22);breathWav.writeUInt32LE(8000,24);
+  breathWav.writeUInt32LE(16000,28);breathWav.writeUInt16LE(2,32);breathWav.writeUInt16LE(16,34);
+  breathWav.write('data',36);breathWav.writeUInt32LE(breathN*2,40);
+  await page.route(url=>url.href.startsWith('https://drive.usercontent.google.com/download?'),
+    route=>route.fulfill({status:200,contentType:'audio/wav',body:breathWav}));
+  await page.locator('#hclTabs [data-category="breathing"]').click();
+  const breathNames=[
+    'Energy Breathwork','Daily Breathwork','Guided Breathwork',
+    'Breathwork Journey','Transformational Breathwork','Guided Deep Sleep'
+  ];
+  const breathIds=[
+    '17te3Zv0HblXhmSBWuBknyf4Lp8DsjfKl',
+    '1Sk1zzpCcNvJ9tS7YgoLzIzENQ-J7yPk8',
+    '15bNBXKo8Jirf1v4thoA4vc7Dfqirm3bD',
+    '1Nii8-WXhiUfUU8T4yQtPrxL1ZSLnHITb',
+    '1pZ0q75WOiPkOxNSoNQVqqFj9Ehkk2hYV',
+    '1fPW6jZcgOcZFi0ZnDIfvCzIUepydS5V7'
+  ];
+  assert.equal(await page.locator('#hcListening [data-record^="drive-hclBreath"]').count(),6,
+    'All six breathwork originals must be visible for review');
+  for(let i=0;i<6;i++){
+    const row=page.locator('#hcListening [data-record="drive-hclBreath'+i+'"]');
+    assert.match(await row.innerText(),new RegExp(breathNames[i]));
+    assert.match(await row.locator('.hcl-record-action').innerText(),/Listen & check/);
+    await row.click();
+    const key='hcDrive_hclBreath'+i;
+    await page.waitForFunction(key=>currentSoundKey===key&&!soundLabAudio.paused,key,{timeout:12000});
+    const playback=await page.evaluate(()=>({
+      src:soundLabAudio.getAttribute('src'),
+      mini:document.getElementById('globalMini')?.classList.contains('show'),
+      videoScreen:document.getElementById('hcDriveMedia')?.classList.contains('active'),
+      videoDock:document.getElementById('hcOneTapDrive')?.hidden
+    }));
+    assert.ok(playback.src?.includes(breathIds[i]),'Wrong original Drive source for '+breathNames[i]);
+    assert.equal(playback.mini,true,'Breathwork must use the universal mini-player');
+    assert.equal(playback.videoScreen,false,'Audio-only review must not open the video screen');
+    assert.equal(playback.videoDock,true,'Audio-only review must not open the old video dock');
+    await page.evaluate(()=>soundLabAudio.pause());
+    await page.waitForFunction(()=>soundLabAudio.paused);
+  }
+  console.log('PASS: all six original breathwork recordings route through audio-only player for owner review');
+  
   assert.ok(await page.locator('#hclTabs [data-category="islamic"]').count(),'Islamic tab exists');
   await page.locator('#hclTabs [data-category="islamic"]').click();
   assert.ok(await page.locator('#hcListening [data-record="adhkar"]').count(),'Morning Adhkar listed');
@@ -98,13 +143,6 @@ const assert=require('node:assert/strict');
   // v301: the OM entry uses the universal native audio mini-player, not a Drive iframe.
   // A local silent WAV mimics an accessible Drive audio response; live Google Drive
   // streaming still requires a separate device/network compatibility check.
-  const n=8000*6,wav=Buffer.alloc(44+n*2);
-  wav.write('RIFF',0);wav.writeUInt32LE(36+n*2,4);wav.write('WAVE',8);
-  wav.write('fmt ',12);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);
-  wav.writeUInt16LE(1,22);wav.writeUInt32LE(8000,24);
-  wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);
-  wav.write('data',36);wav.writeUInt32LE(n*2,40);
-  await page.route(url=>url.href.startsWith('https://drive.usercontent.google.com/download?'),route=>route.fulfill({status:200,contentType:'audio/wav',body:wav}));
   await page.evaluate(()=>show('sacred'));
   await page.locator('#hcSacredInstantV149 [data-play="om"]').click();
   await page.waitForTimeout(1200);
