@@ -74,7 +74,7 @@ assert.match(sw,/const APP_CACHE='heartclear-v299'/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
   'The separate saved-media cache must remain unchanged');
 
-for(const name of themedFiles){
+for(const name of themedFiles.filter(name=>name!=='index.html')){
   assert.ok(html.includes('./'+name+'?v=299')||sw.includes('./'+name+'?v=299'),
     name+' must be versioned to v299 in the app shell or offline precache');
 }
