@@ -6839,6 +6839,7 @@ function hcDriveCard(item){
   return btn;
 }
 function hcRenderDriveCards(section,containerId){
+  if(typeof window.hcRenderDriveCardsAudioOnly==='function')return window.hcRenderDriveCardsAudioOnly(section,containerId);
   const el=document.getElementById(containerId);
   if(!el)return;
   el.replaceChildren();
