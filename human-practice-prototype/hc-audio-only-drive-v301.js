@@ -1,22 +1,21 @@
 /* HeartClear v301 — owner-supplied Drive recordings through the existing native audio player.
    MP4 sources are read by HTMLAudioElement only: no video preview, no re-encoding, no audio edits.
-   Meditation/breathwork items remain archived until their actual instructions are reviewed. */
+   Six owner-supplied breathwork recordings are exposed as audio-only review entries. No video UI is used. */
 (function(){
 'use strict';
 if(typeof HC_DRIVE_COLLECTIONS==='undefined'||typeof soundLabTracks==='undefined'||
    typeof hcQuickPlaySound!=='function')return;
 const idsOK=/^[A-Za-z0-9_-]+$/;
-const durations={islamDhir120:7200,islamSufiDrum:3139,hinduKrishnaFlute:3938,hinduOm:12813};
+const durations={islamDhir120:7200,islamSufiDrum:3139,hinduKrishnaFlute:3938,hinduOm:12813,hclBreath0:600,hclBreath1:900,hclBreath2:1508,hclBreath3:2400,hclBreath4:3600,hclBreath5:3600};
 function audioOnlyUrl(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download&confirm=t';}
 const playable=new Map();
 for(const item of HC_DRIVE_COLLECTIONS){
  if(!item||!idsOK.test(String(item.id||'')))continue;
  if(item.key==='islamHuAkmal'||item.key==='generalDuduk')continue;
- if(item.section==='meditation')continue;
  const trackKey='hcDrive_'+item.key;
  if(!Object.prototype.hasOwnProperty.call(soundLabTracks,trackKey)){
   soundLabTracks[trackKey]={title:item.name,duration:durations[item.key]||0,url:audioOnlyUrl(item.id),
-   desc:'Original Drive recording · audio-only stream · no video player'};
+   desc:item.section==='meditation'?'Original Drive recording · audio-only review · owner review pending':'Original Drive recording · audio-only stream · no video player'};
  }
  playable.set(item.key,trackKey);
 }
@@ -57,7 +56,9 @@ window.hcDriveCard=function(item){
  const icon=document.createElement('span');icon.className='soundlab-icon';icon.textContent='♫';
  const body=document.createElement('span'),title=document.createElement('b'),meta=document.createElement('small');
  title.textContent=item.name;
- meta.textContent=item.key==='generalDuduk'
+ meta.textContent=item.section==='meditation'
+   ?'Audio-only review · '+(item.type||'original recording')
+   :item.key==='generalDuduk'
    ?'2:57 · separate licensed Duduk audio · existing HeartClear recording'
    :item.key==='islamHuAkmal'
      ?'24:32 · your original narration · existing HeartClear audio'
@@ -65,9 +66,9 @@ window.hcDriveCard=function(item){
        ?'Original recording · '+Math.floor(durations[item.key]/60)+' min · audio-only'
        :'Original recording · audio-only stream';
  body.append(title,meta);
- const action=document.createElement('span');action.className='soundlab-duration';action.textContent='Listen';
+ const action=document.createElement('span');action.className='soundlab-duration';action.textContent=item.section==='meditation'?'Listen & check':'Listen';
  button.append(icon,body,action);
- button.setAttribute('aria-label','Listen to '+item.name+' using HeartClear audio controls');
+ button.setAttribute('aria-label',(item.section==='meditation'?'Listen to and review ':'Listen to ')+item.name+' using HeartClear audio controls');
  button.addEventListener('click',()=>playDrive(item.key));
  return button;
 };
