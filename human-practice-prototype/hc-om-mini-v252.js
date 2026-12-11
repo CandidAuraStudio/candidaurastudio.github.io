@@ -20,7 +20,7 @@ style.textContent=`
 #hcOmMiniV252 .hcom-top{display:flex;gap:10px;align-items:center}
 #hcOmMiniV252 .hcom-identity{flex:1;min-width:0}
 #hcOmMiniV252 .hcom-identity strong{display:block;font-size:15px;line-height:1.25;white-space:normal}
-#hcOmMiniV252 .hcom-identity small{display:block;margin-top:4px;color:#ccd4d8;font-size:12px}
+#hcOmMiniV252 .hcom-identity small{display:block;margin-top:4px;color:var(--hc-ui-type);font-size:12px}
 #hcOmMiniV252 button{appearance:none;flex:none;width:43px;height:43px;min-height:43px!important;padding:0!important;border:1px solid var(--hc-ui-border);border-radius:12px;background:var(--hc-ui-surface);color:#fff;font:700 20px system-ui;cursor:pointer;touch-action:manipulation}
 #hcOmMiniV252 button#hcomToggle{width:48px;height:48px;border-color:#eee;background:#eee;color:var(--hc-ui-contrast);font-size:22px}
 #hcOmMiniV252 .hcom-wave{display:flex;align-items:center;justify-content:center;gap:4px;height:35px;padding:5px 12px;margin:7px 0 4px;background:var(--hc-ui-bg);border-radius:12px;overflow:hidden}
