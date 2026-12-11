@@ -120,7 +120,7 @@ const guides=[
   ['Garlic','3 cloves','பூண்டு','3 பல்'],
   ['Fresh ginger','2 cm piece, grated','இஞ்சி','2 செ.மீ. துண்டு, துருவியது'],
   ['Black pepper','1½ tsp, coarsely crushed and divided','மிளகுத்தூள்','1½ தேக்கரண்டி, கொரகொரப்பாக இடித்து இரண்டாகப் பிரிக்கவும்'],
-  ['Fennel seeds','½ tsp','சோம்பு','½ தேக்கரண்டி'],
+  ['Cumin seeds','½ tsp','சீரகம்','½ தேக்கரண்டி'],
   ['Cumin seeds','½ tsp','சீரகம்','½ தேக்கரண்டி'],
   ['Turmeric','¼ tsp','மஞ்சள் தூள்','¼ தேக்கரண்டி'],
   ['Curry leaves','1 sprig','கறிவேப்பிலை','1 கொத்து'],
@@ -131,7 +131,7 @@ const guides=[
  ],
  steps:[
   ['Pat the chicken dry and cut into even 2–3 cm pieces. Mix with turmeric, half the crushed pepper and a little salt. Keep covered in the refrigerator for 10 minutes while you prepare the vegetables.','கோழியைத் துடைத்து 2–3 செ.மீ. ஒரே அளவுள்ள துண்டுகளாக வெட்டவும். மஞ்சள், இடித்த மிளகில் பாதி, சிறிது உப்பு சேர்த்துக் கலக்கவும். காய்கறி தயாரிக்கும் போது மூடி குளிர்சாதனப் பெட்டியில் 10 நிமிடம் வைக்கவும்.'],
-  ['Heat oil in a pan over medium heat. Add fennel and cumin for about 20 seconds, just until fragrant. Add curry leaves, sliced onion and green chilli. Cook for 5–7 minutes until the onion softens and begins to turn golden.','வாணலியில் எண்ணெயை மிதமான சூட்டில் சூடாக்கவும். சோம்பு, சீரகம் சேர்த்து சுமார் 20 விநாடிகள் மணம் வரும் வரை தாளிக்கவும். கறிவேப்பிலை, நறுக்கிய வெங்காயம், பச்சை மிளகாய் சேர்க்கவும். வெங்காயம் மென்மையாகி பொன்னிறமாகத் தொடங்கும் வரை 5–7 நிமிடம் வதக்கவும்.'],
+  ['Heat oil in a pan over medium heat. Add cumin seeds for about 20 seconds, just until fragrant. Add curry leaves, sliced onion and green chilli. Cook for 5–7 minutes until the onion softens and begins to turn golden.','வாணலியில் எண்ணெயை மிதமான சூட்டில் சூடாக்கவும். சீரகத்தைச் சேர்த்து சுமார் 20 விநாடிகள் மணம் வரும் வரை தாளிக்கவும். கறிவேப்பிலை, நறுக்கிய வெங்காயம், பச்சை மிளகாய் சேர்க்கவும். வெங்காயம் மென்மையாகி பொன்னிறமாகத் தொடங்கும் வரை 5–7 நிமிடம் வதக்கவும்.'],
   ['Add crushed garlic and ginger; stir for 30–45 seconds. Add the chopped tomato and cook for 3–4 minutes until it softens into a thick masala. If it sticks, add 1 tbsp water.','நசுக்கிய பூண்டு, இஞ்சி சேர்த்து 30–45 விநாடிகள் கிளறவும். நறுக்கிய தக்காளி சேர்த்து 3–4 நிமிடம் மென்மையாகி கெட்டியான மசாலாவாகும் வரை சமைக்கவும். ஒட்டினால் 1 மேசைக்கரண்டி நீர் சேர்க்கவும்.'],
   ['Add the chicken and mix until coated. Cook uncovered for 4 minutes, stirring. Add 1–2 tbsp water only if the pan is dry, cover and cook over medium-low heat for another 6–10 minutes. The thickest piece must reach 74°C.','கோழியைச் சேர்த்து மசாலா முழுவதும் படியுமாறு கலக்கவும். மூடாமல் 4 நிமிடம் இடையிடையே கிளறிச் சமைக்கவும். வாணலி உலர்ந்தால் மட்டும் 1–2 மேசைக்கரண்டி நீர் சேர்த்து மூடி மிதமான-குறைந்த சூட்டில் மேலும் 6–10 நிமிடம் சமைக்கவும். தடிமனான துண்டு 74°C அடைய வேண்டும்.'],
   ['Remove the lid. Add the remaining crushed pepper and cook for 2–4 minutes, turning the chicken so the masala clings to it. Stop when the gravy is reduced and coats the pieces; do not let the spices burn.','மூடியை அகற்றவும். மீதமுள்ள இடித்த மிளகைச் சேர்த்து 2–4 நிமிடம் கோழியைத் திருப்பிக் கிளறவும். மசாலா கெட்டியாகி கோழியில் ஒட்டியதும் நிறுத்தவும்; மசாலா கருக விட வேண்டாம்.']
@@ -140,13 +140,13 @@ const guides=[
   ['The finished pepper chicken should be glossy and nearly dry, with masala clinging to each piece. If it looks watery, simmer uncovered briefly; if it is too dry, add 1 tbsp hot water.','வெந்த மிளகுக் கோழி லேசாகப் பளபளப்பாகவும் கிட்டத்தட்ட நீரில்லாமலும், மசாலா ஒவ்வொரு துண்டிலும் ஒட்டிய நிலையிலும் இருக்க வேண்டும். நீர்த்திருந்தால் மூடாமல் சிறிது நேரம் கொதிக்க விடவும்; மிக உலர்ந்தால் 1 மேசைக்கரண்டி சூடான நீர் சேர்க்கவும்.']
  ],
  swaps:[
-  ['Chicken breast can replace thigh, but cut it evenly and check early so it does not dry out. If fennel is unavailable, leave it out; do not replace it with a large amount of another spice.','கோழித் தொடைக்கு பதிலாக நெஞ்சிறைச்சி பயன்படுத்தலாம்; ஒரே அளவில் வெட்டி உலராமல் இருக்க விரைவில் வெந்ததைக் சரிபார்க்கவும். சோம்பு இல்லையெனில் தவிர்க்கலாம்; அதற்கு பதிலாக வேறு மசாலாவை அதிகமாகச் சேர்க்க வேண்டாம்.']
+  ['Chicken breast can replace thigh, but cut it evenly and check early so it does not dry out. If cumin seeds are unavailable, use ¼ tsp ground cumin instead.','கோழித் தொடைக்கு பதிலாக நெஞ்சிறைச்சி பயன்படுத்தலாம்; ஒரே அளவில் வெட்டி உலராமல் இருக்க விரைவில் வெந்ததைக் சரிபார்க்கவும். சீரகம் முழுதாக இல்லையெனில் ¼ தேக்கரண்டி சீரகத்தூள் பயன்படுத்தலாம்.']
  ],
  safety:[
   ['Keep raw chicken separate from cooked food and salad. Wash hands and utensils after handling it. Cook the thickest piece to 74°C.','பச்சைக் கோழியை வெந்த உணவு மற்றும் சாலட்டிலிருந்து தனியாக வைக்கவும். கைகளையும் பாத்திரங்களையும் கழுவவும். தடிமனான கோழித் துண்டு 74°C அடையும் வரை சமைக்கவும்.']
  ],
  note:[
-  ['Tamil home-style pepper chicken. The final pepper is added near the end to keep its aroma clear.','தமிழ் வீட்டுமுறை மிளகுக் கோழி. மிளகின் மணம் தெளிவாக இருக்க இறுதியில் சிறிது மிளகைச் சேர்க்கிறோம்.']
+  ['This is a measured two-person adaptation of the earlier no-milk pepper chicken outline. The earlier note specified half a chicken and 1½ teaspoons of black pepper; the remaining quantities here are practical estimates, not a verbatim record of your original recipe.','இது முன்பு பேசிய பால் சேர்க்காத மிளகுக் கோழி முறையின் இருவருக்கான அளவிட்ட வடிவம். முன் குறிப்பில் அரைக் கோழி, 1½ தேக்கரண்டி மிளகு குறிப்பிடப்பட்டிருந்தது; மற்ற அளவுகள் நடைமுறை மதிப்பீடுகள் மட்டுமே, உங்கள் அசல் செய்முறையின் சொற்சொறான பதிவு அல்ல.']
  ]
 },
 {
@@ -278,7 +278,12 @@ if(window.HCKitchenSearchGuide&&typeof window.HCKitchenSearchGuide.detail==='fun
  const oldSearchGuideDetail=window.HCKitchenSearchGuide.detail.bind(window.HCKitchenSearchGuide);
  window.HCKitchenSearchGuide=Object.assign({},window.HCKitchenSearchGuide,{
   detail:function(name,ta){
-   if(String(name||'').trim().toLowerCase()==='pepper chicken')return {en:'Pepper Chicken',ta:'மிளகுக் கோழி',text:formatRecipe(guides.find(x=>x.en==='Pepper Chicken')).text,source:'Akmal detailed home recipe'};
+   if(String(name||'').trim().toLowerCase()==='pepper chicken'){
+    const original=oldSearchGuideDetail(name,ta);
+    const detailed=formatRecipe(guides.find(x=>x.en==='Pepper Chicken'));
+    const preserved=original?.text?'Earlier personal cooking note / முந்தைய சொந்த சமையல் குறிப்பு:\\n'+original.text+'\\n\\n':'';
+    return {en:'Pepper Chicken',ta:'மிளகுக் கோழி',text:preserved+detailed.text,source:'Earlier personal note plus measured two-person adaptation'};
+   }
    return oldSearchGuideDetail(name,ta);
   }
  });
