@@ -23,7 +23,8 @@ function hsl(r,g,b){
 }
 function isLegacyCool(r,g,b){
   const {h,s}=hsl(r,g,b);
-  return h>=175&&h<=260&&s>=.04;
+  const chroma=Math.max(r,g,b)-Math.min(r,g,b);
+  return h>=175&&h<=260&&s>=.04&&chroma>=8;
 }
 const themedFiles=[
   'index.html','manifest.webmanifest',
