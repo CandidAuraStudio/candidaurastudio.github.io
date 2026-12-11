@@ -1,6 +1,6 @@
-/* HeartClear v264 — warm black, white and restrained gold palette, used app-wide.
+/* HeartClear v299 — shared warm espresso, coffee-charcoal, warm white and muted gold.
    Presentation only: do not alter layout, text, media, controls or accessibility.
-   Use the same image and dark slate/navy colors already used by All Listening. */
+   Keep every screen within the same warm palette, including dynamically opened modules. */
 
 body.hc-flow-enabled.hc-cinema{
   --hc-cinema-panel:rgba(16,14,11,.94);
