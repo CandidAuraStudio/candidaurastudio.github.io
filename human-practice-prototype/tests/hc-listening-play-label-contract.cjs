@@ -60,4 +60,4 @@ assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
 assert.match(sw,/hc-listening-local-audio-v290\.js\?v=293/);
 assert.match(sw,/hc-listening-hub-v254\.js\?v=301/);
 // Settings shell version was checked against the registered service worker above.
-console.log('PASS unavailable Listening tiles hidden, no audio picker, saved audio retained, PWA cache aligned');
+console.log('PASS six Breathwork videos are review-only; unverified video sources stay out of native audio; saved audio and PWA cache preserved');
