@@ -29,7 +29,7 @@ const SYNC_PREFIXES=['clearWithinResume:','heartclearBookPos:','heartclearReader
 const isSyncKey=key=>SYNC_EXACT.has(key)||SYNC_PREFIXES.some(prefix=>key.startsWith(prefix));
 let client=null,clientPromise=null,currentUser=null,syncTimer=null,syncBusy=false;
 let syncMeta={userId:null,keys:{}},lastSyncLabel='Not synced yet',passwordRecovery=false;
-let accountRow=null,accountButton=null,accountCaption=null;
+let accountRow=null,accountButton=null,accountCaption=null,accountStatus=null;
 
 const style=document.createElement('style');
 style.textContent=[
@@ -118,10 +118,10 @@ function displayName(user){
 function updateAccountRow(){
   if(!accountRow)return;
   if(currentUser){
-    accountCaption.textContent='Signed in as '+displayName(currentUser)+' · private sync';
+    accountStatus.textContent='Signed in as '+displayName(currentUser)+' · private sync';
     accountButton.textContent='Manage';
   }else{
-    accountCaption.textContent='Keep your own progress private across devices';
+    accountStatus.textContent='Keep your own progress private across devices';
     accountButton.textContent='Sign in';
   }
 }
@@ -410,8 +410,8 @@ if(settings){
   accountRow.className='setting-row';
   accountCaption=document.createElement('div');
   accountCaption.innerHTML='<strong>Family account</strong><small>Private progress across your devices</small>';
-  const accountInfo=accountCaption.querySelector('small');
-  accountCaption.replaceChildren(Object.assign(document.createElement('strong'),{textContent:'Family account'}),accountInfo);
+  accountStatus=accountCaption.querySelector('small');
+  accountCaption.replaceChildren(Object.assign(document.createElement('strong'),{textContent:'Family account'}),accountStatus);
   accountButton=document.createElement('button');
   accountButton.className='offline-action';
   accountButton.type='button';
