@@ -170,7 +170,11 @@ async function getClient(){
           }).catch(error=>setSyncStatus('Signed in. Sync will retry when connected.'));
         }else if(event==='SIGNED_OUT'){
           stopSyncTimer();
+          clearSyncedLocalData();
+          safeSet(LAST_USER_KEY,null);
           currentUser=null;
+          syncMeta={userId:null,keys:{}};
+          writeMeta();
           passwordRecovery=false;
           render();
         }
@@ -255,7 +259,7 @@ async function initialSync(){
   }finally{syncBusy=false}
 }
 async function syncTick(){
-  if(!currentUser||syncBusy||!navigator.onLine)return;
+  if(!currentUser||syncBusy||!navigator.onLine)return false;
   syncBusy=true;
   try{
     const remote=await getRemoteRows();
@@ -290,8 +294,10 @@ async function syncTick(){
     writeMeta();
     lastSyncLabel='Private sync active · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
     setSyncStatus(lastSyncLabel);
+    return true;
   }catch(error){
     setSyncStatus('Saved on this device. Cloud sync will retry when connected.');
+    return false;
   }finally{syncBusy=false}
 }
 async function handleUser(user){
@@ -396,11 +402,20 @@ $('hcFamilySetPassword').addEventListener('click',async()=>{
 });
 $('hcFamilySyncNow').addEventListener('click',()=>syncTick());
 $('hcFamilySignOut').addEventListener('click',async()=>{
+  if(!navigator.onLine){
+    say('Connect to the internet before signing out so your latest progress can be saved.');
+    return;
+  }
   say('Saving the latest progress…');
   try{
-    await syncTick();
-    await client.auth.signOut();
-    say('Signed out. Your saved progress remains in your account.');
+    const saved=await syncTick();
+    if(!saved){
+      say('The latest progress could not be confirmed as saved. Stay signed in and try again.');
+      return;
+    }
+    const {error}=await client.auth.signOut();
+    if(error)throw error;
+    say('Signed out. Your synced progress remains in your account.');
   }catch(error){say('Sign-out could not complete. Please try again.')}
 });
 
