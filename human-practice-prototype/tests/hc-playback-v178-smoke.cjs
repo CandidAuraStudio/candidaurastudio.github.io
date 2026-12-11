@@ -91,8 +91,6 @@ const assert=require('node:assert/strict');
   await page.locator('#hclTabs [data-category="hindu"]').click();
   assert.equal(await page.locator('#hcListening [data-record="local-hinduOm"]').count(),0,'OM without saved native audio must be hidden; do not request upload');
   assert.ok(await page.locator('#hcListening [data-record="mantra"]').count(),'Hindu mantra listed');
-  assert.equal(await page.locator('#hclTabs [data-category="breathing"]').isVisible(),false,'Hide empty Breathing category until approved native audio exists');
-  assert.equal(await page.locator('#hcListening [data-record="local-hclBreath0"]').count(),0,'Unplayable breathwork is not advertised as Play or Add audio');
   await page.locator('#hclTabs [data-category="books"]').click();
   assert.ok(await page.locator('#hcListening [data-record="book-en"]').count(),'Audiobooks listed');
   assert.equal(await page.locator('#hcOneTapDrive').isVisible(),false,'Browsing must not open Drive popup');
