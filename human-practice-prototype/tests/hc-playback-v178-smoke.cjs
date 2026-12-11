@@ -47,6 +47,7 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('#hcListening [data-record="local-hinduOm"]').count(),0,'OM without saved native audio must be hidden; do not request upload');
   assert.ok(await page.locator('#hcListening [data-record="mantra"]').count(),'Hindu mantra listed');
   assert.equal(await page.locator('#hclTabs [data-category="breathing"]').isVisible(),true,'Breathwork review category is available without claiming audio playback');
+  await page.locator('#hclTabs [data-category="breathing"]').click();
   for(let i=0;i<6;i++){
     const review=page.locator('#hcListening [data-record="breath-review-'+i+'"]');
     assert.equal(await review.count(),1,'Original Breathwork review entry '+i+' is visible');
