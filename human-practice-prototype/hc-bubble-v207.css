@@ -31,7 +31,7 @@
 #hcBubbleSearchPanel .hcb-results{display:grid;gap:11px;margin:18px 0}
 #hcBubbleSearchPanel .hcb-result{min-height:72px;width:100%;padding:15px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--hc-ui-surface);border:1px solid var(--hc-ui-border);border-radius:22px;color:white;text-align:left;font:inherit;font-size:21px;font-weight:650}
 #hcBubbleSearchPanel .hcb-result small{font-size:16px;color:var(--hc-ui-secondary);display:block;font-weight:450;margin-top:4px;line-height:1.35}
-#hcBubbleSearchPanel .hcb-empty{font-size:19px;line-height:1.5;color:#d8e3e8}
+#hcBubbleSearchPanel .hcb-empty{font-size:19px;line-height:1.5;color:var(--hc-ui-secondary)}
 #hcBubbleSearchPanel .hcb-search-caption{font-size:17px;line-height:1.45;color:var(--hc-ui-secondary)}
 /* Navigation stays within its page: never cover the native player or content. */
 #hcBubbleReturn,#hcBubbleClassic{position:static;max-width:100%;box-sizing:border-box;z-index:auto;border:1px solid var(--hc-ui-border);border-radius:17px;background:#f6f6f3;color:var(--hc-ui-contrast);padding:10px 15px;min-height:48px;font:700 16px system-ui;box-shadow:none}
