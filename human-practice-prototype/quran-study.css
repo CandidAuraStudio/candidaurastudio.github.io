@@ -10,7 +10,7 @@
 #hcQuranStudy[data-qs-language="ta"] .hcqs-en,#hcQuranStudy[data-qs-language="en"] .hcqs-ta{display:none}
 #hcQuranStudy .hcqs-header>p{font-size:13px;line-height:1.75}
 #hcQuranStudy .hcqs-language{display:flex;gap:7px;margin:17px 0}
-#hcQuranStudy .hcqs-language button{flex:1;min-width:0;border:1px solid rgba(81,67,51,.23);background:rgba(16,14,11,.8);color:#e9f1f4;padding:11px 6px;border-radius:12px;font:inherit;font-size:12px;min-height:43px}
+#hcQuranStudy .hcqs-language button{flex:1;min-width:0;border:1px solid rgba(81,67,51,.23);background:rgba(16,14,11,.8);color:var(--hc-ui-type);padding:11px 6px;border-radius:12px;font:inherit;font-size:12px;min-height:43px}
 #hcQuranStudy .hcqs-language button[aria-pressed="true"],#hcQuranStudy .hcqs-picker button[aria-pressed="true"]{background:white;border-color:white;color:var(--hc-ui-contrast)}
 #hcQuranStudy .hcqs-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #hcQuranStudy .hcqs-picker button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:75px;padding:12px 10px;border-radius:15px;border:1px solid rgba(81,67,51,.16);background:rgba(16,14,11,.66);color:#f0f5f6;text-align:left;font:inherit}
@@ -18,7 +18,7 @@
 #hcQuranStudy .hcqs-picker small{font-size:11px;margin-top:7px;color:var(--hc-ui-secondary)}
 #hcQuranStudy .hcqs-picker button[aria-pressed="true"] small{color:var(--hc-ui-secondary)}
 #hcQuranStudy .hcqs-caution{padding:12px 13px;border:1px solid rgba(81,67,51,.13);border-radius:12px;background:rgba(16,14,11,.56);color:var(--hc-ui-type);font-size:12px!important;line-height:1.7}
-#hcQuranStudy .hcqs-summary{margin-top:20px;padding:16px;border-radius:18px;background:linear-gradient(145deg,rgba(33,27,21,.86),rgba(16,14,11,.84));border:1px solid rgba(229,237,242,.12)}
+#hcQuranStudy .hcqs-summary{margin-top:20px;padding:16px;border-radius:18px;background:linear-gradient(145deg,rgba(33,27,21,.86),rgba(16,14,11,.84));border:1px solid rgba(81,67,51,.12)}
 #hcQuranStudy .hcqs-summary h3{font-size:20px;letter-spacing:-.02em}
 #hcQuranStudy .hcqs-summary>p{font-size:12px;margin:5px 0 0}
 #hcQuranStudy .hcqs-summary .hcqs-bismillah{font-family:"Noto Naskh Arabic","Amiri",serif;text-align:center;font-size:23px;color:#fff;line-height:2.2;padding-top:12px;margin:0}
@@ -39,7 +39,7 @@
 #hcQuranStudy .hcqs-meaning{font-size:14px;line-height:1.85;margin-top:9px;color:#eff5f7}
 #hcQuranStudy .hcqs-meaning .hcqs-ta{margin-top:9px}
 #hcQuranStudy .hcqs-unwritten{font-size:12px;color:var(--hc-ui-secondary);margin:15px 0 12px}
-#hcQuranStudy .hcqs-editorial{border-top:1px solid rgba(81,67,51,.15);padding:14px 0 6px;margin-top:14px;font-size:13px;color:#dbe7e9;line-height:1.7}
+#hcQuranStudy .hcqs-editorial{border-top:1px solid rgba(81,67,51,.15);padding:14px 0 6px;margin-top:14px;font-size:13px;color:var(--hc-ui-type);line-height:1.7}
 #hcQuranStudy .hcqs-editorial strong{display:block;color:#fff;font-size:14px;margin-bottom:9px}
 #hcQuranStudy .hcqs-editorial>div:not(.hcqs-source-label){margin:7px 0}
 #hcQuranStudy .hcqs-editorial small{display:block;color:var(--hc-ui-secondary);font-size:11px;line-height:1.6;margin:7px 0}
@@ -111,7 +111,7 @@
 #hcQuranStudy .hcqs-subhead{margin-top:10px}
 
 /* Qur'an reader: first-party inline playback, shared with HeartClear's mini-player. */
-#hcQuranStudy .hcqs-audio-player{margin:12px 0 16px;padding:15px 13px;border:1px solid rgba(235,243,246,.38);border-radius:20px;background:var(--hc-ui-bg);color:#fff}
+#hcQuranStudy .hcqs-audio-player{margin:12px 0 16px;padding:15px 13px;border:1px solid rgba(81,67,51,.38);border-radius:20px;background:var(--hc-ui-bg);color:#fff}
 #hcQuranStudy .hcqs-audio-top{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:12px}
 #hcQuranStudy .hcqs-audio-top strong{font-size:15px;line-height:1.45}
 #hcQuranStudy .hcqs-audio-top span{font-size:11px;color:var(--hc-ui-type);max-width:47%;text-align:right}
@@ -122,7 +122,7 @@
 #hcQuranStudy .hcqs-audio-controls button{font:600 12px system-ui;min-height:42px;border:1px solid rgba(81,67,51,.31);background:var(--hc-ui-surface);color:#fff;border-radius:11px;padding:8px 9px}
 #hcQuranStudy #hcqs-audio-toggle{flex:1;background:#f6f7f5;color:var(--hc-ui-contrast);border-color:#fff;font-size:14px;white-space:nowrap;min-width:74px}
 #hcQuranStudy .hcqs-audio-controls button:disabled{opacity:.4}
-#hcQuranStudy #hcqs-audio-verse{font-size:11px;color:#e3edf1;white-space:nowrap}
+#hcQuranStudy #hcqs-audio-verse{font-size:11px;color:var(--hc-ui-type);white-space:nowrap}
 #hcQuranStudy #hcqs-audio-progress{display:block;min-height:26px;margin:8px 0 1px;width:100%;accent-color:#fff}
 #hcQuranStudy #hcqs-audio-progress:disabled{opacity:.4}
 #hcQuranStudy .hcqs-audio-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:10px;color:var(--hc-ui-secondary);line-height:1.5}
