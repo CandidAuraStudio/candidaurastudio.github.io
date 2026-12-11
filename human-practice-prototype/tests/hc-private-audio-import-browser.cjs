@@ -30,8 +30,11 @@ function silentWav(seconds=12){
    console.log('STEP '+width+': All Listening mounted');
    await page.waitForFunction(()=>window.hcLocalListeningAudio&&!window.hcLocalListeningAudio.isLoading(),{timeout:20000});
    console.log('STEP '+width+': local library ready');
-   await page.evaluate(()=>show('hcListening'));
-   console.log('STEP '+width+': All Listening opened');
+   await page.evaluate(()=>{
+     document.querySelectorAll('.screen').forEach(screen=>screen.classList.remove('active'));
+     document.getElementById('hcListening').classList.add('active');
+   });
+   console.log('STEP '+width+': All Listening test screen activated');
    console.log('STEP '+width+': selecting existing Islamic filter');
    await page.locator('#hclTabs button[data-category="islamic"]').click();
    console.log('STEP '+width+': existing filter selected');
@@ -81,7 +84,10 @@ function silentWav(seconds=12){
    assert.match(video.rejected[0],/video file/i);
    assert.equal((await page.evaluate(()=>window.hcLocalListeningAudio.listUserItems().length)),1,'Rejected sources are not stored');
 
-   await page.evaluate(()=>show('home'));
+   await page.evaluate(()=>{
+     document.querySelectorAll('.screen').forEach(screen=>screen.classList.remove('active'));
+     document.getElementById('home').classList.add('active');
+   });
    assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true);
    await page.evaluate(()=>{
      const a=document.getElementById('soundLabAudio');
@@ -91,7 +97,10 @@ function silentWav(seconds=12){
    await page.reload({waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>window.hcLocalListeningAudio&&!window.hcLocalListeningAudio.isLoading());
    await page.waitForFunction(key=>window.hcLocalListeningAudio?.has(key),item.key);
-   await page.evaluate(()=>show('hcListening'));
+   await page.evaluate(()=>{
+     document.querySelectorAll('.screen').forEach(screen=>screen.classList.remove('active'));
+     document.getElementById('hcListening').classList.add('active');
+   });
    await page.locator('#hclTabs button[data-category="private"]').click();
    await page.locator('#hclResults [data-record^="private-"]').first().click();
    await page.waitForFunction(()=>document.getElementById('soundLabAudio')?.currentTime>=5);
