@@ -113,7 +113,38 @@ function hcLongMantraSeek(seconds){
  return true;
 }
 function save(){try{localStorage.setItem('hcGitaVoiceLang',lang);localStorage.setItem('hcGitaVoiceChapter',String(chapter))}catch(e){}}
-function stop(){++playToken;audio.pause();audio.removeAttribute('src');audio.load();src='';omCompleted=0;playing=false;el('hcgPlay').textContent='▶';syncSeek();informHome();if(typeof renderGlobalMini==='function')renderGlobalMini()}
+function positionKey(){return 'hcGitaVoicePositionV1:'+lang+':'+chapter}
+let lastPositionSave=0;
+function savePosition(force=false){
+ if(mode!=='gita'||!src||!audio.getAttribute('src'))return;
+ const now=Date.now();if(!force&&now-lastPositionSave<2000)return;
+ lastPositionSave=now;
+ const position=Number(audio.currentTime)||0,duration=Number(audio.duration);
+ try{
+  if(Number.isFinite(duration)&&duration>0&&duration-position<=4)localStorage.removeItem(positionKey());
+  else if(position>=5)localStorage.setItem(positionKey(),String(position));
+ }catch(e){}
+}
+function clearPosition(){try{localStorage.removeItem(positionKey())}catch(e){}}
+function restoreSavedPosition(wanted){
+ if(mode!=='gita')return;
+ let saved=0;try{saved=Number(localStorage.getItem(positionKey()))||0}catch(e){}
+ if(saved<5)return;
+ let restored=false;
+ const apply=()=>{
+  if(restored||src!==wanted||mode!=='gita')return;
+  const duration=Number(audio.duration);if(!Number.isFinite(duration)||duration<=0)return;
+  restored=true;
+  audio.removeEventListener('loadedmetadata',apply);
+  audio.removeEventListener('durationchange',apply);
+  if(saved<duration-4){
+   try{audio.currentTime=saved;notice('Restored your saved position · '+timeLabel(saved));}catch(e){}
+  }else clearPosition();
+ };
+ audio.addEventListener('loadedmetadata',apply);
+ audio.addEventListener('durationchange',apply);
+}
+function stop(){savePosition(true);++playToken;audio.pause();audio.removeAttribute('src');audio.load();src='';omCompleted=0;playing=false;el('hcgPlay').textContent='▶';syncSeek();informHome();if(typeof renderGlobalMini==='function')renderGlobalMini()}
 function update(){
  el('hcgHeader').textContent=mode==='om'?'Mantra Bed · 8-minute audio':'Bhagavad Gita · Original voice';
  el('hcgLangRow').hidden=mode==='om';el('hcgChapterRow').hidden=mode==='om';
@@ -148,7 +179,7 @@ async function play(){
  const wanted=mode==='om'?omUrl:url(lang,chapter);
  if(!wanted)return;
  if(!audio.paused&&src===wanted){audio.pause();return}
- if(src!==wanted){stop();exclusivity();src=wanted;audio.src=wanted;audio.load()}
+ if(src!==wanted){stop();exclusivity();src=wanted;restoreSavedPosition(wanted);audio.src=wanted;audio.load()}
  const ticket=++playToken;notice(mode==='om'?'Starting continuous mantra listening…':'Opening original human recording…');
  try{await audio.play();if(ticket===playToken){playing=true;el('hcgPlay').textContent='Ⅱ';notice(mode==='om'?'Playing continuous mantra audio':'Playing original recording');try{localStorage.setItem('heartclearActiveMedia','gita')}catch(e){};if(typeof renderGlobalMini==='function')renderGlobalMini();}}
  catch(e){if(ticket===playToken){playing=false;el('hcgPlay').textContent='▶';notice('Source unavailable inside HC. Open the original recording using the link below.');}}
@@ -169,7 +200,7 @@ function next(direction){
  if(mode!=='gita'||!url(lang,chapter))return;
  const newChapter=Math.max(1,Math.min(18,chapter+direction));
  if(newChapter===chapter){stop();notice('End of the collection.');return}
- chapter=newChapter;save();stop();update();play();
+ stop();chapter=newChapter;save();update();play();
 }
 function playFromHome(n,chosen,autoplay=true){
  const nextLanguage=chosen&&labels[chosen]?chosen:lang;
@@ -202,7 +233,7 @@ el('hcgPrev').addEventListener('click',()=>next(-1));
 el('hcgNext').addEventListener('click',()=>next(1));
 el('hcgPlay').addEventListener('click',play);
 el('hcgClose').addEventListener('click',()=>{stop();panel.hidden=true});
-audio.addEventListener('pause',()=>{playing=false;el('hcgPlay').textContent='▶';informHome();if(typeof renderGlobalMini==='function')renderGlobalMini()});
+audio.addEventListener('pause',()=>{savePosition(true);playing=false;el('hcgPlay').textContent='▶';informHome();if(typeof renderGlobalMini==='function')renderGlobalMini()});
 audio.addEventListener('play',()=>{playing=true;el('hcgPlay').textContent='Ⅱ';try{localStorage.setItem('heartclearActiveMedia','gita')}catch(e){};informHome();if(typeof renderGlobalMini==='function')renderGlobalMini()});
 audio.addEventListener('ended',()=>{
  playing=false;
@@ -219,8 +250,9 @@ audio.addEventListener('timeupdate',()=>{
  if(mode==='om'&&omCompleted+Number(audio.currentTime||0)>=omTarget-0.05){
   stop();notice('Eight-minute audio finished.');return;
  }
- syncSeek();if(typeof renderGlobalMini==='function')renderGlobalMini()
+ savePosition(false);syncSeek();if(typeof renderGlobalMini==='function')renderGlobalMini()
 });
+document.addEventListener('visibilitychange',()=>{if(document.hidden)savePosition(true)});
 audio.addEventListener('error',()=>{playing=false;el('hcgPlay').textContent='▶';notice('This recording cannot stream in HeartClear right now. Choose another language or try again.');});
 document.addEventListener('play',event=>{if(event.target instanceof HTMLMediaElement&&event.target!==audio&&!audio.paused)audio.pause()},true);
 window.hcGitaPlayerState=()=>{
@@ -233,6 +265,7 @@ window.hcGitaStep=direction=>next(direction);
 window.hcGitaHomeToggle=(n,language)=>playFromHome(n,language,true);
 window.hcGitaHomeConfigure=(n,language)=>playFromHome(n,language,false);
 window.hcGitaJump=seconds=>jump(seconds);
+window.hcGitaClearPosition=()=>clearPosition();
 window.hcGitaStop=()=>{stop();try{localStorage.removeItem('heartclearActiveMedia')}catch(e){};if(typeof renderGlobalMini==='function')renderGlobalMini()};
 window.hcOpenGitaVoice=(chapterNum,language)=>{if(language&&labels[language])lang=language;open('gita',chapterNum)};
 window.hcOpenOmVoice=()=>open('om');
