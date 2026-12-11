@@ -145,7 +145,7 @@ const css=document.createElement('style');css.textContent=[
 '#hcMonthlyKitchen .hc-kitchen-lesson summary::-webkit-details-marker{display:none}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner{border-top:1px solid var(--hc-ui-border);padding:12px}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner strong{display:block;font-size:13px;margin:8px 0}',
-'#hcMonthlyKitchen .hc-kitchen-lesson-inner p{font-size:12px;color:#dbe6eb;line-height:1.7;margin:5px 0 11px}',
+'#hcMonthlyKitchen .hc-kitchen-lesson-inner p{font-size:12px;color:var(--hc-ui-secondary);line-height:1.7;margin:5px 0 11px}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner p[lang=ta]{line-height:1.95}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner label{display:block;margin:10px 0 6px;font-weight:650}',
 '#hcMonthlyKitchen .hc-kitchen-lesson-inner select{display:block;width:100%;max-width:100%;white-space:normal}',
