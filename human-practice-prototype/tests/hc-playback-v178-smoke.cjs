@@ -78,19 +78,21 @@ const assert=require('node:assert/strict');
   assert.equal(await page.evaluate(()=>document.getElementById('humanSoundAudio').paused),false,'Human Practice Minimize does not pause');
   assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true,'Human Practice Minimize leaves mini visible');
   console.log('PASS: explicit Human Practice Minimize keeps audio alive');
-  const driveRoute=await page.evaluate(()=>{
-   show('hcDriveMedia');
-   return {
-    active:document.getElementById('hcDriveMedia').classList.contains('active'),
-    soundLab:document.getElementById('soundLab').classList.contains('active'),
-    frame:document.getElementById('hcDriveVideoFrame')?.getAttribute('src')||'',
-    dockHidden:document.getElementById('hcOneTapDrive')?.hidden
-   };
-  });
-  assert.equal(driveRoute.active,false,'Legacy Drive video screen must not open');
-  assert.equal(driveRoute.soundLab,true,'Drive route must go to native audio screen');
-  assert.ok(!/drive\\.google\\.com/.test(driveRoute.frame),'No Drive preview iframe may be mounted');
-  assert.equal(driveRoute.dockHidden,true,'Legacy Drive video dock remains hidden');
+  for(const legacyRoute of ['hcDriveMedia','omVideo']){
+   const driveRoute=await page.evaluate(id=>{
+    show(id);
+    return {
+     active:document.getElementById(id)?.classList.contains('active'),
+     soundLab:document.getElementById('soundLab').classList.contains('active'),
+     frame:document.getElementById('hcDriveVideoFrame')?.getAttribute('src')||'',
+     dockHidden:document.getElementById('hcOneTapDrive')?.hidden
+    };
+   },legacyRoute);
+   assert.equal(driveRoute.active,false,'Legacy video screen must not open');
+   assert.equal(driveRoute.soundLab,true,'Legacy route must go to native audio screen');
+   assert.ok(!/drive\\.google\\.com/.test(driveRoute.frame),'No Drive preview iframe may be mounted');
+   assert.equal(driveRoute.dockHidden,true,'Legacy video dock remains hidden');
+  }
   console.log('PASS: Drive routes open no video preview or iframe');
 
   // v252: the exact OM buttons use a one-tap native audio dock, not a Drive iframe.
