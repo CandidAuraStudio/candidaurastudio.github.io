@@ -41,5 +41,5 @@ assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"';"));
 assert.ok(html.includes('HeartClear · HC v'+shellVersion),'Settings must display the active shell version');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
 assert.match(sw,/hc-listening-local-audio-v290\.js\?v=293/);
-assert.match(html,/HeartClear · HC v297/);
+// Settings shell version was checked against the registered service worker above.
 console.log('PASS unavailable Listening tiles hidden, no audio picker, saved audio retained, PWA cache aligned');
