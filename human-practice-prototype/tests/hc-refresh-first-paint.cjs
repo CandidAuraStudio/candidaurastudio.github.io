@@ -12,7 +12,7 @@ assert.match(html,/html\.hc-booting \.app[,\s]/);
 assert.match(html,/class="hc-boot-screen"/);
 const firstHead=html.indexOf('</head>');
 const splash=html.indexOf('class="hc-boot-screen"');
-const finalStyle=html.indexOf('<link rel="stylesheet" href="./hc-design-unified-v279.css?v=284"');
+const finalStyle=html.indexOf('<link rel="stylesheet" href="./hc-design-unified-v279.css?v=299"');
 const loader=html.indexOf('id="hcBootSafety"');
 assert.ok(firstHead>=0&&splash>firstHead&&loader<splash+1000&&finalStyle>splash,
  'Splash must precede late styles and older content');
