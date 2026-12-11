@@ -21,6 +21,7 @@ const path=require('node:path');
   assert.match(text,/A little discovery\./);
   assert.doesNotMatch(text,/Guess my thought|source-linked public figures|A match needs supporting clues/i);
   assert.equal(await dialog.locator('[data-mode="game"]').count(),0);
+  assert.equal(await page.evaluate(()=>typeof window.HCMindCatalog),'undefined','Mind Game catalogue must not load in the visitor app');
   assert.deepEqual(errors,[]);
   await page.screenshot({path:path.join(__dirname,'hc-explore-no-game-mobile.png')});
   console.log('PASS: visitor Explore has no Guess my thought entry; archived engine files are not exposed in the menu.');
