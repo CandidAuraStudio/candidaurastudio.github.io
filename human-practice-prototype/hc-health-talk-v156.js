@@ -118,7 +118,7 @@ const style=document.createElement('style');style.textContent=[
 '#hcHealthTalk .example-row button{background:var(--hc-ui-surface);border:1px solid var(--hc-ui-border);border-radius:999px;padding:7px 10px;font-size:11px}',
 '#hcHealthTalk .warning{border-left:3px solid #f5f2ec;padding-left:12px;margin:10px 0}',
 '#hcHealthTalk .warning p{color:#fff}',
-'#hcHealthTalk .result{font-size:13px;line-height:1.7;color:#d5e0e3}',
+'#hcHealthTalk .result{font-size:13px;line-height:1.7;color:var(--hc-ui-type)}',
 '#hcHealthTalk .result div{margin:12px 0}',
 '#hcHealthTalk .result strong{display:block;margin-bottom:4px;color:#fff}',
 '#hcHealthTalk a{color:var(--hc-ui-type);display:block;font-size:12px;margin:10px 0;overflow-wrap:anywhere}',
