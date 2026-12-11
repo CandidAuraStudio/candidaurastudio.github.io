@@ -75,9 +75,11 @@ assert.match(sw,/const APP_CACHE='heartclear-v301'/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
   'The separate saved-media cache must remain unchanged');
 
+const v301Modules=new Set(['hc-listening-hub-v254.js','hc-sounds-direct-v149.js','hc-mantra-one-place-v216.js']);
 for(const name of themedFiles.filter(name=>name!=='index.html')){
-  assert.ok(html.includes('./'+name+'?v=299')||sw.includes('./'+name+'?v=299'),
-    name+' must be versioned to v299 in the app shell or offline precache');
+  const version=v301Modules.has(name)?'301':'299';
+  assert.ok(html.includes('./'+name+'?v='+version)||sw.includes('./'+name+'?v='+version),
+    name+' must be versioned to v'+version+' in the app shell or offline precache');
 }
 
 // Lazy-loaded modules must request the same cache-busted source as the PWA precache.
