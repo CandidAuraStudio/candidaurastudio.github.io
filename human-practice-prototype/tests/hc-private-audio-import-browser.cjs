@@ -54,7 +54,10 @@ function silentWav(seconds=12){
      input.dispatchEvent(new Event('change',{bubbles:true}));
    },Array.from(wav));
    console.log('STEP '+width+': browser change event dispatched');
-   await page.waitForFunction(()=>window.hcLocalListeningAudio?.listUserItems?.().length===1);
+   await page.waitForTimeout(1500);
+   const importState=await page.evaluate(()=>({items:window.hcLocalListeningAudio?.listUserItems?.().length||0,status:document.getElementById('hclStatus')?.textContent||'',loading:window.hcLocalListeningAudio?.isLoading?.(),fileCount:document.getElementById('hclAudioFiles')?.files?.length||0}));
+   console.log('STEP '+width+': import state '+JSON.stringify(importState));
+   assert.equal(importState.items,1,'Private audio should be saved in IndexedDB: '+JSON.stringify(importState));
    const item=await page.evaluate(()=>window.hcLocalListeningAudio.listUserItems()[0]);
    assert.equal(item.fileName,'soft-rain.wav');
    assert.equal(item.format,'WAV');
