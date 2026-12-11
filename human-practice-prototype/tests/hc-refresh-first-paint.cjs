@@ -16,7 +16,7 @@ const finalStyle=html.indexOf('<link rel="stylesheet" href="./hc-design-unified-
 const loader=html.indexOf('id="hcBootSafety"');
 assert.ok(firstHead>=0&&splash>firstHead&&loader<splash+1000&&finalStyle>splash,
  'Splash must precede late styles and older content');
-assert.match(html,/hc-design-unified-v279\.css\?v=284" onload="document\.documentElement\.classList\.remove\('hc-booting'\)"/);
+assert.match(html,/hc-design-unified-v279\.css\?v=299" onload="document\.documentElement\.classList\.remove\('hc-booting'\)"/);
 assert.match(html,/onerror="document\.documentElement\.classList\.remove\('hc-booting'\)"/);
 const SW_REGISTER_PREFIX="navigator.serviceWorker.register('./sw.js?v=";
 const registrationIndex=html.indexOf(SW_REGISTER_PREFIX);
@@ -26,7 +26,7 @@ assert.ok(/^\d+$/.test(shellVersion),'The service-worker version must be numeric
 assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"';"));
 assert.match(html,/hc-home-visible-v268\.js\?v=297/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
-assert.match(sw,/hc-design-unified-v279\.css\?v=284/);
+assert.match(sw,/hc-design-unified-v279\.css\?v=299/);
 assert.match(sw,/hc-home-visible-v268\.js\?v=297/);
 assert.ok(html.includes('HeartClear · HC v'+shellVersion),'Settings shell version must match service worker');
 assert.doesNotMatch(html,/hcReelsBottomTabGuard/,'Old nav owner must not reorder Reels after the third tab');
