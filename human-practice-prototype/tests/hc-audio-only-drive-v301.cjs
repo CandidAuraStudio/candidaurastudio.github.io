@@ -26,7 +26,7 @@ test('Drive recordings use the shared native audio player, not video previews',(
 });
 test('unreviewed breathing sessions stay archived and are not directly enabled',()=>{
  assert.match(audio,/item\.section==='meditation'\)continue/);
- assert.match(hub,/if\\(item\\.section==='meditation'\\)return/);
+ assert.ok(hub.includes("if(item.section==='meditation')return;"));
 });
 test('service worker caches the v301 audio-only app module',()=>{
  assert.match(sw,/heartclear-v301/);
