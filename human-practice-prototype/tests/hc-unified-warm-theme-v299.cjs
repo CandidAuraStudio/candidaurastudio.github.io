@@ -1,4 +1,4 @@
-/* HeartClear v299 — unified warm theme regression.
+/* HeartClear v299 — unified warm theme regression, including page-shell and PWA manifest styles.
  * Run: node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
  * Checks source presentation only. Does not access browser storage, media or user content.
  */
