@@ -26,7 +26,7 @@ function isLegacyCool(r,g,b){
   return h>=175&&h<=260&&s>=.04;
 }
 const themedFiles=[
-  'index.html',
+  'index.html','manifest.webmanifest',
   'hc-design-unified-v279.css','quran-study.css','hc-explore.css',
   'hc-bubble-v207.css','hc-flow-v220.css','hc-listening-hub-v254.css',
   'hc-content-stability-v243.css','hc-global-language-v245.css',
