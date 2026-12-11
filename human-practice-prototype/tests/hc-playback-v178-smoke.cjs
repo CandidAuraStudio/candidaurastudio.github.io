@@ -46,8 +46,13 @@ const assert=require('node:assert/strict');
   await page.locator('#hclTabs [data-category="hindu"]').click();
   assert.equal(await page.locator('#hcListening [data-record="local-hinduOm"]').count(),0,'OM without saved native audio must be hidden; do not request upload');
   assert.ok(await page.locator('#hcListening [data-record="mantra"]').count(),'Hindu mantra listed');
-  assert.equal(await page.locator('#hclTabs [data-category="breathing"]').isVisible(),false,'Hide empty Breathing category until approved native audio exists');
-  assert.equal(await page.locator('#hcListening [data-record="local-hclBreath0"]').count(),0,'Unplayable breathwork is not advertised as Play or Add audio');
+  assert.equal(await page.locator('#hclTabs [data-category="breathing"]').isVisible(),true,'Breathwork review category is available without claiming audio playback');
+  for(let i=0;i<6;i++){
+    const review=page.locator('#hcListening [data-record="breath-review-'+i+'"]');
+    assert.equal(await review.count(),1,'Original Breathwork review entry '+i+' is visible');
+    assert.equal((await review.locator('.hcl-record-action').innerText()).trim(),'Review','Archive sources must not be labelled Play');
+  }
+  assert.equal(await page.locator('#hcListening [data-record="local-hclBreath0"]').count(),0,'Unverified source remains separate from private native audio');
   await page.locator('#hclTabs [data-category="books"]').click();
   assert.ok(await page.locator('#hcListening [data-record="book-en"]').count(),'Audiobooks listed');
   assert.equal(await page.locator('#hcOneTapDrive').isVisible(),false,'Browsing must not open Drive popup');
