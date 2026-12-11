@@ -69,12 +69,13 @@ This document records user-approved direction and coordination rules. It does NO
 - Original HeartClear podcast series begins with **001 — Nature**, in the user's spontaneous voice. Preserve original voice recordings; do not replace with generated reread or pretend transcription is raw audio.
 - Reels: original uploaded clips; keep full-screen browsing, item history and existing media IDs. Verify actual Drive media availability.
 - HeartClear Kitchen: broad everyday and world recipes, practical measurements, ingredients and steps, the user's own known dishes, and no oversized repetitive guidance. Do not invent the user's personal cooking methods.
+- **Akmal recipe standard for detailed guides:** default to two servings and state the yield. Give exact ingredient quantities; use metric weights/volumes alongside familiar household measures where reliable (standard cup 240 ml, tablespoon 15 ml, teaspoon 5 ml). Pair English ingredient names with Tamil names and provide the method in clear Tamil and English. Separate preparation, soaking/marinating, cooking and resting times. Explain heat level, sequence, visual/texture/doneness checks, practical substitutions and proportionate food-safety notes. Do not claim a dish was personally tested unless the owner confirms it, and do not invent a family method; label a practical adaptation honestly where a regional method is not confirmed. Preserve simple household versions within the existing charcoal, white and restrained-gold HeartClear design.
 - Keep the existing Sacred Sound, Human Practice, Fear, Sound Lab, offline, history, settings, access and other sections instead of pruning features to simplify the menu.
 
 ## 3. Known open issues — NOT certified fixed
 
 - Home styles and content are defined by multiple generations of scripts/CSS. A newer sheet can hide an earlier control.
-- On 2026-12-11, current `main` reports **app-shell v297** (`heartclear-v297`). The inline `hcReelsBottomTabGuard` is not present in the current `index.html`; the current dock is assembled by the existing navigation modules. Recheck the live DOM order after any navigation edits.
+- On 2026-12-11, current `main` reports **app-shell v299** (`heartclear-v299`). The inline `hcReelsBottomTabGuard` is not present in the current `index.html`; the current dock is assembled by the existing navigation modules. Recheck the live DOM order after any navigation edits.
 - A previous v276 audit PR/branch became behind concurrently edited book and homepage files. **Never overwrite newer book reader changes to apply older navigation fixes.**
 - Real playback, PWA refresh, Bluetooth controls, resume after restart, Google Drive permissions, Gita language audio, Reels swipe, Sinhala text quality, and offline mode need targeted device validation.
 - The Home calendar card uses year-specific Tamil month reference dates for 2026–2028. Later years are visibly marked approximate until a current reference table is added.
@@ -95,6 +96,7 @@ This document records user-approved direction and coordination rules. It does NO
 - [ ] Keep reader books, covers, audiobook files, scripture data and personal content intact.
 - [ ] Synchronize script versions in HTML, service worker precache, registration and Settings version.
 - [ ] Run `node tests/hc-release-contract.cjs` if available; review older smoke tests for outdated assertions.
+- [ ] For Akmal recipe-guide changes, run `node tests/hc-kitchen-akmal-guides-v300.cjs` and verify the new script is loaded after Kitchen search and precached in the app shell.
 - [ ] Test on a narrow Android screen, refresh after service-worker update; check mini-player, reels, all three scripture players, offline/return behavior.
 - [ ] Only after automated checks and deployment, report **committed**, **published**, and **device-tested** as separate states; do not claim device testing without evidence.
 
