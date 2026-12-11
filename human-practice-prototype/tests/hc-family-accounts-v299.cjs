@@ -6,7 +6,7 @@ const app = path.resolve(__dirname, '..');
 const index = fs.readFileSync(path.join(app, 'index.html'), 'utf8');
 const worker = fs.readFileSync(path.join(app, 'sw.js'), 'utf8');
 const client = fs.readFileSync(path.join(app, 'hc-family-accounts-v299.js'), 'utf8');
-const migration = fs.readFileSync(path.resolve(app, '../../supabase/migrations/20261211125628_heartclear_family_private_sync_v1.sql'), 'utf8');
+const migration = fs.readFileSync(path.resolve(app, '../supabase/migrations/20261211125628_heartclear_family_private_sync_v1.sql'), 'utf8');
 
 assert.match(index, /hc-family-accounts-v299\.js\?v=299/);
 assert.doesNotMatch(index, /hc-accounts-preview-v176\.js/);
