@@ -21,6 +21,7 @@ test('Drive recordings use the shared native audio player, not video previews',(
  assert.match(audio,/audio-only stream/i);
  assert.doesNotMatch(audio,/createElement\(['"]iframe|<iframe|drive\.google\.com\/file\/d\/.*preview/i);
  assert.match(hub,/hc-drive-audio-ready/);
+ assert.match(hub,/record\('local-'[^\n]*'local-audio'/,'Previously saved device audio remains supported');
  assert.match(hub,/hcDrive_/);
 });
 test('unreviewed breathing sessions stay archived and are not directly enabled',()=>{
