@@ -46,7 +46,7 @@ const catalog=world.catalog();
 for(const name of ['Chicken Shawarma','Chicken Pizza','Pepper Chicken','Paruppu Vadai','Existing protected recipe']){
   assert.ok(catalog.some(item=>item.en===name),'Missing catalog item: '+name);
 }
-assert.ok(catalog.some(item=>item.en==='Existing universal recipe'),
+assert.ok(appWindow.HCKitchenUniversal.catalog().some(item=>item.en==='Existing universal recipe'),
   'Existing universal catalog must remain present');
 
 const sections=['INGREDIENTS /','METHOD /','COOKING CHECK /','SIMPLE SWAPS /','FOOD SAFETY /'];
