@@ -12,7 +12,7 @@ This document records user-approved direction and coordination rules. It does NO
 **PR-manager gate retired at the owner's explicit request.** The owner no longer wants work stalled pending a PR, manual release-manager review, or physical Android sign-off for routine fixes. When the owner asks to fix, remove, upload or publish an application change, make the smallest verified improvement directly to the application; use a temporary working branch and fast-forward the latest `main` after automated checks, without opening a PR. No force-push or rewriting history. Verify the resulting GitHub Pages deployment and report separately what was changed, actually deployed and still unavailable.
 
 - Preserve all original books, media, recordings, Drive identifiers, positions, local storage and offline media cache. Preserve the owner-approved gold-gradient infinity-heart logo on black, approved 3 November 2026. Never fabricate an audio file or imply an unavailable recording plays.
-- **Listening:** Show only recordings with a verified playable audio source. No Add Audio, device-upload prompts or Google Drive video iframe substitutes in All Listening or its mini-library. Existing on-device saved MP3/WAV remains playable. Owner-supplied personal recordings do not need an additional owner-approval step, but source type, identity and suitability must be checked before direct playback. Keep originals and Drive identifiers archived when a native playable source is not available; never fabricate or relabel a video as audio.
+- **Listening:** Show verified playable audio with honest Play controls. The six original Breathwork entries may also appear in a clearly separated **Breathwork review** category, but only as Review links that open their original Google Drive videos in a new tab. They are not native audio, must never enter the mini-player, and are not approved HeartClear practices until their instructions and suitability have been checked. No Add Audio or device-upload prompts, and no Google Drive video iframe substitutes for native audio in All Listening or its mini-library. Existing on-device saved MP3/WAV remains playable. Owner-supplied personal recordings do not need an additional owner-approval step, but source type, identity and suitability must be checked before direct playback. Preserve originals and Drive identifiers; never fabricate or relabel a video as audio.
 - Run automated syntax, navigation, browser/mobile-viewport and offline checks before direct publication. Device-only behavior not tested must be described honestly, but it is not a veto on a narrow reversible removal of broken tiles.
 - Historical PR workflow guidance below applies only when the owner explicitly opts into PRs for a future release; this override takes precedence for routine owner-requested changes.
 
@@ -74,11 +74,11 @@ This document records user-approved direction and coordination rules. It does NO
 ## 3. Known open issues — NOT certified fixed
 
 - Home styles and content are defined by multiple generations of scripts/CSS. A newer sheet can hide an earlier control.
-- On 2026-12-11, current `main` reports **app-shell v297** (`heartclear-v297`). The inline `hcReelsBottomTabGuard` is not present in the current `index.html`; the current dock is assembled by the existing navigation modules. Recheck the live DOM order after any navigation edits.
+- On 2026-12-11, current `main` reports **app-shell v301** (`heartclear-v301`). The inline `hcReelsBottomTabGuard` is not present in the current `index.html`; the current dock is assembled by the existing navigation modules. Recheck the live DOM order after any navigation edits.
 - A previous v276 audit PR/branch became behind concurrently edited book and homepage files. **Never overwrite newer book reader changes to apply older navigation fixes.**
 - Real playback, PWA refresh, Bluetooth controls, resume after restart, Google Drive permissions, Gita language audio, Reels swipe, Sinhala text quality, and offline mode need targeted device validation.
 - The Home calendar card uses year-specific Tamil month reference dates for 2026–2028. Later years are visibly marked approximate until a current reference table is added.
-- Six Breathwork catalogue entries remain in the original archive with their Drive identifiers; they do not have verified native MP3/WAV streams registered. Do not invent sources or substitute video identifiers. Their contents must be checked for suitability before direct playback.
+- The six Breathwork archive entries retain their original Drive identifiers and are now visible in All Listening under **Breathwork review** (HC v301). Each Review action opens the original Drive video in a separate tab. They remain video-only, have no verified native MP3/WAV stream, and are not approved for guided practice until their instructions and suitability are checked.
 - Issue #1, optional post-meditation closing stillness, remains open. The 2-minute preview file is present in media/, but the completion-screen player and the 3/5-minute versions are not certified as integrated.
 - Preserve the contents of books/, the separate media cache and all saved listening positions.
 
@@ -92,6 +92,7 @@ This document records user-approved direction and coordination rules. It does NO
 - [ ] Verify homepage logo, local-time greeting, time-of-day meditation and three scripture players.
 - [ ] Confirm black/white/gold palette and responsive non-wrapping control labels.
 - [ ] Verify six mixer options, max three active, all volumes and Stop.
+- [ ] Verify all six Breathwork archive entries appear under Breathwork review, say Review rather than Play, open their original Drive video in a new tab, and remain outside native audio and the mini-player.
 - [ ] Keep reader books, covers, audiobook files, scripture data and personal content intact.
 - [ ] Synchronize script versions in HTML, service worker precache, registration and Settings version.
 - [ ] Run `node tests/hc-release-contract.cjs` if available; review older smoke tests for outdated assertions.
