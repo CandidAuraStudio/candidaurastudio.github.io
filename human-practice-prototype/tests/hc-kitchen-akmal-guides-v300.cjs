@@ -67,6 +67,8 @@ for (const name of expected) {
 }
 const gulab = world.detail('Milk Powder Gulab Jamun');
 assert.match(gulab.text, /20 mini pieces/);
+assert.match(gulab.text, /Divide into exactly 20 equal mini portions/);
+assert.match(gulab.text, /சரியாக 20 சமமான சிறிய பங்குகளாகப் பிரிக்கவும்/);
 
 assert.equal(appWindow.HCKitchenAkmalGuidesV300.archiveCount,39,'All 39 source recipes must be imported');
 const ownerArchiveNames=["Red / Parboiled Rice","Dosa","Boiled Eggs","Egg Curry","Fish Curry","Tamarind Fish Curry","Chicken Curry","Prawn Curry","Dhal Curry","Pittu","String Hoppers (Idiyappam)","Chapati","Wheat Roti","Finger Millet Roti","Egg Appam","Cooked Green Gram","Cooked Cowpeas","Cooked Chickpeas","Green Gram Porridge","Vegetable Egg Kothu","Home-style Chicken Biryani","Vegetable Soup","Okra Stir-fry","Leafy Greens Mallum","Green Beans Curry","Brinjal Curry","Pumpkin Curry","Cabbage Poriyal","Snake Gourd Curry","Bitter Gourd Curry","Cucumber Salad","Plain Unsweetened Yoghurt","Coconut Milk Rice","Rice and Green Gram Porridge","Chickpea Sundal","Green Gram Sundal","Cowpea Sundal","Spinach and Coconut Roti","Savoury Green Gram Kozhukattai"];
