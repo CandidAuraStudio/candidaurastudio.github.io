@@ -2,6 +2,19 @@
    No external audio is downloaded or played; playback state is simulated. */
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8');
+const sw=fs.readFileSync(path.resolve(__dirname,'../sw.js'),'utf8');
+const shellVersion=html.match(/serviceWorker\\.register\\('\.\\/sw\\.js\\?v=(\\d+)'\\)/)?.[1];
+assert.ok(shellVersion,'HeartClear must register a versioned service worker');
+assert.ok(html.includes('HeartClear · HC v'+shellVersion),'Settings must display the active shell version');
+assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"'"),'Service-worker shell cache must match the registration');
+for(const [file,pattern] of [['hc-gita-original-audio-v163.js',/\\.\\/hc-gita-original-audio-v163\\.js\\?v=(\\d+)/],['hc-mini-transport-v185.js',/\\.\\/hc-mini-transport-v185\\.js\\?v=(\\d+)/]]){
+ const match=html.match(pattern);assert.ok(match,file+' must be versioned in index.html');
+ assert.ok(sw.includes("'./"+file+"?v="+match[1]+"'"),file+' must be precached with the same version');
+}
+assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,'Personal offline media cache must remain unchanged');
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true});
