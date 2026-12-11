@@ -3840,7 +3840,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v301</div>
+    <div class="app-version">HeartClear · HC v302</div>
   </div>
 </section>
 
@@ -9766,7 +9766,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=301');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=302');
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
       if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
@@ -9858,7 +9858,7 @@ const heartclearAutoInstallPrompt=false;
 <script src="./hc-om-mini-v252.js?v=299"></script>
 <link rel="stylesheet" href="./hc-listening-hub-v254.css?v=299">
 <script src="./hc-listening-local-audio-v290.js?v=293"></script>
-<script src="./hc-listening-hub-v254.js?v=301"></script>
+<script src="./hc-listening-hub-v254.js?v=293"></script>
 <script src="./hc-home-layout-v256.js?v=257"></script>
 <script src="./hc-home-core-paths-v259.js?v=299"></script>
 <link rel="stylesheet" href="./hc-unified-visual-v259.css?v=299">
