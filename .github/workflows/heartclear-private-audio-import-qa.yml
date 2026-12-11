@@ -1,0 +1,41 @@
+name: HeartClear Private Audio Import QA
+
+on:
+  push:
+    branches:
+      - main
+      - 'fix/**'
+    paths:
+      - 'human-practice-prototype/hc-listening-local-audio-v290.js'
+      - 'human-practice-prototype/hc-listening-hub-v254.js'
+      - 'human-practice-prototype/hc-listening-hub-v254.css'
+      - 'human-practice-prototype/index.html'
+      - 'human-practice-prototype/sw.js'
+      - 'human-practice-prototype/tests/hc-private-audio-import-browser.cjs'
+      - 'human-practice-prototype/tests/hc-listening-play-label-contract.cjs'
+      - '.github/workflows/heartclear-private-audio-import-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  private-audio-import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium for focused audio import test
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local HeartClear test server
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/hc-private-audio-server.log 2>&1 &
+      - name: Test original audio byte preservation, playback and resume
+        run: node human-practice-prototype/tests/hc-private-audio-import-browser.cjs
+      - name: Test audio-only import, privacy and version contract
+        run: node human-practice-prototype/tests/hc-listening-play-label-contract.cjs
