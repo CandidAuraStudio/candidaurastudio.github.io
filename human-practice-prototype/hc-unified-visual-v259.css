@@ -3,17 +3,17 @@
    Use the same image and dark slate/navy colors already used by All Listening. */
 
 body.hc-flow-enabled.hc-cinema{
-  --hc-cinema-panel:rgba(14,14,16,.94);
+  --hc-cinema-panel:rgba(16,14,11,.94);
   --hc-cinema-soft:rgba(24,23,22,.92);
   --hc-cinema-line:rgba(183,163,126,.34);
-  background:#080809!important;
+  background:var(--hc-ui-bg)!important;
 }
 
 /* Keep a single All Listening backdrop on Home, Explore, books, sacred,
    meditation, kitchen, settings and every other regular screen. */
 body.hc-cinema:not([data-hc-cinema-scene="reels"]) #hcCinemaBackdrop{
   background-image:
-    linear-gradient(180deg,rgba(6,6,7,.38) 0%,rgba(6,6,7,.52) 24%,rgba(6,6,7,.76) 53%,#080809eb 82%,#080809f7 100%),
+    linear-gradient(180deg,rgba(16,14,11,.38) 0%,rgba(16,14,11,.52) 24%,rgba(16,14,11,.76) 53%,#080809eb 82%,#080809f7 100%),
     url('./hc-cinema-scene-v239.svg')!important;
   background-size:cover!important;
   background-position:center 37%!important;
@@ -27,7 +27,7 @@ body.hc-cinema[data-hc-cinema-scene="reels"] #hcCinemaBackdrop{display:none!impo
    completely untouched to preserve the exact design shown in the reference. */
 body.hc-cinema .screen.active:not(#hcReels):not(#hcListening)
 :is(.glass,.choice,.hub-card,.human-card,.sacred-card,.fear-card,.practice-card,.hc-mix-card,.hc-settings-clean,.hc-settings-section,.hcqs-verse){
-  background:linear-gradient(145deg,rgba(24,24,25,.94),rgba(9,9,10,.96))!important;
+  background:linear-gradient(145deg,rgba(24,24,25,.94),rgba(16,14,11,.96))!important;
   border-color:rgba(183,163,126,.34)!important;
   box-shadow:none!important;
 }
@@ -37,13 +37,13 @@ body.hc-cinema .screen.active:not(#hcReels):not(#hcListening)
 body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail)
 :is(.hc-simple-start,#hcHomeKitchenQuickV155,#hcQuranFirst,#hcGenesisCard,
     .hc-recommended-card,.hc-primary-resume,.hc-secondary-resume,.hc-home-more){
-  background:linear-gradient(145deg,rgba(24,24,25,.93),rgba(9,9,10,.96))!important;
+  background:linear-gradient(145deg,rgba(24,24,25,.93),rgba(16,14,11,.96))!important;
   border-color:rgba(183,163,126,.32)!important;
 }
 body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail)
 :is(.hc-simple-audio-list>button,.hc-simple-paths>button,
     .hc-v139-daily-grid>button,.hc-quick-tile,.hc-sound-card,.hc-reels-home-card){
-  background:#19191b!important;
+  background:var(--hc-ui-bg)!important;
   border-color:#645b4c!important;
   color:#f7f9fa!important;
 }
@@ -56,7 +56,7 @@ body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail)
 body.hc-cinema .screen.active:not(#hcReels):not(#hcListening)
 :is(.hc-sound-row,.hc-sounds-hub-card,.hc-drive-card,.hc-sacred-quick,
     .hc-home-section,.hc-recommended-card,.hc-secondary-resume){
-  background:linear-gradient(145deg,rgba(25,24,23,.93),rgba(11,11,12,.95))!important;
+  background:linear-gradient(145deg,rgba(25,24,23,.93),rgba(16,14,11,.95))!important;
   border-color:rgba(183,163,126,.32)!important;
 }
 body.hc-cinema #settings :is(.hc-settings-section,.setting-row,.hc-settings-toggle){
@@ -64,24 +64,24 @@ body.hc-cinema #settings :is(.hc-settings-section,.setting-row,.hc-settings-togg
   border-color:rgba(183,163,126,.32)!important;
 }
 body.hc-cinema #settings .hc-settings-section[open]{
-  background:rgba(11,11,12,.97)!important;
+  background:rgba(16,14,11,.97)!important;
 }
 
 /* The standalone Explore sheet should keep the same illustrated background. */
 body.hc-cinema #hcFlowExplore{
   background:
-    linear-gradient(180deg,rgba(8,8,9,.46),rgba(8,8,9,.96)),
+    linear-gradient(180deg,rgba(16,14,11,.46),rgba(16,14,11,.96)),
     url('./hc-cinema-scene-v239.svg') center 37%/cover no-repeat!important;
 }
 body.hc-cinema #hcFlowExplore .hc-flow-explore-card{
   background:
-    linear-gradient(180deg,rgba(29,28,26,.79),rgba(9,9,10,.94)),
+    linear-gradient(180deg,rgba(29,28,26,.79),rgba(16,14,11,.94)),
     url('./hc-cinema-scene-v239.svg') center/cover no-repeat!important;
   border-color:rgba(183,163,126,.38)!important;
 }
 body.hc-cinema #hcFlowExplore button:not(#hcFlowExploreOpen){
-  background:#19191b!important;
-  border-color:#5e7582!important;
+  background:var(--hc-ui-bg)!important;
+  border-color:var(--hc-ui-border)!important;
 }
 
 /* No filters, animation, blur or interaction changes to audio/video players. */
