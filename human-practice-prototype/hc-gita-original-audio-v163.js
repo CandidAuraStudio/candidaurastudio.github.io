@@ -51,7 +51,7 @@ const css=[
 '#hcGitaOriginalPanel .hcg-chapters{display:flex;justify-content:space-between;gap:8px;align-items:center}',
 '#hcGitaOriginalPanel .hcg-chapters button{flex:1;min-width:0;font-size:12px}',
 '#hcGitaOriginalPanel .hcg-seek-row{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--hc-ui-secondary);font-variant-numeric:tabular-nums}',
-'#hcGitaOriginalPanel .hcg-seek-row input{flex:1;min-width:0;width:100%;accent-color:#e1e9ee;cursor:pointer}',
+'#hcGitaOriginalPanel .hcg-seek-row input{flex:1;min-width:0;width:100%;accent-color:var(--hc-ui-gold);cursor:pointer}',
 '#hcGitaOriginalPanel .hcg-seek-row input:disabled{opacity:.45;cursor:default}',
 '#hcGitaOriginalPanel button:disabled{opacity:.45;cursor:not-allowed}',
 '#hcGitaOriginalPanel #hcgPlay{background:white;color:var(--hc-ui-contrast);font-size:20px;font-weight:650}',
