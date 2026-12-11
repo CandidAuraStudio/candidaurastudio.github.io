@@ -161,7 +161,7 @@ render();
  if(document.getElementById('hcBodyScienceScriptV193'))return;
  const script=document.createElement('script');
  script.id='hcBodyScienceScriptV193';
- script.src='./hc-body-science-v193.js?v=193';
+ script.src='./hc-body-science-v193.js?v=299';
  script.async=true;
  document.body.append(script);
 })();
