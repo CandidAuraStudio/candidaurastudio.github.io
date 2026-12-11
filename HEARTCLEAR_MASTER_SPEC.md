@@ -12,14 +12,14 @@ This document records user-approved direction and coordination rules. It does NO
 **PR-manager gate retired at the owner's explicit request.** The owner no longer wants work stalled pending a PR, manual release-manager review, or physical Android sign-off for routine fixes. When the owner asks to fix, remove, upload or publish an application change, make the smallest verified improvement directly to the application; use a temporary working branch and fast-forward the latest `main` after automated checks, without opening a PR. No force-push or rewriting history. Verify the resulting GitHub Pages deployment and report separately what was changed, actually deployed and still unavailable.
 
 - Preserve all original books, media, recordings, Drive identifiers, positions, local storage and offline media cache. Preserve the owner-approved gold-gradient infinity-heart logo on black, approved 3 November 2026. Never fabricate an audio file or imply an unavailable recording plays.
-- **Listening:** Show only recordings with a verified playable audio source. No Add Audio, device-upload prompts or Google Drive video iframe substitutes in All Listening or its mini-library. Existing on-device saved MP3/WAV remains playable. Keep missing original sources archived for eventual authorized conversion and re-upload; owner will identify the originals when ready.
+- **Listening:** Show only recordings with a verified playable audio source. No Add Audio, device-upload prompts or Google Drive video iframe substitutes in All Listening or its mini-library. Existing on-device saved MP3/WAV remains playable. Owner-supplied personal recordings do not need an additional owner-approval step, but source type, identity and suitability must be checked before direct playback. Keep originals and Drive identifiers archived when a native playable source is not available; never fabricate or relabel a video as audio.
 - Run automated syntax, navigation, browser/mobile-viewport and offline checks before direct publication. Device-only behavior not tested must be described honestly, but it is not a veto on a narrow reversible removal of broken tiles.
 - Historical PR workflow guidance below applies only when the owner explicitly opts into PRs for a future release; this override takes precedence for routine owner-requested changes.
 
 ## 1. Rules for every chatbot/developer
 
 1. **Owner-approved direct release workflow:** after scoped automated checks, fast-forward the latest `main` without force-push. PR review is optional, not a default blocker. Never overwrite another contributor's newer commits.
-2. **Read before edit:** read this file, the relevant source files, `human-practice-prototype/HEARTCLEAR_RELEASE_AUDIT_2026-10-25.md` if present, and open PRs. Inspect the latest commits and the active file SHA; another bot might have changed them.
+2. **Read before edit:** read this file, the relevant source files, `human-practice-prototype/HEARTCLEAR_RELEASE_AUDIT_2026-12-11.md`, and open PRs. Inspect the latest commits and the active file SHA; another bot might have changed them.
 3. **Preserve all originals:** never delete, rename, reset or substitute user books, book covers, audio, voice, meditation sessions, Quran reflections, Gita chapters, video IDs, localStorage/history, or offline media without explicit permission. Keep HeartClear as the app name and the owner-approved gold-gradient infinity-heart on black.
 4. **One focused change per release.** Describe files changed, behavior, preservation evidence, automated tests, deployment and limitations. Never bundle an unrelated redesign with a player fix.
 5. **No duplicated fixes:** do not add another global CSS `!important` overlay, navigation guard, monkeypatch or new media player if the existing module can be corrected. Look for rules/scripts that undo the change later in load order.
@@ -27,6 +27,7 @@ This document records user-approved direction and coordination rules. It does NO
 7. **Deploy ONE coordinated build:** sync `index.html` script URLs, `sw.js` precache URLs, service-worker registration, offline shell cache version and Settings version label. Keep the separate offline-media cache untouched. Check actual Pages deployment.
 8. **Be accurate:** a committed source change is not proof the GitHub Pages site has published it or that playback works on Android. Describe separately: requested, implemented in source, published, manually tested, and not yet supported.
 9. **Protect the user's creative method:** template designs may inspire appearance, but do not import a third party's meditation/practices as replacements. Do not add paid dependencies, accounts or services without approval.
+10. **Owner-supplied personal media:** do not add redundant owner-approval steps for organizing or supporting material the owner personally supplies for personal use. Verify the actual source type, file identity and suitability before enabling playback. Personal use and public redistribution are separate decisions; do not copy private external files into this public repository without explicit publication direction. Never present a Drive/YouTube video identifier as a native MP3/WAV source.
 
 ## 2. Locked user-approved experience
 
@@ -73,15 +74,20 @@ This document records user-approved direction and coordination rules. It does NO
 ## 3. Known open issues — NOT certified fixed
 
 - Home styles and content are defined by multiple generations of scripts/CSS. A newer sheet can hide an earlier control.
-- On 2026-12-11, current `main` reports **app-shell v296** (`heartclear-v296`). The inline `hcReelsBottomTabGuard` is not present in the current `index.html`; the current dock is assembled by the existing navigation modules. Recheck the live DOM order after any navigation edits.
+- On 2026-12-11, current `main` reports **app-shell v297** (`heartclear-v297`). The inline `hcReelsBottomTabGuard` is not present in the current `index.html`; the current dock is assembled by the existing navigation modules. Recheck the live DOM order after any navigation edits.
 - A previous v276 audit PR/branch became behind concurrently edited book and homepage files. **Never overwrite newer book reader changes to apply older navigation fixes.**
 - Real playback, PWA refresh, Bluetooth controls, resume after restart, Google Drive permissions, Gita language audio, Reels swipe, Sinhala text quality, and offline mode need targeted device validation.
-- Preserve the contents of `books/`, the separate media cache and all saved listening positions.
+- The Home calendar card uses year-specific Tamil month reference dates for 2026–2028. Later years are visibly marked approximate until a current reference table is added.
+- Six Breathwork catalogue entries remain in the original archive with their Drive identifiers; they do not have verified native MP3/WAV streams registered. Do not invent sources or substitute video identifiers. Their contents must be checked for suitability before direct playback.
+- Issue #1, optional post-meditation closing stillness, remains open. The 2-minute preview file is present in media/, but the completion-screen player and the 3/5-minute versions are not certified as integrated.
+- Preserve the contents of books/, the separate media cache and all saved listening positions.
 
 ## 4. Release checklist (must be reported)
 
 - [ ] Compare the feature branch with current main; resolve file conflicts carefully.
 - [ ] Verify bottom tab DOM order Home, Listen, Reels, Explore, Library, Settings.
+- [ ] Verify Home calendar card shows the current English month, Tamil month/date and next Tamil-month transition; later unsupported years must be labelled approximate.
+- [ ] Verify Home/header and boot-screen branding use the approved gold-gradient infinity-heart, with matching Settings shell version.
 - [ ] Ensure exactly one navigation source of truth; old guards cannot reorder tabs.
 - [ ] Verify homepage logo, local-time greeting, time-of-day meditation and three scripture players.
 - [ ] Confirm black/white/gold palette and responsive non-wrapping control labels.
