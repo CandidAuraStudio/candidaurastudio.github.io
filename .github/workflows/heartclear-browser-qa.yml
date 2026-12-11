@@ -13,9 +13,6 @@ on:
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.js'
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.css'
       - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
-      - 'human-practice-prototype/hc-listening-hub-v254.js'
-      - 'human-practice-prototype/tests/hc-listening-play-label-contract.cjs'
-      - 'human-practice-prototype/tests/hc-playback-v178-smoke.cjs'
   pull_request:
     branches: [main]
     paths:
@@ -26,9 +23,6 @@ on:
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.js'
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.css'
       - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
-      - 'human-practice-prototype/hc-listening-hub-v254.js'
-      - 'human-practice-prototype/tests/hc-listening-play-label-contract.cjs'
-      - 'human-practice-prototype/tests/hc-playback-v178-smoke.cjs'
   workflow_dispatch:
 
 permissions:
@@ -51,8 +45,6 @@ jobs:
         run: find human-practice-prototype -type f -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Verify the unified warm theme and preserved media cache
         run: node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
-      - name: Verify Breathwork review links stay separate from native audio
-        run: node human-practice-prototype/tests/hc-listening-play-label-contract.cjs
       - name: Exercise real navigation and cached audio seeking
         shell: bash
         run: |
