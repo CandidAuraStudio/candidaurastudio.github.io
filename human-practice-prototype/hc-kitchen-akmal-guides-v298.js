@@ -121,7 +121,6 @@ const guides=[
   ['Fresh ginger','2 cm piece, grated','இஞ்சி','2 செ.மீ. துண்டு, துருவியது'],
   ['Black pepper','1½ tsp, coarsely crushed and divided','மிளகுத்தூள்','1½ தேக்கரண்டி, கொரகொரப்பாக இடித்து இரண்டாகப் பிரிக்கவும்'],
   ['Cumin seeds','½ tsp','சீரகம்','½ தேக்கரண்டி'],
-  ['Cumin seeds','½ tsp','சீரகம்','½ தேக்கரண்டி'],
   ['Turmeric','¼ tsp','மஞ்சள் தூள்','¼ தேக்கரண்டி'],
   ['Curry leaves','1 sprig','கறிவேப்பிலை','1 கொத்து'],
   ['Green chilli','1, optional','பச்சை மிளகாய்','1, விருப்பம்'],
@@ -281,7 +280,10 @@ if(window.HCKitchenSearchGuide&&typeof window.HCKitchenSearchGuide.detail==='fun
    if(String(name||'').trim().toLowerCase()==='pepper chicken'){
     const original=oldSearchGuideDetail(name,ta);
     const detailed=formatRecipe(guides.find(x=>x.en==='Pepper Chicken'));
-    const preserved=original?.text?'Earlier personal cooking note / முந்தைய சொந்த சமையல் குறிப்பு:\\n'+original.text+'\\n\\n':'';
+    const preserved=original?.text?`Earlier personal cooking note / முந்தைய சொந்த சமையல் குறிப்பு:
+${original.text}
+
+`:'';
     return {en:'Pepper Chicken',ta:'மிளகுக் கோழி',text:preserved+detailed.text,source:'Earlier personal note plus measured two-person adaptation'};
    }
    return oldSearchGuideDetail(name,ta);
