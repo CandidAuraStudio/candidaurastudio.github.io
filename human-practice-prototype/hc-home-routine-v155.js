@@ -16,7 +16,7 @@ style.textContent=[
 '#home #hcrBegin{background:#f6f6f2;color:var(--hc-ui-contrast);border:0;font-weight:750}',
 '#home #hcrYoga{background:var(--hc-ui-surface);color:white;border:1px solid var(--hc-ui-border);font-weight:650}',
 '#home #hcrYogaSteps[hidden],#home #hcrDosaSteps[hidden]{display:none!important}',
-'#home #hcrYogaSteps,#home #hcrDosaSteps{border:1px solid var(--hc-ui-border);background:var(--hc-ui-surface);border-radius:10px;padding:9px 11px;margin-top:9px;font-size:12px;line-height:1.65;color:#e3edf0}',
+'#home #hcrYogaSteps,#home #hcrDosaSteps{border:1px solid var(--hc-ui-border);background:var(--hc-ui-surface);border-radius:10px;padding:9px 11px;margin-top:9px;font-size:12px;line-height:1.65;color:var(--hc-ui-type)}',
 '#home #hcrYogaSteps p,#home #hcrDosaSteps p{margin:6px 0}',
 '#home .hcr-extra{margin-top:9px;border-top:1px solid var(--hc-ui-border);padding-top:6px}',
 '#home .hcr-extra summary{cursor:pointer;color:var(--hc-ui-secondary);font-size:12px;min-height:30px;padding:7px 0}',
