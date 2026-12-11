@@ -68,10 +68,10 @@ const html=read('index.html');
 const sw=read('sw.js');
 const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'302','App shell should be v302 after restoring the previous Listening interface');
-assert.match(html,/HeartClear · HC v302/);
+assert.equal(shell[1],'303','App shell v303 adds the compact Home audio transport');
+assert.match(html,/HeartClear · HC v303/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v302'/);
+assert.match(sw,/const APP_CACHE='heartclear-v303'/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
   'The separate saved-media cache must remain unchanged');
 
@@ -86,4 +86,4 @@ assert.match(read('hc-home-routine-v155.js'),/hc-daily-care-v182\.js\?v=299/);
 assert.match(read('hc-daily-care-v182.js'),/hc-body-science-v193\.js\?v=299/);
 assert.match(read('hc-kitchen-compact-v163.js'),/hc-kitchen-recipes-v181\.js\?v=299/);
 
-console.log('PASS: unchanged HeartClear v299 warm palette, Kitchen/Scripture/Listening styles, lazy loaders and v302 shell cache.');
+console.log('PASS: unchanged HeartClear v299 warm palette, Kitchen/Scripture/Listening styles, lazy loaders and v303 shell cache.');
