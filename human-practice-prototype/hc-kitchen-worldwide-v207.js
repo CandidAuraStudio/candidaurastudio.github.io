@@ -59,29 +59,29 @@ window.HCKitchenUniversal={
 };
 
 const root=document.createElement('div');root.id='hcKitchenWorldV207';
-root.style.cssText='margin-top:10px;border-top:1px solid #3a505b;padding-top:9px;font-size:12px;line-height:1.55;color:#e3edf1';
+root.style.cssText='margin-top:10px;border-top:1px solid var(--hc-ui-border);padding-top:9px;font-size:12px;line-height:1.55;color:#e3edf1';
 root.innerHTML='<div class="hc-world-title">Explore world food / உலக உணவுகள்</div><div class="hc-world-filters"><select id="hcWorldCategory" aria-label="Browse by food type"><option value="">Food type / உணவு வகை</option><option>Breakfast</option><option>Vegetarian</option><option>Vegan</option><option>Seafood</option><option>Chicken</option><option>Beef</option><option>Lamb</option><option>Pasta</option><option>Side</option><option>Starter</option><option>Dessert</option><option>Miscellaneous</option></select><select id="hcWorldArea" aria-label="Browse by cuisine"><option value="">Cuisine / நாட்டுச் சமையல்</option><option>Indian</option><option>Italian</option><option>Chinese</option><option>Japanese</option><option>Thai</option><option>Mexican</option><option>French</option><option>Greek</option><option>Turkish</option><option>Moroccan</option><option>Egyptian</option><option>American</option><option>British</option><option>Vietnamese</option><option>Malaysian</option><option>Filipino</option><option>Jamaican</option></select></div><div id="hcWorldStatus" role="status" aria-live="polite"></div><div id="hcWorldResults" class="hc-world-results"></div><div id="hcWorldRecipe" class="hc-world-recipe"></div><p class="hc-world-credit" hidden>Online recipes: community-contributed by <a href="https://www.themealdb.com/" target="_blank" rel="noopener noreferrer">TheMealDB</a>. Instructions are in the source language (usually English).</p>';
 const style=document.createElement('style');
 style.textContent=[
 '#hcKitchenWorldV207 .hc-world-title{font-weight:650;font-size:13px;margin-bottom:7px}',
 '#hcKitchenWorldV207 .hc-world-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:8px;max-width:100%}',
 '#hcKitchenWorldV207,.hc-world-discovery{min-width:0;max-width:100%;width:100%;box-sizing:border-box}',
-'.hc-world-discovery{margin:10px 0 0;border:1px solid #536b76;border-radius:12px;padding:9px 11px}',
+'.hc-world-discovery{margin:10px 0 0;border:1px solid var(--hc-ui-border);border-radius:12px;padding:9px 11px}',
 '.hc-world-discovery>summary{cursor:pointer;min-height:39px;display:flex;align-items:center;font-weight:650;font-size:13px;color:#e9eff2;list-style:inside}',
-'#hcKitchenWorldV207 select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;border:1px solid #71838b;border-radius:8px;background:#19313d;color:#f3f7f8;font-size:12px;padding:8px;min-height:40px}',
-'#hcKitchenWorldV207 #hcWorldStatus{color:#c4d3d9;font-size:11px}',
+'#hcKitchenWorldV207 select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;border:1px solid var(--hc-ui-border);border-radius:8px;background:var(--hc-ui-surface);color:#f3f7f8;font-size:12px;padding:8px;min-height:40px}',
+'#hcKitchenWorldV207 #hcWorldStatus{color:var(--hc-ui-secondary);font-size:11px}',
 '#hcKitchenWorldV207 .hc-world-results{display:grid;gap:5px}',
-'#hcKitchenWorldV207 button{font:inherit;text-align:left;min-height:37px;padding:8px 10px;border:1px solid #6b818b;border-radius:8px;background:#19313d;color:#fff}',
-'#hcKitchenWorldV207 button[aria-pressed=true]{background:#2b4c5a;border-color:#e3f0f5}',
-'#hcKitchenWorldV207 .hc-world-recipe:not(:empty){margin-top:9px;border:1px solid #536b76;border-radius:10px;padding:11px;background:#102934}',
+'#hcKitchenWorldV207 button{font:inherit;text-align:left;min-height:37px;padding:8px 10px;border:1px solid var(--hc-ui-border);border-radius:8px;background:var(--hc-ui-surface);color:#fff}',
+'#hcKitchenWorldV207 button[aria-pressed=true]{background:var(--hc-ui-surface);border-color:var(--hc-ui-border)}',
+'#hcKitchenWorldV207 .hc-world-recipe:not(:empty){margin-top:9px;border:1px solid var(--hc-ui-border);border-radius:10px;padding:11px;background:var(--hc-ui-bg)}',
 '#hcKitchenWorldV207 .hc-world-recipe h4{font-size:15px;margin:0 0 4px}',
 '#hcKitchenWorldV207 .hc-world-recipe h5{font-size:13px;margin:10px 0 4px}',
 '#hcKitchenWorldV207 .hc-world-recipe ul{padding-left:20px;margin:5px 0}',
 '#hcKitchenWorldV207 .hc-world-recipe li{padding:3px 0}',
 '#hcKitchenWorldV207 .hc-world-recipe p{white-space:pre-line;margin:6px 0}',
-'#hcKitchenWorldV207 .hc-world-recipe a{color:#cfe8fc;text-decoration:underline}',
-'#hcKitchenWorldV207 .hc-world-recipe details{border-top:1px solid #435b67;padding-top:8px;margin-top:10px}',
-'#hcKitchenWorldV207 .hc-world-credit{margin:8px 0 0;color:#a8c0c9;font-size:10px}'
+'#hcKitchenWorldV207 .hc-world-recipe a{color:var(--hc-ui-type);text-decoration:underline}',
+'#hcKitchenWorldV207 .hc-world-recipe details{border-top:1px solid var(--hc-ui-border);padding-top:8px;margin-top:10px}',
+'#hcKitchenWorldV207 .hc-world-credit{margin:8px 0 0;color:var(--hc-ui-secondary);font-size:10px}'
 ].join('\n');
 document.head.append(style);
 // The world-wide web directory is secondary to the main one-line Kitchen search.
