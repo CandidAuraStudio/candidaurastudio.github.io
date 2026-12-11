@@ -94,7 +94,8 @@ closeLegacyVideoPlayers();
 const originalShow=window.show;
 if(typeof originalShow==='function')window.show=function(id){
  if(id==='hcDriveMedia'||id==='omVideo'){
-  if(id==='omVideo')return window.hcOpenOmVoice();
+  const status=document.getElementById('soundLabStatus');
+  if(status)status.textContent='Video previews are disabled. Choose a recording from the audio-only library.';
   return originalShow.call(this,'soundLab');
  }
  return originalShow.apply(this,arguments);
