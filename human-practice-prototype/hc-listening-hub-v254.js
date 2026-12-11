@@ -46,7 +46,7 @@ function list(){
  add(record('gita','Bhagavad Gita · Human voice','18 chapters · original readings','hindu','gita','gita'));
  if(typeof HC_DRIVE_COLLECTIONS!=='undefined')HC_DRIVE_COLLECTIONS.forEach(item=>{
   // Keep the existing device-saved MP3/WAV path, even when a Drive source is not registered.
-  if(item.key==='islamHuAkmal'||item.key==='generalDuduk'||item.key==='islamMorning')return;
+  if(item.key==='islamHuAkmal'||item.key==='generalDuduk')return;
   const local=window.hcLocalListeningAudio;
   const saved=!!local?.has(item.key);
   const trackKey='hcDrive_'+item.key;
