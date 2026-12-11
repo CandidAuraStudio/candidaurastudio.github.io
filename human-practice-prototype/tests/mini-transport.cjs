@@ -34,8 +34,8 @@ const assert=require('node:assert/strict');
    renderGlobalMini();
   },targets);
   assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true);
-  assert.match(await page.locator('#hcMiniPrev').getAttribute('aria-label'),/Rewind 15 seconds/);
-  assert.match(await page.locator('#hcMiniNext').getAttribute('aria-label'),/Fast forward 15 seconds/);
+  assert.match(await page.locator('#hcMiniPrev').getAttribute('aria-label'),/Previous chapter/);
+  assert.match(await page.locator('#hcMiniNext').getAttribute('aria-label'),/Next chapter/);
   const input=page.locator('#hcMiniSeekRange');
   for(const id of targets){
    await page.evaluate(id=>{
@@ -46,10 +46,19 @@ const assert=require('node:assert/strict');
    assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true,'Mini hidden: '+id);
    const miniVisible=await page.locator('#hcMiniNext').isVisible();
    if(!miniVisible){const detail=await page.evaluate(()=>{const e=document.getElementById('globalMini'),button=document.getElementById('hcMiniNext');return {screen:document.querySelector('.screen.active')?.id,body:document.body.className,miniClass:e.className,miniDisplay:getComputedStyle(e).display,miniVisibility:getComputedStyle(e).visibility,buttonDisplay:getComputedStyle(button).display,parentRect:e.getBoundingClientRect().toJSON(),buttonRect:button.getBoundingClientRect().toJSON()}});throw Error('Mini next invisible for '+id+': '+JSON.stringify(detail))}
-   await page.locator('#hcMiniNext').click();
-   assert.equal(await page.evaluate(id=>window.__testTracks[id].time,id),45,'Forward failed: '+id);
-   await page.locator('#hcMiniPrev').click();
-   assert.equal(await page.evaluate(id=>window.__testTracks[id].time,id),30,'Backward failed: '+id);
+   await page.locator('#hcMiniForward10').click();
+   assert.equal(await page.evaluate(id=>window.__testTracks[id].time,id),40,'10-second forward failed: '+id);
+   await page.locator('#hcMiniBack10').click();
+   assert.equal(await page.evaluate(id=>window.__testTracks[id].time,id),30,'10-second rewind failed: '+id);
+   await page.locator('#hcMiniRestart').click();
+   assert.equal(await page.evaluate(id=>window.__testTracks[id].time,id),0,'Restart failed: '+id);
+   await page.evaluate(id=>{window.__testTracks[id].time=30},id);
+   await page.locator('#hcMiniVolume').evaluate(el=>{
+    el.value='0.35';
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+   });
+   const volume=await page.evaluate(id=>document.getElementById(id).volume,id);
+   assert.ok(Math.abs(volume-0.35)<0.02,'Volume failed: '+id);
    await input.evaluate(el=>{
     el.value='500';
     el.dispatchEvent(new Event('input',{bubbles:true}));
@@ -59,6 +68,18 @@ const assert=require('node:assert/strict');
   }
   await page.locator('#hcMiniSpeed').click();
   assert.equal(await page.locator('#hcMiniSpeed').innerText(),'1.25×');
+  await page.evaluate(()=>{
+   window.__miniNavigation=[];
+   window.hcGenesisStep=direction=>window.__miniNavigation.push(direction);
+   window.__activeTestTrack='hcGenesisAudio';
+   renderGlobalMini();
+  });
+  assert.match(await page.locator('#hcMiniPrev').getAttribute('aria-label'),/Previous chapter/);
+  assert.match(await page.locator('#hcMiniNext').getAttribute('aria-label'),/Next chapter/);
+  await page.locator('#hcMiniPrev').click();
+  await page.locator('#hcMiniNext').click();
+  assert.deepEqual(await page.evaluate(()=>window.__miniNavigation),[-1,1],
+   'Previous/next must navigate chapters, not seek');
   // On Home, the bar remains fixed while the underlying page stays scrollable.
   await page.evaluate(()=>{
    window.__activeTestTrack='hcGenesisAudio';
@@ -80,6 +101,6 @@ const assert=require('node:assert/strict');
   }
   assert.ok(scroll.visible&&scroll.bodyClass,'Mini-player disappeared while scrolling');
   assert.deepEqual(errors,[],'First-party page errors');
-  console.log('PASS: all 7 native sources seek ±15 seconds, scrub, speed, and scroll with mini-player visible');
+  console.log('PASS: all 7 native sources support ±10-second skip, restart, volume, scrub, and speed; previous/next navigation and scrolling remain available');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
