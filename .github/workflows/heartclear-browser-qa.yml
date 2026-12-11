@@ -20,6 +20,7 @@ on:
     paths:
       - '.github/workflows/heartclear-browser-qa.yml'
       - 'human-practice-prototype/tests/heartclear-smoke.cjs'
+      - 'human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs'
       - 'human-practice-prototype/index.html'
       - 'human-practice-prototype/sw.js'
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.js'
