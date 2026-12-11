@@ -23,9 +23,13 @@ function silentWav(seconds=12){
    const page=await context.newPage();
    page.setDefaultTimeout(15000);
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-   await page.goto('http://127.0.0.1:8765/human-practice-prototype/',{waitUntil:'domcontentloaded',timeout:35000});
-   await page.waitForSelector('#hcListening',{state:'attached'});
-   await page.waitForFunction(()=>window.hcLocalListeningAudio&&!window.hcLocalListeningAudio.isLoading());
+   console.log('STEP '+width+': opening HeartClear');
+   await page.goto('http://127.0.0.1:8765/human-practice-prototype/',{waitUntil:'commit',timeout:10000});
+   console.log('STEP '+width+': document response received');
+   await page.waitForSelector('#hcListening',{state:'attached',timeout:20000});
+   console.log('STEP '+width+': All Listening mounted');
+   await page.waitForFunction(()=>window.hcLocalListeningAudio&&!window.hcLocalListeningAudio.isLoading(),{timeout:20000});
+   console.log('STEP '+width+': local library ready');
    await page.evaluate(()=>show('hcListening'));
    await page.locator('#hclTabs button[data-category="islamic"]').click();
    assert.equal(await page.locator('#hclResults [data-record="local-islamSufiDrum"]').count(),0,'Unavailable original must remain hidden');
