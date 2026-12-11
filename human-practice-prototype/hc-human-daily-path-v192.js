@@ -23,23 +23,23 @@ lesson.innerHTML='<small class="hcd-kicker">HUMAN · DAILY LIFE / மனித �
  '<p class="hcd-small" id="hcdMessage" role="status" aria-live="polite"></p>';
 root.before(lesson);
 const style=document.createElement('style');style.textContent=[
- '#hcHumanDailyPathV192,#hcAnimalsV192{background:#101b21;border:1px solid #425461;border-radius:13px;color:#f3f6f7;padding:12px;margin:9px 0;box-sizing:border-box}',
+ '#hcHumanDailyPathV192,#hcAnimalsV192{background:var(--hc-ui-bg);border:1px solid var(--hc-ui-border);border-radius:13px;color:#f3f6f7;padding:12px;margin:9px 0;box-sizing:border-box}',
  '#hcHumanDailyPathV192>strong{display:block;font-size:15px;line-height:1.5;margin:8px 0 2px}',
- '#hcHumanDailyPathV192>small,#hcAnimalsV192 small{color:#c0cdd2;font-size:11px;line-height:1.5;display:block}',
+ '#hcHumanDailyPathV192>small,#hcAnimalsV192 small{color:var(--hc-ui-secondary);font-size:11px;line-height:1.5;display:block}',
  '#hcHumanDailyPathV192 .hcd-kicker{font-size:10px;letter-spacing:.05em;font-weight:700}',
  '.hcd-tabs{display:flex;gap:5px;margin:9px 0}',
- '#hcHumanDailyPathV192 button,#hcAnimalsV192 button,#hcAnimalsV192 select{background:#263b46;border:1px solid #677f8c;color:#fff;border-radius:9px;min-height:40px;padding:8px;font:inherit;cursor:pointer;box-sizing:border-box}',
+ '#hcHumanDailyPathV192 button,#hcAnimalsV192 button,#hcAnimalsV192 select{background:var(--hc-ui-surface);border:1px solid var(--hc-ui-border);color:#fff;border-radius:9px;min-height:40px;padding:8px;font:inherit;cursor:pointer;box-sizing:border-box}',
  '.hcd-tabs button{flex:1;min-width:0;font-size:11px!important;line-height:1.3}',
- '#hcHumanDailyPathV192 button[aria-pressed=true],#hcAnimalsV192 button[aria-pressed=true]{color:#14242b;background:#f1f5f5;font-weight:700}',
+ '#hcHumanDailyPathV192 button[aria-pressed=true],#hcAnimalsV192 button[aria-pressed=true]{color:var(--hc-ui-contrast);background:#f1f5f5;font-weight:700}',
  '#hcHumanDailyPathV192 .hcd-info,#hcAnimalsV192 .hcd-info{white-space:pre-line;color:#dce9eb;font-size:13px;line-height:1.7;margin:11px 0}',
- '#hcHumanDailyPathV192 #hcdRecipe{width:100%;background:#f1f5f5;color:#14242b;font-size:12px;font-weight:700}',
+ '#hcHumanDailyPathV192 #hcdRecipe{width:100%;background:#f1f5f5;color:var(--hc-ui-contrast);font-size:12px;font-weight:700}',
  '#hcHumanDailyPathV192 button:focus-visible,#hcAnimalsV192 :is(button,summary,select,a):focus-visible{outline:2px solid white;outline-offset:2px}',
  '#hcAnimalsV192{padding:0;overflow:hidden}',
  '#hcAnimalsV192>summary{font-size:14px;font-weight:700;padding:13px;cursor:pointer;min-height:46px}',
- '#hcAnimalsV192 .hcd-animal-content{border-top:1px solid #425461;padding:12px}',
+ '#hcAnimalsV192 .hcd-animal-content{border-top:1px solid var(--hc-ui-border);padding:12px}',
  '#hcAnimalsV192 label{display:block;font-size:12px;margin:0 0 6px}',
  '#hcAnimalsV192 select{width:100%;margin:0 0 8px}',
- '#hcAnimalsV192 a{color:#e3f2f9;text-decoration:underline}'
+ '#hcAnimalsV192 a{color:var(--hc-ui-type);text-decoration:underline}'
 ].join('\n');document.head.append(style);
 let selectedMeal=null,depth='do',last='',loading=false;
 const title=lesson.querySelector('#hcdTitle'),dateLabel=lesson.querySelector('#hcdDate'),info=lesson.querySelector('#hcdInfo'),message=lesson.querySelector('#hcdMessage');
