@@ -443,7 +443,7 @@ style.textContent=[
 '#hcMonthlyKitchen .hc-full-module{border-top:1px solid var(--hc-ui-border);padding-top:5px;margin-top:12px}',
 '#hcMonthlyKitchen .hc-full-module h4 small{font-size:11px;color:var(--hc-ui-secondary);margin-left:6px;font-weight:400}',
 '#hcMonthlyKitchen .hc-full-module ol{padding-left:22px;margin:8px 0}',
- '#hcMonthlyKitchen .hc-full-prep{font-size:12px;line-height:1.6;margin:8px 0;color:#e1edf0}',
+ '#hcMonthlyKitchen .hc-full-prep{font-size:12px;line-height:1.6;margin:8px 0;color:var(--hc-ui-secondary)}',
 '#hcMonthlyKitchen .hc-full-module li{padding:3px 0 10px}',
 '#hcMonthlyKitchen .hc-full-body span[lang]{display:block;line-height:1.75}',
 '#hcMonthlyKitchen .hc-full-body span[lang=ta]{color:#e3eced;line-height:1.95}',
