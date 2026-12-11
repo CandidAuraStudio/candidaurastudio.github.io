@@ -19,19 +19,19 @@ const guided=[
  ['sleep','Deep Sleep','60 min · guided audio','https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/74f43c24-d734-4ace-b1d0-f1c3263cb299.mp3',3600]
 ];
 const breath=[
- ['Energy Breathwork','10 min · original video','17te3Zv0HblXhmSBWuBknyf4Lp8DsjfKl'],
- ['Daily Breathwork','15 min · original video','1Sk1zzpCcNvJ9tS7YgoLzIzENQ-J7yPk8'],
- ['Guided Breathwork','About 25 min · original video','15bNBXKo8Jirf1v4thoA4vc7Dfqirm3bD'],
- ['Breathwork Journey','40 min · original video','1Nii8-WXhiUfUU8T4yQtPrxL1ZSLnHITb'],
- ['Transformational Breathwork','60 min · original video','1pZ0q75WOiPkOxNSoNQVqqFj9Ehkk2hYV'],
- ['Guided Deep Sleep','60 min · original video','1fPW6jZcgOcZFi0ZnDIfvCzIUepydS5V7']
+ ['Energy Breathwork','10 min · audio-only review','17te3Zv0HblXhmSBWuBknyf4Lp8DsjfKl'],
+ ['Daily Breathwork','15 min · audio-only review','1Sk1zzpCcNvJ9tS7YgoLzIzENQ-J7yPk8'],
+ ['Guided Breathwork','About 25 min · audio-only review','15bNBXKo8Jirf1v4thoA4vc7Dfqirm3bD'],
+ ['Breathwork Journey','40 min · audio-only review','1Nii8-WXhiUfUU8T4yQtPrxL1ZSLnHITb'],
+ ['Transformational Breathwork','60 min · audio-only review','1pZ0q75WOiPkOxNSoNQVqqFj9Ehkk2hYV'],
+ ['Guided Deep Sleep','60 min · audio-only review','1fPW6jZcgOcZFi0ZnDIfvCzIUepydS5V7']
 ];
 if(typeof soundLabTracks!=='undefined')guided.forEach(([key,name,detail,url,duration])=>{
  if(!soundLabTracks['hcl-'+key])soundLabTracks['hcl-'+key]={title:name,desc:detail,url,duration};
 });
 if(typeof HC_DRIVE_COLLECTIONS!=='undefined')breath.forEach(([name,type,id],i)=>{
  const key='hclBreath'+i;
- if(!HC_DRIVE_COLLECTIONS.some(x=>x.key===key))HC_DRIVE_COLLECTIONS.push({key,name,type,id,section:'meditation',note:'Original user-uploaded video; no separate native audio stream.'});
+ if(!HC_DRIVE_COLLECTIONS.some(x=>x.key===key))HC_DRIVE_COLLECTIONS.push({key,name,type,id,section:'meditation',note:'Owner-supplied original recording · offered for audio-only review; contents have not yet been reviewed inside HeartClear.'});
 });
 const record=(id,name,detail,category,kind,key,ref=null)=>({id,name,detail,category,kind,key,ref});
 function list(){
@@ -57,9 +57,11 @@ function list(){
    add(record('local-'+item.key,item.name,'Saved native audio · ready',category,'local-audio',item.key));
    return;
   }
-  // No direct Drive stream for meditation/breathwork until its instructions are reviewed.
-  if(item.section==='meditation')return;
-  add(record('drive-'+item.key,item.name,'Original recording · audio-only stream in HeartClear',category,'audio',trackKey));
+  const audioReview=item.section==='meditation'&&item.key.startsWith('hclBreath');
+  const detail=audioReview
+   ?String(item.type||'Original upload')+' · listen to review this recording'
+   :'Original recording · audio-only stream in HeartClear';
+  add(record('drive-'+item.key,item.name,detail,category,audioReview?'audio-review':'audio',trackKey));
  });
  if(typeof hcMiniBrowseItems==='function')hcMiniBrowseItems().forEach(item=>{
   if(item.category==='quran')add(record('quran-'+item.key,item.name,item.detail,'quran','audio',item.key));
@@ -90,9 +92,13 @@ function itemButton(item){
  const title=document.createElement('strong');title.textContent=item.name;
  const desc=document.createElement('small');desc.textContent=item.detail;
  info.append(title,desc);
- const action=document.createElement('span');action.className='hcl-record-action';action.textContent=item.kind==='local-audio'?(window.hcLocalListeningAudio?.playing(item.key)?'Pause':'Play'):['book','bible','hindu-library','gita','practice'].includes(item.kind)?'Open':'Play';
+ const action=document.createElement('span');action.className='hcl-record-action';action.textContent=
+  item.kind==='local-audio'?(window.hcLocalListeningAudio?.playing(item.key)?'Pause':'Play'):
+  item.kind==='audio-review'?'Listen & check':
+  ['book','bible','hindu-library','gita','practice'].includes(item.kind)?'Open':'Play';
  b.append(icon,info,action);b.setAttribute('aria-label',(
  item.kind==='local-audio'?'Play saved native audio ':
+ item.kind==='audio-review'?'Listen to and review the original audio ':
  ['book','bible','hindu-library','gita','practice'].includes(item.kind)?'Open ':'Play '
 )+item.name);
  b.addEventListener('click',()=>play(item));return b;
@@ -135,10 +141,13 @@ document.addEventListener('hc-local-listening-audio-changed',()=>{
 
 function play(item){
  try{
-  if(item.kind==='audio'){
+  if(item.kind==='audio'||item.kind==='audio-review'){
    if(typeof hcQuickPlaySound!=='function')throw Error('Audio player missing');
-   const p=hcQuickPlaySound(item.key);if(p?.catch)p.catch(()=>say('Unable to play this audio. Check your connection.'));
-   say('Selected · '+item.name);
+   const p=hcQuickPlaySound(item.key);
+   if(p?.catch)p.catch(()=>say('Unable to play this audio. Check the Drive connection or source permissions.'));
+   say(item.kind==='audio-review'
+    ?'Audio-only review requested · '+item.name+'. If the source cannot play, HeartClear will report it.'
+    :'Selected · '+item.name);
   }else if(item.kind==='adhkar'){
    const p=hcInlineToggleAdhkar();if(p?.catch)p.catch(()=>say('Unable to play Morning Adhkar.'));
    say('Morning Adhkar selected · pause from the mini-player.');
@@ -180,7 +189,7 @@ function play(item){
    say('Audiobook selected · saved chapter '+chapter);
   }
   // All Listening remains the destination, even when a legacy player opens a screen.
-  if(!$('hcListening').classList.contains('active')&&['audio','adhkar'].includes(item.kind))window.show('hcListening');
+  if(!$('hcListening').classList.contains('active')&&['audio','audio-review','adhkar'].includes(item.kind))window.show('hcListening');
   if(typeof renderGlobalMini==='function')renderGlobalMini();
  }catch(e){say('Unable to open the selected recording.')}
 }
