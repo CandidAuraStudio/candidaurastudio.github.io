@@ -39,10 +39,12 @@ assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,'Separate media cache 
 assert.match(sw,/hc-listening-local-audio-v290\.js\?v=298/);
 assert.match(sw,/hc-listening-hub-v254\.js\?v=298/);
 assert.match(home,/HeartClear · HC v298/);
-assert.match(html,/hc-home-visible-v268\\.js\\?v=298/,'Home script cache query is aligned');
-assert.match(sw,/hc-home-visible-v268\\.js\\?v=298/,'Home script precache is aligned');
-assert.match(fs.readFileSync(path.join(root,'tests/hc-refresh-first-paint.cjs'),'utf8'),/sw\\.js\\\\?v=298/,'Refresh regression matches the current shell');
-assert.match(fs.readFileSync(path.join(root,'tests/hc-home-tamil-calendar-v297.cjs'),'utf8'),/v298/,'Calendar regression tracks the current shell version');
+assert.ok(html.includes('hc-home-visible-v268.js?v=298'),'Home script cache query is aligned');
+assert.ok(sw.includes('hc-home-visible-v268.js?v=298'),'Home script precache is aligned');
+const firstPaint=read('tests/hc-refresh-first-paint.cjs');
+const calendar=read('tests/hc-home-tamil-calendar-v297.cjs');
+assert.ok(firstPaint.includes('sw\\.js\\?v=298'),'Refresh regression matches the current shell');
+assert.ok(calendar.includes('v298'),'Calendar regression tracks the current shell version');
 assert.match(spec,/private, on-device importer for native audio-only ambient music/);
 assert.match(spec,/The private ambient importer is not for those guided sessions/);
 console.log('PASS private audio-only import contract, content restrictions, local storage and v298 cache alignment');
