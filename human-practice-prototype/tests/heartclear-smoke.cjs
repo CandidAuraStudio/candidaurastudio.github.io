@@ -43,8 +43,8 @@ const assert = require('node:assert/strict');
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).touchAction),'pan-x pan-y');
     console.log('PASS: responsive mobile viewport and one-finger scroll handling');
 
-    // The live account feature remains a FREE, optional preview.
-    // Verify there are no silent network uploads or account/consent writes.
+    // Family sign-in is optional; the shared app remains usable for guests.
+    // Opening Settings must not upload personal data or require sign-in.
     const backendRequests=[];
     page.on('request',req=>{
       if(req.url().includes('.supabase.co/'))backendRequests.push(req.url());
@@ -56,14 +56,16 @@ const assert = require('node:assert/strict');
     }));
     await page.locator('[data-nav="settings"]').evaluate(el=>el.click());
     await page.waitForSelector('#settings.active',{timeout:10000});
-    const accountButton=page.locator('#settings .setting-row').filter({hasText:'Account preview'}).locator('button');
-    assert.equal(await accountButton.count(),1,'The optional account preview is reachable from Settings');
+    const accountButton=page.locator('#settings .setting-row').filter({hasText:'Family account'}).locator('button');
+    assert.equal(await accountButton.count(),1,'The family account screen is reachable from Settings');
     await accountButton.click();
-    const account=page.locator('#hcAccountDialog');
+    const account=page.locator('#hcFamilyAccountDialog');
     assert.equal(await account.isVisible(),true);
-    assert.match(await account.innerText(),/HeartClear remains free|No payment required/i);
-    assert.equal(await account.locator('#hcAccountLogin').isVisible(),false,'Email and password are not required to listen');
-    await account.locator('#hcAccountClose').click();
+    assert.match(await account.innerText(),/saved progress and preferences stay private|private to your account/i);
+    assert.equal(await account.locator('#hcFamilyGuest').isVisible(),true,'Family sign-in is optional; guests can still use the app');
+    assert.equal(await account.locator('#hcFamilyCreate').isVisible(),true,'Family members can create an account');
+    assert.equal(await account.locator('#hcFamilySignIn').isVisible(),true,'Family members can sign in');
+    await account.locator('#hcFamilyClose').click();
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>!document.documentElement.classList.contains('hc-booting'),{timeout:20000});
     const restored=await page.evaluate(()=>({
@@ -71,9 +73,9 @@ const assert = require('node:assert/strict');
       localProfile:localStorage.getItem('heartclearLocalProfileV1'),
       privacy:localStorage.getItem('heartclearPrivacyPreferencesV1')
     }));
-    assert.deepEqual(restored,initial,'Account preview must not change private data during refresh');
+    assert.deepEqual(restored,initial,'Opening the family account screen must not change local data during refresh');
     assert.deepEqual(backendRequests,[],'No background account backend or sharing');
-    console.log('PASS: optional free account preview, local private history preserved, no backend uploads');
+    console.log('PASS: optional family sign-in, local data preserved, no backend calls while browsing');
 
     const tabs=[['practices','practices'],['soundHub','soundLab'],['library','library'],['settings','settings'],['home','home']];
     for(const [nav,screen] of tabs){

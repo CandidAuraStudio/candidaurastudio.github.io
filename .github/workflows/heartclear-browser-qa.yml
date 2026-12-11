@@ -2,7 +2,7 @@ name: HeartClear Browser and Offline Regression
 
 on:
   push:
-    branches: [main, 'fix/**', feature/heartclear-v105-guest-profile-foundation]
+    branches: [main, 'fix/**', 'feat/**', feature/heartclear-v105-guest-profile-foundation]
     paths:
       - '.github/workflows/heartclear-browser-qa.yml'
       - 'human-practice-prototype/tests/heartclear-smoke.cjs'
@@ -10,6 +10,9 @@ on:
       - 'human-practice-prototype/tests/heartclear-all-screens.cjs'
       - 'human-practice-prototype/index.html'
       - 'human-practice-prototype/sw.js'
+      - 'human-practice-prototype/hc-family-accounts-v300.js'
+      - 'human-practice-prototype/tests/hc-family-accounts-v300.cjs'
+      - 'supabase/migrations/20261211125628_heartclear_family_private_sync_v1.sql'
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.js'
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.css'
       - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
@@ -20,6 +23,9 @@ on:
       - 'human-practice-prototype/tests/heartclear-smoke.cjs'
       - 'human-practice-prototype/index.html'
       - 'human-practice-prototype/sw.js'
+      - 'human-practice-prototype/hc-family-accounts-v300.js'
+      - 'human-practice-prototype/tests/hc-family-accounts-v300.cjs'
+      - 'supabase/migrations/20261211125628_heartclear_family_private_sync_v1.sql'
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.js'
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.css'
       - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
@@ -51,6 +57,7 @@ jobs:
           set -euo pipefail
           python3 -m http.server 8765 --directory . > /tmp/heartclear-http.log 2>&1 &
           echo $! > /tmp/heartclear-server.pid
+          node human-practice-prototype/tests/hc-family-accounts-v300.cjs
           node human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs
           node human-practice-prototype/tests/heartclear-all-screens.cjs
           node human-practice-prototype/tests/heartclear-smoke.cjs
