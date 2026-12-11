@@ -17,11 +17,11 @@
  #globalMini .hc-mini-scrubber[hidden]{display:none!important}
  #globalMini .hc-mini-seekline{display:flex;align-items:center;gap:6px;min-width:0}
  #globalMini .hc-mini-seekline input[type=range]{width:100%;min-width:24px;flex:1;height:23px;accent-color:#f1f1ec;cursor:pointer;touch-action:pan-x}
- #globalMini .hc-mini-scrubber time{flex:none;color:#b8c3c8;font-size:10px;font-variant-numeric:tabular-nums;min-width:32px;text-align:center}
+ #globalMini .hc-mini-scrubber time{flex:none;color:var(--hc-ui-secondary);font-size:10px;font-variant-numeric:tabular-nums;min-width:32px;text-align:center}
  #globalMini .hc-mini-extra{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
- #globalMini .hc-mini-extra button{min-width:34px;min-height:28px;height:28px;padding:0 7px;border:1px solid #3d484e;border-radius:9px;background:#161d20;color:#fff;font:600 11px system-ui}
+ #globalMini .hc-mini-extra button{min-width:34px;min-height:28px;height:28px;padding:0 7px;border:1px solid var(--hc-ui-border);border-radius:9px;background:var(--hc-ui-bg);color:#fff;font:600 11px system-ui}
  #globalMini .hc-mini-extra #hcMiniSpeed{min-width:42px}
- #globalMini .hc-mini-volume{display:flex;align-items:center;gap:6px;color:#b8c3c8;font:600 10px system-ui}
+ #globalMini .hc-mini-volume{display:flex;align-items:center;gap:6px;color:var(--hc-ui-secondary);font:600 10px system-ui}
  #globalMini .hc-mini-extra input[type=range]{width:82px;min-width:60px;height:20px;accent-color:#f1f1ec;touch-action:pan-x}
  #globalMini .hc-mini-track{font-size:12px!important;font-weight:650;font-variant-numeric:tabular-nums}
  #globalMini .global-mini-btn{min-height:38px}
