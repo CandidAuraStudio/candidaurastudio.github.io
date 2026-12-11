@@ -52,7 +52,7 @@ window.hcToggleDrivePlayerView=function(){return false};
 
 window.hcDriveCard=function(item){
  const track=nativeKey(item.key);if(!track)return null;
- const button=document.createElement('button');button.type='button';
+ const button=document.createElement('button');button.type='button';button.dataset.driveKey=item.key;
  button.className='soundlab-card hc-drive-card';button.style.width='100%';button.style.textAlign='left';
  const icon=document.createElement('span');icon.className='soundlab-icon';icon.textContent='♫';
  const body=document.createElement('span'),title=document.createElement('b'),meta=document.createElement('small');
