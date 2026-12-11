@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 if(typeof HC_DRIVE_COLLECTIONS==='undefined'||typeof soundLabTracks==='undefined'||
-   typeof window.hcQuickPlaySound!=='function')return;
+   typeof hcQuickPlaySound!=='function')return;
 const idsOK=/^[A-Za-z0-9_-]+$/;
 const durations={islamDhir120:7200,islamSufiDrum:3139,hinduKrishnaFlute:3938,hinduOm:12813};
 function audioOnlyUrl(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download&confirm=t';}
@@ -27,8 +27,8 @@ function nativeKey(key){
 }
 function playDrive(key){
  const track=nativeKey(key);
- if(!track||typeof window.hcQuickPlaySound!=='function')return false;
- try{return window.hcQuickPlaySound(track)}catch(e){
+ if(!track||typeof hcQuickPlaySound!=='function')return false;
+ try{return hcQuickPlaySound(track)}catch(e){
   const status=document.getElementById('soundLabStatus');
   if(status)status.textContent='This original recording could not start as audio. No video was opened.';
   return false;
@@ -83,6 +83,7 @@ window.hcSyncDriveSections=function(){
  window.hcRenderDriveCards('general','hcGeneralDriveCards');
  window.hcRenderDriveCards('meditation','hcMeditationDriveCards');
 };
+window.hcRenderDriveCardsAudioOnly=window.hcRenderDriveCards;
 function closeLegacyVideoPlayers(){
  try{if(typeof window.hcCloseOneTapDrive==='function')window.hcCloseOneTapDrive()}catch(e){}
  try{if(typeof window.hcStopDriveVideo==='function')window.hcStopDriveVideo(true)}catch(e){}
@@ -121,7 +122,7 @@ window.hcMiniMove=function(direction){
  const current=keys.indexOf(currentSoundKey);
  const start=current<0?(direction<0?0:-1):current;
  const next=keys[(start+(direction<0?-1:1)+keys.length)%keys.length];
- return window.hcQuickPlaySound(next);
+ return hcQuickPlaySound(next);
 };
 soundLabAudio.addEventListener('ended',event=>{
  if(!activeCollection())return;
