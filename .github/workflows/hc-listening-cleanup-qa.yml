@@ -31,6 +31,7 @@ jobs:
         run: |
           find human-practice-prototype -type f -name '*.js' -print0 | xargs -0 -n1 node --check
           node human-practice-prototype/tests/hc-listening-play-label-contract.cjs
+          node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
           node human-practice-prototype/tests/hc-refresh-first-paint.cjs
           node human-practice-prototype/tests/hc-listening-scripture-access.cjs
       - name: Install Chromium for existing Sound Lab player test
