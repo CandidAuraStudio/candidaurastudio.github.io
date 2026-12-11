@@ -31,12 +31,17 @@ function silentWav(seconds=12){
    await page.waitForFunction(()=>window.hcLocalListeningAudio&&!window.hcLocalListeningAudio.isLoading(),{timeout:20000});
    console.log('STEP '+width+': local library ready');
    await page.evaluate(()=>show('hcListening'));
+   console.log('STEP '+width+': All Listening opened');
+   console.log('STEP '+width+': selecting existing Islamic filter');
    await page.locator('#hclTabs button[data-category="islamic"]').click();
+   console.log('STEP '+width+': existing filter selected');
    assert.equal(await page.locator('#hclResults [data-record="local-islamSufiDrum"]').count(),0,'Unavailable original must remain hidden');
+   console.log('STEP '+width+': unavailable row hidden');
    assert.equal(await page.locator('#hclTabs button[data-category="private"]').count(),1,'Private Audio category is present');
    assert.equal(await page.locator('#hclAddAudio').isVisible(),true,'Audio import button is available');
    assert.equal(await page.locator('#hclAddFolder').isVisible(),true,'Folder import button is available');
 
+   console.log('STEP '+width+': file chooser controls verified');
    const wav=silentWav();
    await page.locator('#hclAudioFiles').setInputFiles({name:'soft-rain.wav',mimeType:'audio/wav',buffer:wav});
    await page.waitForFunction(()=>window.hcLocalListeningAudio?.listUserItems?.().length===1);
