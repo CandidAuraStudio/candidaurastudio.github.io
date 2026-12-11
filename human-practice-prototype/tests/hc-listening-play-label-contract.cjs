@@ -13,7 +13,7 @@ const hub=read('hc-listening-hub-v254.js');
 const local=read('hc-listening-local-audio-v290.js');
 const html=read('index.html');
 const sw=read('sw.js');
-const home=read('hc-home-visible-v268.js');
+const home=read('hc-home-visible-v268.js');\nconst compact=read('hc-home-player-compact-v303.css');
 
 assert.doesNotThrow(()=>new vm.Script(hub));
 assert.doesNotThrow(()=>new vm.Script(local));
