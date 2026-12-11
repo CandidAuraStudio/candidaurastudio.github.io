@@ -34,12 +34,11 @@
   let html='';
   if(mode==='menu'){
    html='<h2 id="hcxTitle" tabindex="-1">A little discovery.</h2>'+
-    '<button class="hcx-choice" data-mode="game">Guess my thought<small>People, nature &amp; everyday things · up to '+gameLimit+' questions</small></button>'+
-    '<button class="hcx-choice" data-mode="health">Help me explain<small>Private symptom notes · adults · urinary &amp; general concerns</small></button>'+
-    '<p>'+core.bank.length+' subjects'+(core.gameStats?.publicFigures?' · '+core.gameStats.publicFigures+' source-linked public figures':' · basic collection')+'. A match needs supporting clues and your confirmation. It cannot read minds or identify private names.</p>';
+    '<p>Choose an area to organise your thoughts privately.</p>'+
+    '<button class="hcx-choice" data-mode="health">Help me explain<small>Private notes · adults · general concerns</small></button>';
   }else{
    step=mode==='game'?core.gameStep(history):core.healthStep(history);
-   html='<p class="hcx-meta">'+(mode==='game'?'Guess my thought · '+gameCount()+' / '+gameLimit:'Help me explain · not a diagnosis')+'</p>';
+   html='<p class="hcx-meta">'+(mode==='game'?'':'Help me explain · not a diagnosis')+'</p>';
    if(finished){html+='<h2 id="hcxTitle" tabindex="-1">Found it.</h2><p>Your answers helped narrow it down.</p><button class="hcx-primary" data-action="restart">Play again</button>';}
    else if(step.kind==='question'){
     html+='<h2 id="hcxTitle" tabindex="-1" data-question="'+step.id+'">'+escape(step.text)+'</h2>'+(step.help?'<p>'+escape(step.help)+'</p>':'')+
@@ -120,7 +119,7 @@
  }
  dialog.addEventListener('click',async event=>{
   const button=event.target.closest('button');if(!button)return;
-  if(button.dataset.mode){mode=button.dataset.mode;history=[];finished=false;render();return;}
+  if(button.dataset.mode){if(button.dataset.mode!=='health')return;mode='health';history=[];finished=false;render();return;}
   if(button.dataset.answer){answer(button.dataset.answer);return;}
   switch(button.dataset.action){
    case 'close':close();break;
