@@ -29,7 +29,7 @@ const guides=[
   ['Ground cumin','½ tsp','சீரகத்தூள்','½ தேக்கரண்டி'],
   ['Chilli powder or paprika','½ tsp, adjust to taste','மிளகாய்த்தூள் அல்லது பாப்ரிக்கா','½ தேக்கரண்டி; காரத்திற்கு ஏற்ப'],
   ['Black pepper','¼ tsp','மிளகுத்தூள்','¼ தேக்கரண்டி'],
-  ['Salt','½ tsp total, adjust to taste','உப்பு','மொத்தம் ½ தேக்கரண்டி; சுவைக்கேற்ப'],
+  ['Salt','¼ tsp for chicken + a pinch for sauce','உப்பு','கோழிக்கு ¼ தேக்கரண்டி + சாஸுக்கு ஒரு சிட்டிகை'],
   ['Cabbage','1 cup, finely shredded','முட்டைக்கோஸ்','1 கப், மெல்லியதாக நறுக்கியது'],
   ['Carrot','½ medium, grated','கரட்','½ நடுத்தர அளவு, துருவியது'],
   ['Cucumber','¼ medium, optional','வெள்ளரிக்காய்','¼ நடுத்தர அளவு, விருப்பம்'],
@@ -252,11 +252,12 @@ const pancake={
   ['Salt','1 small pinch','உப்பு','ஒரு சிறிய சிட்டிகை'],
   ['Egg','1','முட்டை','1'],
   ['Fresh milk','¾ cup (180 ml), plus 1–2 tbsp only if needed','பால்','¾ கப் (180 மி.லி.); தேவைப்பட்டால் மட்டும் 1–2 மேசைக்கரண்டி'],
-  ['Melted butter','2 tbsp','உருக்கிய வெண்ணெய்','2 மேசைக்கரண்டி'],
+  ['Melted butter','2 tbsp for batter','உருக்கிய வெண்ணெய்','2 மேசைக்கரண்டி'],
+  ['Butter or cooking oil for the pan','A little','தவாவுக்கான வெண்ணெய் அல்லது சமையல் எண்ணெய்','சிறிதளவு'],
   ['Vanilla essence','½ tsp, optional','வனிலா எசன்ஸ்','½ தேக்கரண்டி, விருப்பம்']
  ],
  steps:[
-  ['Mix flour, baking powder, sugar and salt in one bowl. In another bowl whisk the egg, milk and melted butter until combined.','ஒரு பாத்திரத்தில் மைதா, பேக்கிங் பவுடர், சீனி, உப்பு சேர்த்துக் கலக்கவும். மற்றொரு பாத்திரத்தில் முட்டை, பால், உருக்கிய வெண்ணெய் சேர்த்து கலக்கவும்.'],
+  ['Mix flour, baking powder, sugar and salt in one bowl. In another bowl whisk the egg, milk, melted butter and vanilla if using until combined.','ஒரு பாத்திரத்தில் மைதா, பேக்கிங் பவுடர், சீனி, உப்பு சேர்த்துக் கலக்கவும். மற்றொரு பாத்திரத்தில் முட்டை, பால், உருக்கிய வெண்ணெய் சேர்த்து கலக்கவும்.'],
   ['Pour the wet mixture into the dry ingredients. Fold gently just until no dry flour remains. A few small lumps are fine; do not beat the batter smooth. Rest for 5 minutes.','திரவக் கலவையை மாவில் ஊற்றவும். உலர் மைதா தெரியாமல் சேரும் வரை மெதுவாகக் கலக்கவும். சில சிறிய கட்டிகள் இருந்தாலும் பரவாயில்லை; மிகையாக அடிக்க வேண்டாம். 5 நிமிடம் ஓய்வெடுக்க விடவும்.'],
   ['Check the batter: it should fall from a spoon in a slow, thick ribbon and spread gently in the pan. If it stands like cake frosting, add milk 1 tbsp at a time. Do not add water.','மாவைச் சரிபார்க்கவும்: கரண்டியிலிருந்து மெதுவான தடிமனான ஓடையாக விழுந்து தவாவில் மெதுவாகப் பரவ வேண்டும். கேக் கிரீம் போல நகராமல் இருந்தால், பாலை 1 மேசைக்கரண்டி வீதம் சேர்க்கவும். நீர் சேர்க்க வேண்டாம்.'],
   ['Warm a non-stick pan over medium-low heat and wipe with a little butter. Pour about ¼ cup batter for each pancake. Cook 2–3 minutes, until bubbles appear on top and the edges begin to look set.','ஒட்டாத தவாவை மிதமான-குறைந்த சூட்டில் சூடாக்கி சிறிது வெண்ணெய் தடவவும். ஒவ்வொரு பேன்கேக்கிற்கும் சுமார் ¼ கப் மாவு ஊற்றவும். மேல் பகுதியில் குமிழ்கள் தோன்றி ஓரங்கள் செட்டாகும் வரை 2–3 நிமிடம் சமைக்கவும்.'],
@@ -273,6 +274,16 @@ const pancake={
  ],
  note:[['A soft, simple breakfast pancake. The batter should be thicker than dosa batter but should flow slowly from the spoon.','மென்மையான எளிய காலை உணவு பேன்கேக். மாவு தோசை மாவைவிடத் தடிமனாக இருந்தாலும் கரண்டியிலிருந்து மெதுவாக வழிய வேண்டும்.']]
 };
+if(window.HCKitchenSearchGuide&&typeof window.HCKitchenSearchGuide.detail==='function'){
+ const oldSearchGuideDetail=window.HCKitchenSearchGuide.detail.bind(window.HCKitchenSearchGuide);
+ window.HCKitchenSearchGuide=Object.assign({},window.HCKitchenSearchGuide,{
+  detail:function(name,ta){
+   if(String(name||'').trim().toLowerCase()==='pepper chicken')return {text:formatRecipe(guides.find(x=>x.en==='Pepper Chicken')).text,source:'Akmal detailed home recipe'};
+   return oldSearchGuideDetail(name,ta);
+  }
+ });
+}
+
 if(window.HCKitchenUniversal&&typeof window.HCKitchenUniversal.detail==='function'){
  const oldUniversalDetail=window.HCKitchenUniversal.detail.bind(window.HCKitchenUniversal);
  window.HCKitchenUniversal.detail=function(name){
