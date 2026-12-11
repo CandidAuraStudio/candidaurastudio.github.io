@@ -11,6 +11,7 @@ on:
       - 'human-practice-prototype/hc-listening-hub-v254.js'
       - 'human-practice-prototype/hc-listening-local-audio-v290.js'
       - 'human-practice-prototype/tests/hc-listening-*'
+      - 'human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs'
       - 'human-practice-prototype/tests/hc-playback-v178-smoke.cjs'
       - '.github/workflows/hc-listening-cleanup-qa.yml'
   workflow_dispatch:
