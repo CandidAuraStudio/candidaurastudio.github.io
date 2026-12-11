@@ -23,9 +23,10 @@ function hsl(r,g,b){
 }
 function isLegacyCool(r,g,b){
   const {h,s}=hsl(r,g,b);
-  return h>=175&&h<=260&&s>=.07;
+  return h>=175&&h<=260&&s>=.04;
 }
 const themedFiles=[
+  'index.html',
   'hc-design-unified-v279.css','quran-study.css','hc-explore.css',
   'hc-bubble-v207.css','hc-flow-v220.css','hc-listening-hub-v254.css',
   'hc-content-stability-v243.css','hc-global-language-v245.css',
