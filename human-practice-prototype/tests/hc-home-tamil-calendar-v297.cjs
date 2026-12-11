@@ -28,7 +28,7 @@ const {chromium}=require('playwright');
     assert.match(text,/Margazhi/);
     assert.match(text,/Begins 16 December/);
     assert.equal(await page.locator('.brand-mark img').getAttribute('src'),'./icon.svg?v=297');
-    assert.match(await page.locator('#settings .app-version').textContent(),/v297/);
+    assert.match(await page.locator('#settings .app-version').textContent(),/v303/);
     const position=await page.evaluate(()=>{
       const greeting=document.querySelector('.hc-home-greeting-row');
       return greeting?.nextElementSibling?.id||null;
