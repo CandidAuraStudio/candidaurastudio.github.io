@@ -17,7 +17,8 @@ const home=read('hc-home-visible-v268.js');
 
 assert.doesNotThrow(()=>new vm.Script(hub));
 assert.doesNotThrow(()=>new vm.Script(local));
-assert.match(hub,/if\(!saved\)return;/,'Unplayable catalogue items must be suppressed');
+assert.match(hub,/if\(!saved&&!streamAvailable\)return;/,'Unplayable catalogue items must be suppressed');
+assert.match(hub,/record\('local-'[^\n]*'local-audio'/,'Saved device-native audio remains visible');
 assert.doesNotMatch(hub,/Add audio|Add private MP3\/WAV|add private MP3\/WAV once/,'No upload prompts in Listening');
 assert.match(hub,/hcLocalListeningAudio\.chooseOrPlay\(item\.key\)/,'Saved recordings retain one tap');
 assert.match(local,/hcQuickPlaySound\(nativeKey\)/,'Existing Sound Lab player retained');
