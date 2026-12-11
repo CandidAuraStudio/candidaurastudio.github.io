@@ -45,11 +45,20 @@ function list(){
  add(record('flute','Acoustic Bansuri · Original audio','7:54 · original recording','nature','audio','organicBansuri'));
  add(record('gita','Bhagavad Gita · Human voice','18 chapters · original readings','hindu','gita','gita'));
  if(typeof HC_DRIVE_COLLECTIONS!=='undefined')HC_DRIVE_COLLECTIONS.forEach(item=>{
-  // Allahu Hu and Echoes already use their established in-app audio sources.
-  if(item.key==='islamHuAkmal'||item.key==='generalDuduk'||item.key==='islamMorning'||item.section==='meditation')return;
+  // Keep the existing device-saved MP3/WAV path, even when a Drive source is not registered.
+  if(item.key==='islamHuAkmal'||item.key==='generalDuduk'||item.key==='islamMorning')return;
+  const local=window.hcLocalListeningAudio;
+  const saved=!!local?.has(item.key);
   const trackKey='hcDrive_'+item.key;
-  if(typeof soundLabTracks==='undefined'||!soundLabTracks[trackKey])return;
-  const category=item.section==='islamic'?'islamic':item.section==='hindu'?'hindu':'raga';
+  const streamAvailable=typeof soundLabTracks!=='undefined'&&!!soundLabTracks[trackKey];
+  if(!saved&&!streamAvailable)return;
+  const category=item.section==='islamic'?'islamic':item.section==='hindu'?'hindu':item.section==='meditation'?'breathing':'raga';
+  if(saved){
+   add(record('local-'+item.key,item.name,'Saved native audio · ready',category,'local-audio',item.key));
+   return;
+  }
+  // No direct Drive stream for meditation/breathwork until its instructions are reviewed.
+  if(item.section==='meditation')return;
   add(record('drive-'+item.key,item.name,'Original recording · audio-only stream in HeartClear',category,'audio',trackKey));
  });
  if(typeof hcMiniBrowseItems==='function')hcMiniBrowseItems().forEach(item=>{
