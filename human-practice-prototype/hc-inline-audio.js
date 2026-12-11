@@ -10,7 +10,7 @@ const css=[
 '#hcCompactDock strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:1.4}',
 '#hcCompactDock small{display:block;font-size:11px;color:var(--hc-ui-secondary);margin-top:3px}',
 '#hcCompactDock .hc-small-btn{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;padding:0;margin:0;border-radius:12px;border:1px solid rgba(230,185,107,.35);background:var(--hc-ui-surface);color:#f4ca85;font:600 20px system-ui;box-shadow:none;cursor:pointer}',
-'#hcCompactDock #hcCompactStop{background:transparent;color:#d6e1e6;font-size:25px}',
+'#hcCompactDock #hcCompactStop{background:transparent;color:var(--hc-ui-secondary);font-size:25px}',
 '#hcCompactDock .hc-small-btn:focus-visible{outline:2px solid #f4ca85;outline-offset:2px}',
 '#hcCompactTrack{display:flex;align-items:center;gap:8px;margin-top:9px}',
 '#hcCompactTrack span{font-size:10px;color:var(--hc-ui-secondary);font-variant-numeric:tabular-nums}',
