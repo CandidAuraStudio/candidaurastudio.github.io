@@ -33,7 +33,7 @@ This document records user-approved direction and coordination rules. It does NO
 
 ### Branding, palette, fonts
 - Name: **HeartClear** (HC). The owner-approved identity (3 November 2026) is the **gold-gradient infinity-heart on black**, as implemented in `human-practice-prototype/icon.svg`. Do not revert it to the earlier black-and-white artwork without owner approval.
-- Preferred visual system: black / charcoal surfaces, white text, restrained gold accents and the approved gold-gradient infinity-heart logo. No dominant dark-blue cards; no distracting blur. Light floating nature imagery only where already approved.
+- Preferred visual system: warm espresso and coffee-charcoal surfaces, warm white text, restrained muted-gold accents and the approved gold-gradient infinity-heart logo. HeartClear v299 defines the shared tokens in `hc-design-unified-v279.css`: background `#100e0b`, surface `#211b15`, raised surface `#2a241d`, border `#514333`, warm white `#f5f1e8`, and gold `#d8b477`. Use these shared tokens in static and dynamically injected module styles. Do not introduce blue/cyan card or control families. No distracting blur. Light floating nature imagery only where already approved.
 - Responsive typography: headings readable, secondary text compact, buttons fit their labels on ONE line when practical. Never let “Stop” split into two lines or enlarge every control indiscriminately. Reading text can be larger than UI labels.
 
 ### Bottom navigation — exact order
