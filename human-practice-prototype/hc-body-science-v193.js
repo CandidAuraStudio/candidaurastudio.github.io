@@ -97,20 +97,20 @@ host.setAttribute('aria-label','Human body medical science');
 panel.insertAdjacentElement('beforebegin',host);
 const css=document.createElement('style');css.id='hcBodyScienceCssV193';
 css.textContent=[
- '#home #hcBodyScienceV193{padding:12px;border-top:1px solid #405864;border-bottom:1px solid #405864;background:#0c222d;color:#eaf2f5}',
+ '#home #hcBodyScienceV193{padding:12px;border-top:1px solid var(--hc-ui-border);border-bottom:1px solid var(--hc-ui-border);background:var(--hc-ui-bg);color:#eaf2f5}',
  '#home #hcBodyScienceV193 strong{font-size:15px}',
- '#home #hcBodyScienceV193 .hcs-sub{display:block;font-size:11px;color:#bdd0d6;margin:3px 0 10px}',
+ '#home #hcBodyScienceV193 .hcs-sub{display:block;font-size:11px;color:var(--hc-ui-secondary);margin:3px 0 10px}',
  '#home #hcBodyScienceV193 .hcs-tools{display:flex;gap:7px;align-items:center}',
  '#home #hcBodyScienceV193 .hcs-tools select{flex:1;min-width:0;font-size:12px;min-height:39px;max-width:100%}',
  '#home #hcBodyScienceV193 .hcs-tools button{min-width:62px;font-size:12px;min-height:39px}',
- '#home #hcBodyScienceV193 article{margin-top:9px;padding:10px;border:1px solid #506b77;border-radius:10px;background:#102b37}',
+ '#home #hcBodyScienceV193 article{margin-top:9px;padding:10px;border:1px solid var(--hc-ui-border);border-radius:10px;background:var(--hc-ui-surface)}',
  '#home #hcBodyScienceV193 h3{font-size:14px;margin:0 0 7px;line-height:1.5}',
  '#home #hcBodyScienceV193 p{font-size:12px;line-height:1.6;margin:6px 0;color:#e2ecf0}',
  '#home #hcBodyScienceV193 p b{color:#fff}',
- '#home #hcBodyScienceV193 a{color:#d8f1ff;text-decoration:underline;font-size:12px}',
- '#home #hcBodyScienceV193 .hcs-attention{border-left:2px solid #b4c8d3;padding-left:8px}',
- '#home #hcBodyScienceV193 .hcs-connection{font-size:11px;color:#d1dee3;padding-top:7px}',
- '#home #hcBodyScienceV193 .hcs-foot{font-size:10px;color:#b7cbd2;margin-top:8px}'
+ '#home #hcBodyScienceV193 a{color:var(--hc-ui-type);text-decoration:underline;font-size:12px}',
+ '#home #hcBodyScienceV193 .hcs-attention{border-left:2px solid var(--hc-ui-border);padding-left:8px}',
+ '#home #hcBodyScienceV193 .hcs-connection{font-size:11px;color:var(--hc-ui-secondary);padding-top:7px}',
+ '#home #hcBodyScienceV193 .hcs-foot{font-size:10px;color:var(--hc-ui-secondary);margin-top:8px}'
 ].join('\n');document.head.append(css);
 function draw(){
  const item=entries.find(e=>e.id===chosen)||entries[0],idx=lang()==='ta'?1:0;
