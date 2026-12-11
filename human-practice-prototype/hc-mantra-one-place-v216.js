@@ -47,11 +47,11 @@ hub.id='hcMantraHubV216';hub.hidden=true;
 hub.setAttribute('aria-label','Mantra and chanting recordings');
 hub.innerHTML=
  '<div class="hc-mantra-head"><h3>Mantra &amp; Chanting</h3><button type="button" class="hc-mantra-back" id="hcMantraBackV216">← Sounds</button></div>'+
- '<div class="hc-mantra-item hc-mantra-original"><h4>OM Chanting &amp; Singing Bowls · 3:33:33</h4><p>Full original recording · play inside HeartClear.</p><button type="button" data-mantra-drive="hinduOm">▶ Listen · 3h 33m</button></div>'+
+ '<div class="hc-mantra-item hc-mantra-original"><h4>OM Chanting &amp; Singing Bowls · 3:33:33</h4><p>Original recording · audio-only stream in HeartClear.</p><button type="button" data-mantra-drive="hinduOm">▶ Listen · 3h 33m</button></div>'+
  '<div class="hc-mantra-item"><h4>Mantra Bed · 8 min</h4><p>Separate short audio.</p><button type="button" data-mantra-play="mantra">▶ Play audio</button></div>'+
  '<div class="hc-mantra-item"><h4>Acoustic Bansuri · flute</h4><p>Instrumental audio.</p><button type="button" data-mantra-play="organicBansuri">▶ Play audio</button></div>'+
- '<div class="hc-mantra-item hc-mantra-original"><h4>Krishna Flute · 66 min</h4><p>Original video · play inside HeartClear.</p><button type="button" data-mantra-drive="hinduKrishnaFlute">▶ Listen here</button></div>'+
- '<p class="hc-mantra-note" role="status" id="hcMantraStatusV216">The full OM file is an MP4 with audio. A separate WAV or MP3 has not been published.</p>';
+ '<div class="hc-mantra-item hc-mantra-original"><h4>Krishna Flute · 66 min</h4><p>Original recording · audio-only stream in HeartClear.</p><button type="button" data-mantra-drive="hinduKrishnaFlute">▶ Listen here</button></div>'+
+ '<p class="hc-mantra-note" role="status" id="hcMantraStatusV216">The original recording is offered through the HeartClear audio-only player.</p>';
 header.insertAdjacentElement('afterend',entrance);
 entrance.insertAdjacentElement('afterend',hub);
 function setOpen(on){
@@ -87,38 +87,25 @@ hub.querySelectorAll('[data-mantra-play]').forEach(button=>{
   }
  });
 });
-// Always call the stable in-app Drive dock, not another wrapper that can call us again.
-const drive=typeof window.hcOpenDriveDock==='function'?window.hcOpenDriveDock:window.openHcDriveMedia;
-function hcPlayOriginalMantraVideo(key){
- if(typeof drive!=='function')return;
+// Owner-approved audio-only path. Do not retain a captured Drive-preview callback.
+function playMantraOriginalAudio(key){
  const status=document.getElementById('hcMantraStatusV216');
- try{
-  drive(key,'soundLab'); // HeartClear's EXISTING in-app player, not a new Drive tab.
-  if(typeof hcDriveBackScreen!=='undefined')hcDriveBackScreen='soundLab';
-  const panel=document.getElementById('hcDriveMedia');
-  if(panel){
-   panel.classList.toggle('hc-long-om-original',key==='hinduOm');
-   panel.classList.add('hc-mantra-original-preview');
-   const title=document.getElementById('hcDriveVideoTitle');
-   if(title && key==='hinduOm')title.textContent='OM Chanting & Singing Bowls · 3:33:33';
-   const meta=document.getElementById('hcDriveVideoCategory');
-   if(meta)meta.textContent=key==='hinduOm'?'Full original recording · audio in MP4':'Original recording · audio in video';
-   const state=document.getElementById('hcDriveVideoStatus');
-   if(state)state.textContent='Listen inside HeartClear. Tap Play once if your browser requires it.';
-  }
- }catch(e){
-  if(status)status.textContent='Could not open the recording. Check your connection.';
+ if(typeof window.hcPlayDriveAudio!=='function'){
+  if(status)status.textContent='The audio-only player is unavailable. No video was opened.';
+  return false;
  }
+ const result=window.hcPlayDriveAudio(key);
+ if(status)status.textContent=result===false
+   ?'This recording could not start as audio. No video was opened.'
+   :'Original recording selected · use the universal mini-player to pause or seek.';
+ return result;
 }
 hub.querySelectorAll('[data-mantra-drive]').forEach(button=>{
- button.addEventListener('click',()=>hcPlayOriginalMantraVideo(button.getAttribute('data-mantra-drive')));
+ button.addEventListener('click',()=>playMantraOriginalAudio(button.getAttribute('data-mantra-drive')));
 });
-if(typeof drive==='function')window.openHcDriveMedia=function(key,from){
- if(key==='hinduOm'||key==='hinduKrishnaFlute')return hcPlayOriginalMantraVideo(key);
- const panel=document.getElementById('hcDriveMedia');
- if(panel)panel.classList.remove('hc-long-om-original','hc-mantra-original-preview');
- return drive.apply(this,arguments);
-};
-window.hcOpenOmVoice=()=>hcPlayOriginalMantraVideo('hinduOm');
+window.hcOpenOmVoice=function(){return playMantraOriginalAudio('hinduOm')};
+window.hcOpenOmAudioMini=window.hcOpenOmVoice;
+window.openOmVideo=window.hcOpenOmVoice;
+window.openHcDriveMedia=function(key){return playMantraOriginalAudio(key)};
 window.hcOpenMantraHub=openHub;
 })();
