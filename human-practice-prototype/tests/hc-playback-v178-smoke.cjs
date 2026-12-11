@@ -83,6 +83,15 @@ const assert=require('node:assert/strict');
     await page.waitForFunction(()=>soundLabAudio.paused);
   }
   console.log('PASS: all six original breathwork recordings route through audio-only player for owner review');
+  // The earlier media checks deliberately started and paused six different tracks.
+  // Restart the existing Human Practice sample before testing whether merely
+  // entering and browsing All Listening interrupts an already-playing track.
+  await page.evaluate(async()=>{
+    const el=document.getElementById('humanSoundAudio');
+    if(el.paused)await el.play();
+  });
+  await page.waitForFunction(()=>!document.getElementById('humanSoundAudio').paused);
+
   
   assert.ok(await page.locator('#hclTabs [data-category="islamic"]').count(),'Islamic tab exists');
   await page.locator('#hclTabs [data-category="islamic"]').click();
@@ -112,7 +121,7 @@ const assert=require('node:assert/strict');
   assert.ok(await page.locator('#hcListening [data-record="book-en"]').count(),'All Listening still includes audiobooks');
   assert.equal(await page.locator('#hclStatus').innerText(),'','Old Selected recording status must not look like an active filter');
   assert.equal(await page.evaluate(()=>document.getElementById('humanSoundAudio').paused),false,'Reset does not pause audio');
-  console.log('PASS: headphones show only playable Islamic/Hindu/meditation/books library; missing breathwork hidden without interrupting audio');
+  console.log('PASS: All Listening preserves an already-playing track; six breathwork entries remain available for owner review');
 
   console.log('PASS: Human Practice continues through Home, Practice, Library with visible mini-player');
   await page.evaluate(()=>show('humanSession'));
