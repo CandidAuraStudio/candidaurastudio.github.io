@@ -58,7 +58,7 @@ const {chromium}=require('playwright');
     assert.match(text,/தை/);
     assert.match(text,/Thai/);
     assert.match(text,/Begins 15 January/);
-    console.log('HeartClear Tamil calendar v297: passed (Dec 11 → Dec 16, mobile layout).');
+    console.log('HeartClear Tamil calendar desktop/home version v303: passed (Dec 11 → Dec 16, mobile layout).');
   }finally{
     await browser.close();
   }
