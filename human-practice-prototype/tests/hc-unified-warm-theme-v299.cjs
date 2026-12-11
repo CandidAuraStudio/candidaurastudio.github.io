@@ -1,4 +1,4 @@
-/* HeartClear v299 — unified warm theme regression, including page-shell and PWA manifest styles.
+/* HeartClear warm theme regression, including the v299 design assets and v300 app shell.
  * Run: node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
  * Checks source presentation only. Does not access browser storage, media or user content.
  */
@@ -68,10 +68,10 @@ const html=read('index.html');
 const sw=read('sw.js');
 const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'299','App shell should be v299');
-assert.match(html,/HeartClear · HC v299/);
+assert.equal(shell[1],'300','App shell should be v300');
+assert.match(html,/HeartClear · HC v300/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v299'/);
+assert.match(sw,/const APP_CACHE='heartclear-v300'/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
   'The separate saved-media cache must remain unchanged');
 
@@ -86,4 +86,4 @@ assert.match(read('hc-home-routine-v155.js'),/hc-daily-care-v182\.js\?v=299/);
 assert.match(read('hc-daily-care-v182.js'),/hc-body-science-v193\.js\?v=299/);
 assert.match(read('hc-kitchen-compact-v163.js'),/hc-kitchen-recipes-v181\.js\?v=299/);
 
-console.log('PASS: HeartClear unified warm palette, Kitchen/Scripture/Listening styles, lazy loaders and v299 offline cache.');
+console.log('PASS: HeartClear unified warm palette, Kitchen/Scripture/Listening styles, lazy loaders and v300 app-shell cache.');
