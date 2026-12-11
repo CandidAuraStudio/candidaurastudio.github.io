@@ -68,7 +68,16 @@ for (const name of expected) {
 const gulab = world.detail('Milk Powder Gulab Jamun');
 assert.match(gulab.text, /20 mini pieces/);
 
-assert.equal(appWindow.HCKitchenAkmalGuidesV300.catalog().filter(x=>x.sourceArchive).length,0);
+assert.equal(appWindow.HCKitchenAkmalGuidesV300.archiveCount,39,'All 39 source recipes must be imported');
+const ownerArchiveNames=["Red / Parboiled Rice","Dosa","Boiled Eggs","Egg Curry","Fish Curry","Tamarind Fish Curry","Chicken Curry","Prawn Curry","Dhal Curry","Pittu","String Hoppers (Idiyappam)","Chapati","Wheat Roti","Finger Millet Roti","Egg Appam","Cooked Green Gram","Cooked Cowpeas","Cooked Chickpeas","Green Gram Porridge","Vegetable Egg Kothu","Home-style Chicken Biryani","Vegetable Soup","Okra Stir-fry","Leafy Greens Mallum","Green Beans Curry","Brinjal Curry","Pumpkin Curry","Cabbage Poriyal","Snake Gourd Curry","Bitter Gourd Curry","Cucumber Salad","Plain Unsweetened Yoghurt","Coconut Milk Rice","Rice and Green Gram Porridge","Chickpea Sundal","Green Gram Sundal","Cowpea Sundal","Spinach and Coconut Roti","Savoury Green Gram Kozhukattai"];
+for (const name of ownerArchiveNames) {
+  const entry = world.detail(name);
+  assert.ok(entry && entry.text.length > 700, 'Missing owner archive recipe: '+name);
+  assert.match(entry.text, /serves 2|2 people|2 பேருக்கு/i, 'Two-person portion missing: '+name);
+  assert.match(entry.text, /[஀-௿]/, 'Tamil original missing: '+name);
+  assert.ok(world.catalog().some(item=>item.en===name),'Recipe missing from the existing Kitchen search registry: '+name);
+}
+
 assert.ok(world.catalog().some(item=>item.en==='Chickpea Sundal'),'Owner archive snack recipes must enter the existing searchable world catalogue');
 assert.ok(world.catalog().some(item=>item.en==='Savoury Green Gram Kozhukattai'),'Saturday-style household snack must be searchable');
 assert.ok(world.detail('Chickpea Sundal').text.includes('1 standard cup = 240 ml'));
