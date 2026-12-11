@@ -32,7 +32,7 @@ body.hc-flow-enabled #hcListening button.hcl-record{
 #hcListening .hcl-record-info strong{display:block;overflow-wrap:normal;word-break:normal;white-space:normal;color:#fff;font:700 17px/1.3 system-ui!important}
 body.hc-flow-enabled #hcListening .hcl-record-info small{display:block;margin-top:4px;overflow-wrap:normal;word-break:normal;color:var(--hc-ui-secondary)!important;font:450 13px/1.4 system-ui!important}
 #hcListening .hcl-record-action{display:block;min-width:0;text-align:right;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;color:#e3e8eb;font:650 12px/1.3 system-ui}
-body.hc-flow-enabled #hcListening .hcl-empty{font:450 15px/1.5 system-ui!important;color:#ced8dd!important;margin:0 0 4px!important;padding:10px 4px}
+body.hc-flow-enabled #hcListening .hcl-empty{font:450 15px/1.5 system-ui!important;color:var(--hc-ui-secondary)!important;margin:0 0 4px!important;padding:10px 4px}
 body.hc-flow-enabled #hcListening :is(button,input):focus-visible{outline:3px solid #fff!important;outline-offset:2px!important}
 /* While browsing, compact existing transports rather than stacking huge fullscreen
    media boxes above the bottom six-icon navigation. Playback can continue. */
