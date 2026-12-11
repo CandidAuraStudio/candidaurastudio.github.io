@@ -37,7 +37,7 @@ const guides=[
   ['Salt for wrap dough','¼ tsp','ரொட்டி மாவுக்கான உப்பு','¼ தேக்கரண்டி']
  ],
  steps:[
-  ['Cut the chicken into thin strips, about 1 cm wide. Mix with 1 tbsp yoghurt, lemon juice, 2 crushed garlic cloves, curry powder, cumin, chilli, pepper and ¼ tsp salt. Cover and refrigerate for 20 minutes. Do not leave raw chicken at room temperature.','கோழியை சுமார் 1 செ.மீ. அகலமுள்ள நீளத் துண்டுகளாக வெட்டவும். 1 மேசைக்கரண்டி தயிர், எலுமிச்சைச் சாறு, நசுக்கிய 2 பூண்டு பற்கள், கறித்தூள், சீரகம், மிளகாய், மிளகு, பாதி உப்பு சேர்த்துக் கலக்கவும். மூடி குளிர்சாதனப் பெட்டியில் 20 நிமிடம் வைக்கவும். பச்சைக் கோழியை அறை வெப்பத்தில் வைக்க வேண்டாம்.'],
+  ['Cut the chicken into thin strips, about 1 cm wide. Mix with 1 tbsp yoghurt, lemon juice, 2 crushed garlic cloves, curry powder, cumin, chilli, pepper and ¼ tsp salt. Cover and refrigerate for 20 minutes. Do not leave raw chicken at room temperature.','கோழியை சுமார் 1 செ.மீ. அகலமுள்ள நீளத் துண்டுகளாக வெட்டவும். 1 மேசைக்கரண்டி தயிர், எலுமிச்சைச் சாறு, நசுக்கிய 2 பூண்டு பற்கள், கறித்தூள், சீரகம், மிளகாய், மிளகு, ¼ தேக்கரண்டி உப்பு சேர்த்துக் கலக்கவும். மூடி குளிர்சாதனப் பெட்டியில் 20 நிமிடம் வைக்கவும். பச்சைக் கோழியை அறை வெப்பத்தில் வைக்க வேண்டாம்.'],
   ['For homemade wraps, mix the flour and ¼ tsp salt. Add 1 tsp oil and the warm water gradually. Knead for 3–4 minutes until soft and smooth, not wet or sticky. Cover and rest for 15 minutes. Ready-made flatbreads can be used instead.','வீட்டில் ரொட்டி செய்ய மைதா, ¼ தேக்கரண்டி உப்பு சேர்க்கவும். 1 தேக்கரண்டி எண்ணெய், வெதுவெதுப்பான நீரைச் சிறிது சிறிதாகச் சேர்க்கவும். மென்மையான, ஒட்டாத மாவாக 3–4 நிமிடம் பிசையவும். மூடி 15 நிமிடம் ஓய்வெடுக்க விடவும். தயாரான ஃப்ளாட்பிரெட்டையும் பயன்படுத்தலாம்.'],
   ['Divide the dough into 2 balls. Roll each into a thin circle about 20 cm wide. Heat a dry pan over medium heat. Cook each wrap for about 40–60 seconds per side, until small light-brown spots appear. Stack under a clean towel so they stay soft.','மாவை 2 உருண்டைகளாகப் பிரிக்கவும். ஒவ்வொன்றையும் சுமார் 20 செ.மீ. அகலமுள்ள மெல்லிய வட்டமாகத் தேய்க்கவும். எண்ணெய் இல்லாத தவாவை மிதமான சூட்டில் சூடாக்கவும். ஒவ்வொரு ரொட்டியையும் பக்கத்திற்கு சுமார் 40–60 விநாடிகள், சிறிய பழுப்பு புள்ளிகள் தோன்றும் வரை சுடவும். மென்மையாக இருக்க சுத்தமான துணியால் மூடி வைக்கவும்.'],
   ['Make the sauce: mix ¼ cup yoghurt with 1 finely crushed garlic clove, 1 tsp lemon juice and a pinch of salt. Keep chilled until serving.','சாஸ் செய்ய: ¼ கப் தயிரில் 1 நசுக்கிய பூண்டு பல், 1 தேக்கரண்டி எலுமிச்சைச் சாறு, ஒரு சிட்டிகை உப்பு சேர்த்துக் கலக்கவும். பரிமாறும் வரை குளிர்சாதனப் பெட்டியில் வைக்கவும்.'],
@@ -295,6 +295,6 @@ window.HCKitchenAkmalGuidesV298={
  version:'v298',
  standard:{defaultServings:2,cupMl:240,tablespoonMl:15,teaspoonMl:5},
  catalog:()=>guides.map(x=>({en:x.en,ta:x.ta,servings:2,cuisines:x.cuisines.slice()})),
- detail:(name)=>formatRecipe(guides.find(x=>x.en.toLowerCase()===String(name||'').toLowerCase()))
+ detail:(name)=>{const recipe=guides.find(x=>x.en.toLowerCase()===String(name||'').toLowerCase());return recipe?formatRecipe(recipe):null}
 };
 })();
