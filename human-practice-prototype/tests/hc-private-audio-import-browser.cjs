@@ -46,7 +46,14 @@ function silentWav(seconds=12){
 
    console.log('STEP '+width+': file chooser controls verified');
    const wav=silentWav();
-   await page.locator('#hclAudioFiles').setInputFiles({name:'soft-rain.wav',mimeType:'audio/wav',buffer:wav});
+   console.log('STEP '+width+': preparing browser-native WAV File');
+   await page.locator('#hclAudioFiles').evaluate((input,bytes)=>{
+     const transfer=new DataTransfer();
+     transfer.items.add(new File([new Uint8Array(bytes)],'soft-rain.wav',{type:'audio/wav'}));
+     input.files=transfer.files;
+     input.dispatchEvent(new Event('change',{bubbles:true}));
+   },Array.from(wav));
+   console.log('STEP '+width+': browser change event dispatched');
    await page.waitForFunction(()=>window.hcLocalListeningAudio?.listUserItems?.().length===1);
    const item=await page.evaluate(()=>window.hcLocalListeningAudio.listUserItems()[0]);
    assert.equal(item.fileName,'soft-rain.wav');
