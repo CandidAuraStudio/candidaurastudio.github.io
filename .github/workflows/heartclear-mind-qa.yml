@@ -1,4 +1,4 @@
-name: HeartClear Sourced Mind Game Checks
+name: HeartClear Explore Archive Checks
 on:
   pull_request:
     paths:
@@ -8,9 +8,10 @@ on:
       - 'human-practice-prototype/index.html'
       - 'human-practice-prototype/sw.js'
       - 'tests/hc-mind-*'
+      - 'tests/hc-mind-ui-archived.cjs'
       - 'tests/hc-explore.test.cjs'
   push:
-    branches: [main, feature/hc-mind-evidence]
+    branches: [main, 'fix/**', feature/hc-mind-evidence]
     paths:
       - '.github/workflows/heartclear-mind-qa.yml'
       - 'human-practice-prototype/hc-mind-*'
@@ -30,17 +31,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check complete game stack and unchanged health core
+      - name: Check archived question engine and unchanged health core
         run: node --test tests/hc-mind-evidence.test.cjs tests/hc-explore.test.cjs
       - run: |
           npm install --no-save playwright
           npx playwright install chromium
-      - name: Check real mobile UI and offline knowledge
+      - name: Check the visitor-facing Explore menu on mobile
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/hc-mind-http.log 2>&1 &
-          node tests/hc-mind-browser.cjs
+          node tests/hc-mind-ui-archived.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mind-evidence-mobile
-          path: tests/mind-evidence-mobile.png
+          name: explore-archive-mobile
+          path: tests/hc-explore-no-game-mobile.png
