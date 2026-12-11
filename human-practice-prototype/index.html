@@ -3840,7 +3840,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v298</div>
+    <div class="app-version">HeartClear · HC v299</div>
   </div>
 </section>
 
@@ -9766,7 +9766,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=298');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=299');
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
       if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
