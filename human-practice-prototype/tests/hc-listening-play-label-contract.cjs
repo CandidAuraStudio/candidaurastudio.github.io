@@ -32,8 +32,13 @@ assert.doesNotMatch(html,/Add your MP3\/WAV once/,'No mini-library upload prompt
 assert.doesNotMatch(html,/else openHcDriveMedia\(item\.key\);/,'No misleading video substitution');
 assert.match(html,/hc-listening-local-audio-v290\.js\?v=293/);
 assert.match(html,/hc-listening-hub-v254\.js\?v=293/);
-assert.match(html,/register\('\.\/sw\.js\?v=297'\)/);
-assert.match(sw,/const APP_CACHE='heartclear-v297'/);
+const SW_REGISTER_PREFIX="navigator.serviceWorker.register('./sw.js?v=";
+const registrationIndex=html.indexOf(SW_REGISTER_PREFIX);
+assert.ok(registrationIndex>=0,'A versioned service worker must be registered');
+const shellVersion=html.slice(registrationIndex+SW_REGISTER_PREFIX.length).split("'")[0];
+assert.ok(/^\d+$/.test(shellVersion),'The service-worker version must be numeric');
+assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"';"));
+assert.ok(html.includes('HeartClear · HC v'+shellVersion),'Settings must display the active shell version');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
 assert.match(sw,/hc-listening-local-audio-v290\.js\?v=293/);
 assert.match(html,/HeartClear · HC v297/);
