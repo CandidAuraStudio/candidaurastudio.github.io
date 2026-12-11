@@ -4,7 +4,7 @@
   display:flex;align-items:center;justify-content:flex-end;gap:4px;
   margin:4px 0 14px auto!important;padding:4px!important;
   max-width:100%;width:max-content;
-  border:1px solid #83949e;border-radius:19px;background:#111b22;
+  border:1px solid var(--hc-ui-border);border-radius:19px;background:var(--hc-ui-bg);
 }
 body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail)>#hcAppLanguageHome{
  display:flex!important;visibility:visible!important
@@ -19,12 +19,12 @@ body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail)>#hcAppLa
  letter-spacing:0!important;touch-action:manipulation;
 }
 .hc-app-lang-switch button[aria-pressed="true"]{
- background:#f1f1ee!important;color:#11222b!important;
+ background:#f1f1ee!important;color:var(--hc-ui-contrast)!important;
 }
 .hc-app-lang-switch button:focus-visible{
  outline:3px solid #fff!important;outline-offset:2px!important;
 }
-.hc-app-language-settings{margin:4px 0 18px;padding:14px;border:1px solid #667882;border-radius:18px;background:#15232b}
+.hc-app-language-settings{margin:4px 0 18px;padding:14px;border:1px solid var(--hc-ui-border);border-radius:18px;background:var(--hc-ui-bg)}
 .hc-app-language-settings strong{display:block;font-size:17px;margin-bottom:12px}
 #hcAppLanguageSettings{display:flex;gap:4px;flex-wrap:wrap}
 @media(max-width:360px){
