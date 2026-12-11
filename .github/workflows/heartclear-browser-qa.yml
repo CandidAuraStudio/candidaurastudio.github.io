@@ -2,7 +2,7 @@ name: HeartClear Browser and Offline Regression
 
 on:
   push:
-    branches: [main, 'fix/**', feature/heartclear-v105-guest-profile-foundation]
+    branches: [main, 'fix/**', 'akmal/**', feature/heartclear-v105-guest-profile-foundation]
     paths:
       - '.github/workflows/heartclear-browser-qa.yml'
       - 'human-practice-prototype/tests/heartclear-smoke.cjs'
@@ -13,6 +13,8 @@ on:
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.js'
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.css'
       - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
+      - 'human-practice-prototype/hc-kitchen-akmal-guides-v300.js'
+      - 'human-practice-prototype/tests/hc-kitchen-akmal-guides-v300.cjs'
   pull_request:
     branches: [main]
     paths:
@@ -23,6 +25,8 @@ on:
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.js'
       - 'human-practice-prototype/hc-home-tamil-calendar-v297.css'
       - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
+      - 'human-practice-prototype/hc-kitchen-akmal-guides-v300.js'
+      - 'human-practice-prototype/tests/hc-kitchen-akmal-guides-v300.cjs'
   workflow_dispatch:
 
 permissions:
@@ -51,6 +55,7 @@ jobs:
           set -euo pipefail
           python3 -m http.server 8765 --directory . > /tmp/heartclear-http.log 2>&1 &
           echo $! > /tmp/heartclear-server.pid
+          node human-practice-prototype/tests/hc-kitchen-akmal-guides-v300.cjs
           node human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs
           node human-practice-prototype/tests/heartclear-all-screens.cjs
           node human-practice-prototype/tests/heartclear-smoke.cjs
