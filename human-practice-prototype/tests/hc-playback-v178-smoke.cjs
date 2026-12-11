@@ -78,18 +78,20 @@ const assert=require('node:assert/strict');
   assert.equal(await page.evaluate(()=>document.getElementById('humanSoundAudio').paused),false,'Human Practice Minimize does not pause');
   assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true,'Human Practice Minimize leaves mini visible');
   console.log('PASS: explicit Human Practice Minimize keeps audio alive');
-  const dock=await page.evaluate(()=>{
-   window.openHcDriveMedia(HC_DRIVE_COLLECTIONS[0].key);
-   const frame=document.getElementById('hcOtFrame');
-   const originalSrc=frame.getAttribute('src');
-   show('home');
-   return {mounted:frame.getAttribute('src')===originalSrc,collapsed:document.getElementById('hcOneTapDrive').classList.contains('hc-ot-collapsed'),hidden:document.getElementById('hcOneTapDrive').hidden};
+  const driveRoute=await page.evaluate(()=>{
+   show('hcDriveMedia');
+   return {
+    active:document.getElementById('hcDriveMedia').classList.contains('active'),
+    soundLab:document.getElementById('soundLab').classList.contains('active'),
+    frame:document.getElementById('hcDriveVideoFrame')?.getAttribute('src')||'',
+    dockHidden:document.getElementById('hcOneTapDrive')?.hidden
+   };
   });
-  assert.ok(dock.mounted&&!dock.hidden&&dock.collapsed,'Drive preview should remain mounted and minimized');
-  await page.locator('#hcOtMinimize').click();
-  assert.equal(await page.locator('#hcOneTapDrive').evaluate(x=>x.classList.contains('hc-ot-collapsed')),false,'Expand does not reload Drive');
-  await page.locator('#hcOtClose').click();
-  console.log('PASS: Drive preview keeps its iframe on page change and supports compact/expanded view');
+  assert.equal(driveRoute.active,false,'Legacy Drive video screen must not open');
+  assert.equal(driveRoute.soundLab,true,'Drive route must go to native audio screen');
+  assert.ok(!/drive\\.google\\.com/.test(driveRoute.frame),'No Drive preview iframe may be mounted');
+  assert.equal(driveRoute.dockHidden,true,'Legacy Drive video dock remains hidden');
+  console.log('PASS: Drive routes open no video preview or iframe');
 
   // v252: the exact OM buttons use a one-tap native audio dock, not a Drive iframe.
   // A local silent WAV mimics an accessible Drive audio response; live Google Drive
@@ -103,22 +105,23 @@ const assert=require('node:assert/strict');
   await page.route(url=>url.href.startsWith('https://drive.usercontent.google.com/download?'),route=>route.fulfill({status:200,contentType:'audio/wav',body:wav}));
   await page.evaluate(()=>show('sacred'));
   await page.locator('#hcSacredInstantV149 [data-play="om"]').click();
-  await page.waitForFunction(()=>document.getElementById('hcOmMiniV252')?.dataset.mode==='playing',{timeout:10000});
-  assert.equal(await page.locator('#hcOmMiniV252').isVisible(),true,'OM waveform mini-player is open');
-  assert.equal(await page.locator('#hcOneTapDrive').isVisible(),false,'Original Drive popup must stay closed');
-  assert.equal(await page.locator('#hcOmMiniV252 .hcom-wave i').count(),22,'Wave indicator exists');
-  await page.locator('#hcomToggle').click();
-  assert.equal(await page.locator('#hcOmMiniV252').getAttribute('data-mode'),'paused','Pause works');
-  await page.locator('#hcomToggle').click();
-  await page.waitForFunction(()=>document.getElementById('hcOmMiniV252')?.dataset.mode==='playing');
+  await page.waitForFunction(()=>currentSoundKey==='hcDrive_hinduOm'&&!soundLabAudio.paused,{timeout:10000});
+  assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true,'OM uses the universal mini-player');
+  assert.equal(await page.locator('#hcOneTapDrive').isVisible(),false,'Drive video popup must stay closed');
+  assert.equal(await page.locator('#hcOmMiniV252').count(),0,'Separate OM player must not be loaded');
+  await page.locator('#globalMiniPlay').click();
+  await page.waitForFunction(()=>soundLabAudio.paused);
+  await page.locator('#globalMiniPlay').click();
+  await page.waitForFunction(()=>!soundLabAudio.paused);
   await page.evaluate(()=>show('home'));
-  assert.equal(await page.locator('#hcOmMiniV252').isVisible(),true,'OM mini survives Home navigation');
+  assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true,'OM audio stays in the global mini-player on Home');
   await page.evaluate(()=>openSacred('hindu'));
-  await page.locator('#hcSacredDriveCards .hc-drive-card').first().click();
-  assert.equal(await page.locator('#hcOmMiniV252').isVisible(),true,'Hindu OM listing uses same mini');
+  await page.locator('#hcSacredDriveCards [data-drive-key="hinduOm"]').click();
+  await page.waitForFunction(()=>currentSoundKey==='hcDrive_hinduOm'&&!soundLabAudio.paused);
+  assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true,'Hindu OM card uses the same universal mini-player');
   assert.equal(await page.locator('#hcOneTapDrive').isVisible(),false,'No duplicate Drive preview');
-  await page.locator('#hcomClose').click();
-  assert.equal(await page.locator('#hcOmMiniV252').isVisible(),false,'Close stops mini');
+  await page.locator('#globalMini .global-mini-stop').click();
+  assert.equal(await page.evaluate(()=>soundLabAudio.paused),true,'Universal Stop pauses the original OM stream');
   const bansuri=page.locator('#hcHinduBansuriQuick');
   assert.equal(await bansuri.isVisible(),true,'Original Bansuri play card must be visible');
   const measured=await bansuri.evaluate(x=>({width:x.getBoundingClientRect().width,
