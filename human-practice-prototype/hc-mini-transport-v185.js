@@ -13,11 +13,16 @@
  #globalMini :is(button,input){pointer-events:auto;touch-action:manipulation}
  #globalMini .global-mini-copy{touch-action:pan-y}
  #globalMini .hc-global-mini-progress{display:none!important}
- #globalMini .hc-mini-scrubber{display:flex;flex:0 0 100%;order:9;align-items:center;gap:8px;min-width:0;padding:2px 3px 1px}
+ #globalMini .hc-mini-scrubber{display:flex;flex:0 0 100%;order:9;flex-direction:column;gap:4px;min-width:0;padding:2px 3px 4px}
  #globalMini .hc-mini-scrubber[hidden]{display:none!important}
- #globalMini .hc-mini-scrubber input[type=range]{width:100%;min-width:0;flex:1;height:23px;accent-color:#f1f1ec;cursor:pointer;touch-action:pan-x}
+ #globalMini .hc-mini-seekline{display:flex;align-items:center;gap:6px;min-width:0}
+ #globalMini .hc-mini-seekline input[type=range]{width:100%;min-width:24px;flex:1;height:23px;accent-color:#f1f1ec;cursor:pointer;touch-action:pan-x}
  #globalMini .hc-mini-scrubber time{flex:none;color:#b8c3c8;font-size:10px;font-variant-numeric:tabular-nums;min-width:32px;text-align:center}
- #globalMini #hcMiniSpeed{min-width:36px;min-height:30px;height:30px;padding:0 5px;border:1px solid #3d484e;border-radius:9px;background:#161d20;color:#fff;font:600 11px system-ui}
+ #globalMini .hc-mini-extra{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
+ #globalMini .hc-mini-extra button{min-width:34px;min-height:28px;height:28px;padding:0 7px;border:1px solid #3d484e;border-radius:9px;background:#161d20;color:#fff;font:600 11px system-ui}
+ #globalMini .hc-mini-extra #hcMiniSpeed{min-width:42px}
+ #globalMini .hc-mini-volume{display:flex;align-items:center;gap:6px;color:#b8c3c8;font:600 10px system-ui}
+ #globalMini .hc-mini-extra input[type=range]{width:82px;min-width:60px;height:20px;accent-color:#f1f1ec;touch-action:pan-x}
  #globalMini .hc-mini-track{font-size:12px!important;font-weight:650;font-variant-numeric:tabular-nums}
  #globalMini .global-mini-btn{min-height:38px}
  body.hc-mini-visible:not(.hc-reels-active) .app{padding-bottom:calc(var(--nav-h,68px) + var(--safe-bottom,0px) + 154px)}
@@ -32,14 +37,30 @@
  const row=document.createElement('div');
  row.className='hc-mini-scrubber';
  row.id='hcMiniSeek';
+ const seekline=document.createElement('div');
+ seekline.className='hc-mini-seekline';
  const elapsed=document.createElement('time');elapsed.id='hcMiniElapsed';elapsed.textContent='0:00';
+ const back10=document.createElement('button');back10.type='button';back10.id='hcMiniBack10';back10.textContent='−10';
+ back10.title='Rewind 10 seconds';back10.setAttribute('aria-label','Rewind 10 seconds');
  const slider=document.createElement('input');
  slider.type='range';slider.min='0';slider.max='1000';slider.step='1';slider.value='0';
  slider.id='hcMiniSeekRange';slider.setAttribute('aria-label','Seek within this audio recording');
+ const forward10=document.createElement('button');forward10.type='button';forward10.id='hcMiniForward10';forward10.textContent='+10';
+ forward10.title='Forward 10 seconds';forward10.setAttribute('aria-label','Forward 10 seconds');
  const total=document.createElement('time');total.id='hcMiniTotal';total.textContent='0:00';
+ seekline.append(elapsed,back10,slider,forward10,total);
+ const extra=document.createElement('div');extra.className='hc-mini-extra';
+ const restart=document.createElement('button');restart.type='button';restart.id='hcMiniRestart';restart.textContent='↺';
+ restart.title='Restart this recording';restart.setAttribute('aria-label','Restart this recording');
  const speed=document.createElement('button');speed.id='hcMiniSpeed';speed.type='button';speed.textContent='1×';
  speed.title='Playback speed';speed.setAttribute('aria-label','Playback speed 1 times');
- row.append(elapsed,slider,total,speed);
+ const volumeLabel=document.createElement('label');volumeLabel.className='hc-mini-volume';volumeLabel.append(document.createTextNode('Volume'));
+ const volume=document.createElement('input');volume.type='range';volume.id='hcMiniVolume';
+ volume.min='0';volume.max='1';volume.step='0.05';volume.value='1';
+ volume.setAttribute('aria-label','Playback volume');volume.title='Playback volume';
+ volumeLabel.appendChild(volume);
+ extra.append(restart,speed,volumeLabel);
+ row.append(seekline,extra);
  mini.appendChild(row);
  let scrubbing=false;
  function state(){
@@ -70,6 +91,7 @@
   const target=Math.max(0,cap===null?seconds:Math.min(seconds,cap));
   if(!Number.isFinite(target))return false;
   try{
+   if(target<=1&&s.key==='gita'&&typeof window.hcGitaClearPosition==='function')window.hcGitaClearPosition();
    // Native audio supports seeking; for unseekable streams browsers may ignore it.
    if(typeof el.fastSeek==='function'&&Math.abs(target-current)>1)el.fastSeek(target);
    else el.currentTime=target;
@@ -86,14 +108,13 @@
   const s=state();if(!available(s))return;
   seek((Number(s.el.currentTime)||0)+seconds);
  }
- previous.setAttribute('onclick','');
- next.setAttribute('onclick','');
- previous.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();jump(-15)},true);
- next.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();jump(15)},true);
- previous.textContent='−15';next.textContent='+15';
- for(const [el,label] of [[previous,'Rewind 15 seconds'],[next,'Fast forward 15 seconds']]){
-  el.title=label;el.setAttribute('aria-label',label);
- }
+ back10.addEventListener('click',()=>jump(-10));
+ forward10.addEventListener('click',()=>jump(10));
+ restart.addEventListener('click',()=>seek(0));
+ volume.addEventListener('input',()=>{
+  const s=state();if(!available(s)||s.key==='mix')return;
+  try{s.el.volume=Math.max(0,Math.min(1,Number(volume.value)))}catch(e){}
+ });
  slider.addEventListener('input',()=>{
   scrubbing=true;
   const s=state(),duration=limit(s?.el);
@@ -113,21 +134,60 @@
   try{s.el.playbackRate=nextRate}catch(e){return}
   update();
  });
+ let mediaSessionHandlersInstalled=false,lastMetadataKey='';
+ function configureMediaSession(s){
+  const mediaSession=navigator.mediaSession;
+  if(!mediaSession)return;
+  if(!mediaSessionHandlersInstalled){
+   const bind=(action,handler)=>{try{mediaSession.setActionHandler(action,handler)}catch(e){}};
+   bind('play',()=>{
+    const active=state();if(!active?.el)return;
+    if(active.key==='mix'){if(typeof hcMixToggle==='function')hcMixToggle();return}
+    try{Promise.resolve(active.el.play()).then(update).catch(()=>{})}catch(e){}
+   });
+   bind('pause',()=>{
+    const active=state();if(!active?.el)return;
+    if(active.key==='mix'){if(typeof hcMixToggle==='function')hcMixToggle();return}
+    try{active.el.pause();update()}catch(e){}
+   });
+   bind('seekbackward',details=>jump(-Math.abs(Number(details?.seekOffset)||10)));
+   bind('seekforward',details=>jump(Math.abs(Number(details?.seekOffset)||10)));
+   bind('seekto',details=>{const target=Number(details?.seekTime);if(Number.isFinite(target))seek(target)});
+   bind('previoustrack',()=>{if(typeof window.hcMiniMove==='function')window.hcMiniMove(-1)});
+   bind('nexttrack',()=>{if(typeof window.hcMiniMove==='function')window.hcMiniMove(1)});
+   mediaSessionHandlersInstalled=true;
+  }
+  if(!s?.el){
+   try{mediaSession.playbackState='none';mediaSession.metadata=null}catch(e){}
+   return;
+  }
+  try{mediaSession.playbackState=s.el.paused?'paused':'playing'}catch(e){}
+  const metadataKey=(s.key||'')+'|'+(s.title||'');
+  if(metadataKey!==lastMetadataKey&&typeof window.MediaMetadata==='function'){
+   try{
+    mediaSession.metadata=new MediaMetadata({title:s.title||'HeartClear',artist:'HeartClear',album:'Personal reflection'});
+    lastMetadataKey=metadataKey;
+   }catch(e){}
+  }
+  const duration=limit(s.el),position=Number(s.el.currentTime)||0,playbackRate=Number(s.el.playbackRate)||1;
+  if(duration&&Number.isFinite(duration)&&typeof mediaSession.setPositionState==='function'){
+   try{mediaSession.setPositionState({duration,position:Math.max(0,Math.min(duration,position)),playbackRate})}catch(e){}
+  }
+ }
  function update(){
   const s=state(),active=mini.classList.contains('show');
   document.body.classList.toggle('hc-mini-visible',active&&document.body.classList.contains('hc-reels-active')===false);
+  configureMediaSession(s);
   if(!active)return;
   const enabled=available(s),duration=enabled?limit(s.el):null;
   const seekable=enabled&&duration!==null&&Number.isFinite(duration)&&duration>0;
-  // 15-second relative skips can also work before duration metadata arrives.
-  previous.disabled=next.disabled=!enabled;
-  previous.textContent='−15';next.textContent='+15';
-  previous.title='Rewind 15 seconds';next.title='Fast forward 15 seconds';
-  previous.setAttribute('aria-label',previous.title);
-  next.setAttribute('aria-label',next.title);
+  back10.disabled=forward10.disabled=restart.disabled=!enabled;
+  volume.disabled=!enabled||s.key==='mix';
+  volumeLabel.hidden=!enabled||s.key==='mix';
   row.hidden=!enabled;
   if(!enabled)return;
   slider.disabled=!seekable;
+  volume.value=String(Math.max(0,Math.min(1,Number(s.el.volume)||0)));
   const pos=Math.max(0,Number(s.el.currentTime)||0);
   total.textContent=format(duration);
   if(!scrubbing){
@@ -149,6 +209,8 @@
  document.addEventListener('durationchange',e=>{if(e.target===state()?.el)update()},true);
  document.addEventListener('ratechange',e=>{if(e.target===state()?.el)update()},true);
  document.addEventListener('ended',e=>{if(e.target===state()?.el)update()},true);
+ document.addEventListener('play',e=>{if(e.target===state()?.el)update()},true);
+ document.addEventListener('pause',e=>{if(e.target===state()?.el)update()},true);
  window.addEventListener('pageshow',update);
  window.addEventListener('scroll',update,{passive:true});
  window.hcMiniTransport={jump,seek,update};
