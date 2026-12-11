@@ -91,7 +91,7 @@ const css=document.createElement('style');css.id='hcCareStyleV182';css.textConte
 '#home #hcEverydayCareV182 .care-tabs button{flex:1 1 30%;font-size:12px;padding:6px 4px}',
 '#home #hcEverydayCareV182 .care-tabs button[aria-pressed=true]{background:#edf4f6;color:var(--hc-ui-contrast);font-weight:700}',
 '#home #hcEverydayCareV182 .care-row{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;border-bottom:1px solid var(--hc-ui-border);padding:9px 0;cursor:pointer}',
-'#home #hcEverydayCareV182 .care-row input{margin:4px 0 0;width:17px;height:17px;accent-color:#e5eff2}',
+'#home #hcEverydayCareV182 .care-row input{margin:4px 0 0;width:17px;height:17px;accent-color:var(--hc-ui-gold)}',
 '#home #hcEverydayCareV182 .care-row strong{display:block;font-size:13px;line-height:1.45}',
 '#home #hcEverydayCareV182 .care-row small{display:block;font-size:12px;color:var(--hc-ui-secondary);line-height:1.5;margin-top:2px}',
 '#home #hcEverydayCareV182 .care-more{margin-top:8px;border-top:1px solid var(--hc-ui-border)}',
