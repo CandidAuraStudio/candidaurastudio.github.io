@@ -3840,7 +3840,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v298</div>
+    <div class="app-version">HeartClear · HC v299</div>
   </div>
 </section>
 
@@ -9766,7 +9766,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=298');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=299');
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
       if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
@@ -9856,15 +9856,15 @@ const heartclearAutoInstallPrompt=false;
 <script src="./hc-global-language-v245.js?v=263"></script>
 <link rel="stylesheet" href="./hc-reels-minimal-v248.css?v=284">
 <script src="./hc-om-mini-v252.js?v=252"></script>
-<link rel="stylesheet" href="./hc-listening-hub-v254.css?v=258">
-<script src="./hc-listening-local-audio-v290.js?v=293"></script>
-<script src="./hc-listening-hub-v254.js?v=293"></script>
+<link rel="stylesheet" href="./hc-listening-hub-v254.css?v=299">
+<script src="./hc-listening-local-audio-v290.js?v=299"></script>
+<script src="./hc-listening-hub-v254.js?v=299"></script>
 <script src="./hc-home-layout-v256.js?v=257"></script>
 <script src="./hc-home-core-paths-v259.js?v=295"></script>
 <link rel="stylesheet" href="./hc-unified-visual-v259.css?v=267">
 <link rel="stylesheet" href="./hc-home-visible-v268.css?v=295">
 <link rel="stylesheet" href="./hc-home-tamil-calendar-v297.css?v=297">
-<script src="./hc-home-visible-v268.js?v=297"></script>
+<script src="./hc-home-visible-v268.js?v=299"></script>
 <script src="./hc-home-tamil-calendar-v297.js?v=297"></script>
 
 <link rel="stylesheet" href="./hc-design-unified-v279.css?v=284" onload="document.documentElement.classList.remove('hc-booting')" onerror="document.documentElement.classList.remove('hc-booting')">
