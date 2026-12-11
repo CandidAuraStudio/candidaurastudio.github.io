@@ -5,14 +5,14 @@ if(document.getElementById('hcBubbleHome'))return;
 const home=document.getElementById('home');
 if(!home)return;
 const categories=[
- {key:'meditation',title:'Meditation',desc:'A calm moment for morning, midday, evening or night.',label:'Begin listening',orb:'#a8cecc',glow:'rgba(126,183,189,.38)'},
+ {key:'meditation',title:'Meditation',desc:'A calm moment for morning, midday, evening or night.',label:'Begin listening',orb:'var(--hc-ui-secondary)',glow:'rgba(42,36,29,.38)'},
  {key:'quran',title:'Qur’an',desc:'Read and listen. Arabic, English and Tamil.',label:'Open Qur’an',orb:'#d0bb90',glow:'rgba(222,185,101,.28)'},
- {key:'bible',title:'Bible',desc:'Genesis. Read or listen, one chapter at a time.',label:'Open Genesis',orb:'#a6addd',glow:'rgba(134,142,207,.3)'},
+ {key:'bible',title:'Bible',desc:'Genesis. Read or listen, one chapter at a time.',label:'Open Genesis',orb:'var(--hc-ui-raised)',glow:'rgba(42,36,29,.3)'},
  {key:'recipes',title:'Recipes',desc:'Find everyday food from Tamil cooking and around the world.',label:'Find a recipe',orb:'#dda97f',glow:'rgba(206,149,93,.32)'},
- {key:'books',title:'Books',desc:'Return to a story, listen or read at your pace.',label:'Open books',orb:'#bcb3d4',glow:'rgba(175,147,207,.31)'},
+ {key:'books',title:'Books',desc:'Return to a story, listen or read at your pace.',label:'Open books',orb:'var(--hc-ui-secondary)',glow:'rgba(175,147,207,.31)'},
  {key:'sounds',title:'Sounds',desc:'Ocean, flute, sacred listening and soundscapes.',label:'Open sounds',orb:'#95c9c2',glow:'rgba(133,189,181,.28)'},
  {key:'reels',title:'Reels',desc:'One video at a time. Swipe up to see the next.',label:'Watch reels',orb:'#d5a7aa',glow:'rgba(191,110,130,.28)'},
- {key:'explore',title:'Explore',desc:'All the other HeartClear features remain available.',label:'See all sections',orb:'#b6c4cb',glow:'rgba(156,175,188,.28)'}
+ {key:'explore',title:'Explore',desc:'All the other HeartClear features remain available.',label:'See all sections',orb:'var(--hc-ui-secondary)',glow:'rgba(42,36,29,.28)'}
 ];
 const launcher=document.createElement('div');
 launcher.id='hcBubbleHome';
