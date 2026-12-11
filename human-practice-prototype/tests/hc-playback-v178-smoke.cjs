@@ -95,9 +95,9 @@ const assert=require('node:assert/strict');
   }
   console.log('PASS: Drive routes open no video preview or iframe');
 
-  // v252: the exact OM buttons use a one-tap native audio dock, not a Drive iframe.
+  // v301: the OM entry uses the universal native audio mini-player, not a Drive iframe.
   // A local silent WAV mimics an accessible Drive audio response; live Google Drive
-  // streaming still requires an Android/device check.
+  // streaming still requires a separate device/network compatibility check.
   const n=8000*6,wav=Buffer.alloc(44+n*2);
   wav.write('RIFF',0);wav.writeUInt32LE(36+n*2,4);wav.write('WAVE',8);
   wav.write('fmt ',12);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);
