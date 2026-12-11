@@ -57,7 +57,7 @@
 #hcQuranStudy .hcqs-editor-actions .hcqs-cancel{background:var(--hc-ui-surface);color:#fff;border:1px solid rgba(81,67,51,.18)}
 #hcQuranStudy .hcqs-jump{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:23px;align-items:end}
 #hcQuranStudy .hcqs-jump label{grid-column:1/-1;margin:0}
-#hcQuranStudy .hcqs-jump input{background:var(--hc-ui-bg);color:#fff;font:inherit;font-size:16px;border-radius:12px;border:1px solid rgba(229,237,245,.34);padding:11px;width:100%;min-height:44px}
+#hcQuranStudy .hcqs-jump input{background:var(--hc-ui-bg);color:#fff;font:inherit;font-size:16px;border-radius:12px;border:1px solid rgba(81,67,51,.34);padding:11px;width:100%;min-height:44px}
 #hcQuranStudy .hcqs-jump button{min-height:44px;background:white;color:var(--hc-ui-contrast);border:0;border-radius:12px;font:inherit;font-weight:700;font-size:12px;padding:0 18px}
 #hcQuranStudy .hcqs-private-tools{padding:17px 0 4px;margin-top:20px;border-top:1px solid rgba(81,67,51,.2)}
 #hcQuranStudy .hcqs-private-tools h3{font-size:20px}
@@ -82,7 +82,7 @@
 #hcQuranStudy .hcqs-translation-col strong{font-size:11px;line-height:1.6;color:#e2c591;display:block}
 #hcQuranStudy .hcqs-translation-col p{font-size:clamp(11px,3.2vw,14px);line-height:1.75;margin:7px 0 0;white-space:pre-wrap}
 #hcQuranStudy .hcqs-translation-col.hcqs-ta p{line-height:1.9}
-#hcQuranStudy .hcqs-load-status{padding:16px;border:1px solid rgba(227,238,244,.2);border-radius:12px;font-size:12px;color:var(--hc-ui-type);line-height:1.7}
+#hcQuranStudy .hcqs-load-status{padding:16px;border:1px solid rgba(81,67,51,.2);border-radius:12px;font-size:12px;color:var(--hc-ui-type);line-height:1.7}
 #hcQuranStudy .hcqs-load-status a{color:#e7d1a8;text-decoration:underline}
 #hcQuranStudy .hcqs-editorial{border-left:3px solid rgba(222,180,110,.58);padding-left:11px;background:rgba(105,79,38,.045)}
 #hcQuranStudy .hcqs-private-note{border-left:3px solid rgba(153,208,194,.7)}
@@ -99,7 +99,7 @@
 /* Compact reader: preserve source information without repeating it on every verse. */
 #hcQuranStudy .hcqs-header>p{margin:7px 0;font-size:13px}
 #hcQuranStudy .hcqs-guide-details{display:block;margin:10px 0;border:1px solid rgba(81,67,51,.16);border-radius:13px;padding:0;background:rgba(16,14,11,.32)}
-#hcQuranStudy .hcqs-guide-details>summary{display:list-item;cursor:pointer;padding:12px 14px;min-height:44px;font-size:13px;font-weight:650;color:#dce9ec}
+#hcQuranStudy .hcqs-guide-details>summary{display:list-item;cursor:pointer;padding:12px 14px;min-height:44px;font-size:13px;font-weight:650;color:var(--hc-ui-secondary)}
 #hcQuranStudy .hcqs-guide-details[open]{padding-bottom:13px}
 #hcQuranStudy .hcqs-guide-details[open]>p,#hcQuranStudy .hcqs-guide-details[open]>h3,#hcQuranStudy .hcqs-guide-details[open]>.hcqs-license,#hcQuranStudy .hcqs-guide-details[open]>label,#hcQuranStudy .hcqs-guide-details[open]>input,#hcQuranStudy .hcqs-guide-details[open]>button{margin-left:12px;margin-right:12px}
 #hcQuranStudy .hcqs-highlights{display:block;padding:0}
