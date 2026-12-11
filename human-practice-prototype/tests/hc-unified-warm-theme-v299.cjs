@@ -68,10 +68,10 @@ const html=read('index.html');
 const sw=read('sw.js');
 const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'299','App shell should be v299');
-assert.match(html,/HeartClear · HC v299/);
+assert.equal(shell[1],'301','App shell should be v301');
+assert.match(html,/HeartClear · HC v301/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v299'/);
+assert.match(sw,/const APP_CACHE='heartclear-v301'/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
   'The separate saved-media cache must remain unchanged');
 
@@ -86,4 +86,4 @@ assert.match(read('hc-home-routine-v155.js'),/hc-daily-care-v182\.js\?v=299/);
 assert.match(read('hc-daily-care-v182.js'),/hc-body-science-v193\.js\?v=299/);
 assert.match(read('hc-kitchen-compact-v163.js'),/hc-kitchen-recipes-v181\.js\?v=299/);
 
-console.log('PASS: HeartClear unified warm palette, Kitchen/Scripture/Listening styles, lazy loaders and v299 offline cache.');
+console.log('PASS: HeartClear unified warm palette, Kitchen/Scripture/Listening styles, lazy loaders and v301 offline cache.');
