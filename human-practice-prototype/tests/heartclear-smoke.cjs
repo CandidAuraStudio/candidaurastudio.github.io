@@ -65,7 +65,7 @@ const assert = require('node:assert/strict');
     assert.equal(await account.locator('#hcFamilyGuest').isVisible(),true,'Family sign-in is optional; guests can still use the app');
     assert.equal(await account.locator('#hcFamilyCreate').isVisible(),true,'Family members can create an account');
     assert.equal(await account.locator('#hcFamilySignIn').isVisible(),true,'Family members can sign in');
-    await account.locator('#hcAccountClose').click();
+    await account.locator('#hcFamilyClose').click();
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>!document.documentElement.classList.contains('hc-booting'),{timeout:20000});
     const restored=await page.evaluate(()=>({
