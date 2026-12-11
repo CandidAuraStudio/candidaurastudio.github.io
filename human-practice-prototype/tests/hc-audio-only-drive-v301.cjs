@@ -21,6 +21,7 @@ test('Drive recordings use the shared native audio player, not video previews',(
  assert.match(audio,/audio-only stream/i);
  assert.doesNotMatch(audio,/createElement\(['"]iframe|<iframe|drive\.google\.com\/file\/d\/.*preview/i);
  assert.match(hub,/hc-drive-audio-ready/);
+ assert.ok(audio.includes("item.key==='islamHuAkmal'||item.key==='generalDuduk'"),'Drive Morning Adhkar remains a distinct audio entry');
  assert.match(hub,/record\('local-'[^\n]*'local-audio'/,'Previously saved device audio remains supported');
  assert.match(hub,/hcDrive_/);
 });
