@@ -71,8 +71,68 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
   console.log('PASS: '+kind+' restored exact chapter/verse and paused mini-player');
   await context.close();
  };
+ const testGita=async()=>{
+  const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8765/')?route.continue():route.abort());
+  await page.goto(BASE,{waitUntil:'domcontentloaded',timeout:30000});
+  await page.waitForFunction(()=>typeof window.hcGitaHomeToggle==='function'&&!!document.querySelector('#hcGitaOriginalPanel audio'));
+  const installMock=()=>page.evaluate(()=>{
+   const audio=document.querySelector('#hcGitaOriginalPanel audio');
+   let position=0,paused=true;
+   Object.defineProperty(audio,'duration',{configurable:true,get:()=>600});
+   Object.defineProperty(audio,'currentTime',{configurable:true,get:()=>position,set:value=>{position=Number(value)}});
+   Object.defineProperty(audio,'paused',{configurable:true,get:()=>paused});
+   audio.load=function(){
+    if(this.getAttribute('src'))queueMicrotask(()=>this.dispatchEvent(new Event('loadedmetadata')));
+   };
+   audio.play=function(){paused=false;this.dispatchEvent(new Event('play'));return Promise.resolve()};
+   audio.pause=function(){paused=true;this.dispatchEvent(new Event('pause'))};
+  });
+  await installMock();
+  const before=await page.evaluate(()=>{
+   const audio=document.querySelector('#hcGitaOriginalPanel audio');
+   const fresh={src:audio.getAttribute('src'),paused:audio.paused};
+   window.hcGitaHomeToggle(5,'en');
+   return fresh;
+  });
+  assert.equal(before.src,null,'Gita must not load a stream automatically');
+  assert.equal(before.paused,true,'Gita must remain paused after opening the app');
+  await page.waitForTimeout(30);
+  await page.evaluate(()=>{
+   const audio=document.querySelector('#hcGitaOriginalPanel audio');
+   audio.currentTime=123.5;
+   audio.dispatchEvent(new Event('timeupdate'));
+   audio.pause();
+  });
+  const saved=await page.evaluate(()=>localStorage.getItem('hcGitaVoicePositionV1:en:5'));
+  assert.ok(Math.abs(Number(saved)-123.5)<0.5,'Gita position must be saved per language and chapter');
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>typeof window.hcGitaHomeToggle==='function'&&!!document.querySelector('#hcGitaOriginalPanel audio'));
+  await installMock();
+  const reopened=await page.evaluate(()=>{
+   const audio=document.querySelector('#hcGitaOriginalPanel audio');
+   return {src:audio.getAttribute('src'),paused:audio.paused};
+  });
+  assert.equal(reopened.src,null,'Reopening must not start Gita audio automatically');
+  assert.equal(reopened.paused,true,'Reopening must remain paused until the user presses Play');
+  await page.evaluate(()=>window.hcGitaHomeToggle(5,'en'));
+  await page.waitForFunction(()=>Number(document.querySelector('#hcGitaOriginalPanel audio')?.currentTime)>100);
+  const restored=await page.evaluate(()=>{
+   const audio=document.querySelector('#hcGitaOriginalPanel audio');
+   return {position:audio.currentTime,paused:audio.paused,chapter:localStorage.getItem('hcGitaVoiceChapter')};
+  });
+  assert.ok(Math.abs(restored.position-123.5)<0.5,'Gita must restore the saved playback second');
+  assert.equal(restored.paused,false,'Playback should start only after the explicit Play action');
+  assert.equal(restored.chapter,'5','Gita chapter selection must persist');
+  assert.deepEqual(errors,[],'Gita JavaScript errors: '+errors.join('; '));
+  console.log('PASS: Gita saves and restores chapter position without autoplay on app reopen');
+  await context.close();
+ };
  try{
   await test('genesis',{chapter:37,language:'en',seconds:43},{src:/02_GEN_37\.mp3/});
   await test('quran-meaning',{surah:10,language:'ta',verse:7,seconds:15},{src:/010007\.mp3/});
+  await testGita();
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
