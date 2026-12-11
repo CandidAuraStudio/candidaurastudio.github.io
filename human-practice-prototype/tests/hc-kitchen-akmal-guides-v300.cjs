@@ -67,6 +67,14 @@ for (const name of expected) {
 }
 const gulab = world.detail('Milk Powder Gulab Jamun');
 assert.match(gulab.text, /20 mini pieces/);
+
+assert.equal(appWindow.HCKitchenAkmalGuidesV300.catalog().filter(x=>x.sourceArchive).length,0);
+assert.ok(world.catalog().some(item=>item.en==='Chickpea Sundal'),'Owner archive snack recipes must enter the existing searchable world catalogue');
+assert.ok(world.catalog().some(item=>item.en==='Savoury Green Gram Kozhukattai'),'Saturday-style household snack must be searchable');
+assert.ok(world.detail('Chickpea Sundal').text.includes('1 standard cup = 240 ml'));
+assert.ok(world.detail('Red / Parboiled Rice'),'Existing rice archive recipe must resolve');
+assert.ok(world.detail('Prawn Curry'),'Existing seafood archive recipe must resolve');
+assert.ok(world.detail('Savoury Green Gram Kozhukattai').text.includes('12–15 minutes'));
 const coconut = world.detail('Coconut Sambol');
 assert.match(coconut.text, /Do not add water or coconut milk/i);
 assert.match(coconut.text, /நீர் சேர்க்க வேண்டாம்/);
@@ -91,4 +99,4 @@ assert.match(pancakes.text, /golden and cooked through/i);
 assert.equal(world.detail('Existing world recipe').text, 'original world recipe remains');
 assert.equal(appWindow.HCKitchenUniversal.detail('Existing universal recipe').text, 'original universal recipe remains');
 assert.equal(appWindow.HCKitchenAkmalGuidesV300.detail('Not in the guide'), null);
-console.log('PASS HeartClear Kitchen v300 bilingual two-person recipes, catalogue preservation and offline version alignment');
+console.log('PASS HeartClear Kitchen v300 Akmal guides plus 39 owner-archive recipes, Tamil-English content, catalogue preservation and offline version alignment');
