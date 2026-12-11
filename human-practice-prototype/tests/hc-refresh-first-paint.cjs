@@ -18,9 +18,13 @@ assert.ok(firstHead>=0&&splash>firstHead&&loader<splash+1000&&finalStyle>splash,
  'Splash must precede late styles and older content');
 assert.match(html,/hc-design-unified-v279\.css\?v=284" onload="document\.documentElement\.classList\.remove\('hc-booting'\)"/);
 assert.match(html,/onerror="document\.documentElement\.classList\.remove\('hc-booting'\)"/);
-assert.match(html,/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=297'\)/);
+const SW_REGISTER_PREFIX="navigator.serviceWorker.register('./sw.js?v=";
+const registrationIndex=html.indexOf(SW_REGISTER_PREFIX);
+assert.ok(registrationIndex>=0,'A versioned service worker must be registered');
+const shellVersion=html.slice(registrationIndex+SW_REGISTER_PREFIX.length).split("'")[0];
+assert.ok(/^\d+$/.test(shellVersion),'The service-worker version must be numeric');
+assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"';"));
 assert.match(html,/hc-home-visible-v268\.js\?v=297/);
-assert.match(sw,/const APP_CACHE='heartclear-v297'/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
 assert.match(sw,/hc-design-unified-v279\.css\?v=284/);
 assert.match(sw,/hc-home-visible-v268\.js\?v=297/);
