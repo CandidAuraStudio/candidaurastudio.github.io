@@ -6,13 +6,16 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8');
+const sw=fs.readFileSync(path.resolve(__dirname,'../sw.js'),'utf8');
+const appVersion=html.match(/serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/)?.[1];
+assert.ok(appVersion,'Versioned HeartClear service worker must be registered');
+assert.match(sw,new RegExp("const APP_CACHE='heartclear-v"+appVersion+"'"));
 assert.equal((html.match(/id="hcClosingAutoplaySwitch"/g)||[]).length,1);
 assert.equal((html.match(/id="hcClosingAudio"/g)||[]).length,1);
 assert.match(html,/id="hcClosingAutoplaySwitch" role="switch" aria-checked="false"/);
 assert.match(html,/id="hcClosingAudio"[^>]+src="\.\/media\/HeartClear_DeepSleep_Stillness_2min_PREVIEW\.mp3"/);
 assert.match(html,/id="hcClosingSoundStatus" role="status" aria-live="polite"/);
-assert.match(html,/sw\.js\?v=293/);
-assert.match(html,/HeartClear · HC v293/);
+
 const completeStart=html.indexOf('function completeSession(completed=false){');
 const completeEnd=html.indexOf('function friendlyDuration(',completeStart);
 assert(completeStart>0&&completeEnd>completeStart);
