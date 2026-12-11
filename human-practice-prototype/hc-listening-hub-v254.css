@@ -84,3 +84,13 @@ body.hc-listening-visible #hcOneTapDrive.hc-ot-collapsed:not([hidden]){bottom:ca
 body.hc-listening-visible #hcOneTapDrive.hc-ot-collapsed .hc-ot-minimize{width:34px!important;height:34px!important;font-size:15px!important}
 @media(max-width:360px){body.hc-flow-enabled #hcListening button.hcl-record{grid-template-columns:42px minmax(0,1fr) 43px!important;column-gap:9px!important;padding:11px!important}#hcListening .hcl-record-icon{height:42px;width:42px}#hcListening .hcl-record-info strong{font-size:15px!important}#hcListening .hcl-record-action{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#hcListening *{scroll-behavior:auto!important;animation:none!important}}
+
+
+/* v299 — private, on-device audio import controls. */
+#hcListening .hcl-private-tools{display:grid;gap:10px;padding:13px 14px;border:1px solid #657783;border-radius:17px;background:#10242e}
+#hcListening .hcl-private-tools>div:first-child{display:grid;gap:4px}
+#hcListening .hcl-private-tools strong{font:700 16px/1.3 system-ui;color:#fff}
+#hcListening .hcl-private-tools small{font:450 12px/1.4 system-ui;color:#cbd7dc}
+#hcListening .hcl-private-actions{display:flex;gap:8px;flex-wrap:wrap}
+body.hc-flow-enabled #hcListening .hcl-private-actions button{min-height:43px!important;border:1px solid #81919a!important;border-radius:12px!important;background:#f1f0ec!important;color:#101a20!important;padding:8px 13px!important;font:700 13px/1.2 system-ui!important}
+#hcListening .hcl-private-actions button:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
