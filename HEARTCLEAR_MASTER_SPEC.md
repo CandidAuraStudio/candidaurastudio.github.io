@@ -74,7 +74,7 @@ This document records user-approved direction and coordination rules. It does NO
 ## 3. Known open issues — NOT certified fixed
 
 - Home styles and content are defined by multiple generations of scripts/CSS. A newer sheet can hide an earlier control.
-- On 2026-12-11, current `main` reports **app-shell v302** (`heartclear-v302`). The inline `hcReelsBottomTabGuard` is not present in the current `index.html`; the current dock is assembled by the existing navigation modules. Recheck the live DOM order after any navigation edits.
+- On 2026-12-11, current `main` reports **app-shell v303** (`heartclear-v303`). v303 compacts the desktop Home mini-player and Listening catalogue without changing existing meditation playback. The inline `hcReelsBottomTabGuard` is not present in the current `index.html`; the current dock is assembled by the existing navigation modules. Recheck the live DOM order after any navigation edits.
 - A previous v276 audit PR/branch became behind concurrently edited book and homepage files. **Never overwrite newer book reader changes to apply older navigation fixes.**
 - Real playback, PWA refresh, Bluetooth controls, resume after restart, Google Drive permissions, Gita language audio, Reels swipe, Sinhala text quality, and offline mode need targeted device validation.
 - The Home calendar card uses year-specific Tamil month reference dates for 2026–2028. Later years are visibly marked approximate until a current reference table is added.
