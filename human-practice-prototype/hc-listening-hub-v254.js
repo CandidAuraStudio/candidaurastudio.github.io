@@ -10,7 +10,7 @@ view.setAttribute('aria-label','All HeartClear listening');
 view.innerHTML='<div class="hcl-page"><div class="hcl-heading"><span>HEARTCLEAR · ∞</span><h2>All Listening</h2><p>All your recordings, in one place.</p></div><input id="hclSearch" type="search" placeholder="Search recordings…" aria-label="Search audio and meditation"><nav id="hclTabs" aria-label="Listening categories"></nav><p id="hclStatus" role="status" aria-live="polite">Choose something to listen to.</p><div id="hclResults"></div></div>';
 $('soundHub').parentNode.insertBefore(view,$('soundHub'));
 const tabs=$('hclTabs'),results=$('hclResults'),search=$('hclSearch'),status=$('hclStatus');
-const groups=[['all','All'],['meditation','Meditation'],['breathing','Breathing'],['islamic','Islamic'],['hindu','Hindu'],['bible','Bible'],['buddhist','Buddhist'],['quran','Qur’an'],['nature','Nature & Sounds'],['books','Audiobooks']];
+const groups=[['all','All'],['meditation','Meditation'],['breathing','Breathing'],['islamic','Islamic'],['hindu','Hindu'],['raga','Indian Raga & Ambient'],['bible','Bible'],['buddhist','Buddhist'],['quran','Qur’an'],['nature','Nature & Sounds'],['books','Audiobooks']];
 let current='all';
 const guided=[
  ['wake','Deep Wake Up','10 min · guided audio','https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/f4d262f6-56fe-40e3-84ea-930c11fe7c54.mp3',600],
@@ -45,16 +45,12 @@ function list(){
  add(record('flute','Acoustic Bansuri · Original audio','7:54 · original recording','nature','audio','organicBansuri'));
  add(record('gita','Bhagavad Gita · Human voice','18 chapters · original readings','hindu','gita','gita'));
  if(typeof HC_DRIVE_COLLECTIONS!=='undefined')HC_DRIVE_COLLECTIONS.forEach(item=>{
-  if(item.key==='islamHuAkmal'||item.key==='generalDuduk')return;
-  const category=item.section==='islamic'?'islamic':item.section==='hindu'?'hindu':item.section==='meditation'?'breathing':'nature';
-  if(category==='breathing'&&!item.key.startsWith('hclBreath'))return;
-  // Audio-only Listening: never present a Drive MP4 preview as native audio.
-  const local=window.hcLocalListeningAudio;
-  const saved=!!local?.has(item.key);
-  if(!saved)return; // No unplayable tiles, missing-audio prompts or upload actions.
-  const info=String(item.type||'Original recording').replace(/\s*·\s*(?:original )?video\b/gi,'');
-  const meta=info+' · saved native audio';
-  add(record('local-'+item.key,item.name,meta,category,'local-audio',item.key));
+  // Allahu Hu and Echoes already use their established in-app audio sources.
+  if(item.key==='islamHuAkmal'||item.key==='generalDuduk'||item.key==='islamMorning'||item.section==='meditation')return;
+  const trackKey='hcDrive_'+item.key;
+  if(typeof soundLabTracks==='undefined'||!soundLabTracks[trackKey])return;
+  const category=item.section==='islamic'?'islamic':item.section==='hindu'?'hindu':'raga';
+  add(record('drive-'+item.key,item.name,'Original recording · audio-only stream in HeartClear',category,'audio',trackKey));
  });
  if(typeof hcMiniBrowseItems==='function')hcMiniBrowseItems().forEach(item=>{
   if(item.category==='quran')add(record('quran-'+item.key,item.name,item.detail,'quran','audio',item.key));
@@ -114,7 +110,7 @@ function render(){
   tabs.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.category==='all')));
  }
  if(q){results.append(section('search',all.filter(item=>(item.name+' '+item.detail+' '+item.category).toLowerCase().includes(q))));return}
- if(current==='all'){['meditation','breathing','islamic','hindu','bible','quran','nature','books','buddhist'].forEach(cat=>results.append(section(cat,all.filter(x=>x.category===cat),3)))}
+ if(current==='all'){['meditation','breathing','islamic','hindu','raga','bible','quran','nature','books','buddhist'].forEach(cat=>results.append(section(cat,all.filter(x=>x.category===cat),3)))}
  else results.append(section(current,all.filter(x=>x.category===current)));
 }
 function say(text){status.textContent=text;status.hidden=!text}
@@ -213,5 +209,6 @@ window.addEventListener('pageshow',()=>{
  if($('hcListening').classList.contains('active'))choose('all');
  synchronize();
 });
+document.addEventListener('hc-drive-audio-ready',render);
 render();say('');synchronize();
 })();
