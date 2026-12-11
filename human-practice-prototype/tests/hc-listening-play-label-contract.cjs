@@ -1,7 +1,4 @@
-/* HeartClear v293: unavailable recordings must not appear as Add Audio.
- * Existing native MP3/WAV in IndexedDB remain playable through Sound Lab.
- * The original Drive media archive and saved progress remain unchanged.
- */
+/* HeartClear v298: private native ambient audio contract and preservation checks. */
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -14,27 +11,34 @@ const local=read('hc-listening-local-audio-v290.js');
 const html=read('index.html');
 const sw=read('sw.js');
 const home=read('hc-home-visible-v268.js');
+const spec=fs.readFileSync(path.join(root,'..','HEARTCLEAR_MASTER_SPEC.md'),'utf8');
 
 assert.doesNotThrow(()=>new vm.Script(hub));
 assert.doesNotThrow(()=>new vm.Script(local));
-assert.match(hub,/if\(!saved\)return;/,'Unplayable catalogue items must be suppressed');
-assert.doesNotMatch(hub,/Add audio|Add private MP3\/WAV|add private MP3\/WAV once/,'No upload prompts in Listening');
-assert.match(hub,/hcLocalListeningAudio\.chooseOrPlay\(item\.key\)/,'Saved recordings retain one tap');
-assert.match(local,/hcQuickPlaySound\(nativeKey\)/,'Existing Sound Lab player retained');
-assert.match(local,/indexedDB\.open\(DB_NAME,1\)/,'Device-saved audio is still restored');
-assert.match(local,/window\.hcLocalListeningAudio=/,'Local saved audio API retained');
-assert.doesNotMatch(local,/input\.click\(|document\.createElement\('input'\)|input\.addEventListener/,'No file picker from Listening');
-assert.match(local,/if\(!has\(key\)\)\{say\('This recording is not available as audio yet\.'\);return false;\}/);
-assert.doesNotMatch(local,/localStorage\.clear\(|caches\.delete\(|indexedDB\.deleteDatabase/);
-assert.match(html,/const HC_DRIVE_COLLECTIONS=/,'Archive of original media identifiers unchanged');
-assert.match(html,/if\(!window\.hcLocalListeningAudio\?\.has\(item\.key\)\)return;/,'Mini library hides unplayable items');
-assert.doesNotMatch(html,/Add your MP3\/WAV once/,'No mini-library upload prompt');
-assert.doesNotMatch(html,/else openHcDriveMedia\(item\.key\);/,'No misleading video substitution');
-assert.match(html,/hc-listening-local-audio-v290\.js\?v=293/);
-assert.match(html,/hc-listening-hub-v254\.js\?v=293/);
-assert.match(html,/register\('\.\/sw\.js\?v=297'\)/);
-assert.match(sw,/const APP_CACHE='heartclear-v297'/);
-assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
-assert.match(sw,/hc-listening-local-audio-v290\.js\?v=293/);
-assert.match(html,/HeartClear · HC v297/);
-console.log('PASS unavailable Listening tiles hidden, no audio picker, saved audio retained, PWA cache aligned');
+assert.match(hub,/id="hclAddAudio"/,'All Listening exposes the private audio importer');
+assert.match(hub,/id="hclAddFolder"/,'Folder import is available');
+assert.match(hub,/listUserItems/,'Imported local items are added to My Audio');
+assert.match(hub,/Ambient music only · stored on this device/,'Importer purpose and storage are disclosed');
+assert.match(local,/USER_STORE='userAudio'/,'New user items have a separate IndexedDB object store');
+assert.match(local,/indexedDB\.open\(DB_NAME,2\)/,'Existing local DB is upgraded without deleting its audio store');
+assert.match(local,/SAFE_EXTENSIONS/,'Only native audio extensions are accepted');
+assert.match(local,/mime\.startsWith\('video\/'\)/,'Video MIME types are refused');
+assert.match(local,/RESTRICTED_NAME/,'Guided breathing and Sandy sources are excluded from ambient import');
+assert.match(local,/webkitRelativePath/,'Folder names are checked when the browser supplies them');
+assert.match(local,/put\(record,record\.key\)/,'Original Blob and file metadata are stored locally');
+assert.match(local,/hcQuickPlaySound\(nativeKey\)/,'Existing Sound Lab player is retained');
+assert.match(local,/POSITION_PREFIX='heartclearLocalListeningPositionV1:'/,'Existing saved position key is retained');
+assert.doesNotMatch(local,/indexedDB\.deleteDatabase|caches\.delete\(/,'No private data or caches are cleared');
+assert.match(hub,/hcLocalListeningAudio\.chooseOrPlay\(item\.key\)/,'Saved audio uses one-tap native playback');
+assert.match(html,/hc-listening-hub-v254\.css\?v=298/);
+assert.match(html,/hc-listening-local-audio-v290\.js\?v=298/);
+assert.match(html,/hc-listening-hub-v254\.js\?v=298/);
+assert.match(html,/register\('\.\/sw\.js\?v=298'\)/);
+assert.match(sw,/const APP_CACHE='heartclear-v298'/);
+assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,'Separate media cache remains unchanged');
+assert.match(sw,/hc-listening-local-audio-v290\.js\?v=298/);
+assert.match(sw,/hc-listening-hub-v254\.js\?v=298/);
+assert.match(home,/HeartClear · HC v298/);
+assert.match(spec,/private, on-device importer for native audio-only ambient music/);
+assert.match(spec,/The private ambient importer is not for those guided sessions/);
+console.log('PASS private audio-only import contract, content restrictions, local storage and v298 cache alignment');

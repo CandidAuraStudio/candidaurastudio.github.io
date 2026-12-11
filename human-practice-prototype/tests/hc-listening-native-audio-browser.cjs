@@ -1,7 +1,4 @@
-/* HeartClear v293: real-browser native playback of pre-existing saved audio.
- * Unavailable recordings must not show a false Play button or demand upload.
- * Test uses a silent WAV generated within a disposable test browser only.
- */
+/* HeartClear v298: private native ambient-audio import and existing playback. */
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
@@ -25,68 +22,72 @@ function silentWav(seconds=12){
    const context=await browser.newContext({viewport:{width,height:860},serviceWorkers:'block',reducedMotion:'reduce'});
    const page=await context.newPage();
    page.setDefaultTimeout(15000);
-   let filePickers=0;
-   page.on('filechooser',()=>filePickers++);
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:8765/human-practice-prototype/',{waitUntil:'domcontentloaded',timeout:35000});
    await page.waitForSelector('#hcListening',{state:'attached'});
    await page.waitForFunction(()=>window.hcLocalListeningAudio&&!window.hcLocalListeningAudio.isLoading());
    await page.evaluate(()=>show('hcListening'));
    await page.locator('#hclTabs button[data-category="islamic"]').click();
-   const id='local-islamSufiDrum';
-   assert.equal(await page.locator('#hclResults [data-record="'+id+'"]').count(),0,'Unavailable audio must be hidden');
-   assert.equal(await page.locator('#hclResults').getByText('Add audio',{exact:true}).count(),0);
-   assert.equal(filePickers,0);
+   assert.equal(await page.locator('#hclResults [data-record="local-islamSufiDrum"]').count(),0,'Unavailable original must remain hidden');
+   assert.equal(await page.locator('#hclTabs button[data-category="private"]').count(),1,'Private Audio category is present');
+   assert.equal(await page.locator('#hclAddAudio').isVisible(),true,'Audio import button is available');
+   assert.equal(await page.locator('#hclAddFolder').isVisible(),true,'Folder import button is available');
 
-   const bytes=Array.from(silentWav());
-   await page.evaluate(async bytes=>{
-     const db=await new Promise((resolve,reject)=>{
-       const req=indexedDB.open('heartclear-local-listening-audio-v1',1);
-       req.onupgradeneeded=()=>req.result.createObjectStore('audio');
-       req.onsuccess=()=>resolve(req.result);
-       req.onerror=()=>reject(req.error);
-     });
-     await new Promise((resolve,reject)=>{
-       const tx=db.transaction('audio','readwrite');
-       tx.objectStore('audio').put({blob:new Blob([new Uint8Array(bytes)],{type:'audio/wav'}),name:'sample.wav'},'islamSufiDrum');
-       tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
-     });
-     db.close();
-   },bytes);
-
-   await page.reload({waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>window.hcLocalListeningAudio&&!window.hcLocalListeningAudio.isLoading()&&window.hcLocalListeningAudio.has('islamSufiDrum'));
-   await page.evaluate(()=>show('hcListening'));
-   await page.locator('#hclTabs button[data-category="islamic"]').click();
-   const row=page.locator('#hclResults [data-record="'+id+'"]');
+   const wav=silentWav();
+   await page.locator('#hclAudioFiles').setInputFiles({name:'soft-rain.wav',mimeType:'audio/wav',buffer:wav});
+   await page.waitForFunction(()=>window.hcLocalListeningAudio?.listUserItems?.().length===1);
+   const item=await page.evaluate(()=>window.hcLocalListeningAudio.listUserItems()[0]);
+   assert.equal(item.fileName,'soft-rain.wav');
+   assert.equal(item.format,'WAV');
+   await page.locator('#hclTabs button[data-category="private"]').click();
+   const row=page.locator('#hclResults [data-record^="private-"]').first();
    await row.waitFor();
    assert.equal(await row.locator('.hcl-record-action').innerText(),'Play');
    await row.click();
    await page.waitForFunction(()=>!document.getElementById('soundLabAudio')?.paused);
-   const state=await page.evaluate(()=>{
+   const played=await page.evaluate(async key=>{
      const a=document.getElementById('soundLabAudio');
-     return {source:a.getAttribute('src'),playing:!a.paused,active:getActiveMediaState()?.key};
-   });
-   assert.match(state.source,/^blob:/);
-   assert.equal(state.playing,true);
-   assert.equal(state.active,'soundlab');
-   assert.equal(filePickers,0,'No file picker ever opened');
+     const bytes=Array.from(new Uint8Array(await (await fetch(a.currentSrc)).arrayBuffer()));
+     return {src:a.getAttribute('src'),playing:!a.paused,active:getActiveMediaState()?.key,
+       fileBytes:bytes,mini:document.getElementById('globalMini')?.classList.contains('show'),key};
+   },item.key);
+   assert.match(played.src,/^blob:/);
+   assert.equal(played.playing,true);
+   assert.equal(played.active,'soundlab','Existing Sound Lab player is reused');
+   assert.deepEqual(Buffer.from(played.fileBytes),wav,'Original audio bytes are preserved without conversion');
+   assert.equal(played.mini,true,'Existing mini-player is visible');
+
+   const blocked=await page.evaluate(async bytes=>{
+     const file=new File([new Uint8Array(bytes)],'session.mp3',{type:'audio/mpeg'});
+     Object.defineProperty(file,'webkitRelativePath',{value:'Sandy Meditation/session.mp3'});
+     return window.hcLocalListeningAudio.importFiles([file]);
+   },Array.from(wav));
+   assert.equal(blocked.added,0,'Sandy collection material cannot be added to ambient playback');
+   assert.match(blocked.rejected[0],/guided breathing material/i);
+   const video=await page.evaluate(async bytes=>{
+     const file=new File([new Uint8Array(bytes)],'ambient-video.mp4',{type:'video/mp4'});
+     return window.hcLocalListeningAudio.importFiles([file]);
+   },Array.from(wav));
+   assert.equal(video.added,0,'Video containers must never be treated as audio');
+   assert.match(video.rejected[0],/video file/i);
+   assert.equal((await page.evaluate(()=>window.hcLocalListeningAudio.listUserItems().length)),1,'Rejected sources are not stored');
 
    await page.evaluate(()=>show('home'));
    assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true);
-
    await page.evaluate(()=>{
      const a=document.getElementById('soundLabAudio');
      a.currentTime=6;a.dispatchEvent(new Event('timeupdate'));a.pause();
    });
-   await page.waitForFunction(()=>Number(localStorage.getItem('heartclearLocalListeningPositionV1:islamSufiDrum'))>=5);
+   await page.waitForFunction(key=>Number(localStorage.getItem('heartclearLocalListeningPositionV1:'+key))>=5,item.key);
    await page.reload({waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>window.hcLocalListeningAudio?.has('islamSufiDrum'));
+   await page.waitForFunction(()=>window.hcLocalListeningAudio&&!window.hcLocalListeningAudio.isLoading());
+   await page.waitForFunction(key=>window.hcLocalListeningAudio?.has(key),item.key);
    await page.evaluate(()=>show('hcListening'));
-   await page.locator('#hclTabs button[data-category="islamic"]').click();
-   await page.locator('#hclResults [data-record="'+id+'"]').click();
+   await page.locator('#hclTabs button[data-category="private"]').click();
+   await page.locator('#hclResults [data-record^="private-"]').first().click();
    await page.waitForFunction(()=>document.getElementById('soundLabAudio')?.currentTime>=5);
-   assert.equal(filePickers,0);
-   console.log('PASS unavailable recordings hidden; saved WAV native Play, mini, bookmark and reload at '+width);
+   assert.deepEqual(errors,[],'No browser exceptions during import/playback/resume');
+   console.log('PASS private ambient WAV import, byte preservation, Sandy/video rejection, existing mini-player and resume at '+width+'px');
    await context.close();
   }
  }finally{await browser.close()}
