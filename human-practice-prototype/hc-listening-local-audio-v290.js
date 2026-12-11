@@ -12,7 +12,7 @@
   const USER_STORE='userAudio';
   const SAFE_EXTENSIONS=new Set(['.mp3','.m4a','.aac','.wav','.ogg','.opus','.flac','.aiff','.aif']);
   const SAFE_MIME_BY_EXT={'.mp3':'audio/mpeg','.m4a':'audio/mp4','.aac':'audio/aac','.wav':'audio/wav','.ogg':'audio/ogg','.opus':'audio/ogg','.flac':'audio/flac','.aiff':'audio/aiff','.aif':'audio/aiff'};
-  const RESTRICTED_NAME=/(sandy|breath|breathing|breathwork|\\bhold\\b|\\bretention\\b|guided|exercise|\\brounds?\\b|somatic|pranayama|rebirthing|hyperventilation|holotropic|psychedelic)/i;
+  const RESTRICTED_NAME=/(sandy|breath|breathing|breathwork|\bhold\b|\bretention\b|guided|exercise|\brounds?\b|somatic|pranayama|rebirthing|hyperventilation|holotropic|psychedelic)/i;
   const MAX_IMPORT_BYTES=256*1024*1024;
   const POSITION_PREFIX='heartclearLocalListeningPositionV1:';
   const sources=new Map();
@@ -128,9 +128,9 @@
     const path=String(file?.webkitRelativePath||'');
     if(RESTRICTED_NAME.test(name+' '+path))
       return 'This file appears to be guided breathing material. It is not accepted in the ambient music library.';
-    const ext=(name.match(/\\.[^.]+$/)||[''])[0].toLowerCase();
+    const ext=(name.match(/\.[^.]+$/)||[''])[0].toLowerCase();
     const mime=String(file?.type||'').toLowerCase();
-    if(mime.startsWith('video/')||/\\.(mp4|mov|m4v|mkv|avi|wmv)$/i.test(name))
+    if(mime.startsWith('video/')||/\.(mp4|mov|m4v|mkv|avi|wmv)$/i.test(name))
       return 'This is a video file, not a native audio file. The original has not been changed or converted.';
     if(!SAFE_EXTENSIONS.has(ext)|| (mime && !mime.startsWith('audio/')))
       return 'Choose an audio-only MP3, M4A, AAC, WAV, OGG, OPUS, FLAC or AIFF file.';
@@ -145,10 +145,10 @@
     for(const file of Array.from(files||[])){
       const problem=importProblem(file);
       if(problem){result.rejected.push(String(file?.name||'Unnamed file')+': '+problem);continue;}
-      const ext=(file.name.match(/\\.[^.]+$/)||[''])[0].toLowerCase();
+      const ext=(file.name.match(/\.[^.]+$/)||[''])[0].toLowerCase();
       const mime=String(file.type||SAFE_MIME_BY_EXT[ext]);
       const key='private-'+Date.now()+'-'+(++importSequence);
-      const item={key,name:file.name.replace(/\\.[^.]+$/,''),fileName:file.name,format:ext.slice(1).toUpperCase(),detail:'Private '+ext.slice(1).toUpperCase()+' · saved on this device',privateLocal:true,size:file.size,mimeType:mime};
+      const item={key,name:file.name.replace(/\.[^.]+$/,''),fileName:file.name,format:ext.slice(1).toUpperCase(),detail:'Private '+ext.slice(1).toUpperCase()+' · saved on this device',privateLocal:true,size:file.size,mimeType:mime};
       // A fallback MIME label changes only the Blob header. The file bytes and extension remain intact.
       const blob=file.type?file:new Blob([file],{type:mime});
       try{
