@@ -31,7 +31,7 @@ const style=document.createElement('style');style.textContent=[
  '#hcHumanDailyPathV192 button,#hcAnimalsV192 button,#hcAnimalsV192 select{background:var(--hc-ui-surface);border:1px solid var(--hc-ui-border);color:#fff;border-radius:9px;min-height:40px;padding:8px;font:inherit;cursor:pointer;box-sizing:border-box}',
  '.hcd-tabs button{flex:1;min-width:0;font-size:11px!important;line-height:1.3}',
  '#hcHumanDailyPathV192 button[aria-pressed=true],#hcAnimalsV192 button[aria-pressed=true]{color:var(--hc-ui-contrast);background:#f1f5f5;font-weight:700}',
- '#hcHumanDailyPathV192 .hcd-info,#hcAnimalsV192 .hcd-info{white-space:pre-line;color:#dce9eb;font-size:13px;line-height:1.7;margin:11px 0}',
+ '#hcHumanDailyPathV192 .hcd-info,#hcAnimalsV192 .hcd-info{white-space:pre-line;color:var(--hc-ui-secondary);font-size:13px;line-height:1.7;margin:11px 0}',
  '#hcHumanDailyPathV192 #hcdRecipe{width:100%;background:#f1f5f5;color:var(--hc-ui-contrast);font-size:12px;font-weight:700}',
  '#hcHumanDailyPathV192 button:focus-visible,#hcAnimalsV192 :is(button,summary,select,a):focus-visible{outline:2px solid white;outline-offset:2px}',
  '#hcAnimalsV192{padding:0;overflow:hidden}',
