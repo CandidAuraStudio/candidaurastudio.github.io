@@ -3840,7 +3840,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v299</div>
+    <div class="app-version">HeartClear · HC v301</div>
   </div>
 </section>
 
@@ -9766,7 +9766,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=299');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=301');
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
       if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
@@ -9855,7 +9855,7 @@ const heartclearAutoInstallPrompt=false;
 <link rel="stylesheet" href="./hc-global-language-v245.css?v=299">
 <script src="./hc-global-language-v245.js?v=263"></script>
 <link rel="stylesheet" href="./hc-reels-minimal-v248.css?v=284">
-<script src="./hc-om-mini-v252.js?v=299"></script>
+<!-- OM now uses the shared native audio player. Original player source is archived. -->
 <link rel="stylesheet" href="./hc-listening-hub-v254.css?v=299">
 <script src="./hc-listening-local-audio-v290.js?v=293"></script>
 <script src="./hc-listening-hub-v254.js?v=293"></script>
@@ -9866,8 +9866,9 @@ const heartclearAutoInstallPrompt=false;
 <link rel="stylesheet" href="./hc-home-tamil-calendar-v297.css?v=297">
 <script src="./hc-home-visible-v268.js?v=297"></script>
 <script src="./hc-home-tamil-calendar-v297.js?v=297"></script>
+<script src="./hc-audio-only-drive-v301.js?v=301"></script>
 
-<!-- HeartClear v299: one shared warm palette across static and dynamically opened modules. -->
+<!-- HeartClear v301: audio-only Drive routing uses the existing shared native player. -->
 <link rel="stylesheet" href="./hc-design-unified-v279.css?v=299" onload="document.documentElement.classList.remove('hc-booting')" onerror="document.documentElement.classList.remove('hc-booting')">
 </body>
 </html>
