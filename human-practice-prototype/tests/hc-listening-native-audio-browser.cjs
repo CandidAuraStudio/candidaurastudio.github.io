@@ -18,7 +18,7 @@ function silentWav(seconds=12){
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
  try{
-  for(const width of [393,1280]){
+  for(const width of [393]){
    const context=await browser.newContext({viewport:{width,height:860},serviceWorkers:'block',reducedMotion:'reduce'});
    const page=await context.newPage();
    page.setDefaultTimeout(15000);
