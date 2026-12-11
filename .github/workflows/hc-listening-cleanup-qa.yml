@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - 'fix/**'
       - fix/hc-hide-missing-listening-audio-20261102
     paths:
       - 'human-practice-prototype/index.html'

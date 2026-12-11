@@ -1,4 +1,4 @@
-/* HC v296: Book Two reflection card for Human Knowledge (source contract). */
+/* HC v297: Book Two reflection card for Human Knowledge (source contract). */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -18,9 +18,9 @@ assert.match(home,/hc-daily-care-v182\.js\?v=296/);
 assert.match(daily,/hc-deep-heritage-v185\.js\?v=296/);
 assert.match(deep,/hc-heritage-reader-v189\.js\?v=296/);
 assert.match(html,/hc-home-routine-v155\.js\?v=296/);
-assert.match(html,/sw\.js\?v=296/);
-assert.match(html,/HeartClear · HC v296/);
-assert.match(sw,/heartclear-v296/);
+assert.match(html,/sw\.js\?v=297/);
+assert.match(html,/HeartClear · HC v297/);
+assert.match(sw,/heartclear-v297/);
 assert.match(sw,/heartclear-media-v1/);
 assert.doesNotMatch(reader,/localStorage\.clear\(/);
-console.log('PASS HC v296 book reflection, knowledge loader and preservation contracts');
+console.log('PASS HC v297 book reflection, knowledge loader and preservation contracts');
