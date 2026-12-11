@@ -39,6 +39,7 @@ assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,'Separate media cache 
 assert.match(sw,/hc-listening-local-audio-v290\.js\?v=298/);
 assert.match(sw,/hc-listening-hub-v254\.js\?v=298/);
 assert.match(home,/HeartClear · HC v298/);
+assert.match(html,/HeartClear · HC v298/,'Static Settings version label matches app shell');
 assert.ok(html.includes('hc-home-visible-v268.js?v=298'),'Home script cache query is aligned');
 assert.ok(sw.includes('hc-home-visible-v268.js?v=298'),'Home script precache is aligned');
 const firstPaint=read('tests/hc-refresh-first-paint.cjs');
