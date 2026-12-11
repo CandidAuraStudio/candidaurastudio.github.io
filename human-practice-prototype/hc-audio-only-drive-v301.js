@@ -138,4 +138,10 @@ window.hcRefreshDriveAudio=function(){
  document.dispatchEvent(new Event('hc-drive-audio-ready'));
 };
 window.hcRefreshDriveAudio();
+const originalOpenSacred=window.openSacred;
+if(typeof originalOpenSacred==='function')window.openSacred=function(kind){
+ const result=originalOpenSacred.apply(this,arguments);
+ if(kind==='islamic'||kind==='hindu')window.hcRenderDriveCards(kind,'hcSacredDriveCards');
+ return result;
+};
 })();
