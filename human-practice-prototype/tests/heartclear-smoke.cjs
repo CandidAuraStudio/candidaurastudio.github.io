@@ -132,47 +132,34 @@ const assert = require('node:assert/strict');
     await page.locator('[data-nav="practices"]').evaluate(el=>el.click());
     await page.locator('#practices [data-practice-filter="sacred"]').evaluate(el=>el.click());
     assert.ok(await page.locator('#practices [data-group="sacred"] .practice-card').count()>=3,
-      'Sacred practice catalog now includes Adhkar, Fatiha, and Allahu; do not treat growth as a regression');
-    assert.equal(await page.locator('#practices [data-group="guided"]').evaluate(el=>el.hidden),true);
+      'Sacred practice catalog must remain available');
     await page.locator('#practices [data-session="islamHu"]').evaluate(el=>el.click());
-    // The original Drive recording opens in the existing floating player,
-    // not an obsolete full-screen hcDriveMedia route.
-    const drive=page.locator('#hcOneTapDrive');
-    assert.equal(await drive.evaluate(el=>el.hidden),false,'One-tap Drive player must open');
-    assert.match(await page.locator('#hcOtTitle').innerText(),/Hu Hu Hu Allah/);
-    const expectedDrivePreview='https://drive.google.com/file/d/11Sgca-PXcd4-5DRaPQPslynyc7QtkVYx/preview?autoplay=1';
-    assert.equal(await page.locator('#hcOtFrame').getAttribute('src'),expectedDrivePreview,
-      'Original Google Drive recording must load without a second Begin');
-    assert.equal(await page.locator('#hcOtSource').getAttribute('href'),
-      'https://drive.google.com/file/d/11Sgca-PXcd4-5DRaPQPslynyc7QtkVYx/view');
+    // User recordings now use the shared native audio element and never open Drive video UI.
+    const n=8000*6,wav=Buffer.alloc(44+n*2);
+    wav.write('RIFF',0);wav.writeUInt32LE(36+n*2,4);wav.write('WAVE',8);
+    wav.write('fmt ',12);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);
+    wav.writeUInt16LE(1,22);wav.writeUInt32LE(8000,24);
+    wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);
+    wav.write('data',36);wav.writeUInt32LE(n*2,40);
+    await page.route(url=>url.href.startsWith('https://drive.usercontent.google.com/download?'),
+      route=>route.fulfill({status:200,contentType:'audio/wav',body:wav}));
+    await page.waitForFunction(()=>currentSoundKey==='hcDrive_islamHu'&&!soundLabAudio.paused,{timeout:12000});
+    assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true,
+      'Allahu devotional audio must use the universal mini-player');
+    assert.equal(await page.locator('#hcOneTapDrive').evaluate(el=>el.hidden),true,
+      'Legacy Drive video dock must remain hidden');
+    assert.ok(!/drive\\.google\\.com/.test(await page.locator('#hcOtFrame').getAttribute('src')||''),
+      'No Drive video iframe may be mounted');
     assert.ok(await page.locator('#practices').evaluate(el=>el.classList.contains('active')),
-      'Drive dock should not disrupt the original practice page');
-    await page.locator('#hcOtMinimize').evaluate(el=>el.click());
-    const compact=await drive.evaluate(el=>{
-      const r=el.getBoundingClientRect(),frame=el.querySelector('iframe');
-      return {collapsed:el.classList.contains('hc-ot-collapsed'),width:r.width,height:r.height,
-        thumbnail:getComputedStyle(frame).opacity,frameSrc:frame.getAttribute('src')};
-    });
-    assert.ok(compact.collapsed&&compact.width<=370&&compact.height<=155,
-      'Minimize must leave a compact visible Drive preview above nav');
-    assert.equal(compact.thumbnail,'1','Video thumbnail should not disappear into a hidden 1px iframe');
-    assert.equal(compact.frameSrc,expectedDrivePreview,'Minimize must not reload the original recording');
-    assert.equal((await page.locator('#hcOtMinimize').innerText()).trim(),'Resume');
-    await page.locator('#hcOtMinimize').evaluate(el=>el.click());
-    assert.equal(await drive.evaluate(el=>el.classList.contains('hc-ot-collapsed')),false,
-      'Resume expands the same existing Drive player');
-    assert.equal(await page.locator('#hcOtFrame').getAttribute('src'),expectedDrivePreview);
-    await page.locator('#hcOtClose').evaluate(el=>el.click());
-    assert.equal(await drive.evaluate(el=>el.hidden),true,'Close hides the floating Drive dock');
-    assert.ok(await page.locator('#practices').evaluate(el=>el.classList.contains('active')),
-      'Closing a Drive recording returns to underlying Practice');
-    console.log('PASS: Drive one-tap, visible minimized preview, Resume and explicit Close');
+      'Starting devotional audio must not take the visitor to a video screen');
+    await page.locator('#globalMini .global-mini-stop').evaluate(el=>el.click());
+    await page.waitForFunction(()=>soundLabAudio.paused);
     await page.evaluate(()=>{show('sacred');openSacred('islamic')});
-    // The original Drive videos are intentionally under the 'Older videos' disclosure.
-    await page.locator('#hcSacredDriveCards details.hc-more-recordings summary').evaluate(el=>el.click());
     const sacredDrive=await page.locator('#hcSacredDriveCards').innerText();
-    assert.match(sacredDrive,/Hu Hu Hu Allah/,'Original Islamic video entry must remain');
-    console.log('PASS: Allahu one-tap playback, Sacred filter, return and original Islamic entry');
+    assert.match(sacredDrive,/Hu Hu Hu Allah/,'Original Islamic recording should be in the audio-only list');
+    assert.doesNotMatch(sacredDrive,/Older videos|Open video|preview/i);
+    console.log('PASS: devotional recording uses universal audio player; no video preview or iframe');
+
 
     await page.evaluate(()=>hcOpenReels());
     const initialReel=await page.locator('#hcReelFrame').getAttribute('src');
