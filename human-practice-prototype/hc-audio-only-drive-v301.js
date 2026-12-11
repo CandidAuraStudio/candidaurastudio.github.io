@@ -11,7 +11,7 @@ function audioOnlyUrl(id){return 'https://drive.usercontent.google.com/download?
 const playable=new Map();
 for(const item of HC_DRIVE_COLLECTIONS){
  if(!item||!idsOK.test(String(item.id||'')))continue;
- if(item.key==='islamHuAkmal'||item.key==='generalDuduk'||item.key==='islamMorning')continue;
+ if(item.key==='islamHuAkmal'||item.key==='generalDuduk')continue;
  if(item.section==='meditation')continue;
  const trackKey='hcDrive_'+item.key;
  if(!Object.prototype.hasOwnProperty.call(soundLabTracks,trackKey)){
