@@ -65,6 +65,8 @@ for (const name of expected) {
   assert.match(detail.text, /1 standard cup = 240 ml/, 'Household measure key missing: '+name);
   for (const heading of sections) assert.ok(detail.text.includes(heading), 'Missing '+heading+' in '+name);
 }
+const gulab = world.detail('Milk Powder Gulab Jamun');
+assert.match(gulab.text, /20 mini pieces/);
 const coconut = world.detail('Coconut Sambol');
 assert.match(coconut.text, /Do not add water or coconut milk/i);
 assert.match(coconut.text, /நீர் சேர்க்க வேண்டாம்/);
