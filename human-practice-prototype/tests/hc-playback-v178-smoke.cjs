@@ -107,7 +107,23 @@ const assert=require('node:assert/strict');
   await page.route(url=>url.href.startsWith('https://drive.usercontent.google.com/download?'),route=>route.fulfill({status:200,contentType:'audio/wav',body:wav}));
   await page.evaluate(()=>show('sacred'));
   await page.locator('#hcSacredInstantV149 [data-play="om"]').click();
-  await page.waitForFunction(()=>currentSoundKey==='hcDrive_hinduOm'&&!soundLabAudio.paused,{timeout:10000});
+  await page.waitForTimeout(1200);
+  const omDiagnostic=await page.evaluate(()=>({
+    driveApi:typeof window.hcPlayDriveAudio,
+    quickPlayLexical:typeof hcQuickPlaySound,
+    quickPlayWindow:typeof window.hcQuickPlaySound,
+    openDrive:typeof window.openHcDriveMedia,
+    key:typeof currentSoundKey==='undefined'?'undefined':currentSoundKey,
+    track:typeof soundLabTracks==='undefined'?null:soundLabTracks.hcDrive_hinduOm,
+    source:typeof soundLabAudio==='undefined'?null:soundLabAudio.getAttribute('src'),
+    paused:typeof soundLabAudio==='undefined'?null:soundLabAudio.paused,
+    readyState:typeof soundLabAudio==='undefined'?null:soundLabAudio.readyState,
+    status:document.getElementById('soundLabStatus')?.textContent,
+    mini:document.getElementById('globalMini')?.classList.contains('show'),
+    dockHidden:document.getElementById('hcOneTapDrive')?.hidden
+  }));
+  console.log('OM_AUDIO_DIAGNOSTIC',JSON.stringify(omDiagnostic));
+  await page.waitForFunction(()=>currentSoundKey==='hcDrive_hinduOm'&&!soundLabAudio.paused,{timeout:5000});
   assert.equal(await page.locator('#globalMini').evaluate(el=>el.classList.contains('show')),true,'OM uses the universal mini-player');
   assert.equal(await page.locator('#hcOneTapDrive').isVisible(),false,'Drive video popup must stay closed');
   assert.equal(await page.locator('#hcOmMiniV252').count(),0,'Separate OM player must not be loaded');
