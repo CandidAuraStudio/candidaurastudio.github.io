@@ -28,6 +28,6 @@ assert.match(html,/hc-home-visible-v268\.js\?v=297/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
 assert.match(sw,/hc-design-unified-v279\.css\?v=284/);
 assert.match(sw,/hc-home-visible-v268\.js\?v=297/);
-assert.match(html,/HeartClear · HC v297/);
+assert.ok(html.includes('HeartClear · HC v'+shellVersion),'Settings shell version must match service worker');
 assert.doesNotMatch(html,/hcReelsBottomTabGuard/,'Old nav owner must not reorder Reels after the third tab');
 console.log('PASS: refresh theme gate and offline shell version alignment');
