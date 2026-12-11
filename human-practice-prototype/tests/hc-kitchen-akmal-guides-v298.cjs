@@ -36,7 +36,7 @@ const appWindow={
   },
   HCKitchenSearchGuide:{
     personal:[{en:'Pepper chicken',ta:'மிளகுக் கோழி',source:'personal'}],
-    detail:()=>null
+    detail:()=>({en:'Pepper chicken',ta:'மிளகுக் கோழி',text:'Earlier no-milk note: half a chicken and 1½ teaspoons of black pepper.'})
   }
 };
 vm.runInNewContext(source,{window:appWindow});
@@ -62,6 +62,9 @@ for(const name of ['Chicken Shawarma','Chicken Pizza','Pepper Chicken','Paruppu 
 const pepper=appWindow.HCKitchenSearchGuide.detail('Pepper chicken','மிளகுக் கோழி');
 assert.equal(pepper.en,'Pepper Chicken');
 assert.match(pepper.text,/74°C/,'Pepper chicken search must use the detailed cooking guide');
+assert.match(pepper.text,/half a chicken/,'The earlier personal pepper chicken method must remain visible');
+assert.match(pepper.text,/1½ teaspoons of black pepper/,'The earlier pepper quantity must remain visible');
+assert.match(pepper.text,/practical estimates, not a verbatim record/i,'Adapted two-person quantities must be labelled honestly');
 
 const pancakes=appWindow.HCKitchenUniversal.detail('Pancakes');
 assert.match(pancakes.text,/serves 2 people/i);
@@ -71,4 +74,6 @@ assert.match(pancakes.text,/golden and cooked through/i);
 assert.equal(world.detail('Existing protected recipe').text,'original recipe remains');
 assert.equal(appWindow.HCKitchenUniversal.detail('Existing universal recipe').text,
   'original universal recipe remains');
+assert.equal(appWindow.HCKitchenAkmalGuidesV298.detail('Not in the guide'),null,
+  'Unknown recipe lookups should return null rather than throw');
 console.log('PASS HeartClear Kitchen detailed two-person recipes, search overrides, version alignment and preservation');
