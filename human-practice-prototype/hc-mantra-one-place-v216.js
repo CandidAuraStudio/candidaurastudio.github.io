@@ -10,7 +10,7 @@ const style=document.createElement('style');
 style.textContent=[
  '#hcMantraEntranceV216{width:100%;min-height:66px;margin:14px 0 8px;padding:13px 16px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--hc-ui-border);border-radius:20px;background:var(--hc-ui-bg);color:#fff;font:inherit;cursor:pointer}',
  '#hcMantraEntranceV216 strong{display:block;font-size:20px;line-height:1.2}',
- '#hcMantraEntranceV216 small{display:block;font-size:14px;color:#d2dce0;margin-top:4px}',
+ '#hcMantraEntranceV216 small{display:block;font-size:14px;color:var(--hc-ui-type);margin-top:4px}',
  '#hcMantraEntranceV216 .hc-mantra-arrow{font-size:27px}',
  '#hcMantraHubV216[hidden]{display:none!important}',
  '#hcMantraHubV216{display:grid;gap:12px;padding:4px 0 15px}',
