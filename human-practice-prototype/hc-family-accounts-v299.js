@@ -160,13 +160,14 @@ async function getClient(){
     });
     client.auth.onAuthStateChange((event,session)=>{
       setTimeout(()=>{
-        if(event==='PASSWORD_RECOVERY'){
-          passwordRecovery=true;
-          if(!modal.open)modal.showModal();
-          render();
-        }
         if(session?.user){
-          handleUser(session.user).catch(error=>setSyncStatus('Signed in. Sync will retry when connected.'));
+          handleUser(session.user).then(()=>{
+            if(event==='PASSWORD_RECOVERY'){
+              passwordRecovery=true;
+              if(!modal.open)modal.showModal();
+              render();
+            }
+          }).catch(error=>setSyncStatus('Signed in. Sync will retry when connected.'));
         }else if(event==='SIGNED_OUT'){
           stopSyncTimer();
           currentUser=null;
