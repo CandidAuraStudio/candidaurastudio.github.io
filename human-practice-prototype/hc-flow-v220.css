@@ -2,7 +2,7 @@
    Keep real content and audio controls. No blurred UI or continuous motion. */
 :root{--hc220-bg:var(--hc-ui-bg);--hc220-panel:var(--hc-ui-bg);--hc220-line:var(--hc-ui-raised);--hc220-text:#f8f9f8}
 body.hc-flow-enabled{
-  --ink:#f8fafb;--muted:#d6dfe2;
+  --ink:#f8fafb;--muted:var(--hc-ui-secondary);
   color:var(--hc220-text)!important;background:var(--hc-ui-bg)!important;
   overflow-x:hidden;overscroll-behavior-x:none
 }
@@ -15,7 +15,7 @@ body.hc-flow-enabled .screen.active:not(#hcReels) :is(h1,h2){font-size:clamp(31p
 body.hc-flow-enabled .screen.active:not(#hcReels) h3{font-size:clamp(24px,6.1vw,31px)!important}
 body.hc-flow-enabled .screen.active:not(#hcReels) p{font-size:clamp(18px,4.4vw,22px)!important;line-height:1.65!important;color:#e0e7e8}
 body.hc-flow-enabled .screen.active:not(#hcReels) :is(.kicker,.eyebrow,.library-label){font-size:14px!important;letter-spacing:.045em!important;line-height:1.5;color:#e2e8e8}
-body.hc-flow-enabled .screen.active:not(#hcReels) :is(small,.hub-note,.setting-row small,.choice small,.human-card small,.sacred-card small,.hub-card small){font-size:clamp(16px,3.8vw,20px)!important;line-height:1.5!important;color:#d4dfe2}
+body.hc-flow-enabled .screen.active:not(#hcReels) :is(small,.hub-note,.setting-row small,.choice small,.human-card small,.sacred-card small,.hub-card small){font-size:clamp(16px,3.8vw,20px)!important;line-height:1.5!important;color:var(--hc-ui-type)}
 body.hc-flow-enabled .screen.active:not(#hcReels) :is(button,summary,select,input:not([type=checkbox]):not([type=range]),textarea,a.collection-back){
   touch-action:manipulation;min-height:52px;font-size:clamp(18px,4.1vw,22px);
 }
@@ -95,7 +95,7 @@ body.hc-flow-enabled #home.hc-bubble-mode > :not(#hcBubbleHome){display:none!imp
 .hc-flow-pager>span{font-size:19px;font-weight:650;color:#fff;text-align:center}
 #hcFlowDock{position:fixed;bottom:calc(11px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:98;width:min(97vw,560px);padding:8px;display:none;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;background:#121112;border:1.5px solid var(--hc-ui-border);border-radius:27px;box-shadow:0 8px 30px #0009}
 body.hc-flow-enabled #hcFlowDock{display:grid}
-#hcFlowDock button{min-width:0;min-height:58px;border:0;border-radius:18px;background:transparent;color:#e3ecee;font:700 11px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#hcFlowDock button{min-width:0;min-height:58px;border:0;border-radius:18px;background:transparent;color:var(--hc-ui-type);font:700 11px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 #hcFlowDock button span:first-child{font-size:22px;line-height:1}
 #hcFlowDock button[aria-current="page"]{background:#f3f6f5;color:var(--hc-ui-contrast)}
 body.hc-flow-enabled:has(#hcReels.active) #hcFlowDock{display:none}
@@ -139,7 +139,7 @@ body.hc-flow-modal-open{overflow:hidden}
 #hcFlowPracticeChoice{display:flex;flex-direction:column;align-items:center;justify-content:space-around;text-align:center;width:100%;min-height:clamp(360px,52vh,540px);padding:30px 22px!important;border-radius:40px!important;background:radial-gradient(circle at 52% 6%,var(--hc-ui-surface),var(--hc-ui-bg) 65%,var(--hc-ui-bg))!important;border:1.5px solid var(--hc-ui-border)!important;color:white!important;gap:12px}
 #hcFlowPracticeChoice .hc-flow-practice-mark{width:100px;height:100px;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#f5f8f8,var(--hc-ui-active) 35%,var(--hc-ui-surface) 80%);color:var(--hc-ui-contrast);border-radius:50%;font-size:62px}
 #hcFlowPracticeChoice strong{font-size:clamp(29px,7vw,40px)!important;line-height:1.25}
-#hcFlowPracticeChoice #hcFlowPracticeDescription{font-size:clamp(19px,5vw,24px)!important;color:#e0eaeb}
+#hcFlowPracticeChoice #hcFlowPracticeDescription{font-size:clamp(19px,5vw,24px)!important;color:var(--hc-ui-type)}
 #hcFlowPracticeChoice em{background:#fff;color:var(--hc-ui-contrast);border-radius:999px;min-height:60px;min-width:220px;display:grid;place-items:center;padding:12px 18px;font-style:normal;font-size:21px;font-weight:750}
 /* v237: original practice choices and Quiet Timer are restored. */
 body.hc-flow-enabled #practices.active > .library-intro .category-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding-bottom:12px}
