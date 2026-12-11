@@ -21,7 +21,7 @@
 <style>
 :root{
   --sky1:var(--hc-ui-bg);--sky2:var(--hc-ui-surface);--sky3:var(--hc-ui-raised);--deep:var(--hc-ui-bg);
-  --ink:#f8fbfc;--muted:var(--hc-ui-secondary);--gold:#ffd99a;--gold2:#efb86a;
+  --ink:var(--hc-ui-type);--muted:var(--hc-ui-secondary);--gold:#ffd99a;--gold2:#efb86a;
   --glass:rgba(33,27,21,.38);--glass2:rgba(33,27,21,.62);--line:rgba(255,255,255,.17);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -834,7 +834,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
 .book-cover b{font-size:21px;margin-top:5px}.book-cover small{color:var(--hc-ui-secondary);margin-top:4px}
 .book-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 .book-actions button{
-  border:1px solid rgba(81,67,51,.09);background:rgba(16,14,11,.54);color:#d5e0e4;
+  border:1px solid rgba(81,67,51,.09);background:rgba(16,14,11,.54);color:var(--hc-ui-secondary);
   border-radius:14px;padding:11px;font:inherit;font-size:12px
 }
 .book-actions button.primary{background:linear-gradient(180deg,#dfbd80,#b98349);color:var(--hc-ui-contrast);border:0}
@@ -856,7 +856,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
 .reader-meta{display:flex;justify-content:space-between;margin-top:11px;color:var(--hc-ui-secondary);font-size:11px}
 .reader-nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 .reader-nav button{
-  border:1px solid rgba(81,67,51,.09);background:rgba(16,14,11,.54);color:#d3dee2;
+  border:1px solid rgba(81,67,51,.09);background:rgba(16,14,11,.54);color:var(--hc-ui-secondary);
   border-radius:14px;padding:12px;font:inherit
 }
 .audiobook-art{
@@ -870,7 +870,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
 .audiobook-art span{font-size:70px;color:#d6b477}
 .audiobook-controls{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:9px;margin-top:15px}
 .audiobook-controls button{
-  border:1px solid rgba(81,67,51,.09);background:rgba(16,14,11,.54);color:#d5e0e4;
+  border:1px solid rgba(81,67,51,.09);background:rgba(16,14,11,.54);color:var(--hc-ui-secondary);
   border-radius:14px;padding:12px;font:inherit
 }
 .audiobook-controls .primary{background:linear-gradient(180deg,#dfbd80,#b98349);color:var(--hc-ui-contrast);border:0}
@@ -1443,7 +1443,7 @@ body.reduce-motion .hc-quiet-disc{transition:none!important}
 /* Personal data controls stay legible and accessible without changing the core palette. */
 .hc-data-tools{padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(16,14,11,.38)}
 .hc-data-tools strong{display:block;font-size:14px}
-.hc-data-tools p{font-size:12px;color:#e1eaf0;line-height:1.6;margin:8px 0}
+.hc-data-tools p{font-size:12px;color:var(--hc-ui-secondary);line-height:1.6;margin:8px 0}
 .hc-data-tools .hc-data-buttons{display:flex;gap:8px;flex-wrap:wrap}
 .hc-data-tools .hc-data-buttons button{min-height:44px;padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.32);background:var(--hc-ui-surface);color:#fff;font:inherit;font-size:13px;flex:1}
 .hc-data-tools .hc-data-buttons button:first-child{background:#fff;color:var(--hc-ui-contrast);border-color:#fff}
@@ -1460,7 +1460,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
   body *,body *::before,body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 .hc-personal-audio{padding:15px;margin:17px 0;border-radius:17px;border:1px solid rgba(255,255,255,.2);background:rgba(16,14,11,.42)}
-.hc-personal-audio h3{font-size:17px;margin:0 0 7px}.hc-personal-audio p{font-size:12px;color:#dfebef;line-height:1.6}
+.hc-personal-audio h3{font-size:17px;margin:0 0 7px}.hc-personal-audio p{font-size:12px;color:var(--hc-ui-secondary);line-height:1.6}
 .hc-personal-audio label{display:block;font-size:13px;margin:11px 0 6px}
 .hc-personal-audio input[type=file]{display:block;color:#fff;max-width:100%;width:100%;font-size:12px}
 .hc-personal-audio button{min-height:44px;padding:11px;border-radius:12px;background:var(--hc-ui-surface);color:white;border:1px solid rgba(255,255,255,.35);font:inherit;font-size:13px}
@@ -1548,7 +1548,7 @@ body.reduce-motion #practices .practice-card .practice-art::after{animation:none
 #home .hc-secondary-resume small{font-size:10px;color:var(--hc-ui-secondary)}
 #home .hc-secondary-resume button{
   width:auto;margin-top:9px;padding:8px 11px;min-height:0;border-radius:11px;
-  border:1px solid rgba(81,67,51,.11);background:transparent;color:#d5e1e5;
+  border:1px solid rgba(81,67,51,.11);background:transparent;color:var(--hc-ui-secondary);
   font:inherit;font-size:10px;font-weight:650
 }
 .hc-quick-grid{
@@ -1941,7 +1941,7 @@ body.reduce-motion #practices .practice-card .practice-art::after{animation:none
 .hc-local-profile label[for="hcLocalProfileName"]{display:block;color:#e7f0f4;font-size:12px;margin:12px 0 6px}
 .hc-local-profile input[type=text]{width:100%;min-width:0;min-height:46px;padding:12px 13px;border-radius:12px;font:inherit;font-size:16px;color:#fff;background:var(--hc-ui-bg);border:1px solid rgba(81,67,51,.32)}
 .hc-local-profile .hc-profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
-.hc-local-profile .hc-profile-actions button{flex:1 1 130px;min-height:46px;font:inherit;font-size:12px;font-weight:700;border-radius:12px;border:1px solid rgba(231,242,247,.31);background:rgba(16,14,11,.72);color:#fff;padding:10px}
+.hc-local-profile .hc-profile-actions button{flex:1 1 130px;min-height:46px;font:inherit;font-size:12px;font-weight:700;border-radius:12px;border:1px solid rgba(81,67,51,.31);background:rgba(16,14,11,.72);color:#fff;padding:10px}
 .hc-local-profile .hc-profile-actions button:first-child{background:#fff;color:var(--hc-ui-contrast);border-color:#fff}
 .hc-local-profile .hc-profile-status{font-size:12px;line-height:1.5;color:var(--hc-ui-type);min-height:18px;margin:5px 0 0}
 .hc-local-profile .hc-local-divider{height:1px;background:rgba(244,241,233,.14);margin:18px 0}
@@ -2216,7 +2216,7 @@ body.hc-reels-active #updateBanner{display:none!important;pointer-events:none!im
  background:linear-gradient(160deg,var(--hc-ui-surface),var(--hc-ui-bg));color:#fff
 }
 #hcReels .hc-reel-all-seen h3{font-size:24px;margin:0}
-#hcReels .hc-reel-all-seen p{font-size:13px;line-height:1.6;max-width:270px;color:#dae6ea}
+#hcReels .hc-reel-all-seen p{font-size:13px;line-height:1.6;max-width:270px;color:var(--hc-ui-secondary)}
 #hcReels .hc-reel-all-seen button{
  border-radius:13px;padding:12px 19px;min-height:48px;border:1px solid white;
  font:inherit;font-weight:750;color:var(--hc-ui-contrast);background:#fff
