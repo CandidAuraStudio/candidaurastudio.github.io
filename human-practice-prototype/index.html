@@ -5616,7 +5616,7 @@ function hcRenderMiniLibrary(){
 }
 function hcMiniMove(direction){
   const state=getActiveMediaState();
-  if(state?.key==='gita'){globalJump(direction*15);return;}
+  if(state?.key==='gita'){window.hcGitaStep?.(direction);return;}
   if(state?.key==='genesis'){window.hcGenesisStep?.(direction);return;}
   if(state?.key==='quran-meaning'){window.hcMeaningStepVerse?.(direction);return;}
   if(state?.key==='soundlab'&&hcPlayableSoundQueue().includes(currentSoundKey)){
@@ -5653,13 +5653,18 @@ function renderGlobalMini(){
   document.getElementById('globalMiniMeta').textContent=state.meta;
   document.getElementById('globalMiniPlay').textContent=state.el.paused?'▶':'Ⅱ';
   const nativeQueue=state.key==='soundlab'&&hcPlayableSoundQueue().includes(currentSoundKey);
-  ['hcMiniPrev','hcMiniNext'].forEach(id=>{
+  const passageNavigation=state.key==='genesis';
+  const verseNavigation=state.key==='quran-meaning';
+  const chapterNavigation=state.key==='gita';
+  const navLabels=nativeQueue?['Previous recording','Next recording']:
+    passageNavigation||chapterNavigation?['Previous chapter','Next chapter']:
+    verseNavigation?['Previous verse','Next verse']:['Browse recordings','Browse recordings'];
+  ['hcMiniPrev','hcMiniNext'].forEach((id,index)=>{
     const button=document.getElementById(id);
     if(button){
-      button.title=state.key==='gita'?(id==='hcMiniPrev'?'Rewind 15 seconds':'Fast forward 15 seconds'):
-         (nativeQueue?(id==='hcMiniPrev'?'Previous recording':'Next recording'):'Choose a recording');
+      button.title=navLabels[index];
       button.setAttribute('aria-label',button.title);
-      button.textContent=state.key==='gita'?(id==='hcMiniPrev'?'↶15':'15↷'):(id==='hcMiniPrev'?'⏮':'⏭');
+      button.textContent=nativeQueue?(index===0?'⏮':'⏭'):(index===0?'‹':'›');
     }
   });
   const progress=document.getElementById('hcGlobalMiniProgressFill');
