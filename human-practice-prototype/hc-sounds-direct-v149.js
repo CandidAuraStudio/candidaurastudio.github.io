@@ -105,7 +105,7 @@ function playChoice(key){
  if(key==='mantra'){if(typeof hcMixStop==='function'&&(hcMixRunning||hcMixDecks.length))hcMixStop(false);hcQuickPlaySound('mantra');return;}
  if(key==='adhkar'){hcInlineToggleAdhkar();return;}
  if(key==='allahu'){if(typeof hcMixStop==='function'&&(hcMixRunning||hcMixDecks.length))hcMixStop(false);hcQuickPlaySound('allahuAkmal');return;}
- if(key==='om'){openHcDriveMedia('hinduOm');return;}
+ if(key==='om'){if(typeof window.hcPlayDriveAudio==='function')window.hcPlayDriveAudio('hinduOm');else openHcDriveMedia('hinduOm');return;}
  if(key==='library'){show('sacred');return;}
 }
 direct.querySelectorAll('[data-direct]').forEach(b=>b.addEventListener('click',()=>playChoice(b.dataset.direct)));
