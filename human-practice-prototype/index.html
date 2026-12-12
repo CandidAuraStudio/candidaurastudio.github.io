@@ -1179,24 +1179,33 @@ p,.hub-card small,.sacred-card small,.human-card small,.practice-copy small,.hub
 }
 
 
-/* Update available banner v53 */
+/* Update available banner v310: non-intrusive toast with explicit SKIP_WAITING refresh */
 .update-banner{
   position:fixed;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top,0px));
-  z-index:180;display:none;align-items:center;gap:10px;
-  padding:10px 11px;border-radius:16px;
-  border:1px solid rgba(213,181,116,.18);
-  background:rgba(16,14,11,.97);box-shadow:0 16px 45px rgba(0,0,0,.40);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+  z-index:1400;display:none;align-items:center;gap:10px;
+  max-width:520px;margin-inline:auto;
+  padding:11px 12px;border-radius:16px;
+  border:1px solid rgba(216,180,119,.42);
+  background:rgba(16,14,11,.96);color:var(--hc-ui-type,#f5f1e8);
+  box-shadow:0 16px 45px rgba(0,0,0,.52);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
 }
 .update-banner.show{display:flex}
-.update-banner div{min-width:0;flex:1}
-.update-banner b{display:block;font-size:12px}
-.update-banner small{display:block;color:var(--hc-ui-secondary);font-size:10px;margin-top:2px}
+.update-banner .hc-update-copy{min-width:0;flex:1}
+.update-banner b{display:block;font-size:13px;line-height:1.25;color:var(--hc-ui-type,#f5f1e8)}
+.update-banner small{display:block;color:var(--hc-ui-secondary,#c8bfaf);font-size:11px;margin-top:2px;line-height:1.3}
 .update-banner button{
-  border:0;border-radius:12px;padding:9px 11px;
-  background:linear-gradient(180deg,#dfbd80,#b98349);color:var(--hc-ui-contrast);
-  font:inherit;font-size:11px;font-weight:800
+  flex:none;border:0;border-radius:12px;min-height:40px;padding:8px 13px;
+  background:linear-gradient(180deg,#e4c486,#c28f52);color:var(--hc-ui-contrast,#100e0b);
+  font:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer
 }
+.update-banner button:disabled{opacity:.7;cursor:wait}
+.update-banner .hc-update-dismiss{
+  width:38px;min-width:38px;padding:0;
+  background:var(--hc-ui-surface,#211b15);color:var(--hc-ui-type,#f5f1e8);
+  border:1px solid var(--hc-ui-border,#514333);font-size:18px;font-weight:600
+}
+.update-banner button:focus-visible{outline:2px solid var(--hc-ui-gold,#d8b477);outline-offset:2px}
 
 
 /* Audiobook chapter shelf v56 */
@@ -1402,20 +1411,59 @@ p,.hub-card small,.sacred-card small,.human-card small,.practice-copy small,.hub
 .hc-fav-toggle{min-height:44px;white-space:nowrap}
 .hc-fav-toggle[aria-pressed="true"]{border-color:#fff;color:#fff}
 
-/* Lightweight quiet timer and gentle breath pacer */
-.hc-quiet-time{font-size:clamp(46px,14vw,72px);text-align:center;font-weight:300;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:17px auto}
-.hc-quiet-disc{width:170px;height:170px;margin:20px auto;border:1px solid rgba(255,255,255,.5);border-radius:50%;
- background:radial-gradient(circle,rgba(244,241,233,.26),rgba(16,14,11,.17));display:grid;place-items:center;
- transform:scale(var(--hc-breath-scale,1));transition:transform var(--hc-breath-transition,1s) linear}
+/* Lightweight quiet timer and interactive breathwork pacing ring (v310) */
+.hc-quiet-time{font-size:clamp(46px,14vw,72px);text-align:center;font-weight:300;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:14px auto}
+.hc-breath-stage{position:relative;width:224px;height:224px;margin:18px auto 12px;display:grid;place-items:center}
+.hc-breath-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hc-breath-ring-track{fill:none;stroke:rgba(216,180,119,.20);stroke-width:6}
+.hc-breath-ring-progress{fill:none;stroke:var(--hc-ui-gold,#d8b477);stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:110px 110px}
+.hc-quiet-disc{position:relative;z-index:1;width:162px;height:162px;margin:0;border:1px solid rgba(216,180,119,.48);border-radius:50%;
+ background:radial-gradient(circle,rgba(245,241,232,.22),rgba(33,27,21,.72));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;
+ transform:scale(var(--hc-breath-scale,1));transition:transform var(--hc-breath-transition,.22s) linear,border-color .25s ease,box-shadow .25s ease}
+.hc-quiet-disc[data-phase="inhale"]{border-color:var(--hc-ui-gold,#d8b477);box-shadow:0 0 28px rgba(216,180,119,.24)}
+.hc-quiet-disc[data-phase="holdIn"],.hc-quiet-disc[data-phase="holdOut"]{border-color:rgba(245,241,232,.78);box-shadow:0 0 22px rgba(245,241,232,.16)}
+.hc-quiet-disc[data-phase="exhale"]{border-color:rgba(216,180,119,.36);box-shadow:none}
 body.reduce-motion .hc-quiet-disc{transition:none!important}
-.hc-quiet-disc span{font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+@media(prefers-reduced-motion:reduce){.hc-quiet-disc{transition:none!important}}
+.hc-quiet-disc span{font-size:13px;letter-spacing:.07em;text-transform:uppercase;text-align:center;font-weight:700;color:var(--hc-ui-type,#f5f1e8)}
+.hc-quiet-disc strong{font-size:24px;line-height:1.1;font-weight:400;font-variant-numeric:tabular-nums;color:var(--hc-ui-gold,#d8b477)}
+.hc-quiet-disc small{font-size:10px;letter-spacing:.04em;color:var(--hc-ui-secondary,#c8bfaf);text-align:center}
+.hc-breath-presets{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.hc-breath-presets button{border:1px solid var(--hc-ui-border,#514333);border-radius:999px;background:var(--hc-ui-surface,#211b15);color:var(--hc-ui-type,#f5f1e8);padding:8px 12px;min-height:40px!important;font:inherit;font-size:12px!important;font-weight:650;cursor:pointer}
+.hc-breath-presets button[aria-pressed="true"]{background:var(--hc-ui-gold,#d8b477)!important;color:var(--hc-ui-contrast,#100e0b)!important;border-color:var(--hc-ui-gold,#d8b477)!important}
+.hc-breath-custom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 6px}
+.hc-breath-custom[hidden]{display:none!important}
+.hc-breath-custom label{font-size:11px!important;color:var(--hc-ui-secondary,#c8bfaf);margin-bottom:4px}
+.hc-breath-custom input{width:100%;min-height:42px!important;padding:8px 9px!important;border-radius:10px!important;border:1px solid var(--hc-ui-border,#514333)!important;background:var(--hc-ui-bg,#100e0b)!important;color:var(--hc-ui-type,#f5f1e8)!important;font-size:15px!important;font-variant-numeric:tabular-nums}
+@media(max-width:460px){.hc-breath-custom{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hc-quiet-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .hc-quiet-actions button{flex:1;min-width:120px;min-height:48px}
 .hc-quiet-options{display:grid;gap:14px;margin:20px 0}
 .hc-quiet-options label{display:block;margin-bottom:7px;font-size:13px}
 .hc-quiet-options select{width:100%;min-height:44px;font:inherit;padding:9px;color:#fff;background:var(--hc-ui-surface);border-radius:11px;border:1px solid rgba(255,255,255,.25)}
 .hc-quiet-check{display:flex;align-items:center;gap:10px;font-size:13px}
-.hc-quiet-check input{width:20px;height:20px}
+.hc-quiet-check input{width:20px;height:20px;accent-color:var(--hc-ui-gold,#d8b477)}
+
+/* Local-first Daily Reflection & Streak card (v310) */
+.hc-reflection-card{margin:14px 0 16px;padding:18px 16px;border-radius:20px;border:1px solid var(--hc-ui-border,#514333);background:linear-gradient(155deg,rgba(42,36,29,.78),rgba(16,14,11,.94));display:grid;gap:12px}
+.hc-reflection-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hc-reflection-head h3{margin:4px 0 2px;font-size:19px!important;line-height:1.25}
+.hc-reflection-head small{display:block;color:var(--hc-ui-secondary,#c8bfaf);font-size:12px!important}
+.hc-streak-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(216,180,119,.45);background:rgba(216,180,119,.14);color:var(--hc-ui-gold,#d8b477);font-size:12px;font-weight:750;white-space:nowrap}
+.hc-reflection-moods{display:flex;flex-wrap:wrap;gap:7px}
+.hc-reflection-moods button{border:1px solid var(--hc-ui-border,#514333);border-radius:999px;background:var(--hc-ui-surface,#211b15);color:var(--hc-ui-type,#f5f1e8);padding:8px 13px;min-height:42px!important;font:inherit;font-size:13px!important;font-weight:650;cursor:pointer}
+.hc-reflection-moods button[aria-pressed="true"]{background:var(--hc-ui-type,#f5f1e8)!important;color:var(--hc-ui-contrast,#100e0b)!important;border-color:var(--hc-ui-type,#f5f1e8)!important}
+.hc-reflection-note{display:block;width:100%;min-height:76px;resize:vertical;border-radius:12px!important;padding:11px 12px!important;background:var(--hc-ui-bg,#100e0b)!important;color:var(--hc-ui-type,#f5f1e8)!important;border:1px solid var(--hc-ui-border,#514333)!important;font:inherit;font-size:14px!important;line-height:1.5}
+.hc-reflection-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hc-reflection-actions button{min-height:44px!important;padding:9px 14px!important;border-radius:12px!important;font-size:13px!important;font-weight:700;cursor:pointer}
+.hc-reflection-save{background:var(--hc-ui-gold,#d8b477)!important;color:var(--hc-ui-contrast,#100e0b)!important;border:0!important}
+.hc-reflection-io{background:var(--hc-ui-surface,#211b15)!important;color:var(--hc-ui-type,#f5f1e8)!important;border:1px solid var(--hc-ui-border,#514333)!important}
+.hc-reflection-status{margin:0;min-height:18px;font-size:12px!important;color:var(--hc-ui-gold,#d8b477)}
+.hc-reflection-history{border-top:1px solid rgba(81,67,51,.36);padding-top:10px}
+.hc-reflection-history summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--hc-ui-type,#f5f1e8);min-height:36px}
+.hc-reflection-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.hc-reflection-list li{padding:9px 11px;border-radius:12px;background:rgba(16,14,11,.55);border:1px solid rgba(81,67,51,.35);font-size:12px;line-height:1.45;color:var(--hc-ui-type,#f5f1e8)}
+.hc-reflection-list li strong{color:var(--hc-ui-gold,#d8b477);font-weight:700}
 
 .hc-mood-options{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 14px}
 .hc-mood-options button{border:1px solid rgba(255,255,255,.35);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;padding:9px 12px;min-height:44px;font:inherit;font-size:13px}
@@ -2460,9 +2508,10 @@ window.setTimeout(function(){
  document.documentElement.classList.remove('hc-booting');
 },10000);
 </script>
-<div class="update-banner" id="updateBanner">
-  <div><b>HeartClear updated</b><small>A newer version is ready.</small></div>
-  <button onclick="reloadHeartClear()">Refresh</button>
+<div class="update-banner" id="updateBanner" role="status" aria-live="polite">
+  <div class="hc-update-copy"><b>Update Available — Tap to Refresh</b><small id="hcUpdateBannerSub">A newer version of HeartClear is ready.</small></div>
+  <button type="button" id="hcUpdateRefreshBtn" onclick="reloadHeartClear()">Tap to Refresh</button>
+  <button type="button" class="hc-update-dismiss" id="hcUpdateDismissBtn" onclick="dismissUpdateBanner()" aria-label="Dismiss update notice">×</button>
 </div>
 <div class="install-sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installTitle" onclick="if(event.target===this)dismissInstallSheet()">
   <div class="install-card">
@@ -2683,7 +2732,38 @@ window.setTimeout(function(){
 </div></header>
 <section class="hc-practice-group" data-group="sacred"><div class="kicker hc-group-heading">MORNING · SACRED LISTENING / காலை திக்ர்</div><div class="library-list"><button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="adhkar" data-tags="sacred morning" onclick="hcPlayAdhkar('listen')"><span class="practice-art" aria-hidden="true"><span class="hc-art-center">☾</span></span><span class="practice-copy"><b>Morning Adhkar · காலை திக்ர்</b><small>Supplication and remembrance</small></span><span class="duration">28:18</span></button><button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="fatiha" data-tags="sacred morning" onclick="show('hcFatiha')"><span class="practice-art" aria-hidden="true"><span class="hc-art-center">✦</span></span><span class="practice-copy"><b>Surah Al-Fatiha · ஃபாத்திஹா</b><small>Arabic · தமிழ் · English</small></span><span class="duration">READ</span></button></div></section>
 <button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="livingQuran" data-tags="sacred morning" onclick="show('hcLivingQuran')" style="margin-bottom:12px" aria-label="Open the Three Qul Surahs and recitation routine"><span class="practice-art" aria-hidden="true"><span class="hc-art-center">✦</span></span><span class="practice-copy"><b>Three Qul · மூன்று குல்</b><small>Surahs 112, 113, 114 · Recite &amp; reflect</small></span><span class="duration">READ</span></button>
-<div class="hc-practice-timer hc-shared-session"><span class="hc-timer-thumb" aria-hidden="true">◷</span><span><b>Quiet Timer</b><small>Set your time · gentle bells optional</small></span><button onclick="hcQuickStartTimer('quiet',10)">Set time</button></div>
+<div class="hc-practice-timer hc-shared-session"><span class="hc-timer-thumb" aria-hidden="true">◷</span><span><b>Quiet Timer</b><small>Set your time · gentle bells optional</small></span><button type="button" onclick="hcQuickStartTimer('quiet',10)">Set time</button></div>
+<div class="hc-practice-timer hc-shared-session"><span class="hc-timer-thumb" aria-hidden="true">◌</span><span><b>Breathwork Pacer</b><small>Box 4-4-4-4 · 4-7-8 Relax · Coherent 5.5-5.5 · custom</small></span><button type="button" id="hcOpenBreathPacerBtn" onclick="hcOpenBreathPacer()">Open pacer</button></div>
+<section class="glass hc-reflection-card" id="hcDailyReflectionCard" aria-labelledby="hcReflectionHeading">
+  <div class="hc-reflection-head">
+    <div>
+      <div class="kicker">LOCAL-FIRST · ON THIS DEVICE</div>
+      <h3 id="hcReflectionHeading">Daily Reflection &amp; Streak</h3>
+      <small id="hcReflectionTotal">0 check-ins saved privately on this device</small>
+    </div>
+    <span class="hc-streak-badge" id="hcReflectionStreak" aria-live="polite">0 day streak</span>
+  </div>
+  <div class="hc-reflection-moods" id="hcReflectionMoods" role="group" aria-label="Today's state check-in">
+    <button type="button" data-mood="calm" aria-pressed="false" onclick="hcReflectionPickMood('calm')">Calm</button>
+    <button type="button" data-mood="grounded" aria-pressed="false" onclick="hcReflectionPickMood('grounded')">Grounded</button>
+    <button type="button" data-mood="grateful" aria-pressed="false" onclick="hcReflectionPickMood('grateful')">Grateful</button>
+    <button type="button" data-mood="restless" aria-pressed="false" onclick="hcReflectionPickMood('restless')">Restless</button>
+    <button type="button" data-mood="tired" aria-pressed="false" onclick="hcReflectionPickMood('tired')">Tired</button>
+  </div>
+  <label for="hcReflectionNote" style="font-size:12px;color:var(--hc-ui-secondary,#c8bfaf)">Short reflection note (optional · stored locally)</label>
+  <textarea class="hc-reflection-note" id="hcReflectionNote" maxlength="500" placeholder="What did you notice after your practice today?"></textarea>
+  <div class="hc-reflection-actions">
+    <button type="button" class="hc-reflection-save" id="hcReflectionSaveBtn" onclick="hcReflectionSaveToday()">Save reflection</button>
+    <button type="button" class="hc-reflection-io" id="hcReflectionExportBtn" onclick="hcReflectionExport()">Export JSON</button>
+    <button type="button" class="hc-reflection-io" id="hcReflectionImportBtn" onclick="hcReflectionImportPrompt()">Import JSON</button>
+    <input type="file" id="hcReflectionImportFile" accept="application/json,.json" hidden onchange="hcReflectionImportFileChanged(this)">
+  </div>
+  <p class="hc-reflection-status" id="hcReflectionStatus" role="status" aria-live="polite"></p>
+  <details class="hc-reflection-history" id="hcReflectionHistoryDetails">
+    <summary>Recent local reflections (<span id="hcReflectionRecentCount">0</span>)</summary>
+    <ul class="hc-reflection-list" id="hcReflectionRecentList"></ul>
+  </details>
+</section>
 <section class="hc-practice-group" data-group="sacred"><div class="kicker hc-group-heading">SACRED · ISLAMIC LISTENING</div><div class="library-list">
 <button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="islamHu" data-tags="sacred deep" aria-label="Open Allahu Meditation, Hu Hu Allah video" onclick="openHcDriveMedia('islamHu','practices')">
   <span class="practice-art" aria-hidden="true"><span class="hc-art-center">☾</span></span>
@@ -2778,22 +2858,54 @@ window.setTimeout(function(){
         <option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10" selected>10 minutes</option>
         <option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option>
       </select></div>
-      <div id="hcTimerBreathOptions" hidden><label for="hcTimerBreathRatio">Breathing pace</label><select id="hcTimerBreathRatio">
-        <option value="4,4">Easy · inhale 4, exhale 4</option><option value="3,4">Gentle · inhale 3, exhale 4</option>
-        <option value="4,6">Longer exhale · inhale 4, exhale 6</option>
-      </select><p style="font-size:12px">Breathe naturally. No holds are required. Stop or return to normal breathing whenever needed.</p></div>
+      <div id="hcTimerBreathOptions" hidden>
+        <div class="hc-breath-presets" id="hcBreathPresets" role="group" aria-label="Breathing cadence presets">
+          <button type="button" data-cadence="4,4,4,4" aria-pressed="true" onclick="hcSelectBreathPreset('4,4,4,4')">Box 4-4-4-4</button>
+          <button type="button" data-cadence="4,7,8,0" aria-pressed="false" onclick="hcSelectBreathPreset('4,7,8,0')">4-7-8 Relax</button>
+          <button type="button" data-cadence="5.5,0,5.5,0" aria-pressed="false" onclick="hcSelectBreathPreset('5.5,0,5.5,0')">Coherent 5.5-5.5</button>
+          <button type="button" data-cadence="custom" aria-pressed="false" onclick="hcSelectBreathPreset('custom')">Custom</button>
+        </div>
+        <label for="hcTimerBreathRatio">Breathing cadence</label>
+        <select id="hcTimerBreathRatio" onchange="hcBreathCadenceChanged()">
+          <option value="4,4,4,4" selected>Box · inhale 4, hold 4, exhale 4, hold 4</option>
+          <option value="4,7,8,0">4-7-8 Relax · inhale 4, hold 7, exhale 8</option>
+          <option value="5.5,0,5.5,0">Coherent · inhale 5.5, exhale 5.5</option>
+          <option value="4,0,4,0">Easy · inhale 4, exhale 4 (no holds)</option>
+          <option value="4,0,6,0">Longer exhale · inhale 4, exhale 6</option>
+          <option value="custom">Custom cadence (seconds)</option>
+        </select>
+        <div class="hc-breath-custom" id="hcTimerCustomRow" hidden>
+          <div><label for="hcCustomInhale">Inhale (s)</label><input id="hcCustomInhale" type="number" min="1" max="20" step="0.5" value="4" onchange="hcBreathCustomChanged()"></div>
+          <div><label for="hcCustomHoldIn">Hold (s)</label><input id="hcCustomHoldIn" type="number" min="0" max="20" step="0.5" value="4" onchange="hcBreathCustomChanged()"></div>
+          <div><label for="hcCustomExhale">Exhale (s)</label><input id="hcCustomExhale" type="number" min="1" max="20" step="0.5" value="4" onchange="hcBreathCustomChanged()"></div>
+          <div><label for="hcCustomHoldOut">Hold (s)</label><input id="hcCustomHoldOut" type="number" min="0" max="20" step="0.5" value="4" onchange="hcBreathCustomChanged()"></div>
+        </div>
+        <div class="hc-quiet-check" style="margin-top:10px"><input type="checkbox" id="hcTimerPhaseChime" checked onchange="hcBreathChimePrefChanged()"><label for="hcTimerPhaseChime">Gentle harmonic chime on phase transitions</label></div>
+        <p style="font-size:12px;margin:8px 0 0">Breathe comfortably at your own pace. Holds are always optional—stop or return to natural breathing anytime.</p>
+      </div>
       <div class="hc-quiet-check"><input type="checkbox" id="hcTimerBell" checked><label for="hcTimerBell">Soft opening and closing bell</label></div>
       <div><label for="hcTimerInterval">Optional interval bell</label><select id="hcTimerInterval">
         <option value="0">Off</option><option value="5">Every 5 minutes</option><option value="10">Every 10 minutes</option>
       </select></div>
     </div>
-    <div class="hc-quiet-disc" id="hcTimerDisc" aria-hidden="true"><span id="hcTimerPhase">Stillness</span></div>
+    <div class="hc-breath-stage" id="hcBreathRingWrap">
+      <svg class="hc-breath-ring" id="hcBreathRingSvg" viewBox="0 0 220 220" aria-hidden="true">
+        <circle class="hc-breath-ring-track" cx="110" cy="110" r="98"></circle>
+        <circle class="hc-breath-ring-progress" id="hcBreathRingProgress" cx="110" cy="110" r="98" stroke-dasharray="615.75" stroke-dashoffset="615.75"></circle>
+      </svg>
+      <div class="hc-quiet-disc" id="hcTimerDisc" data-phase="idle" aria-live="polite">
+        <span id="hcTimerPhase">Stillness</span>
+        <strong id="hcTimerPhaseSec"></strong>
+        <small id="hcTimerCadenceSummary"></small>
+      </div>
+    </div>
     <div class="hc-quiet-time" id="hcTimerClock" aria-live="off">10:00</div>
     <div class="hc-quiet-actions">
       <button class="btn" id="hcTimerStart" onclick="hcTimerToggle()">Start</button>
       <button class="btn secondary" onclick="hcTimerStop()">Stop</button>
     </div>
     <p class="player-status" id="hcTimerStatus" role="status" aria-live="polite">Ready when you are. Use a comfortable position.</p>
+    <p style="font-size:12px"><button type="button" class="btn secondary" style="min-height:40px;padding:7px 12px;font-size:12px" onclick="hcTimerStop(true);show('practices');document.getElementById('hcDailyReflectionCard')?.scrollIntoView({behavior:'smooth',block:'nearest'})">Log today's reflection →</button></p>
     <p style="font-size:12px">Audio cues are synthesized locally, not recordings of physical singing bowls. No account or data upload.</p>
   </div>
 </section>
@@ -3846,7 +3958,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v309</div>
+    <div class="app-version">HeartClear · HC v310</div>
   </div>
 </section>
 
@@ -5255,7 +5367,7 @@ function show(id){
   updateBookMini(id);
   if(id==='home'){setGreeting();renderDashboard();updateHomeOfflineCount();renderHeartClearFavourites();hcRenderSoundResume();hcRefreshHomeInstallButton();}
   if(id==='hcReels')hcReelRender();
-  if(id==='practices'){filterPractices(hcPracticeActiveFilter);}
+  if(id==='practices'){filterPractices(hcPracticeActiveFilter);if(typeof hcReflectionRender==='function')hcReflectionRender();}
   if(id==='soundLab'){hcRenderSoundRows();hcRenderMixer()}
   if(id==='history') renderHistory();
   if(id==='downloads') renderDownloads();
@@ -7209,70 +7321,298 @@ if(adhkarVisualForPip){
 
 
 
-/* Standalone timer, no network, no forced breath holds, catches up after background suspension. */
-let hcTimerActive=false,hcTimerPaused=false,hcTimerRemaining=600,hcTimerDeadline=0,hcTimerHandle=null,hcTimerStarted=0,hcTimerLastBell=0;
+/* Standalone timer & interactive breathwork pacing ring (v310): offline Web Audio cues, catches up after background suspension. */
+let hcTimerActive=false,hcTimerPaused=false,hcTimerRemaining=600,hcTimerDeadline=0,hcTimerHandle=null,hcTimerRaf=0,hcTimerStarted=0,hcTimerLastBell=0,hcTimerLastPhaseKey='';
 let hcToneContext=null;
+const HC_BREATH_RING_CIRC=2*Math.PI*98;
+const HC_BREATH_CADENCE_KEY='heartclearBreathCadenceV1';
+const HC_BREATH_CHIME_KEY='heartclearBreathChimeV1';
+
+function hcClampBreathSec(value,minSec,fallback){
+  const n=Number(value);
+  if(!Number.isFinite(n))return fallback;
+  return Math.round(Math.max(minSec,Math.min(20,n))*2)/2;
+}
+function hcLoadBreathPrefs(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(HC_BREATH_CADENCE_KEY)||'null');
+    if(saved&&typeof saved==='object'){
+      const sel=document.getElementById('hcTimerBreathRatio');
+      if(sel&&typeof saved.preset==='string'&&[...sel.options].some(o=>o.value===saved.preset))sel.value=saved.preset;
+      const setVal=(id,v,min,fb)=>{const el=document.getElementById(id);if(el&&v!==undefined)el.value=String(hcClampBreathSec(v,min,fb))};
+      setVal('hcCustomInhale',saved.inhale,1,4);
+      setVal('hcCustomHoldIn',saved.holdIn,0,4);
+      setVal('hcCustomExhale',saved.exhale,1,4);
+      setVal('hcCustomHoldOut',saved.holdOut,0,4);
+    }
+    const chimeEl=document.getElementById('hcTimerPhaseChime');
+    const savedChime=localStorage.getItem(HC_BREATH_CHIME_KEY);
+    if(chimeEl&&savedChime!==null)chimeEl.checked=savedChime==='1';
+  }catch(_){}
+}
+function hcSaveBreathPrefs(){
+  try{
+    const sel=document.getElementById('hcTimerBreathRatio');
+    localStorage.setItem(HC_BREATH_CADENCE_KEY,JSON.stringify({
+      preset:sel?.value||'4,4,4,4',
+      inhale:hcClampBreathSec(document.getElementById('hcCustomInhale')?.value,1,4),
+      holdIn:hcClampBreathSec(document.getElementById('hcCustomHoldIn')?.value,0,4),
+      exhale:hcClampBreathSec(document.getElementById('hcCustomExhale')?.value,1,4),
+      holdOut:hcClampBreathSec(document.getElementById('hcCustomHoldOut')?.value,0,4)
+    }));
+  }catch(_){}
+}
+function hcBreathChimePrefChanged(){
+  try{localStorage.setItem(HC_BREATH_CHIME_KEY,document.getElementById('hcTimerPhaseChime')?.checked?'1':'0')}catch(_){}
+}
+function hcGetBreathCadence(){
+  const sel=document.getElementById('hcTimerBreathRatio');
+  const raw=sel?.value||'4,4,4,4';
+  let parts=[];
+  if(raw==='custom'){
+    parts=[
+      hcClampBreathSec(document.getElementById('hcCustomInhale')?.value,1,4),
+      hcClampBreathSec(document.getElementById('hcCustomHoldIn')?.value,0,4),
+      hcClampBreathSec(document.getElementById('hcCustomExhale')?.value,1,4),
+      hcClampBreathSec(document.getElementById('hcCustomHoldOut')?.value,0,4)
+    ];
+  }else{
+    const nums=raw.split(',').map(Number);
+    parts=nums.length>=4?[nums[0],nums[1],nums[2],nums[3]]:[nums[0]||4,0,nums[1]||4,0];
+  }
+  const [inhale,holdIn,exhale,holdOut]=[
+    hcClampBreathSec(parts[0],1,4),
+    hcClampBreathSec(parts[1],0,0),
+    hcClampBreathSec(parts[2],1,4),
+    hcClampBreathSec(parts[3],0,0)
+  ];
+  const phases=[];
+  phases.push({key:'inhale',label:'Inhale',seconds:inhale});
+  if(holdIn>0)phases.push({key:'holdIn',label:'Hold',seconds:holdIn});
+  phases.push({key:'exhale',label:'Exhale',seconds:exhale});
+  if(holdOut>0)phases.push({key:'holdOut',label:'Hold',seconds:holdOut});
+  const total=phases.reduce((sum,p)=>sum+p.seconds,0);
+  const tag=holdIn>0||holdOut>0?[inhale,holdIn,exhale,holdOut].join('-'):[inhale,exhale].join('-');
+  return {preset:raw,inhale,holdIn,exhale,holdOut,phases,total,tag};
+}
+function hcSyncBreathPresetUI(){
+  const sel=document.getElementById('hcTimerBreathRatio');
+  const val=sel?.value||'4,4,4,4';
+  const customRow=document.getElementById('hcTimerCustomRow');
+  if(customRow)customRow.hidden=val!=='custom';
+  document.querySelectorAll('#hcBreathPresets button[data-cadence]').forEach(btn=>{
+    btn.setAttribute('aria-pressed',String(btn.dataset.cadence===val));
+  });
+  const summary=document.getElementById('hcTimerCadenceSummary');
+  const mode=document.getElementById('hcTimerMode')?.value||'quiet';
+  if(summary){
+    if(mode==='breath'){
+      const c=hcGetBreathCadence();
+      summary.textContent='Cadence · '+c.tag+'s';
+    }else summary.textContent='';
+  }
+}
+function hcSelectBreathPreset(value){
+  const sel=document.getElementById('hcTimerBreathRatio');
+  if(sel&&[...sel.options].some(o=>o.value===value))sel.value=value;
+  hcBreathCadenceChanged();
+}
+function hcBreathCadenceChanged(){
+  hcSyncBreathPresetUI();
+  hcSaveBreathPrefs();
+  hcTimerLastPhaseKey='';
+  if(hcTimerActive&&!hcTimerPaused)hcRenderBreathVisual();
+}
+function hcBreathCustomChanged(){
+  const sel=document.getElementById('hcTimerBreathRatio');
+  if(sel)sel.value='custom';
+  hcBreathCadenceChanged();
+}
+function hcSetBreathRingProgress(fraction){
+  const ring=document.getElementById('hcBreathRingProgress');
+  if(!ring)return;
+  const clamped=Math.max(0,Math.min(1,Number(fraction)||0));
+  ring.style.strokeDasharray=HC_BREATH_RING_CIRC.toFixed(2);
+  ring.style.strokeDashoffset=(HC_BREATH_RING_CIRC*(1-clamped)).toFixed(2);
+}
+function hcResetBreathRing(){
+  hcSetBreathRingProgress(0);
+  const disc=document.getElementById('hcTimerDisc');
+  if(disc){
+    disc.dataset.phase='idle';
+    disc.style.setProperty('--hc-breath-scale','1');
+    disc.style.setProperty('--hc-breath-transition','0s');
+  }
+  const secEl=document.getElementById('hcTimerPhaseSec');
+  if(secEl)secEl.textContent='';
+}
 function openQuietTimer(){
   hcTimerStop(true);
+  hcLoadBreathPrefs();
   show('quietTimer');hcTimerModeChanged();
   const minutes=Number(document.getElementById('hcTimerMinutes').value)||10;
   document.getElementById('hcTimerClock').textContent=fmt(minutes*60);
   document.getElementById('hcTimerStatus').textContent='Ready to begin. Press Start when comfortable.';
 }
+function hcOpenBreathPacer(){
+  openQuietTimer();
+  const mode=document.getElementById('hcTimerMode');
+  const mins=document.getElementById('hcTimerMinutes');
+  if(mode)mode.value='breath';
+  if(mins&&!mins.value)mins.value='5';
+  hcTimerModeChanged();
+  const minutes=Number(mins?.value)||5;
+  document.getElementById('hcTimerClock').textContent=fmt(minutes*60);
+  document.getElementById('hcTimerStatus').textContent='Choose a breathing cadence and press Start when comfortable.';
+}
 function hcTimerModeChanged(){
   const mode=document.getElementById('hcTimerMode').value;
   document.getElementById('hcTimerBreathOptions').hidden=mode!=='breath';
-  document.getElementById('hcTimerPhase').textContent=mode==='breath'?'Breathe naturally':'Stillness';
+  document.getElementById('hcTimerPhase').textContent=mode==='breath'?'Ready to breathe':'Stillness';
+  hcSyncBreathPresetUI();
+  if(!hcTimerActive)hcResetBreathRing();
+}
+function hcEnsureToneContext(){
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return null;
+  if(!hcToneContext)hcToneContext=new C();
+  if(hcToneContext.state==='suspended')hcToneContext.resume().catch(()=>{});
+  return hcToneContext;
 }
 function hcBell(){
   if(!document.getElementById('hcTimerBell')?.checked)return;
   try{
-    const C=window.AudioContext||window.webkitAudioContext;
-    if(!C)return;
-    if(!hcToneContext)hcToneContext=new C();
-    if(hcToneContext.state==='suspended')hcToneContext.resume().catch(()=>{});
-    const now=hcToneContext.currentTime;
+    const ctx=hcEnsureToneContext();
+    if(!ctx)return;
+    const now=ctx.currentTime;
     [440,660].forEach((freq,i)=>{
-      const o=hcToneContext.createOscillator(),g=hcToneContext.createGain();
+      const o=ctx.createOscillator(),g=ctx.createGain();
       o.type='sine';o.frequency.setValueAtTime(freq,now);
       g.gain.setValueAtTime(.0001,now);
       g.gain.exponentialRampToValueAtTime(i===0?.026:.011,now+.06);
       g.gain.exponentialRampToValueAtTime(.0001,now+1.9);
-      o.connect(g);g.connect(hcToneContext.destination);o.start(now);o.stop(now+2);
+      o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+2);
     });
   }catch(e){}
 }
+function hcPhaseChime(phaseKey){
+  if(!document.getElementById('hcTimerPhaseChime')?.checked)return;
+  const chords={
+    inhale:[396,594],
+    holdIn:[440,660],
+    exhale:[330,495],
+    holdOut:[293.66,440]
+  };
+  const notes=chords[phaseKey]||chords.inhale;
+  try{
+    const ctx=hcEnsureToneContext();
+    if(!ctx)return;
+    const now=ctx.currentTime;
+    notes.forEach((freq,i)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(freq,now);
+      gain.gain.setValueAtTime(.0001,now);
+      gain.gain.exponentialRampToValueAtTime(i===0?.018:.008,now+.04);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+.68);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now);osc.stop(now+.72);
+    });
+  }catch(_){}
+}
 function hcTimerStop(silent=false){
   if(hcTimerHandle){clearInterval(hcTimerHandle);hcTimerHandle=null}
-  hcTimerActive=false;hcTimerPaused=false;hcTimerStarted=0;hcTimerLastBell=0;
-  const disc=document.getElementById('hcTimerDisc');if(disc){disc.style.setProperty('--hc-breath-scale','1');disc.style.setProperty('--hc-breath-transition','0s')}
+  if(hcTimerRaf){cancelAnimationFrame(hcTimerRaf);hcTimerRaf=0}
+  hcTimerActive=false;hcTimerPaused=false;hcTimerStarted=0;hcTimerLastBell=0;hcTimerLastPhaseKey='';
+  hcResetBreathRing();
+  const mode=document.getElementById('hcTimerMode')?.value||'quiet';
+  const phaseEl=document.getElementById('hcTimerPhase');
+  if(phaseEl)phaseEl.textContent=mode==='breath'?'Ready to breathe':'Stillness';
   const btn=document.getElementById('hcTimerStart');if(btn)btn.textContent='Start';
   if(!silent){const status=document.getElementById('hcTimerStatus');if(status)status.textContent='Timer stopped. Your progress is not graded.'}
+}
+function hcRenderBreathVisual(){
+  if(!hcTimerActive||hcTimerPaused)return;
+  const duration=(Number(document.getElementById('hcTimerMinutes')?.value)||10)*60;
+  const remain=Math.max(0,(hcTimerDeadline-Date.now())/1000);
+  const elapsed=Math.max(0,duration-remain);
+  const mode=document.getElementById('hcTimerMode')?.value||'quiet';
+  if(mode!=='breath'){
+    hcSetBreathRingProgress(duration>0?elapsed/duration:0);
+    return;
+  }
+  const cadence=hcGetBreathCadence();
+  let cursor=elapsed%cadence.total;
+  let activePhase=cadence.phases[0];
+  for(const p of cadence.phases){
+    if(cursor<p.seconds){activePhase=p;break}
+    cursor-=p.seconds;
+  }
+  const frac=activePhase.seconds>0?Math.max(0,Math.min(1,cursor/activePhase.seconds)):0;
+  const leftSec=Math.max(0.1,activePhase.seconds-cursor);
+  let scale=1;
+  if(activePhase.key==='inhale')scale=.84+.28*frac;
+  else if(activePhase.key==='holdIn')scale=1.12;
+  else if(activePhase.key==='exhale')scale=1.12-.28*frac;
+  else scale=.84;
+  const disc=document.getElementById('hcTimerDisc');
+  if(disc){
+    disc.dataset.phase=activePhase.key;
+    disc.style.setProperty('--hc-breath-scale',scale.toFixed(4));
+    disc.style.setProperty('--hc-breath-transition','.12s');
+  }
+  hcSetBreathRingProgress(frac);
+  const phaseEl=document.getElementById('hcTimerPhase');
+  const secEl=document.getElementById('hcTimerPhaseSec');
+  if(phaseEl)phaseEl.textContent=activePhase.label;
+  if(secEl)secEl.textContent=(leftSec<1?leftSec.toFixed(1):String(Math.ceil(leftSec)))+'s';
+  if(hcTimerLastPhaseKey!==activePhase.key){
+    const prev=hcTimerLastPhaseKey;
+    hcTimerLastPhaseKey=activePhase.key;
+    if(prev)hcPhaseChime(activePhase.key);
+  }
+}
+function hcBreathAnimLoop(){
+  if(!hcTimerActive||hcTimerPaused){hcTimerRaf=0;return}
+  hcRenderBreathVisual();
+  hcTimerRaf=requestAnimationFrame(hcBreathAnimLoop);
 }
 function hcTimerToggle(){
   const btn=document.getElementById('hcTimerStart');
   if(hcTimerActive&&!hcTimerPaused){
     hcTimerRemaining=Math.max(0,(hcTimerDeadline-Date.now())/1000);
-    hcTimerPaused=true;btn.textContent='Resume';
+    hcTimerPaused=true;
+    if(hcTimerRaf){cancelAnimationFrame(hcTimerRaf);hcTimerRaf=0}
+    btn.textContent='Resume';
     const status=document.getElementById('hcTimerStatus');if(status)status.textContent='Paused.';
     return;
   }
   if(hcTimerActive&&hcTimerPaused){
     hcTimerPaused=false;hcTimerDeadline=Date.now()+hcTimerRemaining*1000;btn.textContent='Pause';
-    hcTimerTick();return;
+    hcTimerTick();
+    if(!hcTimerRaf)hcTimerRaf=requestAnimationFrame(hcBreathAnimLoop);
+    return;
   }
   const minutes=Math.max(1,Number(document.getElementById('hcTimerMinutes').value)||10);
   hcTimerActive=true;hcTimerPaused=false;hcTimerRemaining=minutes*60;hcTimerStarted=Date.now();
-  hcTimerDeadline=hcTimerStarted+hcTimerRemaining*1000;hcTimerLastBell=0;
+  hcTimerDeadline=hcTimerStarted+hcTimerRemaining*1000;hcTimerLastBell=0;hcTimerLastPhaseKey='';
   btn.textContent='Pause';
+  if(typeof hcStopClosingStillness==='function')hcStopClosingStillness(true);
+  if(typeof hcReelStop==='function')hcReelStop();
   if(!audio.paused)audio.pause();
   if(!soundLabAudio.paused)soundLabAudio.pause();
   if(!fearAudio.paused)fearAudio.pause();
   if(!bookAudioEl.paused)bookAudioEl.pause();
   hcBell();
+  if(document.getElementById('hcTimerMode')?.value==='breath'){
+    hcTimerLastPhaseKey='inhale';
+    hcPhaseChime('inhale');
+  }
   if(hcTimerHandle)clearInterval(hcTimerHandle);
   hcTimerHandle=setInterval(hcTimerTick,240);
   hcTimerTick();
+  if(hcTimerRaf)cancelAnimationFrame(hcTimerRaf);
+  hcTimerRaf=requestAnimationFrame(hcBreathAnimLoop);
 }
 function hcTimerTick(){
   if(!hcTimerActive||hcTimerPaused)return;
@@ -7283,27 +7623,194 @@ function hcTimerTick(){
   const interval=Number(document.getElementById('hcTimerInterval').value)||0;
   const segment=Math.floor(elapsed/(interval*60||Infinity));
   if(interval>0&&segment>hcTimerLastBell &&remain>2){hcTimerLastBell=segment;hcBell()}
-  if(document.getElementById('hcTimerMode').value==='breath'){
-    const [inhale,exhale]=document.getElementById('hcTimerBreathRatio').value.split(',').map(Number);
-    const cycle=inhale+exhale;
-    const phase=elapsed%cycle;
-    const inhaling=phase<inhale;
-    const fraction=inhaling?phase/inhale:(phase-inhale)/exhale;
-    const scale=inhaling?(.87+.28*fraction):(1.15-.28*fraction);
-    const disc=document.getElementById('hcTimerDisc');
-    disc.style.setProperty('--hc-breath-scale',String(scale));
-    disc.style.setProperty('--hc-breath-transition','.22s');
-    document.getElementById('hcTimerPhase').textContent=inhaling?'Inhale gently':'Exhale naturally';
-  }
+  hcRenderBreathVisual();
   document.getElementById('hcTimerStatus').textContent='In progress · stop whenever you need to.';
   if(remain<=0){
-    
     hcTimerStop(true);hcBell();
     document.getElementById('hcTimerClock').textContent='00:00';
     document.getElementById('hcTimerPhase').textContent='Finished';
     document.getElementById('hcTimerStatus').textContent='Time complete. Return when ready.';
   }
 }
+window.hcBreathPacer={getCadence:hcGetBreathCadence,selectPreset:hcSelectBreathPreset,phaseChime:hcPhaseChime};
+
+/* Local-first Daily Reflection & Streak (v310): stored solely in localStorage, JSON export/import backup. */
+const HC_REFLECTION_LOG_KEY='heartclearDailyReflectionV1';
+const HC_REFLECTION_MOODS={calm:'Calm',grounded:'Grounded',grateful:'Grateful',restless:'Restless',tired:'Tired'};
+function hcLocalDateKey(date=new Date()){
+  const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+function hcShiftDateKey(dateKey,deltaDays){
+  const parts=String(dateKey||'').split('-').map(Number);
+  if(parts.length!==3||parts.some(n=>!Number.isFinite(n)))return '';
+  const dt=new Date(parts[0],parts[1]-1,parts[2]+deltaDays);
+  return hcLocalDateKey(dt);
+}
+function hcReflectionRead(){
+  try{
+    const parsed=JSON.parse(localStorage.getItem(HC_REFLECTION_LOG_KEY)||'null');
+    if(parsed&&parsed.schema===1&&parsed.entries&&typeof parsed.entries==='object'&&!Array.isArray(parsed.entries)){
+      return parsed;
+    }
+  }catch(_){}
+  return {schema:1,entries:{}};
+}
+function hcReflectionWrite(store){
+  try{localStorage.setItem(HC_REFLECTION_LOG_KEY,JSON.stringify(store))}catch(_){}
+}
+function hcReflectionComputeStreak(store,todayKey=hcLocalDateKey()){
+  const entries=store?.entries||{};
+  const keys=Object.keys(entries).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k));
+  if(!keys.length)return 0;
+  let cursor=entries[todayKey]?todayKey:hcShiftDateKey(todayKey,-1);
+  if(!entries[cursor])return 0;
+  let streak=0;
+  while(cursor&&entries[cursor]){
+    streak++;
+    cursor=hcShiftDateKey(cursor,-1);
+  }
+  return streak;
+}
+function hcReflectionSetStatus(msg){
+  const el=document.getElementById('hcReflectionStatus');
+  if(el)el.textContent=msg||'';
+}
+function hcReflectionRender(){
+  const card=document.getElementById('hcDailyReflectionCard');
+  if(!card)return;
+  const store=hcReflectionRead();
+  const today=hcLocalDateKey();
+  const current=store.entries[today]||null;
+  const streak=hcReflectionComputeStreak(store,today);
+  const allKeys=Object.keys(store.entries).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().reverse();
+
+  const streakEl=document.getElementById('hcReflectionStreak');
+  if(streakEl)streakEl.textContent=streak===1?'1 day streak':`${streak} day streak`;
+  const totalEl=document.getElementById('hcReflectionTotal');
+  if(totalEl)totalEl.textContent=allKeys.length===1?'1 check-in saved privately on this device':`${allKeys.length} check-ins saved privately on this device`;
+
+  document.querySelectorAll('#hcReflectionMoods button[data-mood]').forEach(btn=>{
+    btn.setAttribute('aria-pressed',String(Boolean(current&&current.mood===btn.dataset.mood)));
+  });
+  const noteEl=document.getElementById('hcReflectionNote');
+  if(noteEl&&document.activeElement!==noteEl)noteEl.value=current?.note||'';
+
+  const recentCount=document.getElementById('hcReflectionRecentCount');
+  if(recentCount)recentCount.textContent=String(allKeys.length);
+  const list=document.getElementById('hcReflectionRecentList');
+  if(list){
+    list.replaceChildren();
+    if(!allKeys.length){
+      const li=document.createElement('li');
+      li.textContent='No reflections saved yet. Tap a state above to begin.';
+      list.append(li);
+    }else{
+      for(const key of allKeys.slice(0,7)){
+        const row=store.entries[key];
+        const li=document.createElement('li');
+        const head=document.createElement('strong');
+        const moodLabel=HC_REFLECTION_MOODS[row.mood]||'Check-in';
+        head.textContent=`${key} · ${moodLabel}`;
+        li.append(head);
+        if(row.note){
+          const body=document.createElement('div');
+          body.textContent=row.note;
+          li.append(body);
+        }
+        list.append(li);
+      }
+    }
+  }
+}
+function hcReflectionPickMood(mood){
+  if(!Object.prototype.hasOwnProperty.call(HC_REFLECTION_MOODS,mood))return;
+  const store=hcReflectionRead();
+  const today=hcLocalDateKey();
+  const noteText=String(document.getElementById('hcReflectionNote')?.value??store.entries[today]?.note??'').trim().slice(0,500);
+  store.entries[today]={date:today,mood,note:noteText,updatedAt:Date.now()};
+  hcReflectionWrite(store);
+  hcReflectionRender();
+  hcReflectionSetStatus(`Checked in as ${HC_REFLECTION_MOODS[mood]} for ${today}.`);
+}
+function hcReflectionSaveToday(){
+  const store=hcReflectionRead();
+  const today=hcLocalDateKey();
+  const noteText=String(document.getElementById('hcReflectionNote')?.value||'').trim().slice(0,500);
+  const mood=store.entries[today]?.mood||'calm';
+  store.entries[today]={date:today,mood,note:noteText,updatedAt:Date.now()};
+  hcReflectionWrite(store);
+  hcReflectionRender();
+  hcReflectionSetStatus(`Saved locally for ${today}.`);
+}
+function hcReflectionExportPayload(){
+  const store=hcReflectionRead();
+  return JSON.stringify({schema:1,app:'HeartClear',exportedAt:new Date().toISOString(),entries:store.entries},null,2);
+}
+function hcReflectionExport(){
+  const payload=hcReflectionExportPayload();
+  const blob=new Blob([payload],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`heartclear-reflections-${hcLocalDateKey()}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  hcReflectionSetStatus('Exported local reflection backup JSON.');
+  return payload;
+}
+function hcReflectionImportPrompt(){
+  const input=document.getElementById('hcReflectionImportFile');
+  if(input){input.value='';input.click();}
+}
+function hcReflectionImportJson(jsonText){
+  let parsed=null;
+  try{parsed=JSON.parse(String(jsonText||''))}catch(_){
+    hcReflectionSetStatus('Import failed: invalid JSON file.');
+    return {ok:false,imported:0};
+  }
+  const incoming=parsed&&parsed.schema===1&&parsed.entries&&typeof parsed.entries==='object'&&!Array.isArray(parsed.entries)?parsed.entries:null;
+  if(!incoming){
+    hcReflectionSetStatus('Import failed: unsupported HeartClear reflection backup format.');
+    return {ok:false,imported:0};
+  }
+  const store=hcReflectionRead();
+  let imported=0;
+  for(const [key,row] of Object.entries(incoming)){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(key)||!row||typeof row!=='object')continue;
+    const mood=Object.prototype.hasOwnProperty.call(HC_REFLECTION_MOODS,row.mood)?row.mood:'calm';
+    const note=typeof row.note==='string'?row.note.trim().slice(0,500):'';
+    const updatedAt=Number.isFinite(Number(row.updatedAt))?Number(row.updatedAt):Date.now();
+    const prev=store.entries[key];
+    if(!prev||updatedAt>=(Number(prev.updatedAt)||0)){
+      store.entries[key]={date:key,mood,note,updatedAt};
+      imported++;
+    }
+  }
+  hcReflectionWrite(store);
+  hcReflectionRender();
+  hcReflectionSetStatus(`Imported ${imported} reflection ${imported===1?'entry':'entries'} on this device.`);
+  return {ok:true,imported};
+}
+function hcReflectionImportFileChanged(input){
+  const file=input?.files?.[0];
+  if(!file)return;
+  file.text().then(text=>hcReflectionImportJson(text)).catch(()=>hcReflectionSetStatus('Could not read the selected file.'));
+}
+window.hcDailyReflection={
+  getData:hcReflectionRead,
+  getStreak:(todayKey)=>hcReflectionComputeStreak(hcReflectionRead(),todayKey),
+  setMood:hcReflectionPickMood,
+  saveNote:hcReflectionSaveToday,
+  exportJson:hcReflectionExportPayload,
+  importJson:hcReflectionImportJson,
+  render:hcReflectionRender
+};
+hcLoadBreathPrefs();
+hcSyncBreathPresetUI();
+hcReflectionRender();
 
 
 /* Recover a sound after Android/browser reclaims the page, without auto-playing on a new launch.
@@ -9991,41 +10498,95 @@ document.addEventListener('visibilitychange',async()=>{
 
 let heartclearReloading=false;
 let heartclearUpdateNoticeShown=false;
+let hcWaitingWorker=null;
+let hcSwRegistration=null;
+let hcPendingSwReload=false;
+let hcLastSwUpdateCheck=0;
 // A first-time service worker claiming this page is not an app update.
 let hcHadSWController=Boolean(navigator.serviceWorker?.controller);
 
-function showUpdateBanner(){
-  if(heartclearUpdateNoticeShown || heartclearReloading)return;
+function showUpdateBanner(worker){
+  if(worker)hcWaitingWorker=worker;
+  if(heartclearReloading)return;
   const b=document.getElementById('updateBanner');
-  if(b){heartclearUpdateNoticeShown=true;b.classList.add('show')}
+  if(!b)return;
+  heartclearUpdateNoticeShown=true;
+  const btn=document.getElementById('hcUpdateRefreshBtn');
+  if(btn){btn.disabled=false;btn.textContent='Tap to Refresh'}
+  b.classList.add('show');
 }
-
-function reloadHeartClear(){
-  hcCaptureReturnState(true);
+function dismissUpdateBanner(){
+  const b=document.getElementById('updateBanner');
+  if(b)b.classList.remove('show');
+}
+function hcTriggerReload(){
+  if(heartclearReloading)return;
   heartclearReloading=true;
   location.reload();
 }
+function reloadHeartClear(){
+  hcCaptureReturnState(true);
+  const waiting=hcWaitingWorker||hcSwRegistration?.waiting||null;
+  if(waiting&&typeof waiting.postMessage==='function'){
+    hcPendingSwReload=true;
+    const btn=document.getElementById('hcUpdateRefreshBtn');
+    if(btn){btn.disabled=true;btn.textContent='Updating…'}
+    try{waiting.postMessage({type:'SKIP_WAITING'})}catch(_){}
+    setTimeout(hcTriggerReload,1200);
+    return;
+  }
+  hcTriggerReload();
+}
+function hcCheckSwUpdateThrottled(){
+  if(!('serviceWorker' in navigator))return;
+  const now=Date.now();
+  if(now-hcLastSwUpdateCheck<60000)return;
+  hcLastSwUpdateCheck=now;
+  const run=reg=>reg&&reg.update().catch(()=>{});
+  if(hcSwRegistration)run(hcSwRegistration);
+  else navigator.serviceWorker.getRegistration('./').then(run).catch(()=>{});
+}
+window.hcSwUpdate={
+  show:showUpdateBanner,
+  dismiss:dismissUpdateBanner,
+  refresh:reloadHeartClear,
+  getState:()=>({
+    shown:!!document.getElementById('updateBanner')?.classList.contains('show'),
+    hasWaiting:!!(hcWaitingWorker||hcSwRegistration?.waiting),
+    pendingReload:hcPendingSwReload
+  })
+};
 
 if('serviceWorker' in navigator){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     const wasControlled=hcHadSWController;
     hcHadSWController=Boolean(navigator.serviceWorker.controller);
+    if(hcPendingSwReload){
+      hcTriggerReload();
+      return;
+    }
     // No false refresh notice on first install/first claim.
     if(wasControlled && hcHadSWController && !heartclearReloading)showUpdateBanner();
   });
 
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)hcCheckSwUpdateThrottled();
+  });
+
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=309');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=310');
+      hcSwRegistration=reg;
+      hcLastSwUpdateCheck=Date.now();
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
-      if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
+      if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
       reg.addEventListener('updatefound',()=>{
         const worker=reg.installing;
         if(!worker)return;
         worker.addEventListener('statechange',()=>{
           if(worker.state==='installed' && navigator.serviceWorker.controller){
-            showUpdateBanner();
+            showUpdateBanner(worker);
           }
         });
       });
@@ -10120,7 +10681,7 @@ const heartclearAutoInstallPrompt=false;
 <link rel="stylesheet" href="./hc-unified-visual-v259.css?v=299">
 <link rel="stylesheet" href="./hc-home-visible-v268.css?v=295">
 <link rel="stylesheet" href="./hc-home-tamil-calendar-v297.css?v=304">
-<script src="./hc-home-visible-v268.js?v=309"></script>
+<script src="./hc-home-visible-v268.js?v=310"></script>
 <script src="./hc-home-tamil-calendar-v297.js?v=297"></script>
 
 <!-- HeartClear v299: one shared warm palette across static and dynamically opened modules. -->

@@ -135,7 +135,7 @@ async function runViewportChecks(browser,origin,label,viewport){
    await page.waitForFunction(()=>!document.documentElement.classList.contains('hc-booting'),{timeout:12000});
    await page.waitForFunction(()=>window.HCNativeReels?.isReady?.(),{timeout:10000});
 
-   assert.equal((await page.locator('#settings .app-version').textContent()).trim(),'HeartClear · HC v309',label+' v309 stamp');
+   assert.equal((await page.locator('#settings .app-version').textContent()).trim(),'HeartClear · HC v310',label+' v310 stamp');
    const defaultStatus=await page.evaluate(()=>window.HCNativeReels.getStatus());
    assert.equal(defaultStatus.ready,true,label+' manifest loader ready');
    assert.equal(defaultStatus.mapped,0,label+' blocked external R2 falls back cleanly with 0 mapped');
