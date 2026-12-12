@@ -368,10 +368,20 @@ async function runViewportChecks(browser,origin,label,viewport){
    assert.equal(nativeCheck.driveDockHidden,true,label+' Floating Drive dock closed on entering Reels');
    assert.equal(nativeCheck.miniShown,false,label+' #globalMini stays hidden on Reels');
 
-   // Test Mute persistence, Pause/Play toggle, and position memory.
+   // Test mobile muted start + Tap to unmute pill, Mute persistence, Pause/Play toggle, and next-reel preload.
+   if(isMobile){
+    assert.equal(await page.evaluate(()=>document.getElementById('hcReelNativeVideo').muted),true,label+' Mobile Reels starts muted for smooth autoplay');
+    assert.equal(await page.locator('#hcReelUnmutePill').isVisible(),true,label+' Tap to unmute pill visible while muted on mobile');
+    await page.locator('#hcReelUnmutePill').click();
+    assert.equal(await page.evaluate(()=>document.getElementById('hcReelNativeVideo').muted),false,label+' Tap to unmute unmutes video');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('heartclearReelsNativeMutedV1')),'0',label+' Unmute persists');
+    assert.equal(await page.locator('#hcReelUnmutePill').isVisible(),false,label+' Unmute pill hides once unmuted');
+   }
    await page.locator('#hcReelNativeControls button[data-hcr="mute"]').click();
    assert.equal(await page.evaluate(()=>document.getElementById('hcReelNativeVideo').muted),true,label+' Mute button mutes');
    assert.equal(await page.evaluate(()=>localStorage.getItem('heartclearReelsNativeMutedV1')),'1',label+' Mute persists');
+   assert.equal(await page.locator('#hcReelUnmutePill').isVisible(),true,label+' Tap to unmute pill reappears when muted');
+   assert.ok(await page.evaluate(()=>Boolean(document.getElementById('hcReelNativePreload')?.getAttribute('src'))),label+' Next reel is preloaded');
    await page.locator('#hcReelNativeControls button[data-hcr="play"]').click();
    assert.equal(await page.evaluate(()=>document.getElementById('hcReelNativeVideo').paused),true,label+' Pause button pauses');
    await page.locator('#hcReelNativeControls button[data-hcr="play"]').click();

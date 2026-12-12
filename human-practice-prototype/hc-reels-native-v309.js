@@ -24,6 +24,13 @@ const rejected=new Set();
 let active=null,playToken=0,lastSwipe=0,lastWheel=0,touchStart=null,lastSavedAt=0;
 let ready=false,externalUrl='',maxItems=DEFAULT_MAX_ITEMS,standaloneCount=0;
 let fallbackRetry=null,fallbackNext=null;
+let slowLoadTimer=0,longerLoadTimer=0;
+
+function isMobileViewport(){
+ try{
+  return Boolean(window.matchMedia?.('(pointer: coarse)')?.matches||(typeof window.innerWidth==='number'&&window.innerWidth<=700));
+ }catch(_){return false}
+}
 
 const video=document.createElement('video');
 video.id='hcReelNativeVideo';
@@ -70,7 +77,23 @@ fallbackCard.innerHTML=
   '<button type="button" data-hcrf="next">Next reel</button>'+
  '</div>';
 
-stage.append(video,preload,controls,fallbackCard);
+const unmutePill=document.createElement('button');
+unmutePill.id='hcReelUnmutePill';
+unmutePill.type='button';
+unmutePill.className='hc-native-reel-unmute';
+unmutePill.hidden=true;
+unmutePill.setAttribute('aria-label','Tap to unmute video');
+unmutePill.innerHTML='<span class="hc-native-reel-unmute-icon" aria-hidden="true">♫̸</span><span>Tap to unmute</span>';
+
+const loadingPill=document.createElement('div');
+loadingPill.id='hcReelNativeLoading';
+loadingPill.className='hc-native-reel-loading';
+loadingPill.hidden=true;
+loadingPill.setAttribute('role','status');
+loadingPill.setAttribute('aria-live','polite');
+loadingPill.innerHTML='<span class="hc-native-reel-spinner" aria-hidden="true"></span><span id="hcReelNativeLoadingText">Taking a moment to load…</span>';
+
+stage.append(video,preload,controls,unmutePill,loadingPill,fallbackCard);
 
 const $=id=>document.getElementById(id);
 const playButton=controls.querySelector('[data-hcr=play]');
@@ -79,9 +102,38 @@ const seek=$('hcReelNativeSeek');
 const label=$('hcReelNativeTime');
 const message=$('hcReelNativeMessage');
 const fallbackText=$('hcReelNativeFallbackText');
+const loadingText=$('hcReelNativeLoadingText');
 
 let muted=false;
-try{muted=localStorage.getItem(MUTE_KEY)==='1'}catch(_){}
+try{
+ const savedMute=localStorage.getItem(MUTE_KEY);
+ if(savedMute==='1')muted=true;
+ else if(savedMute==='0')muted=false;
+ else muted=isMobileViewport();
+}catch(_){muted=isMobileViewport()}
+
+function clearSlowLoadHint(){
+ if(slowLoadTimer){clearTimeout(slowLoadTimer);slowLoadTimer=0}
+ if(longerLoadTimer){clearTimeout(longerLoadTimer);longerLoadTimer=0}
+ loadingPill.hidden=true;
+}
+function scheduleSlowLoadHint(token){
+ clearSlowLoadHint();
+ slowLoadTimer=setTimeout(()=>{
+  if(token!==playToken||!active||!fallbackCard.hidden)return;
+  if(video.readyState<3||video.paused){
+   if(loadingText)loadingText.textContent='Taking a moment to load…';
+   loadingPill.hidden=false;
+  }
+ },1100);
+ longerLoadTimer=setTimeout(()=>{
+  if(token!==playToken||!active||!fallbackCard.hidden)return;
+  if(video.readyState<3){
+   if(loadingText)loadingText.textContent='Still loading… swipe anytime for the next reel.';
+   loadingPill.hidden=false;
+  }
+ },4500);
+}
 
 function reelsScreenActive(){
  return !!document.getElementById('hcReels')?.classList.contains('active');
@@ -138,12 +190,13 @@ function update(){
  playButton.setAttribute('aria-label',video.paused?'Play video':'Pause video');
  muteButton.textContent=video.muted?'♫̸':'♫';
  muteButton.setAttribute('aria-label',video.muted?'Unmute video':'Mute video');
+ unmutePill.hidden=!video.muted||!fallbackCard.hidden;
  const duration=Number.isFinite(video.duration)?video.duration:0;
  seek.value=duration>0?String(Math.min(100,100*(video.currentTime||0)/duration)):'0';
  label.textContent=format(video.currentTime)+' / '+format(duration);
 }
 
-function play(expectedToken){
+function play(expectedToken,allowMutedRetry=true){
  if(!active)return;
  const token=typeof expectedToken==='number'?expectedToken:playToken;
  try{if(typeof window.hcPauseOtherAudioForReels==='function')window.hcPauseOtherAudioForReels()}catch(_){}
@@ -155,10 +208,19 @@ function play(expectedToken){
     try{video.pause()}catch(_){}
     return;
    }
+   clearSlowLoadHint();
    status('');
    update();
   }).catch(()=>{
    if(token!==playToken||!active)return;
+   if(allowMutedRetry&&!video.muted){
+    video.muted=true;
+    muted=true;
+    update();
+    play(token,false);
+    return;
+   }
+   clearSlowLoadHint();
    status('Tap Play to start video.');
    update();
   });
@@ -195,6 +257,14 @@ controls.addEventListener('click',event=>{
   case 'fullscreen':fullscreen();break;
  }
 });
+unmutePill.addEventListener('click',event=>{
+ event.stopPropagation();
+ if(!active)return;
+ video.muted=false;muted=false;
+ try{localStorage.setItem(MUTE_KEY,'0')}catch(_){}
+ if(video.paused)play(playToken,false);
+ update();
+});
 seek.addEventListener('input',()=>{
  if(!active||!Number.isFinite(video.duration)||video.duration<=0)return;
  video.currentTime=Math.max(0,Math.min(video.duration,Number(seek.value)*video.duration/100));
@@ -202,6 +272,10 @@ seek.addEventListener('input',()=>{
 });
 video.addEventListener('click',toggle);
 video.addEventListener('play',update);
+video.addEventListener('playing',()=>{clearSlowLoadHint();update()});
+video.addEventListener('canplay',()=>{clearSlowLoadHint();update()});
+video.addEventListener('waiting',()=>{if(active&&active.token===playToken)scheduleSlowLoadHint(playToken)});
+video.addEventListener('stalled',()=>{if(active&&active.token===playToken)scheduleSlowLoadHint(playToken)});
 video.addEventListener('pause',()=>{remember();update()});
 video.addEventListener('loadedmetadata',()=>{
  if(!active||active.token!==playToken)return;
@@ -438,10 +512,21 @@ function sourceFor(item){
  return sources.get(key)||(item.driveId&&!rejected.has(item.driveId)?sources.get(item.driveId):null)||null;
 }
 function preloadNext(item){
- preload.pause();preload.removeAttribute('src');preload.load();
- if(navigator.connection?.saveData)return;
+ if(navigator.connection?.saveData){
+  preload.pause();preload.removeAttribute('src');preload.load();
+  return;
+ }
  const next=sourceFor(item);
- if(next){preload.src=next.url;preload.preload='metadata';preload.load()}
+ if(!next){
+  preload.pause();preload.removeAttribute('src');preload.load();
+  return;
+ }
+ if(preload.getAttribute('src')===next.url)return;
+ preload.pause();
+ preload.muted=true;
+ preload.preload='auto';
+ preload.src=next.url;
+ preload.load();
 }
 function start(item,nextItem,onEnded,onError){
  const source=sourceFor(item);
@@ -460,15 +545,18 @@ function start(item,nextItem,onEnded,onError){
  video.load();
  preloadNext(nextItem);
  status('');
+ scheduleSlowLoadHint(token);
  update();
  play(token);
  return true;
 }
 function stop(){
  playToken++;
+ clearSlowLoadHint();
  if(active)remember();
  active=null;
  hideUnavailable();
+ unmutePill.hidden=true;
  video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();video.hidden=true;
  preload.pause();preload.removeAttribute('src');preload.load();
  controls.hidden=true;
@@ -487,7 +575,7 @@ function handleSwipe(direction){
  else window.hcReelNativePrevious?.();
 }
 function gestureExcluded(target){
- return !!target?.closest?.('#hcReelNativeControls, #hcReelNativeFallback, #hcReelSwipeRail, #hcReelSwipeLeft, #hcReelCategories, .hc-reels-head, .hc-reel-attribution, button, input, a');
+ return !!target?.closest?.('#hcReelNativeControls, #hcReelNativeFallback, #hcReelUnmutePill, #hcReelNativeLoading, #hcReelSwipeRail, #hcReelSwipeLeft, #hcReelCategories, .hc-reels-head, .hc-reel-attribution, button, input, a');
 }
 stage.addEventListener('touchstart',event=>{
  if(!active||event.touches.length!==1||gestureExcluded(event.target)){touchStart=null;return}

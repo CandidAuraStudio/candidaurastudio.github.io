@@ -5227,7 +5227,8 @@ function hcReelStartDrive(item){
 }
 function hcReelLaunchPlayback(item,token){
  if(token!==hcReelLoadToken||currentScreenId!=='hcReels')return;
- const nextItem=hcReelItems[hcReelShuffleOrder[hcReelShuffleCursor+1]];
+ const nextIdx=hcReelShuffleOrder.length>1?hcReelShuffleOrder[(hcReelShuffleCursor+1)%hcReelShuffleOrder.length]:undefined;
+ const nextItem=typeof nextIdx==='number'?hcReelItems[nextIdx]:undefined;
  if(window.HCNativeReels?.start(item,nextItem,()=>{
   hcMarkCurrentReelSeen();hcReelNext();
  },failedItem=>{

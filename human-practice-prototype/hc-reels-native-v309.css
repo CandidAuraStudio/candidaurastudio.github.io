@@ -24,6 +24,8 @@
 #hcReels #hcReelNativeVideo[hidden],
 #hcReels #hcReelNativePreload[hidden],
 #hcReels #hcReelNativeControls[hidden],
+#hcReels #hcReelUnmutePill[hidden],
+#hcReels #hcReelNativeLoading[hidden],
 #hcReels #hcReelNativeFallback[hidden]{
   display:none!important;
 }
@@ -132,6 +134,66 @@
 }
 #hcReels .hc-native-reel-message:empty{
   display:none;
+}
+#hcReels .hc-native-reel-unmute{
+  position:absolute;
+  z-index:34;
+  right:12px;
+  bottom:calc(146px + env(safe-area-inset-bottom,0px));
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:38px;
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid rgba(216,180,119,.56);
+  background:rgba(247,243,235,.94);
+  color:#1f2421;
+  font:650 13px/1.15 system-ui,-apple-system,sans-serif;
+  box-shadow:0 8px 22px rgba(16,14,11,.36);
+  cursor:pointer;
+  touch-action:manipulation;
+  white-space:nowrap;
+}
+#hcReels .hc-native-reel-unmute:hover{
+  background:#fffdf9;
+}
+#hcReels .hc-native-reel-unmute:focus-visible{
+  outline:3px solid var(--hc-ui-gold,#d8b477);
+  outline-offset:2px;
+}
+#hcReels .hc-native-reel-unmute-icon{
+  font-size:15px;
+  line-height:1;
+}
+#hcReels .hc-native-reel-loading{
+  position:absolute;
+  z-index:32;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  max-width:min(calc(100% - 36px),320px);
+  padding:10px 15px;
+  border-radius:999px;
+  background:rgba(16,14,11,.82);
+  border:1px solid rgba(216,180,119,.34);
+  color:var(--hc-ui-type,#f5f1e8);
+  font:500 13px/1.35 system-ui,-apple-system,sans-serif;
+  text-align:center;
+  pointer-events:none;
+}
+@keyframes hcReelSpin{to{transform:rotate(360deg)}}
+#hcReels .hc-native-reel-spinner{
+  width:14px;
+  height:14px;
+  flex:0 0 auto;
+  border-radius:50%;
+  border:2px solid rgba(216,180,119,.32);
+  border-top-color:var(--hc-ui-gold,#d8b477);
+  animation:hcReelSpin .85s linear infinite;
 }
 #hcReels .hc-native-reel-fallback{
   position:absolute;
