@@ -75,7 +75,7 @@ assert.ok(shell,'Versioned service worker registration exists');
 assert.equal(shell[1],'320','App shell v320 delivers one-step Direct Name + Email Entry, Shadows of Truth 60-chapter English Audiobook Player, warm #f7f3eb contrast fixes, 15 meditation editions, and live Admin Member Directory');
 assert.match(html,/HeartClear · HC v320/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v320-direct-entry'/);
+assert.match(sw,/const APP_CACHE='heartclear-v320-direct-audiobook'/);
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-english\.js'/,'SW precaches in-app Letter 31 English translation');
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-tamil\.js'/,'SW precaches in-app Letter 31 Tamil translation');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,

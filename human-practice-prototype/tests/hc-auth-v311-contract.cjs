@@ -83,7 +83,7 @@ assert(indexHtml.includes('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
 assert(indexHtml.includes('./hc-auth-v311.js?v=320'), 'index.html must load ./hc-auth-v311.js?v=320');
 assert(swJs.includes('./hc-auth-v311.css?v=320'), 'sw.js must precache ./hc-auth-v311.css?v=320');
 assert(swJs.includes('./hc-auth-v311.js?v=320'), 'sw.js must precache ./hc-auth-v311.js?v=320');
-assert(swJs.includes("const APP_CACHE='heartclear-v320-direct-entry';"), 'sw.js must bump APP_CACHE to heartclear-v320-direct-entry');
+assert(swJs.includes("const APP_CACHE='heartclear-v320-direct-audiobook';"), 'sw.js must bump APP_CACHE to heartclear-v320-direct-audiobook');
 assert(swJs.includes("if(request.url.includes('.supabase.co/'))return;"), 'sw.js must pass Supabase Auth requests straight to network');
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"), 'sw.js must preserve MEDIA_CACHE');
 
@@ -109,14 +109,13 @@ for (const marker of [
   'Email Address',
   'Enter HeartClear',
   'Owner Admin Sign-In',
-  'hc_register_member',
-  'hc_register_member_guest',
+  'hc_open_register_member',
   'hc_my_usage_summary',
-  'hc_admin_members_dashboard',
+  'hc_admin_dashboard',
   'hc_usage_events',
   'My Practice &amp; Listening',
   'Members &amp; App Usage (Admin)',
-  'Copy Emails'
+  'Copy All Emails'
 ]) {
   assert(authJs.includes(marker), 'hc-auth-v311.js missing expected direct-entry marker: ' + marker);
 }

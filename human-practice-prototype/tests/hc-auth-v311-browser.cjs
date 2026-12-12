@@ -224,6 +224,44 @@ const MOCK_SUPABASE_CDN_JS = `
           window.__hcSupabaseMockLog.push({ op: 'rpc', fn, params });
           const db = loadDb();
 
+          if (fn === 'hc_open_register_member') {
+            const uid = currentUid();
+            const devId = String((params && params.p_device_id) || '').trim();
+            const name = String((params && params.p_name) || '').trim();
+            const email = String((params && params.p_email) || '').trim().toLowerCase();
+            if (!name || !email.includes('@')) {
+              return { data: { ok: false, error: 'Please enter a valid name and email.' }, error: null };
+            }
+            const isAdmin = email === 'mathihul@gmail.com';
+            if (uid) {
+              let m = db.members.find(x => x.user_id === uid);
+              if (!m) {
+                m = { user_id: uid, display_name: name, email, is_admin: isAdmin, created_at: new Date().toISOString(), last_seen_at: new Date().toISOString() };
+                db.members.push(m);
+                db.events.push({ user_id: uid, member_name: name, member_email: email, event_type: 'member_joined', item_title: name + ' (' + email + ')', duration_sec: 0, created_at: new Date().toISOString() });
+              } else {
+                m.display_name = name;
+                m.email = email;
+                m.is_admin = m.is_admin || isAdmin;
+                m.last_seen_at = new Date().toISOString();
+              }
+              saveDb(db);
+              return { data: { ok: true, mode: 'supabase', user_id: uid, display_name: name, email, is_admin: m.is_admin }, error: null };
+            }
+            let g = db.guestMembers.find(x => x.device_id === devId);
+            if (!g) {
+              g = { device_id: devId, display_name: name, email, created_at: new Date().toISOString(), last_seen_at: new Date().toISOString() };
+              db.guestMembers.push(g);
+              db.guestEvents.push({ device_id: devId, member_name: name, member_email: email, event_type: 'member_joined', item_title: name + ' (' + email + ')', duration_sec: 0, created_at: new Date().toISOString() });
+            } else {
+              g.display_name = name;
+              g.email = email;
+              g.last_seen_at = new Date().toISOString();
+            }
+            saveDb(db);
+            return { data: { ok: true, mode: 'guest', device_id: devId, display_name: name, email, is_admin: isAdmin }, error: null };
+          }
+
           if (fn === 'hc_register_member') {
             const uid = currentUid();
             const name = String((params && params.p_name) || '').trim();
@@ -320,7 +358,7 @@ const MOCK_SUPABASE_CDN_JS = `
             };
           }
 
-          if (fn === 'hc_admin_members_dashboard') {
+          if (fn === 'hc_admin_dashboard' || fn === 'hc_admin_members_dashboard') {
             if (!isAdminSession()) return { data: { ok: false, error: 'Admin access required' }, error: null };
             const authMembers = db.members.map(m => {
               const evs = db.events.filter(e => e.user_id === m.user_id);

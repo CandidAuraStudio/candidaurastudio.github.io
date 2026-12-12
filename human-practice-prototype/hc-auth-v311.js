@@ -777,7 +777,7 @@
             '<h3>Members &amp; App Usage (Admin)</h3>' +
           '</div>' +
           '<div class="hc-dash-actions">' +
-            '<button type="button" id="hcAdminCopyEmailsBtn" class="hc-dash-copy-btn">Copy Emails</button>' +
+            '<button type="button" id="hcAdminCopyEmailsBtn" class="hc-dash-copy-btn">Copy All Emails</button>' +
             '<button type="button" id="hcAdminRefreshBtn" class="hc-dash-refresh">Refresh</button>' +
           '</div>' +
         '</div>' +
@@ -1088,12 +1088,19 @@
         renderAdminDashboard(null);
         return;
       }
-      const res = await client.rpc('hc_admin_members_dashboard');
+      let res = await client.rpc('hc_admin_dashboard');
+      if (!res || res.error || !res.data || !res.data.ok) {
+        const alt = await client.rpc('hc_admin_members_dashboard');
+        if (alt && !alt.error && alt.data && alt.data.ok) res = alt;
+      }
       if (res && !res.error && res.data && res.data.ok) {
         setAdminDashStatus('');
         renderAdminDashboard(res.data);
       } else {
         renderAdminDashboard(null);
+        if (!currentSession || !currentSession.user) {
+          setAdminDashStatus('Sign in once via Owner Admin Sign-In to load live member emails on this device.');
+        }
       }
     } catch (_) {
       renderAdminDashboard(null);
@@ -1369,71 +1376,34 @@
         }
       } catch (_) {}
 
-      if (activeSession && activeSession.user && typeof client.rpc === 'function') {
-        const regRes = await client.rpc('hc_register_member', {
+      const deviceId = getOrCreateDeviceId();
+
+      // 2. Register immediately via hc_open_register_member (handles both authenticated & guest devices cleanly).
+      if (typeof client.rpc === 'function') {
+        const regRes = await client.rpc('hc_open_register_member', {
+          p_device_id: deviceId,
           p_name: name,
           p_email: email
         });
 
         if (regRes && !regRes.error && regRes.data && regRes.data.ok) {
+          const mode = regRes.data.mode === 'supabase' && activeSession && activeSession.user ? 'supabase' : 'guest';
           const member = {
-            mode: 'supabase',
-            user_id: String(activeSession.user.id || ''),
-            device_id: '',
+            mode,
+            user_id: String(regRes.data.user_id || (activeSession && activeSession.user && activeSession.user.id) || regRes.data.device_id || deviceId),
+            device_id: String(regRes.data.device_id || deviceId),
             display_name: String(regRes.data.display_name || name),
             email: String(regRes.data.email || email),
-            is_admin: Boolean(regRes.data.is_admin)
+            is_admin: Boolean(regRes.data.is_admin || email === ADMIN_EMAIL)
           };
           writePersistedMemberSession(member);
           setStatus('', 'info');
-          applySessionState(activeSession, member);
+          applySessionState(mode === 'supabase' ? activeSession : null, member);
           return;
         }
 
         const errMsg = (regRes && regRes.data && regRes.data.error) ||
           (regRes && regRes.error && regRes.error.message) ||
-          'Could not complete sign-in. Please try again.';
-        setStatus(errMsg, 'error');
-        return;
-      }
-
-      // 2. Seamless instant fallback when anonymous sign-ins are disabled on the Auth server:
-      //    If the owner email is entered without an authenticated session, open Owner Admin Sign-In
-      //    so the owner gets a verified JWT for the private Members & App Usage directory.
-      if (email === ADMIN_EMAIL) {
-        const ownerDetails = document.getElementById('hcOwnerAdminToggle');
-        const ownerEmailEl = document.getElementById('hcOwnerEmail');
-        if (ownerDetails) ownerDetails.open = true;
-        if (ownerEmailEl) ownerEmailEl.value = ADMIN_EMAIL;
-        setStatus('Use Owner Admin Sign-In below to verify owner access to the member directory on this device.', 'info');
-        return;
-      }
-
-      if (typeof client.rpc === 'function') {
-        const deviceId = getOrCreateDeviceId();
-        const guestRes = await client.rpc('hc_register_member_guest', {
-          p_name: name,
-          p_email: email,
-          p_device_id: deviceId
-        });
-
-        if (guestRes && !guestRes.error && guestRes.data && guestRes.data.ok) {
-          const member = {
-            mode: 'guest',
-            user_id: deviceId,
-            device_id: deviceId,
-            display_name: String(guestRes.data.display_name || name),
-            email: String(guestRes.data.email || email),
-            is_admin: false
-          };
-          writePersistedMemberSession(member);
-          setStatus('', 'info');
-          applySessionState(null, member);
-          return;
-        }
-
-        const errMsg = (guestRes && guestRes.data && guestRes.data.error) ||
-          (guestRes && guestRes.error && guestRes.error.message) ||
           'Could not complete sign-in. Please try again.';
         setStatus(errMsg, 'error');
         return;

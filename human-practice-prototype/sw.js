@@ -1,4 +1,4 @@
-const APP_CACHE='heartclear-v320-direct-entry';
+const APP_CACHE='heartclear-v320-direct-audiobook';
 const MEDIA_CACHE='heartclear-media-v1';
 
 function isCoreAppShellRequest(requestUrl){

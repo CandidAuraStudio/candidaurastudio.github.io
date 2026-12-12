@@ -128,7 +128,7 @@ for (const marker of [
 
 assert(indexHtml.includes('./hc-audiobook-v319.css?v=319'), 'index.html must load ./hc-audiobook-v319.css?v=319');
 assert(indexHtml.includes('./hc-audiobook-v319.js?v=319'), 'index.html must load ./hc-audiobook-v319.js?v=319');
-assert(/const APP_CACHE='heartclear-v3(19-audiobook|20-direct-entry)';/.test(swJs), 'sw.js must set APP_CACHE to heartclear-v319+');
+assert(/const APP_CACHE='heartclear-v3(19-audiobook|20-direct-[a-z]+)';/.test(swJs), 'sw.js must set APP_CACHE to heartclear-v319+');
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"), 'sw.js must preserve MEDIA_CACHE');
 assert(swJs.includes('./hc-audiobook-v319.css?v=319'), 'sw.js must precache ./hc-audiobook-v319.css?v=319');
 assert(swJs.includes('./hc-audiobook-v319.js?v=319'), 'sw.js must precache ./hc-audiobook-v319.js?v=319');
