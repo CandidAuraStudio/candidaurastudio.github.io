@@ -45,7 +45,8 @@ const themedFiles=[
   'hc-infinity-journey-v211.js','hc-mantra-one-place-v216.js',
   'hc-kitchen-language-v234.js','hc-om-mini-v252.js',
   'hc-home-core-paths-v259.js','hc-health-talk-v156.js',
-  'hc-daily-care-v182.js','hc-body-science-v193.js','hc-home-routine-v155.js'
+  'hc-daily-care-v182.js','hc-body-science-v193.js','hc-home-routine-v155.js',
+  'hc-audiobook-v319.css','hc-audiobook-v319.js'
 ];
 for(const name of themedFiles){
   const source=read(name);
@@ -71,10 +72,10 @@ const html=read('index.html');
 const sw=read('sw.js');
 const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'318','App shell v318 delivers unified warm #f7f3eb contrast fixes, 15 meditation editions, invite-code login, and two-tier Settings dashboard');
-assert.match(html,/HeartClear · HC v318/);
+assert.equal(shell[1],'320','App shell v320 delivers one-step Direct Name + Email Entry, Shadows of Truth 60-chapter English Audiobook Player, warm #f7f3eb contrast fixes, 15 meditation editions, and live Admin Member Directory');
+assert.match(html,/HeartClear · HC v320/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v318-final'/);
+assert.match(sw,/const APP_CACHE='heartclear-v320-direct-entry'/);
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-english\.js'/,'SW precaches in-app Letter 31 English translation');
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-tamil\.js'/,'SW precaches in-app Letter 31 Tamil translation');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
@@ -85,7 +86,7 @@ assert.match(sw,/'\.\/icon\.svg\?v=297'/,'SW precache icon.svg query string matc
 
 for(const name of themedFiles.filter(name=>name!=='index.html'&&name!=='human-knowledge/ali-letter-31.html')){
   const escaped=name.replace(/\./g,'\\.');
-  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306|307|308|309|310|311[a-z]?|312[a-z]?|317[a-z]?|318[a-z]?)');
+  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306|307|308|309|310|311[a-z]?|312[a-z]?|317[a-z]?|318[a-z]?|319[a-z]?|320[a-z]?)');
   assert.ok(versioned.test(html)||versioned.test(sw),
     name+' must be versioned (v299..v311) in the app shell or offline precache');
 }

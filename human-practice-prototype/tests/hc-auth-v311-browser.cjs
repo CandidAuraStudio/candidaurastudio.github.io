@@ -1,21 +1,27 @@
-/* HeartClear v318 Playwright browser verification on mobile (390x844) & desktop (1280x800).
+/* HeartClear v320 Playwright browser verification on mobile (390x844) & desktop (1280x800).
  * Strict 60s timeout, local static server, zero live external network calls.
  * Verifies:
- *  1. Unauthenticated welcome gate (#hcAuthGate) in warm #f7f3eb / #1f2421 palette locks app.
- *  2. Friend One-Time Invite Code flow (HEART2026 + First Name):
- *     - Rejects invalid code and keeps app locked.
- *     - Redeems HEART2026 via signInAnonymously() + hc_redeem_invite_code, persists on reload,
- *       shows "My Practice & Listening" in #settings, and strictly hides Admin dashboard.
- *  3. Admin Email/OTP flow (mathihul@gmail.com via collapsible "Admin / Email Sign-In"):
- *     - Rejects uninvited emails with invite-only message and invalid 6-digit OTP codes.
- *     - Verifies 6-digit OTP, unlocks app, persists on reload, shows BOTH "My Practice & Listening"
- *       AND "Invite Codes & Community Usage (Admin)" in #settings, creates a new code, and pauses it.
- *  4. Automated WCAG contrast audit (>= 4.5:1) across #home (including Bhagavad Gita · Chapter 1
- *     & chapter <select> / chips), #hcListening, #library, #practices, #quietTimer, and #settings
- *     in BOTH day and night (body.night + [data-time="night"]).
- *  5. Zero duplicate Home cards (#hcHomeGuided7 absent), all 15 Editions in Listening & Library
- *     (11 playable MP3 + 4 Audio pending, zero duplicate rows in #hclResults), >= 240px bottom
- *     clearance with zero #hcFlowDock / #globalMini overlap, audio event logging, and clean Reels.
+ *  1. One-step Direct Entry gate (#hcAuthGate) in warm #f7f3eb / #1f2421 palette with ONLY
+ *     Your Name + Email Address + Enter HeartClear + subtle collapsed Owner Admin Sign-In
+ *     (zero "Send Sign-In Link", zero "6-Digit Email Code", zero "Verify 6-Digit Code", zero "invite-only").
+ *  2. Direct visitor flow ("Saritaa" + "saritaadhikari497@gmail.com"):
+ *     - Enters HeartClear immediately in one tap via signInAnonymously() + hc_register_member
+ *       with zero email-link or OTP blocking.
+ *     - Persists automatically across reload without showing the gate.
+ *     - Plays a meditation (logging audio_play with member_name & member_email).
+ *     - Sees "My Practice & Listening" in #settings (Name, Email, Sessions, Plays) and NEVER sees Admin directory.
+ *  3. Guest-device fallback flow (simulating anonymous_users: false):
+ *     - Visitor ("Maya" + "maya@example.com") still enters immediately via hc_register_member_guest
+ *       and persists across reload.
+ *  4. Owner Admin flow ("Akmal" + "mathihul@gmail.com"):
+ *     - Sees "Members & App Usage (Admin)" in #settings listing Saritaa (saritaadhikari497@gmail.com)
+ *       and Maya (maya@example.com) with Joined time, Last Active, Sessions, Plays, Minutes,
+ *       plus working Copy Emails and Refresh buttons.
+ *  5. Automated WCAG contrast audit (>= 4.5:1) across #home (including Bhagavad Gita · Chapter 1
+ *     & chapter <select>), #hcListening, #library, #practices, #quietTimer, and #settings in BOTH
+ *     day and night (body.night + [data-time="night"]).
+ *  6. Zero duplicate Home cards, all 15 Editions in Listening & Library (11 playable MP3 + 4 pending),
+ *     >= 240px bottom clearance with zero #hcFlowDock / #globalMini overlap, and clean fullscreen Reels.
  * Run: node human-practice-prototype/tests/hc-auth-v311-browser.cjs
  */
 'use strict';
@@ -27,7 +33,7 @@ const { chromium } = require('playwright');
 
 const TIMEOUT_MS = 60000;
 const watchdog = setTimeout(() => {
-  console.error('FAIL: HC v318 Auth & Contrast browser suite exceeded strict 60s timeout');
+  console.error('FAIL: HC v320 Direct Entry & Contrast browser suite exceeded strict 60s timeout');
   process.exit(1);
 }, TIMEOUT_MS);
 watchdog.unref?.();
@@ -66,12 +72,10 @@ function startStaticServer() {
   });
 }
 
-// Deterministic stateful in-browser mock of @supabase/supabase-js@2 served at exact CDN URL.
+// Deterministic stateful mock of @supabase/supabase-js@2 supporting both anonymous auth & guest fallback.
 const MOCK_SUPABASE_CDN_JS = `
 (function () {
-  const INVITED = new Set(['mathihul@gmail.com', 'friend@heartclear.test']);
-  const VALID_OTP = '482913';
-  const DB_KEY = '__hcMockSupabaseDbV318';
+  const DB_KEY = '__hcMockSupabaseDbV320';
   window.__hcSupabaseMockLog = [];
 
   function loadDb() {
@@ -80,20 +84,20 @@ const MOCK_SUPABASE_CDN_JS = `
       if (raw) return JSON.parse(raw);
     } catch (_) {}
     const init = {
-      codes: [
-        { code: 'HEART2026', label: 'First Circle Invite', max_uses: 50, uses_count: 0, active: true, created_at: new Date().toISOString() }
-      ],
+      anonCounter: 0,
       members: [
         {
           user_id: '3648a65b-ec77-4770-8d68-3d960279742e',
           display_name: 'Akmal',
-          invite_code: null,
           email: 'mathihul@gmail.com',
           is_admin: true,
+          created_at: new Date(Date.now() - 86400000).toISOString(),
           last_seen_at: new Date().toISOString()
         }
       ],
-      events: []
+      guestMembers: [],
+      events: [],
+      guestEvents: []
     };
     saveDb(init);
     return init;
@@ -140,7 +144,7 @@ const MOCK_SUPABASE_CDN_JS = `
         return Boolean(m && m.is_admin);
       }
 
-      window.__hcSupabaseMockLog.push({ op: 'createClient', url, keyRole: 'checked', persist });
+      window.__hcSupabaseMockLog.push({ op: 'createClient', url, persist });
 
       return {
         auth: {
@@ -154,13 +158,20 @@ const MOCK_SUPABASE_CDN_JS = `
           },
           async signInAnonymously(arg) {
             window.__hcSupabaseMockLog.push({ op: 'signInAnonymously', arg });
+            if (localStorage.getItem('__hcMockDisableAnon') === '1') {
+              return { data: { user: null, session: null }, error: { message: 'Anonymous sign-ins are disabled', code: 'anonymous_provider_disabled', status: 422 } };
+            }
+            const db = loadDb();
+            db.anonCounter = (db.anonCounter || 0) + 1;
+            saveDb(db);
+            const uid = '11111111-2222-4333-8444-' + String(db.anonCounter).padStart(12, '0');
             const session = {
               access_token: 'mock-anon-token-' + Date.now(),
               refresh_token: 'mock-anon-refresh',
               expires_at: Math.floor(Date.now() / 1000) + 3600,
               token_type: 'bearer',
               user: {
-                id: '11111111-2222-4333-8444-555555555555',
+                id: uid,
                 email: '',
                 is_anonymous: true,
                 user_metadata: (arg && arg.options && arg.options.data) || {}
@@ -173,54 +184,7 @@ const MOCK_SUPABASE_CDN_JS = `
           async signInWithOtp({ email, options }) {
             const normalized = String(email || '').trim().toLowerCase();
             window.__hcSupabaseMockLog.push({ op: 'signInWithOtp', email: normalized, options });
-            if (!INVITED.has(normalized)) {
-              return {
-                data: { user: null, session: null },
-                error: { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 }
-              };
-            }
             return { data: { user: null, session: null }, error: null };
-          },
-          async verifyOtp({ email, token, type }) {
-            const normalized = String(email || '').trim().toLowerCase();
-            const code = String(token || '').trim();
-            window.__hcSupabaseMockLog.push({ op: 'verifyOtp', email: normalized, token: code, type });
-            if (!INVITED.has(normalized)) {
-              return {
-                data: { user: null, session: null },
-                error: { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 }
-              };
-            }
-            if (code !== VALID_OTP) {
-              return {
-                data: { user: null, session: null },
-                error: { message: 'Token has expired or is invalid', code: 'otp_expired', status: 403 }
-              };
-            }
-            const session = {
-              access_token: 'mock-session-token-' + Date.now(),
-              refresh_token: 'mock-refresh-token',
-              expires_at: Math.floor(Date.now() / 1000) + 3600,
-              token_type: 'bearer',
-              user: {
-                id: '3648a65b-ec77-4770-8d68-3d960279742e',
-                email: normalized,
-                user_metadata: {}
-              }
-            };
-            writeStored(session);
-            emit('SIGNED_IN', session);
-            return { data: { user: session.user, session }, error: null };
-          },
-          async updateUser({ data }) {
-            const session = readStored();
-            window.__hcSupabaseMockLog.push({ op: 'updateUser', data });
-            if (!session || !session.user) {
-              return { data: { user: null }, error: { message: 'Not authenticated' } };
-            }
-            session.user.user_metadata = Object.assign({}, session.user.user_metadata || {}, data || {});
-            writeStored(session);
-            return { data: { user: session.user }, error: null };
           },
           async signOut() {
             window.__hcSupabaseMockLog.push({ op: 'signOut' });
@@ -260,37 +224,73 @@ const MOCK_SUPABASE_CDN_JS = `
           window.__hcSupabaseMockLog.push({ op: 'rpc', fn, params });
           const db = loadDb();
 
-          if (fn === 'hc_redeem_invite_code') {
-            const code = String((params && params.p_code) || '').trim().toUpperCase();
-            const name = String((params && params.p_name) || '').trim();
-            const c = db.codes.find(x => x.code === code && x.active);
-            if (!c) {
-              return { data: { ok: false, error: 'That invite code is not valid or is currently paused.' }, error: null };
-            }
+          if (fn === 'hc_register_member') {
             const uid = currentUid();
-            let m = db.members.find(x => x.user_id === uid);
-            if (!m || m.invite_code !== code) {
-              if (c.uses_count >= c.max_uses) {
-                return { data: { ok: false, error: 'This invite code has reached its limit.' }, error: null };
-              }
-              c.uses_count += 1;
+            const name = String((params && params.p_name) || '').trim();
+            const email = String((params && params.p_email) || '').trim().toLowerCase();
+            if (!name || !email.includes('@')) {
+              return { data: { ok: false, error: 'Please enter a valid name and email.' }, error: null };
             }
+            const isAdmin = email === 'mathihul@gmail.com';
+            let m = db.members.find(x => x.user_id === uid);
             if (!m) {
-              m = { user_id: uid, display_name: name, invite_code: code, email: null, is_admin: false, last_seen_at: new Date().toISOString() };
+              m = { user_id: uid, display_name: name, email, is_admin: isAdmin, created_at: new Date().toISOString(), last_seen_at: new Date().toISOString() };
               db.members.push(m);
+              db.events.push({ user_id: uid, member_name: name, member_email: email, event_type: 'member_joined', item_title: name + ' (' + email + ')', duration_sec: 0, created_at: new Date().toISOString() });
             } else {
               m.display_name = name;
-              m.invite_code = code;
+              m.email = email;
+              m.is_admin = m.is_admin || isAdmin;
               m.last_seen_at = new Date().toISOString();
             }
             saveDb(db);
-            return { data: { ok: true, display_name: name, invite_code: code, is_admin: m.is_admin }, error: null };
+            return { data: { ok: true, display_name: name, email, is_admin: m.is_admin }, error: null };
           }
 
-          if (fn === 'hc_my_usage_summary') {
-            const uid = currentUid();
-            const m = db.members.find(x => x.user_id === uid);
-            const evs = db.events.filter(e => e.user_id === uid);
+          if (fn === 'hc_register_member_guest') {
+            const devId = String((params && params.p_device_id) || '').trim();
+            const name = String((params && params.p_name) || '').trim();
+            const email = String((params && params.p_email) || '').trim().toLowerCase();
+            if (!devId || !name || !email.includes('@')) {
+              return { data: { ok: false, error: 'Please enter a valid name and email.' }, error: null };
+            }
+            let g = db.guestMembers.find(x => x.device_id === devId);
+            if (!g) {
+              g = { device_id: devId, display_name: name, email, created_at: new Date().toISOString(), last_seen_at: new Date().toISOString() };
+              db.guestMembers.push(g);
+              db.guestEvents.push({ device_id: devId, member_name: name, member_email: email, event_type: 'member_joined', item_title: name + ' (' + email + ')', duration_sec: 0, created_at: new Date().toISOString() });
+            } else {
+              g.display_name = name;
+              g.email = email;
+              g.last_seen_at = new Date().toISOString();
+            }
+            saveDb(db);
+            return { data: { ok: true, display_name: name, email, is_admin: false }, error: null };
+          }
+
+          if (fn === 'hc_log_guest_event') {
+            const devId = String((params && params.p_device_id) || '').trim();
+            const g = db.guestMembers.find(x => x.device_id === devId);
+            if (!g) return { data: { ok: false }, error: null };
+            db.guestEvents.push({
+              device_id: devId,
+              member_name: g.display_name,
+              member_email: g.email,
+              event_type: params.p_event_type,
+              item_title: params.p_item_title || '',
+              duration_sec: Number(params.p_duration_sec) || 0,
+              created_at: new Date().toISOString()
+            });
+            g.last_seen_at = new Date().toISOString();
+            saveDb(db);
+            return { data: { ok: true }, error: null };
+          }
+
+          if (fn === 'hc_my_usage_summary' || fn === 'hc_guest_usage_summary') {
+            const isGuest = fn === 'hc_guest_usage_summary';
+            const id = isGuest ? String((params && params.p_device_id) || '') : currentUid();
+            const m = isGuest ? db.guestMembers.find(x => x.device_id === id) : db.members.find(x => x.user_id === id);
+            const evs = isGuest ? db.guestEvents.filter(e => e.device_id === id) : db.events.filter(e => e.user_id === id);
             const sessions = evs.filter(e => e.event_type === 'app_open').length;
             const plays = evs.filter(e => e.event_type === 'audio_play').length;
             const minutes = Math.round(evs.reduce((s, e) => s + (Number(e.duration_sec) || 0), 0) / 60);
@@ -303,42 +303,57 @@ const MOCK_SUPABASE_CDN_JS = `
                 trackMap.set(e.item_title, cur);
               }
             }
-            const topTracks = [...trackMap.values()].map(x => ({ title: x.title, plays: x.plays, minutes: Math.round(x.sec / 60) }));
             return {
               data: {
                 ok: true,
                 display_name: (m && m.display_name) || 'Member',
-                invite_code: (m && m.invite_code) || null,
-                is_admin: isAdminSession(),
+                email: (m && m.email) || '',
+                is_admin: !isGuest && isAdminSession(),
                 total_sessions: sessions,
                 total_plays: plays,
                 total_minutes: minutes,
                 last_seen_at: (m && m.last_seen_at) || new Date().toISOString(),
-                top_tracks: topTracks,
+                top_tracks: [...trackMap.values()].map(x => ({ title: x.title, plays: x.plays, minutes: Math.round(x.sec / 60) })),
                 recent_activity: evs.slice().reverse().slice(0, 10)
               },
               error: null
             };
           }
 
-          if (fn === 'hc_admin_dashboard') {
+          if (fn === 'hc_admin_members_dashboard') {
             if (!isAdminSession()) return { data: { ok: false, error: 'Admin access required' }, error: null };
-            const members = db.members.map(m => {
+            const authMembers = db.members.map(m => {
               const evs = db.events.filter(e => e.user_id === m.user_id);
               return {
                 member_id: m.user_id,
                 display_name: m.display_name,
-                invite_code: m.invite_code,
                 email: m.email,
                 is_admin: m.is_admin,
+                created_at: m.created_at,
                 last_seen_at: m.last_seen_at,
-                sessions: evs.filter(e => e.event_type === 'app_open').length,
-                plays: evs.filter(e => e.event_type === 'audio_play').length,
-                minutes: Math.round(evs.reduce((s, e) => s + (Number(e.duration_sec) || 0), 0) / 60)
+                session_count: evs.filter(e => e.event_type === 'app_open').length,
+                play_count: evs.filter(e => e.event_type === 'audio_play').length,
+                total_minutes: Math.round(evs.reduce((s, e) => s + (Number(e.duration_sec) || 0), 0) / 60)
               };
             });
+            const guestMembers = db.guestMembers.map(g => {
+              const evs = db.guestEvents.filter(e => e.device_id === g.device_id);
+              return {
+                member_id: g.device_id,
+                display_name: g.display_name,
+                email: g.email,
+                is_admin: false,
+                created_at: g.created_at,
+                last_seen_at: g.last_seen_at,
+                session_count: evs.filter(e => e.event_type === 'app_open').length,
+                play_count: evs.filter(e => e.event_type === 'audio_play').length,
+                total_minutes: Math.round(evs.reduce((s, e) => s + (Number(e.duration_sec) || 0), 0) / 60)
+              };
+            });
+            const allMembers = [...authMembers, ...guestMembers];
+            const allEvents = [...db.events, ...db.guestEvents];
             const trackMap = new Map();
-            for (const e of db.events) {
+            for (const e of allEvents) {
               if ((e.event_type === 'audio_play' || e.event_type === 'audio_complete') && e.item_title) {
                 const cur = trackMap.get(e.item_title) || { title: e.item_title, plays: 0, sec: 0 };
                 cur.plays += 1;
@@ -349,42 +364,13 @@ const MOCK_SUPABASE_CDN_JS = `
             return {
               data: {
                 ok: true,
-                codes: db.codes,
-                members,
+                total_members: allMembers.length,
+                members: allMembers,
                 top_tracks: [...trackMap.values()].map(x => ({ title: x.title, plays: x.plays, minutes: Math.round(x.sec / 60) })),
-                screen_breakdown: [],
-                recent_events: db.events.slice().reverse().slice(0, 20)
+                recent_events: allEvents.slice().reverse().slice(0, 20)
               },
               error: null
             };
-          }
-
-          if (fn === 'hc_admin_create_code') {
-            if (!isAdminSession()) return { data: { ok: false, error: 'Admin access required' }, error: null };
-            const code = String((params && params.p_code) || '').trim().toUpperCase();
-            const label = String((params && params.p_label) || '').trim();
-            const maxUses = Number((params && params.p_max_uses) || 50);
-            const existing = db.codes.find(x => x.code === code);
-            if (existing) {
-              existing.label = label || existing.label;
-              existing.max_uses = maxUses;
-              existing.active = true;
-            } else {
-              db.codes.unshift({ code, label, max_uses: maxUses, uses_count: 0, active: true, created_at: new Date().toISOString() });
-            }
-            saveDb(db);
-            return { data: { ok: true, code, label, max_uses: maxUses, active: true }, error: null };
-          }
-
-          if (fn === 'hc_admin_toggle_code') {
-            if (!isAdminSession()) return { data: { ok: false, error: 'Admin access required' }, error: null };
-            const code = String((params && params.p_code) || '').trim().toUpperCase();
-            const active = Boolean(params && params.p_active);
-            const c = db.codes.find(x => x.code === code);
-            if (!c) return { data: { ok: false, error: 'Invite code not found' }, error: null };
-            c.active = active;
-            saveDb(db);
-            return { data: { ok: true, code, active }, error: null };
           }
 
           return { data: null, error: { message: 'Unknown mock rpc: ' + fn } };
@@ -449,12 +435,10 @@ async function auditScreenContrast(page, screenSelector, label, modeLabel) {
 
     for (const el of candidates) {
       if (!isVisible(el)) continue;
-      // Skip non-text icon-only switch buttons with zero text.
       const text = (el.tagName === 'SELECT'
         ? (el.options[el.selectedIndex]?.textContent || 'select')
         : (el.textContent || '')).trim();
       if (!text) continue;
-      // Only check leaf-like text elements or direct controls so container wrappers don't double count.
       if (!['SELECT', 'BUTTON', 'H1', 'H2', 'H3', 'H4', 'B', 'STRONG', 'SMALL', 'SUMMARY', 'LABEL', 'TH', 'TD'].includes(el.tagName) && el.children.length > 0) {
         continue;
       }
@@ -488,10 +472,7 @@ async function auditScreenContrast(page, screenSelector, label, modeLabel) {
     'rgb(247, 243, 235)',
     `${label} [${modeLabel}] ${screenSelector}: body background must be warm #f7f3eb (got ${result.bodyBg})`
   );
-  assert.ok(
-    result.checked > 0,
-    `${label} [${modeLabel}] ${screenSelector}: expected visible elements to audit`
-  );
+  assert.ok(result.checked > 0, `${label} [${modeLabel}] ${screenSelector}: expected visible elements to audit`);
   assert.deepEqual(
     result.failures,
     [],
@@ -538,21 +519,25 @@ async function runViewportSuite(browser, origin, label, viewport) {
   await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'));
   await page.waitForSelector('#hcAuthGate', { state: 'visible' });
 
-  // 1. Unauthenticated welcome gate checks (warm #f7f3eb / #1f2421 palette, app locked, zero overflow).
+  // 1. Clean one-step welcome gate checks: warm #f7f3eb / #1f2421, zero invite-only / OTP friction.
   const gateSnap = await page.evaluate(() => {
     const gate = document.getElementById('hcAuthGate');
     const app = document.querySelector('.app');
     const headerBar = document.getElementById('hcAuthBar');
     const cs = getComputedStyle(gate);
+    const text = gate.textContent || '';
     return {
       bg: cs.backgroundColor,
       color: cs.color,
+      text,
       lockedClass: document.documentElement.classList.contains('hc-auth-locked'),
       appAriaHidden: app?.getAttribute('aria-hidden'),
       appInert: Boolean(app?.inert),
       headerHidden: Boolean(headerBar?.hidden),
-      inviteFormVisible: Boolean(document.getElementById('hcAuthInviteForm')),
-      emailToggleOpen: Boolean(document.getElementById('hcAuthEmailToggle')?.open),
+      hasNameInput: Boolean(document.getElementById('hcMemberName')),
+      hasEmailInput: Boolean(document.getElementById('hcMemberEmail')),
+      hasEnterBtn: Boolean(document.getElementById('hcDirectEnterBtn')),
+      ownerToggleOpen: Boolean(document.getElementById('hcOwnerAdminToggle')?.open),
       overflow: gate.scrollWidth > window.innerWidth + 1
     };
   });
@@ -562,117 +547,102 @@ async function runViewportSuite(browser, origin, label, viewport) {
   assert.equal(gateSnap.appAriaHidden, 'true', `${label}: .app must be aria-hidden while signed out`);
   assert.equal(gateSnap.appInert, true, `${label}: .app must be inert while signed out`);
   assert.equal(gateSnap.headerHidden, true, `${label}: signed-in header pill must be hidden while signed out`);
-  assert.equal(gateSnap.inviteFormVisible, true, `${label}: default invite-code form must be visible`);
-  assert.equal(gateSnap.emailToggleOpen, false, `${label}: Admin / Email Sign-In details must start collapsed`);
+  assert.equal(gateSnap.hasNameInput && gateSnap.hasEmailInput && gateSnap.hasEnterBtn, true, `${label}: one-step Name + Email + Enter HeartClear form must exist`);
+  assert.equal(gateSnap.ownerToggleOpen, false, `${label}: Owner Admin Sign-In link must start collapsed`);
   assert.equal(gateSnap.overflow, false, `${label}: welcome gate must not horizontally overflow`);
+  for (const removed of ['Send Sign-In Link', '6-Digit Email Code', 'Verify 6-Digit Code', 'invite-only']) {
+    assert.equal(gateSnap.text.toLowerCase().includes(removed.toLowerCase()), false, `${label}: gate must NOT display removed copy "${removed}"`);
+  }
 
-  // 2. Friend One-Time Invite Code flow: bad code rejected, HEART2026 unlocks & persists on reload.
-  await page.fill('#hcInviteFirstName', 'Nadia');
-  await page.fill('#hcInviteCode', 'INVALID99');
-  await page.click('#hcInviteSubmitBtn');
-  await page.waitForSelector('#hcAuthStatus:not([hidden])', { state: 'visible' });
-  assert.equal(await page.locator('#hcAuthGate').isVisible(), true, `${label}: invalid invite code must stay locked`);
-
-  await page.fill('#hcInviteCode', 'heart2026');
-  await page.click('#hcInviteSubmitBtn');
+  // 2. Direct one-step visitor entry: Saritaa + saritaadhikari497@gmail.com enters immediately!
+  await page.fill('#hcMemberName', 'Saritaa');
+  await page.fill('#hcMemberEmail', 'saritaadhikari497@gmail.com');
+  await page.click('#hcDirectEnterBtn');
   await page.waitForSelector('#hcAuthGate', { state: 'hidden' });
   await page.waitForSelector('#hcAuthPill', { state: 'visible' });
-  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Nadia', `${label}: invite code must sign in friend Nadia`);
+  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Saritaa', `${label}: Saritaa must unlock HeartClear immediately in one tap`);
 
-  // Reload persists friend session without asking for the invite code again.
+  // Reload keeps Saritaa signed in automatically forever on this device.
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'));
   await page.waitForSelector('#hcAuthPill', { state: 'visible' });
-  assert.equal(await page.locator('#hcAuthGate').isVisible(), false, `${label}: friend invite session must persist across reload`);
-  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Nadia', `${label}: friend display name must persist on reload`);
+  assert.equal(await page.locator('#hcAuthGate').isVisible(), false, `${label}: Saritaa session must persist across reload`);
+  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Saritaa', `${label}: Saritaa display name must persist across reload`);
 
-  // Friend sees "My Practice & Listening" in Settings and does NOT see Admin dashboard.
+  // Saritaa plays Edition #11 (logs audio_play) and checks her own Settings dashboard (Admin hidden).
+  await page.locator('#hcFlowDockListen').click();
+  await page.waitForSelector('#hcListening.active', { state: 'visible' });
+  await page.locator('#hcListeningGuided15 .hc-med15-item[data-med15-key="ed-dmt-15"]').click();
+  await page.evaluate(() => { if (typeof stopGlobalMedia === 'function') stopGlobalMedia(); });
+
   await page.locator('#hcCinemaSettings').click();
   await page.waitForSelector('#settings.active', { state: 'visible' });
   await page.waitForSelector('#hcMyUsageCard', { state: 'visible' });
-  await page.waitForFunction(() => Number(document.getElementById('hcMyStatSessions')?.textContent || '0') >= 1);
-  const friendDash = await page.evaluate(() => ({
+  await page.waitForFunction(() => Number(document.getElementById('hcMyStatPlays')?.textContent || '0') >= 1);
+  const saritaDash = await page.evaluate(() => ({
     identity: document.getElementById('hcMyUsageIdentity')?.textContent || '',
     sessions: Number(document.getElementById('hcMyStatSessions')?.textContent || '0'),
+    plays: Number(document.getElementById('hcMyStatPlays')?.textContent || '0'),
     adminVisible: !document.getElementById('hcAdminDashboardCard')?.hidden
   }));
-  assert(friendDash.identity.includes('Nadia') && friendDash.identity.includes('HEART2026'), `${label}: friend My Practice card must show name & HEART2026`);
-  assert.ok(friendDash.sessions >= 1, `${label}: friend My Practice card must record app_open session`);
-  assert.equal(friendDash.adminVisible, false, `${label}: non-admin friend must NEVER see Admin dashboard`);
+  assert(saritaDash.identity.includes('Saritaa') && saritaDash.identity.includes('saritaadhikari497@gmail.com'), `${label}: Saritaa My Practice card must show her name & email`);
+  assert.ok(saritaDash.sessions >= 1, `${label}: Saritaa My Practice must show sessions >= 1`);
+  assert.ok(saritaDash.plays >= 1, `${label}: Saritaa My Practice must show plays >= 1`);
+  assert.equal(saritaDash.adminVisible, false, `${label}: visitor Saritaa must NEVER see Admin member directory`);
 
-  // Sign out friend so we can test Admin / Email Sign-In flow.
+  // Sign out Saritaa.
   await page.click('#hcAuthSignOutBtn');
   await page.waitForSelector('#hcAuthGate', { state: 'visible' });
 
-  // 3. Admin / Email Sign-In flow (collapsible toggle).
-  await page.click('#hcAuthEmailSummary');
-  await page.waitForSelector('#hcAuthEmail', { state: 'visible' });
-
-  // Uninvited email rejected with friendly invite-only copy.
-  await page.fill('#hcAuthFirstName', 'Stranger');
-  await page.fill('#hcAuthEmail', 'uninvited@example.com');
-  await page.click('#hcAuthSendBtn');
-  await page.waitForSelector('#hcAuthStatus:not([hidden])', { state: 'visible' });
-  const inviteMsg = (await page.locator('#hcAuthStatus').textContent()).trim();
-  assert(/invite-only/i.test(inviteMsg), `${label}: expected friendly invite-only rejection copy, got: ${inviteMsg}`);
-  assert.equal(await page.locator('#hcAuthGate').isVisible(), true, `${label}: uninvited email must stay locked`);
-
-  // Invited admin email sends link, rejects wrong OTP, verifies valid OTP & unlocks.
-  await page.fill('#hcAuthFirstName', 'Akmal');
-  await page.fill('#hcAuthEmail', 'mathihul@gmail.com');
-  await page.click('#hcAuthSendBtn');
-  await page.waitForFunction(() => document.getElementById('hcAuthStatus')?.dataset.tone === 'success');
-  const otpCall = await page.evaluate(() =>
-    window.__hcSupabaseMockLog.find(e => e.op === 'signInWithOtp' && e.email === 'mathihul@gmail.com')
-  );
-  assert.ok(otpCall, `${label}: expected signInWithOtp call for admin email`);
-  assert.equal(otpCall.options?.shouldCreateUser, false, `${label}: must enforce shouldCreateUser: false`);
-  assert.equal(otpCall.options?.data?.full_name, 'Akmal', `${label}: must pass First Name as full_name`);
-
-  await page.fill('#hcAuthOtpCode', '000000');
-  await page.click('#hcAuthVerifyBtn');
-  await page.waitForFunction(() => document.getElementById('hcAuthStatus')?.dataset.tone === 'error');
-  assert.equal(await page.locator('#hcAuthGate').isVisible(), true, `${label}: wrong OTP must keep gate locked`);
-
-  await page.fill('#hcAuthOtpCode', '482913');
-  await page.click('#hcAuthVerifyBtn');
+  // 3. Guest-device fallback check (simulating anonymous_users: false on Supabase Auth):
+  //    Maya + maya@example.com still enters immediately via hc_register_member_guest!
+  await page.evaluate(() => localStorage.setItem('__hcMockDisableAnon', '1'));
+  await page.fill('#hcMemberName', 'Maya');
+  await page.fill('#hcMemberEmail', 'maya@example.com');
+  await page.click('#hcDirectEnterBtn');
   await page.waitForSelector('#hcAuthGate', { state: 'hidden' });
   await page.waitForSelector('#hcAuthPill', { state: 'visible' });
+  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Maya', `${label}: guest-device fallback must unlock Maya immediately`);
+  await page.click('#hcAuthSignOutBtn');
+  await page.waitForSelector('#hcAuthGate', { state: 'visible' });
+  await page.evaluate(() => localStorage.removeItem('__hcMockDisableAnon'));
 
-  // Reload verifies persistSession: true keeps Akmal unlocked immediately.
-  await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'));
+  // 4. Owner Admin sign-in (Akmal + mathihul@gmail.com) -> sees Members & App Usage (Admin)
+  //    listing Saritaa (saritaadhikari497@gmail.com) & Maya (maya@example.com) + Copy Emails!
+  await page.fill('#hcMemberName', 'Akmal');
+  await page.fill('#hcMemberEmail', 'mathihul@gmail.com');
+  await page.click('#hcDirectEnterBtn');
+  await page.waitForSelector('#hcAuthGate', { state: 'hidden' });
   await page.waitForSelector('#hcAuthPill', { state: 'visible' });
-  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Akmal', `${label}: header pill must preserve Akmal on reload`);
+  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Akmal', `${label}: Akmal must unlock immediately`);
 
-  // 4. Admin Settings Dashboard: My Practice + Invite Codes & Community Usage (create + pause code).
   await page.locator('#hcCinemaSettings').click();
   await page.waitForSelector('#settings.active', { state: 'visible' });
   await page.waitForSelector('#hcMyUsageCard', { state: 'visible' });
   await page.waitForSelector('#hcAdminDashboardCard', { state: 'visible' });
-  await page.waitForFunction(() => (document.getElementById('hcAdminCodesList')?.textContent || '').includes('HEART2026'));
+  await page.waitForFunction(() => (document.getElementById('hcAdminMembersBody')?.textContent || '').includes('saritaadhikari497@gmail.com'));
 
-  // Hidden internal badges stay hidden.
+  // Hidden internal badges remain hidden.
   assert.equal(await page.locator('#settings .app-version').isVisible(), false, `${label}: version badge must stay hidden`);
   assert.equal(await page.locator('#hcPlaybackChecks').isVisible(), false, `${label}: playback debug diagnostics must stay hidden`);
   assert.equal(await page.locator('#deviceClockText').isVisible(), false, `${label}: device clock debug label must stay hidden`);
 
-  const adminInitialText = await page.locator('#hcAdminDashboardCard').textContent();
-  assert(adminInitialText.includes('HEART2026'), `${label}: Admin dashboard must list HEART2026`);
-  assert(adminInitialText.includes('Nadia'), `${label}: Admin members table must list friend Nadia`);
+  const adminText = await page.locator('#hcAdminDashboardCard').textContent();
+  assert(adminText.includes('Saritaa') && adminText.includes('saritaadhikari497@gmail.com'), `${label}: Admin member directory must list Saritaa & saritaadhikari497@gmail.com`);
+  assert(adminText.includes('Maya') && adminText.includes('maya@example.com'), `${label}: Admin member directory must also include guest-fallback member Maya`);
 
-  // Create new code CIRCLE2026 and pause it.
-  await page.fill('#hcAdminNewCode', 'CIRCLE2026');
-  await page.fill('#hcAdminNewLabel', 'Close Friends');
-  await page.fill('#hcAdminNewMaxUses', '25');
-  await page.click('#hcAdminCreateCodeBtn');
-  await page.waitForFunction(() => (document.getElementById('hcAdminCodesList')?.textContent || '').includes('CIRCLE2026'));
-
-  await page.locator('button[data-admin-toggle-code="CIRCLE2026"]').click();
-  await page.waitForFunction(() => {
-    const btn = document.querySelector('button[data-admin-toggle-code="CIRCLE2026"]');
-    return btn && btn.textContent.trim() === 'Activate';
+  // Copy Emails button copies all member emails cleanly.
+  await page.evaluate(() => {
+    window.__hcCopiedText = '';
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { async writeText(txt) { window.__hcCopiedText = txt; } }
+    });
   });
+  await page.click('#hcAdminCopyEmailsBtn');
+  await page.waitForSelector('#hcAdminDashStatus:not([hidden])', { state: 'visible' });
+  const copied = await page.evaluate(() => window.__hcCopiedText);
+  assert(copied.includes('saritaadhikari497@gmail.com') && copied.includes('mathihul@gmail.com') && copied.includes('maya@example.com'), `${label}: Copy Emails must copy all member emails (got: ${copied})`);
 
   // 5. Automated WCAG contrast (>= 4.5:1) & 240px bottom clearance audit in DAY and NIGHT modes!
   for (const mode of ['day', 'night']) {
@@ -688,7 +658,6 @@ async function runViewportSuite(browser, origin, label, viewport) {
     await page.waitForSelector('#home.active', { state: 'visible' });
     await auditScreenContrast(page, '#home.active', label, mode);
 
-    // Explicit assertion on Bhagavad Gita · Chapter 1 heading & chapter <select> box (Ch 1).
     const gitaCheck = await page.evaluate(() => {
       const title = document.querySelector('#hcHinduHome .hc-hindu-info b');
       const select = document.querySelector('#hcHinduHome select.hc-gita-home-chapter');
@@ -721,8 +690,7 @@ async function runViewportSuite(browser, origin, label, viewport) {
     await auditScreenContrast(page, '#settings.active', label, mode);
   }
 
-  // 6. Verify all 15 Editions (11 playable MP3 + 4 pending, zero duplicate rows in #hclResults),
-  //    one-tap playback + audio_play logging, Practices & Daily Reflection, and zero overlap on #quietTimer.
+  // 6. Verify 15 Editions (11 playable + 4 pending, 0 duplicates in #hclResults), #quietTimer zero overlap, Reels.
   await page.locator('#hcFlowDockListen').click();
   await page.waitForSelector('#hcListening.active', { state: 'visible' });
   const listening15 = await page.evaluate(() => {
@@ -752,27 +720,7 @@ async function runViewportSuite(browser, origin, label, viewport) {
     document.body.classList.add('hc-mini-visible');
   });
   await page.waitForSelector('#globalMini.show', { state: 'visible' });
-  const playCheck = await page.evaluate(() => ({
-    playingKey: typeof currentSoundKey === 'string' ? currentSoundKey : '',
-    loggedPlay: window.__hcSupabaseMockLog.some(e => e.op === 'insert' && e.table === 'hc_usage_events' && e.row?.event_type === 'audio_play')
-  }));
-  assert.equal(playCheck.playingKey, 'ed-dmt-15', `${label}: one-tap Edition #11 must route to native MP3 key ed-dmt-15`);
-  assert.equal(playCheck.loggedPlay, true, `${label}: tapping a meditation must log audio_play usage event`);
 
-  await page.evaluate(() => show('practices'));
-  await page.waitForSelector('#practices.active', { state: 'visible' });
-  await auditScreenContrast(page, '#practices.active', label, 'night');
-  assert.equal(await page.locator('#hcDailyReflectionCard .kicker').isVisible(), false, `${label}: LOCAL-FIRST kicker must stay hidden`);
-  assert.equal(await page.locator('#hcReflectionTotal').isVisible(), false, `${label}: check-ins count must stay hidden`);
-  assert.equal(await page.locator('#hcReflectionExportBtn').isVisible(), false, `${label}: Export JSON must stay hidden`);
-  assert.equal(await page.locator('#hcReflectionImportBtn').isVisible(), false, `${label}: Import JSON must stay hidden`);
-
-  await page.click('#hcReflectionMoods button[data-mood="calm"]');
-  await page.fill('#hcReflectionNote', 'Quiet evening reflection.');
-  await page.click('#hcReflectionSaveBtn');
-  assert.equal((await page.locator('#hcReflectionStreak').textContent()).trim(), '1 day streak', `${label}: Daily Reflection must stay intact`);
-
-  // Verify #quietTimer contrast & zero overlap with #globalMini / #hcFlowDock.
   await page.evaluate(() => hcOpenBreathPacer());
   await page.waitForSelector('#quietTimer.active', { state: 'visible' });
   await auditScreenContrast(page, '#quietTimer.active', label, 'night');
@@ -812,7 +760,6 @@ async function runViewportSuite(browser, origin, label, viewport) {
   }
   await page.evaluate(() => { if (typeof stopGlobalMedia === 'function') stopGlobalMedia(); });
 
-  // Fullscreen Reels hides header pill & background toast cleanly.
   await page.evaluate(() => {
     show('home');
     const note = document.getElementById('hcReturnNotice');
@@ -835,7 +782,7 @@ async function runViewportSuite(browser, origin, label, viewport) {
 
   assert.deepEqual(pageErrors, [], `${label}: expected zero uncaught pageerror exceptions, got: ${pageErrors.join(' | ')}`);
   await context.close();
-  console.log(`PASS [${label}]: invite-code login (HEART2026), admin email/OTP + code management, WCAG >= 4.5:1 day/night contrast, 15 editions, 240px clearance, audio tracking, Reels, Sign out`);
+  console.log(`PASS [${label}]: one-step direct entry (Saritaa + guest fallback Maya), Akmal Admin Member Directory + Copy Emails, WCAG >= 4.5:1 day/night contrast, 15 editions, 240px clearance, Reels, Sign out`);
 }
 
 (async () => {

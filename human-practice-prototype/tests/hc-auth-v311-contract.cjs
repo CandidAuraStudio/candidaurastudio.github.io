@@ -78,12 +78,12 @@ assert(authCss.includes('#f7f3eb'), 'hc-auth-v311.css must use warm #f7f3eb gate
 assert(authCss.includes('#1f2421'), 'hc-auth-v311.css must use warm #1f2421 ink palette');
 
 // 3. index.html & sw.js registration checks.
-assert(indexHtml.includes('./hc-auth-v311.css?v=318'), 'index.html must load ./hc-auth-v311.css?v=318');
+assert(indexHtml.includes('./hc-auth-v311.css?v=320'), 'index.html must load ./hc-auth-v311.css?v=320');
 assert(indexHtml.includes('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'), 'index.html must load Supabase JS v2 CDN');
-assert(indexHtml.includes('./hc-auth-v311.js?v=318'), 'index.html must load ./hc-auth-v311.js?v=318');
-assert(swJs.includes('./hc-auth-v311.css?v=318'), 'sw.js must precache ./hc-auth-v311.css?v=318');
-assert(swJs.includes('./hc-auth-v311.js?v=318'), 'sw.js must precache ./hc-auth-v311.js?v=318');
-assert(swJs.includes("const APP_CACHE='heartclear-v318-final';"), 'sw.js must bump APP_CACHE to heartclear-v318-final');
+assert(indexHtml.includes('./hc-auth-v311.js?v=320'), 'index.html must load ./hc-auth-v311.js?v=320');
+assert(swJs.includes('./hc-auth-v311.css?v=320'), 'sw.js must precache ./hc-auth-v311.css?v=320');
+assert(swJs.includes('./hc-auth-v311.js?v=320'), 'sw.js must precache ./hc-auth-v311.js?v=320');
+assert(swJs.includes("const APP_CACHE='heartclear-v320-direct-entry';"), 'sw.js must bump APP_CACHE to heartclear-v320-direct-entry');
 assert(swJs.includes("if(request.url.includes('.supabase.co/'))return;"), 'sw.js must pass Supabase Auth requests straight to network');
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"), 'sw.js must preserve MEDIA_CACHE');
 
@@ -102,31 +102,34 @@ for (const marker of [
   'persistSession: true',
   'autoRefreshToken: true',
   'detectSessionInUrl: true',
-  'shouldCreateUser: false',
-  'signInWithOtp',
-  'verifyOtp',
-  'updateUser',
-  'full_name',
+  'signInAnonymously',
   'signOut',
   'Signed in as ',
-  'First Name',
+  'Your Name',
   'Email Address',
+  'Enter HeartClear',
+  'Owner Admin Sign-In',
+  'hc_register_member',
+  'hc_register_member_guest',
+  'hc_my_usage_summary',
+  'hc_admin_members_dashboard',
+  'hc_usage_events',
+  'My Practice &amp; Listening',
+  'Members &amp; App Usage (Admin)',
+  'Copy Emails'
+]) {
+  assert(authJs.includes(marker), 'hc-auth-v311.js missing expected direct-entry marker: ' + marker);
+}
+
+for (const forbidden of [
   'Send Sign-In Link',
+  'Or enter your 6-digit email code',
   '6-Digit Email Code',
   'Verify 6-Digit Code',
-  'invite-only',
-  'hc_redeem_invite_code',
-  'hc_my_usage_summary',
-  'hc_admin_dashboard',
-  'hc_admin_create_code',
-  'hc_admin_toggle_code',
-  'hc_usage_events',
-  'Enter HeartClear',
-  'Admin / Email Sign-In',
-  'My Practice &amp; Listening',
-  'Invite Codes &amp; Community Usage (Admin)'
+  'not on the invitation list yet',
+  'invite-only'
 ]) {
-  assert(authJs.includes(marker), 'hc-auth-v311.js missing expected auth marker: ' + marker);
+  assert.equal(authJs.includes(forbidden), false, 'hc-auth-v311.js must NOT contain removed friction copy: ' + forbidden);
 }
 
 for (const cssMarker of [

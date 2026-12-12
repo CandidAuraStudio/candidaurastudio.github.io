@@ -244,46 +244,57 @@ html.hc-booting #hcAuthBar {
   background-color: #dfd6c7;
 }
 
-.hc-auth-email-details {
+.hc-auth-owner-details {
   margin-top: 16px;
+  padding-top: 12px;
   border-top: 1px solid #dfd6c7;
-  padding-top: 14px;
+  text-align: center;
 }
 
-.hc-auth-email-summary {
+.hc-auth-owner-summary {
   list-style: none;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  color: #4e463d;
-  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: #5c5349;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   user-select: none;
-  background-color: #f7f3eb;
-  border: 1px solid #dfd6c7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.hc-auth-email-summary::-webkit-details-marker {
+.hc-auth-owner-summary::-webkit-details-marker {
   display: none;
 }
 
-.hc-auth-email-summary:hover {
-  background-color: #efe8db;
+.hc-auth-owner-summary:hover {
   color: #1f2421;
 }
 
-.hc-auth-email-summary:focus-visible {
+.hc-auth-owner-summary:focus-visible {
   outline: 2px solid #2c3e35;
   outline-offset: 2px;
 }
 
-.hc-auth-email-body {
-  margin-top: 14px;
+.hc-auth-owner-body {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background-color: #f7f3eb;
+  border: 1px solid #dfd6c7;
+  text-align: left;
+}
+
+.hc-auth-owner-note {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #5c5349;
 }
 
 .hc-auth-status {
@@ -1033,9 +1044,35 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-card,
 
 .hc-dash-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+}
+
+.hc-dash-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-copy-btn,
+.hc-dash-copy-btn {
+  flex: 0 0 auto;
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid #2c3e35 !important;
+  background-color: #2c3e35 !important;
+  color: #fbf8f2 !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  cursor: pointer;
+}
+
+.hc-dash-copy-btn:hover:not(:disabled) {
+  background-color: #213029 !important;
 }
 
 .hc-dash-kicker {
