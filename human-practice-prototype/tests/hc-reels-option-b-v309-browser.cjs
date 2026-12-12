@@ -141,7 +141,7 @@ async function runViewportChecks(browser,origin,label,viewport){
    await page.waitForFunction(()=>!document.documentElement.classList.contains('hc-booting'),{timeout:12000});
    await page.waitForFunction(()=>window.HCNativeReels?.isReady?.(),{timeout:10000});
 
-   assert.equal((await page.locator('#settings .app-version').textContent()).trim(),'HeartClear · HC v311',label+' v311 stamp');
+   assert.equal((await page.locator('#settings .app-version').textContent()).trim(),'HeartClear · HC v312',label+' v312 stamp');
    const defaultStatus=await page.evaluate(()=>window.HCNativeReels.getStatus());
    assert.equal(defaultStatus.ready,true,label+' manifest loader ready');
    assert.equal(defaultStatus.mapped,0,label+' empty manifest keeps 0 native items mapped');

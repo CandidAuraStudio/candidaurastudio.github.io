@@ -347,26 +347,76 @@ async function runViewportSuite(browser, origin, label, viewport) {
   await page.click('#hcReflectionSaveBtn');
   assert.equal((await page.locator('#hcReflectionStreak').textContent()).trim(), '1 day streak', `${label}: Daily Reflection must stay intact`);
 
-  // 5b. Guided Meditations (7 Sessions) visible directly on #home, pinned on #hcListening & #library,
-  //     one-tap native MP3 playback via #globalMini, warm #quietTimer theme, and zero dock/mini overlap.
-  await page.evaluate(() => show('home'));
-  await page.waitForSelector('#hcHomeGuided7', { state: 'visible' });
-  const med7CountHome = await page.locator('#hcHomeGuided7 .hc-med7-item').count();
-  assert.equal(med7CountHome, 7, `${label}: expected all 7 Guided Meditations directly on #home`);
-  assert.equal(await page.locator('#hcListeningGuided7 .hc-med7-item').count(), 7, `${label}: expected all 7 Guided Meditations pinned on #hcListening`);
-  assert.equal(await page.locator('#hcLibraryGuided7 .hc-med7-item').count(), 7, `${label}: expected all 7 Guided Meditations pinned on #library`);
-
-  // One-tap play on #home routes through native <audio> + #globalMini.
-  await page.locator('#hcHomeGuided7 .hc-med7-item').first().click();
+  // 5b. Unified warm #f7f3eb design language (even at night 22:30 / body.night), clean Home with zero
+  //     duplicate meditation cards, 8-tile Quick Access grid, all 15 Editions in Listening & Library
+  //     with zero duplicates, one-tap MP3 play via #globalMini, and zero dock/mini overlap.
   await page.evaluate(() => {
-    // Ensure #globalMini is shown cleanly even when external audio CDN is aborted in offline test.
+    show('home');
+    document.body.classList.add('night');
+    document.documentElement.setAttribute('data-time', 'night');
+  });
+  await page.waitForSelector('#hcHomeQuickGrid', { state: 'visible' });
+  const homeAudit = await page.evaluate(() => {
+    const bodyBg = getComputedStyle(document.body).backgroundColor;
+    const dockBg = getComputedStyle(document.getElementById('hcFlowDock')).backgroundColor;
+    const greetingColor = getComputedStyle(document.getElementById('timeGreeting')).color;
+    const kitchenEl = document.getElementById('hcHomeKitchenQuickV155');
+    const kitchenVisible = Boolean(kitchenEl && getComputedStyle(kitchenEl).display !== 'none');
+    return {
+      bodyBg,
+      dockBg,
+      greetingColor,
+      hasOldHome7: Boolean(document.getElementById('hcHomeGuided7')),
+      quickTiles: document.querySelectorAll('#hcHomeQuickGrid .hc-quick-access-tile').length,
+      kitchenVisible
+    };
+  });
+  assert.equal(homeAudit.bodyBg, 'rgb(247, 243, 235)', `${label}: signed-in night body backdrop must stay warm #f7f3eb`);
+  assert.equal(homeAudit.greetingColor, 'rgb(31, 27, 22)', `${label}: Home greeting must be crisp dark espresso #1f1b16`);
+  assert.equal(homeAudit.dockBg, 'rgba(251, 248, 242, 0.96)', `${label}: bottom dock must use warm frosted cream`);
+  assert.equal(homeAudit.hasOldHome7, false, `${label}: duplicate #hcHomeGuided7 must be removed from #home`);
+  assert.equal(homeAudit.quickTiles, 8, `${label}: Home Quick-Access grid must have 8 balanced tiles`);
+  assert.equal(homeAudit.kitchenVisible, false, `${label}: inline Kitchen search form must stay hidden on #home`);
+
+  // Verify unified Guided Meditations & Breathwork (15 Editions) in All Listening & Library with zero duplicates.
+  await page.locator('#hcHomeQuickGrid button[data-hc-quick="meditations"]').click();
+  await page.waitForSelector('#hcListening.active', { state: 'visible' });
+  await page.waitForSelector('#hcListeningGuided15', { state: 'visible' });
+  const listening15 = await page.evaluate(() => {
+    const titleEl = document.querySelector('#hcListeningGuided15 .hc-med15-title');
+    const items = [...document.querySelectorAll('#hcListeningGuided15 .hc-med15-item')];
+    const ready = items.filter(x => x.dataset.med15Status === 'ready').length;
+    const pending = items.filter(x => x.dataset.med15Status === 'pending').length;
+    const visibleDupRows = [...document.querySelectorAll('#hclResults .hcl-record[data-record="guided-wake"], #hclResults .hcl-record[data-record="allahu"], #hclResults .hcl-record[data-record="mantra"]')]
+      .filter(el => getComputedStyle(el).display !== 'none').length;
+    return {
+      titleColor: getComputedStyle(titleEl).color,
+      count: items.length,
+      ready,
+      pending,
+      visibleDupRows,
+      libraryCount: document.querySelectorAll('#hcLibraryGuided15 .hc-med15-item').length
+    };
+  });
+  assert.equal(listening15.titleColor, 'rgb(31, 27, 22)', `${label}: Guided Meditations heading must be #1f1b16 espresso (never invisible white-on-cream)`);
+  assert.equal(listening15.count, 15, `${label}: expected all 15 editions in All Listening`);
+  assert.equal(listening15.libraryCount, 15, `${label}: expected all 15 editions in Library`);
+  assert.equal(listening15.ready, 11, `${label}: expected 11 playable MP3 editions`);
+  assert.equal(listening15.pending, 4, `${label}: expected 4 clean Audio pending editions`);
+  assert.equal(listening15.visibleDupRows, 0, `${label}: duplicate meditation rows in #hclResults must stay hidden`);
+
+  // One-tap play on Edition #11 (local media/meditations MP3) routes through native <audio> + #globalMini.
+  await page.locator('#hcListeningGuided15 .hc-med15-item[data-med15-key="ed-dmt-15"]').click();
+  await page.evaluate(() => {
     const mini = document.getElementById('globalMini');
     if (mini) mini.classList.add('show');
     document.body.classList.add('hc-mini-visible');
   });
   await page.waitForSelector('#globalMini.show', { state: 'visible' });
   const playingKey = await page.evaluate(() => typeof currentSoundKey === 'string' ? currentSoundKey : '');
-  assert.equal(playingKey, 'hcl-wake', `${label}: one-tap Guided Meditation #1 must route to native MP3 key hcl-wake`);
+  assert.equal(playingKey, 'ed-dmt-15', `${label}: one-tap Edition #11 must route to native MP3 key ed-dmt-15`);
+  const miniBg = await page.evaluate(() => getComputedStyle(document.getElementById('globalMini')).backgroundColor);
+  assert.equal(miniBg, 'rgba(251, 248, 242, 0.96)', `${label}: #globalMini must use warm frosted cream surface`);
 
   // Verify warm #quietTimer theme (#f7f3eb / #1f2421 / #2d5a46) and zero overlap with #globalMini & #hcFlowDock.
   await page.evaluate(() => hcOpenBreathPacer());

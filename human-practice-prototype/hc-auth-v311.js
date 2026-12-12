@@ -88,20 +88,34 @@
     return getUserFullName(user) || String(user.email || '').trim();
   }
 
-  const GUIDED_MEDITATIONS_7 = [
+  const GUIDED_MEDITATIONS_15 = [
     { key: 'hcl-wake', title: 'Deep Wake Up', meta: '10 min · Morning guided breath', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/f4d262f6-56fe-40e3-84ea-930c11fe7c54.mp3', duration: 600 },
     { key: 'hcl-noon', title: 'Noon Reset', meta: '40 min · Midday guided breath', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/b7f691a0-16a1-4449-b143-38e7b3be74df.mp3', duration: 2400 },
     { key: 'hcl-evening', title: 'Evening Release', meta: '60 min · Evening guided breath', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/93c0e1fe-0e8b-4e7e-9277-47edf8dd0b63.mp3', duration: 3600 },
     { key: 'hcl-sleep', title: 'Deep Sleep', meta: '60 min · Night restful meditation', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/74f43c24-d734-4ace-b1d0-f1c3263cb299.mp3', duration: 3600 },
-    { key: 'allahuAkmal', title: 'Allahu Hu · Breath Reflection — Akmal', meta: '24:32 · Guided devotional meditation', url: './media/voice/Allahu_Hu_Breath_Reflection_Akmal.m4a', duration: 1472 },
+    { key: 'allahuAkmal', title: 'Allahu Hu - Breath Reflection', meta: 'Akmal · 24:32 · Guided devotional meditation', url: './media/voice/Allahu_Hu_Breath_Reflection_Akmal.m4a', duration: 1472 },
     { key: 'deep', title: 'Deep Stillness', meta: '17 min · Long quiet meditation', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/e13e7587-23c0-408a-9f0c-b75177ce8fbe.mp3', duration: 1020 },
-    { key: 'mantra', title: 'Mantra Bed', meta: '8 min · Steady contemplative chant', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/24c10e62-fbde-483b-bb36-5646c5715d2d.mp3', duration: 480 }
+    { key: 'mantra', title: 'Mantra Bed', meta: '8 min · Steady contemplative chant', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/24c10e62-fbde-483b-bb36-5646c5715d2d.mp3', duration: 480 },
+    { key: 'ed-energy-10', title: '10 Minute Energy Breathwork Routine', meta: '10 min · Breath of Fire & Funnel breathing', url: '', duration: 600 },
+    { key: 'ed-ego-432', title: '15 Min Quiet the Ego Mind — 432Hz', meta: '15 min · 3 rounds + 432Hz music', url: '', duration: 900 },
+    { key: 'ed-retention-15', title: '15 Min Long Retention Breathwork', meta: '15 min · 3 rounds with extended breath holds', url: './media/meditations/edition-10-long-retention-breathwork.mp3', duration: 1590 },
+    { key: 'ed-dmt-15', title: '15 Min Psychedelic Breathwork for DMT Release', meta: '15 min · 3 rounds + retentions', url: './media/meditations/edition-11-psychedelic-dmt-breathwork.mp3', duration: 1134 },
+    { key: 'ed-ancient-15', title: '15 Min Ancient Technique Breathwork', meta: '15 min · 5 rounds shamanic breathing', url: './media/meditations/edition-12-ancient-technique-breathwork.mp3', duration: 1464 },
+    { key: 'ed-manifest-15', title: '15 Min Manifest Elevated Emotions', meta: '15 min · Heart-centered gratitude breathwork', url: '', duration: 900 },
+    { key: 'ed-gentle-20', title: '20 Min Gentle Breathwork Journey', meta: '20 min · Slow rhythmic nasal/mouth journey', url: '', duration: 1200 },
+    { key: 'ed-rewire-40', title: '40 Min Rewire Subconscious Mind Journey', meta: '40 min · Connected breath + affirmations', url: './media/meditations/edition-15-rewire-subconscious-journey.mp3', duration: 3600 }
   ];
+
+  const DEDUP_LISTENING_RECORD_IDS = new Set([
+    'guided-wake', 'guided-noon', 'guided-evening', 'guided-sleep',
+    'allahu', 'mantra', 'sound-deep', 'sound-allahuAkmal', 'sound-mantra'
+  ]);
 
   function ensureGuidedTracksRegistered() {
     try {
       if (typeof soundLabTracks === 'undefined' || !soundLabTracks) return;
-      for (const item of GUIDED_MEDITATIONS_7) {
+      for (const item of GUIDED_MEDITATIONS_15) {
+        if (!item.url) continue;
         if (!soundLabTracks[item.key]) {
           soundLabTracks[item.key] = {
             title: item.title,
@@ -115,6 +129,8 @@
   }
 
   function playGuidedMeditation(key) {
+    const item = GUIDED_MEDITATIONS_15.find(x => x.key === key);
+    if (item && !item.url) return;
     ensureGuidedTracksRegistered();
     try {
       if (typeof window.hcQuickPlaySound === 'function') {
@@ -132,34 +148,42 @@
     if (existing) return existing;
     const section = document.createElement('section');
     section.id = cardId;
-    section.className = 'hc-med7-card';
-    section.setAttribute('aria-label', 'Guided Meditations (7 Sessions)');
+    section.className = 'hc-med15-card';
+    section.setAttribute('aria-label', 'Guided Meditations & Breathwork (15 Editions)');
 
     const head = document.createElement('div');
-    head.className = 'hc-med7-head';
+    head.className = 'hc-med15-head';
     head.innerHTML =
       '<div>' +
-        '<span class="hc-med7-kicker">MP3 AUDIO · ONE-TAP PLAY</span>' +
-        '<h2 class="hc-med7-title">Guided Meditations (7 Sessions)</h2>' +
+        '<span class="hc-med15-kicker">AUDIO LIBRARY · 15 EDITIONS</span>' +
+        '<h2 class="hc-med15-title">Guided Meditations &amp; Breathwork (15 Editions)</h2>' +
       '</div>';
 
     const list = document.createElement('div');
-    list.className = 'hc-med7-list';
+    list.className = 'hc-med15-list';
 
-    GUIDED_MEDITATIONS_7.forEach((item, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'hc-med7-item';
-      btn.dataset.med7Key = item.key;
-      btn.setAttribute('aria-label', 'Play ' + item.title + ' (' + item.meta + ')');
-      btn.innerHTML =
-        '<span class="hc-med7-num" aria-hidden="true">' + (idx + 1) + '</span>' +
-        '<span class="hc-med7-copy"><strong></strong><small></small></span>' +
-        '<span class="hc-med7-action" aria-hidden="true">Play</span>';
-      btn.querySelector('strong').textContent = item.title;
-      btn.querySelector('small').textContent = item.meta;
-      btn.addEventListener('click', () => playGuidedMeditation(item.key));
-      list.appendChild(btn);
+    GUIDED_MEDITATIONS_15.forEach((item, idx) => {
+      const hasAudio = Boolean(item.url);
+      const row = document.createElement(hasAudio ? 'button' : 'div');
+      if (hasAudio) row.type = 'button';
+      row.className = 'hc-med15-item' + (hasAudio ? '' : ' is-pending');
+      row.dataset.med15Key = item.key;
+      row.dataset.med15Status = hasAudio ? 'ready' : 'pending';
+      if (hasAudio) {
+        row.setAttribute('aria-label', 'Play ' + item.title + ' (' + item.meta + ')');
+      } else {
+        row.setAttribute('aria-label', item.title + ' — Audio pending');
+      }
+      row.innerHTML =
+        '<span class="hc-med15-num" aria-hidden="true">' + (idx + 1) + '</span>' +
+        '<span class="hc-med15-copy"><strong></strong><small></small></span>' +
+        '<span class="hc-med15-action' + (hasAudio ? '' : ' is-pending') + '">' + (hasAudio ? 'Play' : 'Audio pending') + '</span>';
+      row.querySelector('strong').textContent = item.title;
+      row.querySelector('small').textContent = item.meta;
+      if (hasAudio) {
+        row.addEventListener('click', () => playGuidedMeditation(item.key));
+      }
+      list.appendChild(row);
     });
 
     section.append(head, list);
@@ -174,52 +198,133 @@
       !soundLabAudio.paused &&
       activeKey
     );
-    for (const btn of document.querySelectorAll('.hc-med7-item[data-med7-key]')) {
-      const playingThis = isPlaying && btn.dataset.med7Key === activeKey;
+    for (const btn of document.querySelectorAll('.hc-med15-item[data-med15-status="ready"]')) {
+      const playingThis = isPlaying && btn.dataset.med15Key === activeKey;
       btn.classList.toggle('is-playing', playingThis);
       btn.setAttribute('aria-pressed', playingThis ? 'true' : 'false');
-      const action = btn.querySelector('.hc-med7-action');
+      const action = btn.querySelector('.hc-med15-action');
       if (action) action.textContent = playingThis ? 'Pause' : 'Play';
     }
+  }
+
+  function dedupeListeningResults() {
+    const results = document.getElementById('hclResults');
+    if (!results) return;
+    for (const row of results.querySelectorAll('.hcl-record[data-record]')) {
+      const id = row.dataset.record || '';
+      if (DEDUP_LISTENING_RECORD_IDS.has(id)) {
+        row.classList.add('hc-dedup-hidden');
+      }
+    }
+    for (const group of results.querySelectorAll('.hcl-group')) {
+      const visibleRows = group.querySelectorAll('.hcl-record:not(.hc-dedup-hidden)');
+      const hasEmptyText = group.querySelector('.hcl-empty');
+      group.classList.toggle('hc-dedup-group-hidden', visibleRows.length === 0 && !hasEmptyText);
+    }
+  }
+
+  function mountHomeQuickGrid() {
+    const paths = document.getElementById('hcCorePathsClassic');
+    if (!paths || document.getElementById('hcHomeQuickGrid')) return;
+    const grid = document.createElement('nav');
+    grid.id = 'hcHomeQuickGrid';
+    grid.className = 'hc-quick-access-grid';
+    grid.setAttribute('aria-label', 'Quick access');
+
+    const tiles = [
+      { id: 'meditations', label: 'All 15 Meditations', sub: 'Guided & breathwork', action: () => {
+        if (typeof window.hcOpenAllListening === 'function') window.hcOpenAllListening();
+        else if (typeof window.show === 'function') window.show('hcListening');
+      }},
+      { id: 'quran', label: 'Qur’an', sub: 'Surahs & audio', action: () => {
+        const q = document.getElementById('hcQuranFirst');
+        if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else if (typeof window.hcOpenQuranStudy === 'function') window.hcOpenQuranStudy();
+      }},
+      { id: 'bible', label: 'Bible', sub: 'Genesis reader', action: () => {
+        const b = document.getElementById('hcGenesisCard');
+        if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }},
+      { id: 'gita', label: 'Bhagavad Gita', sub: '18 chapters', action: () => {
+        const g = document.getElementById('hcHinduHome');
+        if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }},
+      { id: 'books', label: 'Bookshelf', sub: 'Read & listen', action: () => window.show?.('library') },
+      { id: 'nature', label: 'Nature', sub: 'Ambient sound', action: () => {
+        if (typeof window.openSoundLab === 'function') window.openSoundLab();
+        else window.show?.('soundHub');
+      }},
+      { id: 'kitchen', label: 'Kitchen', sub: 'Recipes & guides', action: () => {
+        const home = document.getElementById('home');
+        if (home && typeof window.hcBubbleHome?.detail === 'function') {
+          window.hcBubbleHome.detail('recipes', 'Kitchen');
+        } else {
+          const btn = document.querySelector('#hcFlowExploreGrid button[aria-label="Open Recipes"]');
+          if (btn) btn.click();
+        }
+      }},
+      { id: 'explore', label: 'Explore', sub: 'All experiences', action: () => {
+        if (typeof window.hcFlow?.openExplore === 'function') window.hcFlow.openExplore();
+      }}
+    ];
+
+    for (const tile of tiles) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hc-quick-access-tile';
+      btn.dataset.hcQuick = tile.id;
+      const title = document.createElement('strong');
+      title.textContent = tile.label;
+      const sub = document.createElement('small');
+      sub.textContent = tile.sub;
+      btn.append(title, sub);
+      btn.addEventListener('click', tile.action);
+      grid.appendChild(btn);
+    }
+
+    const hero = paths.querySelector('.hc-path-hero');
+    if (hero) hero.insertAdjacentElement('afterend', grid);
+    else paths.appendChild(grid);
   }
 
   function mountGuidedMeditationsCards() {
     ensureGuidedTracksRegistered();
 
-    // 1. Mount directly near the top of Home (#home), immediately visible without sub-menus.
-    const home = document.getElementById('home');
-    if (home && !document.getElementById('hcHomeGuided7')) {
-      const card = createGuidedMeditationsCard('hcHomeGuided7');
-      const anchor =
-        document.getElementById('hcHomeCalendarMonth') ||
-        home.querySelector('.hc-home-greeting-row');
-      if (anchor && anchor.parentElement === home) {
-        anchor.insertAdjacentElement('afterend', card);
-      } else {
-        home.prepend(card);
-      }
-    }
+    // Remove legacy duplicate #hcHomeGuided7 card on #home if ever present.
+    const oldHome7 = document.getElementById('hcHomeGuided7');
+    if (oldHome7) oldHome7.remove();
 
-    // 2. Pin at the top of All Listening (#hcListening).
+    // Mount compact Quick-Access grid on #home.
+    mountHomeQuickGrid();
+
+    // 1. Pin unified Guided Meditations & Breathwork (15 Editions) at the top of All Listening (#hcListening).
     const listeningPage = document.querySelector('#hcListening .hcl-page');
-    if (listeningPage && !document.getElementById('hcListeningGuided7')) {
-      const card = createGuidedMeditationsCard('hcListeningGuided7');
+    if (listeningPage && !document.getElementById('hcListeningGuided15')) {
+      const card = createGuidedMeditationsCard('hcListeningGuided15');
       const heading = listeningPage.querySelector('.hcl-heading');
       if (heading) heading.insertAdjacentElement('afterend', card);
       else listeningPage.prepend(card);
     }
 
-    // 3. Pin at the top of Library (#library).
+    // 2. Pin unified Guided Meditations & Breathwork (15 Editions) at the top of Library (#library).
     const library = document.getElementById('library');
-    if (library && !document.getElementById('hcLibraryGuided7')) {
-      const card = createGuidedMeditationsCard('hcLibraryGuided7');
+    if (library && !document.getElementById('hcLibraryGuided15')) {
+      const card = createGuidedMeditationsCard('hcLibraryGuided15');
       const intro = library.querySelector('.library-intro');
       if (intro) intro.insertAdjacentElement('afterend', card);
       else library.prepend(card);
     }
 
-    if (typeof soundLabAudio !== 'undefined' && soundLabAudio && !soundLabAudio.dataset.hcMed7Wired) {
-      soundLabAudio.dataset.hcMed7Wired = '1';
+    // Deduplicate All Listening rows so the 7 base editions never appear twice.
+    dedupeListeningResults();
+    const results = document.getElementById('hclResults');
+    if (results && !results.dataset.hcDedupObserved && typeof MutationObserver === 'function') {
+      results.dataset.hcDedupObserved = '1';
+      new MutationObserver(() => dedupeListeningResults()).observe(results, { childList: true });
+    }
+
+    if (typeof soundLabAudio !== 'undefined' && soundLabAudio && !soundLabAudio.dataset.hcMed15Wired) {
+      soundLabAudio.dataset.hcMed15Wired = '1';
       soundLabAudio.addEventListener('play', syncGuidedMeditationCards);
       soundLabAudio.addEventListener('pause', syncGuidedMeditationCards);
       soundLabAudio.addEventListener('ended', syncGuidedMeditationCards);

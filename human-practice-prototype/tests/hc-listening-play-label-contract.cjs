@@ -41,7 +41,7 @@ const registrationIndex=html.indexOf(SW_REGISTER_PREFIX);
 assert.ok(registrationIndex>=0,'A versioned service worker must be registered');
 const shellVersion=html.slice(registrationIndex+SW_REGISTER_PREFIX.length).split("'")[0];
 assert.ok(/^\d+$/.test(shellVersion),'The service-worker version must be numeric');
-assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"';"));
+assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"'")||sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"-"));
 assert.ok(html.includes('HeartClear · HC v'+shellVersion),'Settings must display the active shell version');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
 assert.match(sw,/hc-listening-local-audio-v290\.js\?v=293/);
