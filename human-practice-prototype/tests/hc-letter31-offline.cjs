@@ -55,7 +55,7 @@ const asset=async pathname=>{let promise;handlers.fetch({request:new ScopedReque
  assert.equal(await(await sibling.match('./saved')).text(),'sibling data');
  assert((await(await navigate('./books/shadows-of-truth-reader.html')).text()).includes('<html'),'Existing offline book still opens');
  // A failed optional install must be repairable by opening the reader online.
- stores.delete('heartclear-v305');online=true;failArabic=true;
+ stores.delete('heartclear-v306');online=true;failArabic=true;
  await lifecycle('install');
  const data='./human-knowledge/ali-letter-31-arabic.js';
  assert(!(await caches.match(data)),'Reproduce missing Arabic after a transient install failure');

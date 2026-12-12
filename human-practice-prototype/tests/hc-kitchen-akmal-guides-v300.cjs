@@ -23,9 +23,9 @@ const registration = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js
 const cache = sw.match(/const APP_CACHE='heartclear-v(\d+)'/);
 const settings = html.match(/HeartClear · HC v(\d+)/);
 assert.ok(registration && cache && settings, 'App-shell version markers must exist');
-assert.equal(registration[1], '305');
-assert.equal(cache[1], '305');
-assert.equal(settings[1], '305');
+assert.equal(registration[1], '306');
+assert.equal(cache[1], '306');
+assert.equal(settings[1], '306');
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Separate offline media cache must remain unchanged');
 
 const appWindow = {
@@ -142,4 +142,4 @@ assert.match(pancakes.text, /golden and cooked through/i);
 assert.equal(world.detail('Existing world recipe').text, 'original world recipe remains');
 assert.equal(appWindow.HCKitchenUniversal.detail('Existing universal recipe').text, 'original universal recipe remains');
 assert.equal(appWindow.HCKitchenAkmalGuidesV300.detail('Not in the guide'), null);
-console.log('PASS HeartClear Kitchen v304 guides on v305 shell: 52 unique recipes (12 core + 39 owner archive + 1 Pancakes), zero Tamil in English ingredients, authentic Tamil preserved');
+console.log('PASS HeartClear Kitchen v304 guides on v306 shell: 52 unique recipes (12 core + 39 owner archive + 1 Pancakes), zero Tamil in English ingredients, authentic Tamil preserved');

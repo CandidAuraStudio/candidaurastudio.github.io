@@ -54,7 +54,7 @@ assert(html.includes('External source · internet required.'),'Offline English l
 assert(html.includes('HeartClear reflection · Before you read'),'Editorial introduction must be labelled');
 assert(html.includes('../icon.svg?v=297'),'Letter 31 reader must use approved gold-gradient infinity-heart icon');
 assert(html.includes('#100e0b')&&html.includes('#211b15')&&html.includes('#2a241d')&&html.includes('#514333')&&html.includes('#f5f1e8')&&html.includes('#d8b477'),'Letter 31 reader must use locked HeartClear warm palette tokens');
-assert(app.includes('HC v305')&&app.includes('./sw.js?v=305'),'App label and SW registration must agree');
+assert(app.includes('HC v306')&&app.includes('./sw.js?v=306'),'App label and SW registration must agree');
 for(const [file,asset] of [['index.html','hc-flow-v220.js'],['index.html','hc-home-routine-v155.js'],['hc-flow-v220.js','hc-daily-care-v182.js'],['hc-home-routine-v155.js','hc-daily-care-v182.js'],['hc-daily-care-v182.js','hc-deep-heritage-v185.js'],['hc-deep-heritage-v185.js','hc-heritage-reader-v189.js']]){
  assert(read(file).includes('./'+asset+'?v=305'),'Changed loader must use coordinated reader version: '+file);
  assert(read('sw.js').includes('./'+asset+'?v=305'),'Precache must match loader: '+asset);

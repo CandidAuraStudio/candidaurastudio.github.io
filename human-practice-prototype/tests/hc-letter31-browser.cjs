@@ -87,7 +87,7 @@ fs.mkdirSync(output,{recursive:true});
    await saved.put(new URL('./letter31-preservation-probe.mp3',location.href),new Response('saved-original'));
   });
   await reader.waitForFunction(async()=>{
-   const names=await caches.keys();const name=names.find(n=>n==='heartclear-v305');if(!name)return false;
+   const names=await caches.keys();const name=names.find(n=>n==='heartclear-v306');if(!name)return false;
    const cache=await caches.open(name);
    return !!(await cache.match('./human-knowledge/ali-letter-31.html'))&&!!(await cache.match('./human-knowledge/ali-letter-31-arabic.js'));
   });

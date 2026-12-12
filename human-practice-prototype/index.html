@@ -3846,7 +3846,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v305</div>
+    <div class="app-version">HeartClear · HC v306</div>
   </div>
 </section>
 
@@ -9782,7 +9782,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=305');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=306');
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
       if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
@@ -9877,13 +9877,14 @@ const heartclearAutoInstallPrompt=false;
 <link rel="stylesheet" href="./hc-home-player-compact-v303.css?v=303">
 <!-- HeartClear v303: compact Home mini-player and simplified All Listening presentation. -->
 <script src="./hc-listening-local-audio-v290.js?v=293"></script>
-<script src="./hc-listening-hub-v254.js?v=293"></script>
+<script src="./hc-private-audio-v306.js?v=306"></script>
+<script src="./hc-listening-hub-v254.js?v=306"></script>
 <script src="./hc-home-layout-v256.js?v=257"></script>
 <script src="./hc-home-core-paths-v259.js?v=299"></script>
 <link rel="stylesheet" href="./hc-unified-visual-v259.css?v=299">
 <link rel="stylesheet" href="./hc-home-visible-v268.css?v=295">
 <link rel="stylesheet" href="./hc-home-tamil-calendar-v297.css?v=304">
-<script src="./hc-home-visible-v268.js?v=305"></script>
+<script src="./hc-home-visible-v268.js?v=306"></script>
 <script src="./hc-home-tamil-calendar-v297.js?v=297"></script>
 
 <!-- HeartClear v299: one shared warm palette across static and dynamically opened modules. -->

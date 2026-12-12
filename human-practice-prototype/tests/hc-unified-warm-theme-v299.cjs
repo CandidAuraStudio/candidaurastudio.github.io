@@ -34,7 +34,7 @@ const themedFiles=[
   'hc-unified-visual-v259.css','hc-cinema-v239.css',
   'hc-reels-minimal-v248.css','hc-home-tamil-calendar-v297.css',
   'hc-home-player-compact-v303.css','hc-kitchen-akmal-guides-v300.js',
-  'human-knowledge/ali-letter-31.html',
+  'hc-private-audio-v306.js','human-knowledge/ali-letter-31.html',
   'hc-kitchen-worldwide-v207.js','hc-kitchen-compact-v163.js',
   'hc-kitchen-recipes-v181.js','hc-family-kitchen-v144.js',
   'hc-kitchen-teaching-v149.js','hc-gita-original-audio-v163.js',
@@ -71,10 +71,10 @@ const html=read('index.html');
 const sw=read('sw.js');
 const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'305','App shell v305 restores Imam Ali Letter 31 with warm theme and offline Arabic precache onto v304');
-assert.match(html,/HeartClear · HC v305/);
+assert.equal(shell[1],'306','App shell v306 adds persistent on-device Private Audio onto v305');
+assert.match(html,/HeartClear · HC v306/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v305'/);
+assert.match(sw,/const APP_CACHE='heartclear-v306'/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
   'The separate saved-media cache must remain unchanged');
 assert.match(html,/href="\.\/icon\.svg\?v=297"/,'Favicon icon.svg query string matches precache');
@@ -83,9 +83,9 @@ assert.match(sw,/'\.\/icon\.svg\?v=297'/,'SW precache icon.svg query string matc
 
 for(const name of themedFiles.filter(name=>name!=='index.html'&&name!=='human-knowledge/ali-letter-31.html')){
   const escaped=name.replace(/\./g,'\\.');
-  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305)');
+  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306)');
   assert.ok(versioned.test(html)||versioned.test(sw),
-    name+' must be versioned (v299/v303/v304/v305) in the app shell or offline precache');
+    name+' must be versioned (v299/v303/v304/v305/v306) in the app shell or offline precache');
 }
 
 // Lazy-loaded modules must request the same cache-busted source as the PWA precache.
@@ -94,4 +94,4 @@ assert.match(read('hc-home-routine-v155.js'),/hc-daily-care-v182\.js\?v=305/);
 assert.match(read('hc-daily-care-v182.js'),/hc-body-science-v193\.js\?v=299/);
 assert.match(read('hc-kitchen-compact-v163.js'),/hc-kitchen-recipes-v181\.js\?v=299/);
 
-console.log('PASS: unified HeartClear warm palette (including Letter 31, Kitchen guides, Reels, Calendar), lazy loaders, icon parity, and v305 shell cache.');
+console.log('PASS: unified HeartClear warm palette (including Private Audio, Letter 31, Kitchen guides, Reels, Calendar), lazy loaders, icon parity, and v306 shell cache.');

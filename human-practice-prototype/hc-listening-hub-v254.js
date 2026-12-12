@@ -10,7 +10,7 @@ view.setAttribute('aria-label','All HeartClear listening');
 view.innerHTML='<div class="hcl-page"><div class="hcl-heading"><span>HEARTCLEAR · ∞</span><h2>All Listening</h2><p>All your recordings, in one place.</p></div><input id="hclSearch" type="search" placeholder="Search recordings…" aria-label="Search audio and meditation"><nav id="hclTabs" aria-label="Listening categories"></nav><p id="hclStatus" role="status" aria-live="polite">Choose something to listen to.</p><div id="hclResults"></div></div>';
 $('soundHub').parentNode.insertBefore(view,$('soundHub'));
 const tabs=$('hclTabs'),results=$('hclResults'),search=$('hclSearch'),status=$('hclStatus');
-const groups=[['all','All'],['meditation','Meditation'],['breathing','Breathing'],['islamic','Islamic'],['hindu','Hindu'],['bible','Bible'],['buddhist','Buddhist'],['quran','Qur’an'],['nature','Nature & Sounds'],['books','Audiobooks']];
+const groups=[['all','All'],['private','On This Device'],['meditation','Meditation'],['breathing','Breathing'],['islamic','Islamic'],['hindu','Hindu'],['bible','Bible'],['buddhist','Buddhist'],['quran','Qur’an'],['nature','Nature & Sounds'],['books','Audiobooks']];
 let current='all';
 const guided=[
  ['wake','Deep Wake Up','10 min · guided audio','https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/f4d262f6-56fe-40e3-84ea-930c11fe7c54.mp3',600],
@@ -36,6 +36,9 @@ if(typeof HC_DRIVE_COLLECTIONS!=='undefined')breath.forEach(([name,type,id],i)=>
 const record=(id,name,detail,category,kind,key,ref=null)=>({id,name,detail,category,kind,key,ref});
 function list(){
  const all=[];const add=x=>{if(!all.some(y=>y.id===x.id))all.push(x)};
+ if(typeof window.hcPrivateAudio?.list==='function')window.hcPrivateAudio.list().forEach(item=>{
+  if(window.hcPrivateAudio.has(item.id))add(record('private-'+item.id,item.title,item.detail,'private','private-audio',item.id));
+ });
  guided.forEach(([key,name,detail])=>add(record('guided-'+key,name,detail,'meditation','audio','hcl-'+key)));
  add(record('hindu-library','Hindu Scriptures · Gita and Vedas','Read original teachings · English / Tamil','hindu','hindu-library','hindu'));
  add(record('bible-genesis','Bible · Genesis','Read and listen · English / Tamil','bible','bible','genesis'));
@@ -85,8 +88,9 @@ function itemButton(item){
  const title=document.createElement('strong');title.textContent=item.name;
  const desc=document.createElement('small');desc.textContent=item.detail;
  info.append(title,desc);
- const action=document.createElement('span');action.className='hcl-record-action';action.textContent=item.kind==='local-audio'?(window.hcLocalListeningAudio?.playing(item.key)?'Pause':'Play'):['book','bible','hindu-library','gita','practice'].includes(item.kind)?'Open':'Play';
+ const action=document.createElement('span');action.className='hcl-record-action';action.textContent=item.kind==='private-audio'?(window.hcPrivateAudio?.playing(item.key)?'Pause':'Play'):item.kind==='local-audio'?(window.hcLocalListeningAudio?.playing(item.key)?'Pause':'Play'):['book','bible','hindu-library','gita','practice'].includes(item.kind)?'Open':'Play';
  b.append(icon,info,action);b.setAttribute('aria-label',(
+ item.kind==='private-audio'?'Play private audio ':
  item.kind==='local-audio'?'Play saved native audio ':
  ['book','bible','hindu-library','gita','practice'].includes(item.kind)?'Open ':'Play '
 )+item.name);
@@ -114,7 +118,11 @@ function render(){
   tabs.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.category==='all')));
  }
  if(q){results.append(section('search',all.filter(item=>(item.name+' '+item.detail+' '+item.category).toLowerCase().includes(q))));return}
- if(current==='all'){['meditation','breathing','islamic','hindu','bible','quran','nature','books','buddhist'].forEach(cat=>results.append(section(cat,all.filter(x=>x.category===cat),3)))}
+ if(current==='all'){
+  const order=['meditation','breathing','islamic','hindu','bible','quran','nature','books','buddhist'];
+  if(all.some(x=>x.category==='private'))order.unshift('private');
+  order.forEach(cat=>results.append(section(cat,all.filter(x=>x.category===cat),3)));
+ }
  else results.append(section(current,all.filter(x=>x.category===current)));
 }
 function say(text){status.textContent=text;status.hidden=!text}
@@ -128,9 +136,18 @@ document.addEventListener('hc-local-listening-audio-changed',()=>{
 
 });
 
+document.addEventListener('hc-private-audio-changed',()=>{
+  const oldScroll=window.scrollY;
+  render();
+  if($('hcListening').classList.contains('active'))window.scrollTo(0,oldScroll);
+});
+
 function play(item){
  try{
-  if(item.kind==='audio'){
+  if(item.kind==='private-audio'){
+   if(typeof window.hcPrivateAudio?.play!=='function')throw Error('Private audio is unavailable');
+   window.hcPrivateAudio.play(item.key);
+  }else if(item.kind==='audio'){
    if(typeof hcQuickPlaySound!=='function')throw Error('Audio player missing');
    const p=hcQuickPlaySound(item.key);if(p?.catch)p.catch(()=>say('Unable to play this audio. Check your connection.'));
    say('Selected · '+item.name);

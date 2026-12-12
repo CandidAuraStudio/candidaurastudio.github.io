@@ -15,6 +15,8 @@ on:
       - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
       - 'human-practice-prototype/hc-kitchen-akmal-guides-v300.js'
       - 'human-practice-prototype/tests/hc-kitchen-akmal-guides-v300.cjs'
+      - 'human-practice-prototype/hc-private-audio-v306.js'
+      - 'human-practice-prototype/tests/hc-private-audio-v306.cjs'
   pull_request:
     branches: [main]
     paths:
@@ -28,6 +30,8 @@ on:
       - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
       - 'human-practice-prototype/hc-kitchen-akmal-guides-v300.js'
       - 'human-practice-prototype/tests/hc-kitchen-akmal-guides-v300.cjs'
+      - 'human-practice-prototype/hc-private-audio-v306.js'
+      - 'human-practice-prototype/tests/hc-private-audio-v306.cjs'
   workflow_dispatch:
 
 permissions:
@@ -48,10 +52,11 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Syntax check every JavaScript module
         run: find human-practice-prototype -type f -name '*.js' -print0 | xargs -0 -n1 node --check
-      - name: Verify the unified warm theme, Kitchen guides, and preserved media cache
+      - name: Verify the unified warm theme, Kitchen guides, Private Audio, and preserved media cache
         run: |
           node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
           node human-practice-prototype/tests/hc-kitchen-akmal-guides-v300.cjs
+          node human-practice-prototype/tests/hc-private-audio-v306.cjs
       - name: Exercise real navigation and cached audio seeking
         shell: bash
         run: |
