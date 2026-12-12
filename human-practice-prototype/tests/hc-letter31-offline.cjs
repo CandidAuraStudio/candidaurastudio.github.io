@@ -1,4 +1,4 @@
-/* Exercise the real service-worker handlers in a minimal Cache API harness (HC v307). */
+/* Exercise the real service-worker handlers in a minimal Cache API harness (HC v308). */
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -73,7 +73,7 @@ const asset=async pathname=>{let promise;handlers.fetch({request:new ScopedReque
  assert((await(await navigate('./books/shadows-of-truth-reader.html')).text()).includes('<html'),'Existing offline book still opens');
 
  // A failed optional install must be repairable by opening the reader online for all 3 languages.
- stores.delete('heartclear-v307');online=true;failLetter31Data=true;
+ stores.delete('heartclear-v308');online=true;failLetter31Data=true;
  await lifecycle('install');
  for(const dataPath of letter31DataFiles){
   assert(!(await caches.match(dataPath)),'Reproduce missing asset after transient install failure: '+dataPath);
@@ -92,5 +92,5 @@ const asset=async pathname=>{let promise;handlers.fetch({request:new ScopedReque
   assert.equal(repaired.status,200,'Successful online retry must repair offline availability for '+dataPath);
   assert((await repaired.text()).includes(marker));
  }
- console.log('PASS: Letter 31 offline route and EN/TA/AR data (heartclear-v307), transient repair, existing books and saved media preserved');
+ console.log('PASS: Letter 31 offline route and EN/TA/AR data (heartclear-v308), transient repair, existing books and saved media preserved');
 })().catch(e=>{console.error(e);process.exitCode=1});

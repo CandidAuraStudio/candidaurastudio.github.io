@@ -117,12 +117,12 @@ function sync(){
   byId('hcCinemaSubtitle').textContent=view.desc;
  }else{hero.hidden=true}
  const active=id==='home'&&!detail?'hcFlowDockHome':
-  ['player','soundLabPlayer','bookAudio','humanSession','sacredSession','fearPlayer'].includes(id)?'hcFlowDockListen':
-  ['library','collection','bookReader','history','downloads'].includes(id)?'hcCinemaLibrary':
-  ['settings'].includes(id)?'hcCinemaSettings':
+  ['hcListening','soundHub','soundLab','player','soundLabPlayer','bookAudio','humanSession','sacredSession','fearPlayer'].includes(id)?'hcFlowDockListen':
+  ['library','collection','bookReader','downloads'].includes(id)?'hcCinemaLibrary':
+  ['settings','history'].includes(id)?'hcCinemaSettings':
   id==='hcReels'?'hcCinemaReels':
   id==='home'&&detail?'hcCinemaExplore':
-  ['practices','human','humanCategory','sacred','sacredDetail','hcQuranStudy','hcFatiha','hcLivingQuran','chakraGuide'].includes(id)?'hcCinemaExplore':null;
+  ['practices','human','humanCategory','sacred','sacredDetail','hcQuranStudy','hcFatiha','hcLivingQuran','chakraGuide','hcHeritageReader','hcExplorer','hcInfinityJourney','starterPath','quietTimer','returnJourney','fearPractice'].includes(id)?'hcCinemaExplore':null;
  dock.querySelectorAll('button').forEach(b=>{if(b.id===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 const showBefore=window.show;

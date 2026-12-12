@@ -7,7 +7,7 @@ const home=$('home');if(!home)return;
 document.body.classList.add('hc-flow-enabled');
 // Start with readable book text while preserving the existing A+/A− adjustments.
 try{if(typeof readerFontSize!=='undefined')readerFontSize=Math.max(22,Number(readerFontSize)||22)}catch(_){}
-const names={home:'Home',practices:'Meditation',human:'Human Practice',humanCategory:'Human Practice',humanSession:'Human Practice',fearPractice:'Sound Familiarity',fearPlayer:'Listening',returnJourney:'Reflection',starterPath:'Starter Practice',quietTimer:'Quiet Timer',library:'Books & Reading',collection:'Audiobooks',bookReader:'Read Book',bookAudio:'Listen to Book',hcQuranStudy:'Qur’an',hcFatiha:'Al-Fatiha',hcLivingQuran:'The Living Qur’an',sacred:'Sacred Sound',sacredDetail:'Sacred Tradition',sacredSession:'Sacred Listening',soundHub:'Sounds',soundLab:'Sounds',soundLabPlayer:'Now Playing',player:'Now Playing',intro:'Introduction',prep:'Preparation',instructions:'Guidance',completion:'Completed',aftercare:'After Listening',hcDriveMedia:'Video Listening',omVideo:'Video',hcReels:'Reels',hcHeritageReader:'Human Knowledge',history:'History',downloads:'Offline',settings:'Settings',chakraGuide:'Practice Guide'};
+const names={home:'Home',hcListening:'All Listening',hcExplorer:'Interactive Journeys',hcInfinityJourney:'Infinity Journey',practices:'Meditation',human:'Human Practice',humanCategory:'Human Practice',humanSession:'Human Practice',fearPractice:'Sound Familiarity',fearPlayer:'Listening',returnJourney:'Reflection',starterPath:'Starter Practice',quietTimer:'Quiet Timer',library:'Books & Reading',collection:'Audiobooks',bookReader:'Read Book',bookAudio:'Listen to Book',hcQuranStudy:'Qur’an',hcFatiha:'Al-Fatiha',hcLivingQuran:'The Living Qur’an',sacred:'Sacred Sound',sacredDetail:'Sacred Tradition',sacredSession:'Sacred Listening',soundHub:'Sounds',soundLab:'Sounds',soundLabPlayer:'Now Playing',player:'Now Playing',intro:'Introduction',prep:'Preparation',instructions:'Guidance',completion:'Completed',aftercare:'After Listening',hcDriveMedia:'Video Listening',omVideo:'Video',hcReels:'Reels',hcHeritageReader:'Human Knowledge',history:'History',downloads:'Offline',settings:'Settings',chakraGuide:'Practice Guide'};
 const top=document.createElement('div');top.id='hcFlowTop';
 top.innerHTML='<button id="hcFlowBack" type="button">‹ Back</button><span class="hc-flow-name" id="hcFlowName">HeartClear</span><button id="hcFlowHome" type="button">Home ⌂</button>';
 // Header controls must be connected before getElementById binds their listeners.
@@ -73,8 +73,11 @@ function openKnowledgeFeature(which){
   else focusHomeFeature('hcEverydayCareV182','Daily Care');
  });
 }
+const transientScreens=new Set(['hcReels','completion','aftercare','intro','prep','hcDriveMedia','omVideo','quietTimer']);
 function focusHomeFeature(id,title){
  const target=$(id);if(!target){window.hcBubbleHome?.recipe?.('');return}
+ const prev=current();
+ if(prev!=='home'&&typeof window.show==='function')window.show('home');
  home.querySelectorAll('.hc-flow-feature-path,.hc-flow-feature-target').forEach(node=>node.classList.remove('hc-flow-feature-path','hc-flow-feature-target'));
  let node=target;
  while(node&&node!==home){
@@ -85,6 +88,7 @@ function focusHomeFeature(id,title){
  }
  if(node!==home){window.show?.('library');return}
  home.dataset.hcbDetail='feature';home.dataset.hcbTitle=title;
+ home.dataset.hcbReturn=prev&&prev!=='home'&&!transientScreens.has(prev)?prev:'';
  home.classList.remove('hc-bubble-mode');home.classList.add('hc-bubble-detail');
  document.body.classList.add('hc-bubble-on','hc-bubble-detail-on');
  sync();
@@ -105,7 +109,7 @@ for(const [title,description,action] of experiences){
  const name=document.createElement('strong');name.textContent=title;
  const sub=document.createElement('small');sub.textContent=description;
  button.append(name,sub);button.setAttribute('aria-label','Open '+title);
- button.addEventListener('click',()=>{closeExplore();action()});
+ button.addEventListener('click',()=>{closeExplore(false);action()});
  exploreGrid.append(button);
 }
 $('hcFlowExploreCard').after(exploreGrid);
@@ -113,27 +117,41 @@ $('hcFlowExploreCard').after(exploreGrid);
 let exIndex=0,exFocus=null,exX=0,exY=0;
 function current(){return document.querySelector('.screen.active')?.id||'home'}
 function bigHome(){
- if(!explore.hidden)closeExplore();
+ if(!explore.hidden)closeExplore(false);
  if(!$('hcBubbleSearchPanel')?.hidden)$('hcBubbleSearchClose')?.click();
  if(typeof window.hcBubbleHome?.classic==='function')window.hcBubbleHome.classic();
  else window.show?.('home');
+ history.length=0;
  window.scrollTo(0,0);
 }
 function exDraw(){const v=experiences[exIndex];$('hcFlowExploreTitle').textContent=v[0];$('hcFlowExploreDesc').textContent=v[1];$('hcFlowExploreCount').textContent=(exIndex+1)+' / '+experiences.length}
 function exMove(n){exIndex=(exIndex+n+experiences.length)%experiences.length;exDraw()}
 function openExplore(){
- exFocus=document.activeElement;exIndex=0;exDraw();
+ if(typeof window.hcStopClosingStillness==='function')window.hcStopClosingStillness(true);
+ if(!$('hcBubbleSearchPanel')?.hidden)window.hcCloseGlobalSearch?.();
+ if(typeof window.hcCloseMiniLibrary==='function')window.hcCloseMiniLibrary();
+ if(explore.hidden)exFocus=document.activeElement;
+ exIndex=0;exDraw();
  explore.hidden=false;document.body.classList.add('hc-flow-modal-open');
+ $('hcCinemaExplore')?.setAttribute('aria-expanded','true');
  $('hcFlowExploreClose').focus({preventScroll:true});
 }
-function closeExplore(){explore.hidden=true;document.body.classList.remove('hc-flow-modal-open');if(exFocus?.isConnected)exFocus.focus({preventScroll:true})}
-function exOpen(){const action=experiences[exIndex][2];closeExplore();action()}
-$('hcFlowExploreClose').addEventListener('click',closeExplore);
+function closeExplore(restoreFocus=true){
+ const wasOpen=!explore.hidden;
+ explore.hidden=true;document.body.classList.remove('hc-flow-modal-open');
+ $('hcCinemaExplore')?.setAttribute('aria-expanded','false');
+ const prev=exFocus;exFocus=null;
+ if(wasOpen&&restoreFocus&&prev?.isConnected&&typeof prev.focus==='function'&&prev.getClientRects?.().length){
+  prev.focus({preventScroll:true});
+ }
+}
+function exOpen(){const action=experiences[exIndex][2];closeExplore(false);action()}
+$('hcFlowExploreClose').addEventListener('click',()=>closeExplore(true));
 $('hcFlowExplorePrev').addEventListener('click',()=>exMove(-1));
 $('hcFlowExploreNext').addEventListener('click',()=>exMove(1));
 $('hcFlowExploreOpen').addEventListener('click',exOpen);
 explore.addEventListener('keydown',e=>{
- if(e.key==='Escape'){e.preventDefault();closeExplore()}
+ if(e.key==='Escape'){e.preventDefault();closeExplore(true)}
  if(e.key==='ArrowLeft'){e.preventDefault();exMove(-1)}
  if(e.key==='ArrowRight'){e.preventDefault();exMove(1)}
  if(e.key==='Tab'){const nodes=[...explore.querySelectorAll('button')];if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus()}}
@@ -143,15 +161,43 @@ $('hcFlowExploreCard').addEventListener('touchend',e=>{const t=e.changedTouches[
 const more=$('hcBubbleSwitch');
 if(more){more.textContent='Explore all experiences';more.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();openExplore()},true)}
 const history=[];let goingBack=false;
+function recordTransition(before,after){
+ if(after==='home'){history.length=0;return}
+ const existing=history.indexOf(after);
+ if(existing>=0){history.length=existing;return}
+ if(goingBack||!before||before===after||transientScreens.has(before))return;
+ if(history.at(-1)!==before)history.push(before);
+ if(history.length>24)history.shift();
+}
 function goBack(){
- if(current()==='home'){bigHome();return}
- let next='home';while(history.length){const id=history.pop();if(id!==current()&&$(id)?.classList.contains('screen')){next=id;break}}
+ if(!explore.hidden){closeExplore(true);return}
+ if(!$('hcBubbleSearchPanel')?.hidden){$('hcBubbleSearchClose')?.click();return}
+ const active=current();
+ if(active==='home'){
+  if(home.classList.contains('hc-bubble-detail')){
+   const ret=home.dataset.hcbReturn;
+   bigHome();
+   if(ret&&ret!=='home'&&!transientScreens.has(ret)&&$(ret)?.classList.contains('screen')){
+    goingBack=true;try{window.show?.(ret)}finally{goingBack=false}
+   }
+   return;
+  }
+  bigHome();return;
+ }
+ const skipCompletedPlayer=active==='completion';
+ if(skipCompletedPlayer&&typeof window.hcStopClosingStillness==='function')window.hcStopClosingStillness(true);
+ let next='home';
+ while(history.length){
+  const id=history.pop();
+  if(id!==active&&!transientScreens.has(id)&&(!skipCompletedPlayer||(id!=='player'&&id!=='humanSession'))&&$(id)?.classList.contains('screen')){next=id;break}
+ }
  goingBack=true;try{window.show?.(next)}finally{goingBack=false}
 }
 $('hcFlowBack').addEventListener('click',goBack);
 $('hcFlowHome').addEventListener('click',bigHome);
 $('hcFlowDockHome').addEventListener('click',bigHome);
-$('hcCinemaExplore').addEventListener('click',openExplore);
+$('hcCinemaExplore').setAttribute('aria-expanded','false');
+$('hcCinemaExplore').addEventListener('click',()=>{if(!explore.hidden)closeExplore(true);else openExplore()});
 $('hcCinemaLibrary').addEventListener('click',()=>window.show?.('library'));
 $('hcCinemaSettings').addEventListener('click',()=>window.show?.('settings'));
 $('hcCinemaReels').addEventListener('click',()=>{
@@ -232,21 +278,24 @@ function sync(){
  if(route==='practices')screen.hcFlowRefreshPractices?.();
  if(route==='soundLab'){$('hcSoundTrackList')?.hcFlowRefresh?.();$('hcGeneralDriveCards')?.hcFlowRefresh?.()}
  dock.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));
- const navId=route==='home'?'hcFlowDockHome':route==='hcReels'?'hcCinemaReels':
-   ['soundLabPlayer','player','bookAudio','soundLab'].includes(route)?'hcFlowDockListen':
-   ['library','collection','bookReader'].includes(route)?'hcCinemaLibrary':
-   route==='settings'?'hcCinemaSettings':null;
+ const detail=route==='home'&&home.classList.contains('hc-bubble-detail');
+ const navId=route==='home'&&!detail?'hcFlowDockHome':route==='hcReels'?'hcCinemaReels':
+   ['hcListening','soundHub','soundLab','soundLabPlayer','player','bookAudio','humanSession','sacredSession','fearPlayer'].includes(route)?'hcFlowDockListen':
+   ['library','collection','bookReader','downloads'].includes(route)?'hcCinemaLibrary':
+   ['settings','history'].includes(route)?'hcCinemaSettings':
+   detail||['practices','human','humanCategory','sacred','sacredDetail','hcQuranStudy','hcFatiha','hcLivingQuran','chakraGuide','hcHeritageReader','hcExplorer','hcInfinityJourney','starterPath','quietTimer','returnJourney','fearPractice'].includes(route)?'hcCinemaExplore':null;
  if(navId)$(navId)?.setAttribute('aria-current','page');
 }
 /* v237: retain original meditation catalogue and advanced Sounds controls. */
 /* v237: original galleries stay visible; avoid hiding choices behind single-card pagers. */
 const oldShow=window.show;
 if(typeof oldShow==='function')window.show=function(id){
+ if(!explore.hidden)closeExplore(false);
  const before=current(),output=oldShow.apply(this,arguments);
- if(!goingBack&&before&&before!==id&&before!=='hcReels'&&history.at(-1)!==before)history.push(before);
+ recordTransition(before,id);
  sync();return output;
 };
 new MutationObserver(()=>{if(current()==='home'&&home.classList.contains('hc-bubble-detail'))sync()}).observe(home,{attributes:true,attributeFilter:['class','data-hcb-detail']});
 window.addEventListener('pageshow',sync);
-sync();window.hcFlow={home:bigHome,openExplore,closeExplore,sync};
+sync();window.hcFlow={home:bigHome,openExplore,closeExplore,goBack,sync};
 })();

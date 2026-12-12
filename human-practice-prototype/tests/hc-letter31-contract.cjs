@@ -1,4 +1,4 @@
-/* Source contract for the HeartClear Human Knowledge / Letter 31 feature (HC v307).
+/* Source contract for the HeartClear Human Knowledge / Letter 31 feature (HC v308).
    Run: node human-practice-prototype/tests/hc-letter31-contract.cjs
 */
 'use strict';
@@ -90,7 +90,7 @@ assert(!html.includes('<audio autoplay'),'No unsolicited audio playback');
 assert(html.includes('../icon.svg?v=297'),'Letter 31 reader must use approved gold-gradient infinity-heart icon');
 assert(html.includes('#100e0b')&&html.includes('#211b15')&&html.includes('#2a241d')&&html.includes('#514333')&&html.includes('#f5f1e8')&&html.includes('#c8bfaf')&&html.includes('#d8b477'),'Letter 31 reader must use locked HeartClear warm palette tokens');
 
-// 5. Shell, discovery, Library integrity, and HC v307 alignment.
+// 5. Shell, discovery, Library integrity, and HC v308 alignment.
 const reader=read('hc-heritage-reader-v189.js');
 assert(reader.includes('human-knowledge/ali-letter-31.html'),'Must be directly discoverable inside Human Knowledge');
 assert(reader.includes('Knowledge Library'),'Existing heritage reader must be preserved');
@@ -105,15 +105,15 @@ assert(app.includes('2 books · 1 historical letter'),'Keep HeartClear-authored 
 assert(app.includes("language==='en'"),'Keep Reading Books language shelf intact');
 assert(app.includes('BOOK ONE · ENGLISH')&&app.includes('BOOK TWO · ENGLISH')&&app.includes('Your two books'),'Retain original authored-books collection');
 assert(!app.includes('Book Three · Imam Ali'),'Do not misrepresent Imam Ali as author of a HeartClear original book');
-assert(app.includes('HC v307')&&app.includes('./sw.js?v=307'),'App label and SW registration must agree on v307');
-assert(read('hc-home-visible-v268.js').includes('HeartClear · HC v307'),'Runtime Home stamp must agree on v307');
-assert(sw.includes("const APP_CACHE='heartclear-v307';"),'SW APP_CACHE must be heartclear-v307');
+assert(app.includes('HC v308')&&app.includes('./sw.js?v=308'),'App label and SW registration must agree on v308');
+assert(read('hc-home-visible-v268.js').includes('HeartClear · HC v308'),'Runtime Home stamp must agree on v308');
+assert(sw.includes("const APP_CACHE='heartclear-v308';"),'SW APP_CACHE must be heartclear-v308');
 assert(sw.includes("const MEDIA_CACHE='heartclear-media-v1';"),'SW MEDIA_CACHE must remain heartclear-media-v1');
 for(const precacheAsset of ['./human-knowledge/ali-letter-31.html','./human-knowledge/ali-letter-31-arabic.js','./human-knowledge/ali-letter-31-english.js','./human-knowledge/ali-letter-31-tamil.js']){
  assert(sw.includes("'"+precacheAsset+"'"),'sw.js must precache '+precacheAsset);
 }
-for(const [file,asset] of [['index.html','hc-flow-v220.js'],['index.html','hc-home-routine-v155.js'],['hc-flow-v220.js','hc-daily-care-v182.js'],['hc-home-routine-v155.js','hc-daily-care-v182.js'],['hc-daily-care-v182.js','hc-deep-heritage-v185.js'],['hc-deep-heritage-v185.js','hc-heritage-reader-v189.js']]){
- assert(read(file).includes('./'+asset+'?v=305'),'Changed loader must use coordinated reader version: '+file);
- assert(sw.includes('./'+asset+'?v=305'),'Precache must match loader: '+asset);
+for(const [file,asset,ver] of [['index.html','hc-flow-v220.js','308'],['index.html','hc-home-routine-v155.js','305'],['hc-flow-v220.js','hc-daily-care-v182.js','305'],['hc-home-routine-v155.js','hc-daily-care-v182.js','305'],['hc-daily-care-v182.js','hc-deep-heritage-v185.js','305'],['hc-deep-heritage-v185.js','hc-heritage-reader-v189.js','305']]){
+ assert(read(file).includes('./'+asset+'?v='+ver),'Changed loader must use coordinated reader version: '+file);
+ assert(sw.includes('./'+asset+'?v='+ver),'Precache must match loader: '+asset);
 }
-console.log('HeartClear Letter 31 (HC v307): Arabic SHA-256 (2,488 words), English ('+enWords.length+' words), Tamil ('+taWords.length+' Tamil tokens), reader UI, Library and precache checks passed.');
+console.log('HeartClear Letter 31 (HC v308): Arabic SHA-256 (2,488 words), English ('+enWords.length+' words), Tamil ('+taWords.length+' Tamil tokens), reader UI, Library and precache checks passed.');

@@ -48,6 +48,12 @@ function setMode(mode,persist){
  home.classList.toggle('hc-bubble-detail',mode==='detail');
  document.body.classList.toggle('hc-bubble-on',mode!=='classic');
  document.body.classList.toggle('hc-bubble-detail-on',mode==='detail');
+ if(mode!=='detail'){
+   delete home.dataset.hcbDetail;
+   delete home.dataset.hcbTitle;
+   delete home.dataset.hcbReturn;
+   home.querySelectorAll('.hc-flow-feature-path,.hc-flow-feature-target').forEach(node=>node.classList.remove('hc-flow-feature-path','hc-flow-feature-target'));
+ }
  // A chosen recipe/chapter has an ordinary inline Home button, never a floating overlay.
  if(mode==='detail'){
    const target=home.dataset.hcbDetail==='recipes'?$('hcHomeKitchenQuickV155'):home.dataset.hcbDetail==='bible'?$('hcGenesisCard'):null;
@@ -121,9 +127,16 @@ function draw(){
  // Do not restore the last card after reloading: Home is always an entry point.
 }
 function move(delta){index=(index+delta+categories.length)%categories.length;draw()}
-function recipe(query){
- home.dataset.hcbDetail='recipes';
+const detailSkipReturn=new Set(['home','hcReels','completion','aftercare','intro','prep','hcDriveMedia','omVideo','quietTimer']);
+function enterDetail(kind){
+ const prev=document.querySelector('.screen.active')?.id||'home';
+ if(!isHome()&&typeof window.show==='function')window.show('home');
+ home.dataset.hcbDetail=kind;
+ home.dataset.hcbReturn=prev&&!detailSkipReturn.has(prev)?prev:'';
  setMode('detail',false);
+}
+function recipe(query){
+ enterDetail('recipes');
  const more=$('hcHomeMore');if(more)more.open=true;
  requestAnimationFrame(function(){
    const target=$('hcKitchenAskV163')||$('hcHomeKitchenQuickV155')||$('hcMonthlyKitchen');
@@ -134,8 +147,7 @@ function recipe(query){
  });
 }
 function genesis(){
- home.dataset.hcbDetail='bible';
- setMode('detail',false);
+ enterDetail('bible');
  requestAnimationFrame(function(){
   const target=$('hcGenesisCard');
   if(!target){setMode('classic',false);return}
@@ -202,6 +214,8 @@ function closeSearch(){
 }
 function openSearch(){
  try{
+  if(typeof window.hcStopClosingStillness==='function')window.hcStopClosingStillness(true);
+  if(typeof window.hcFlow?.closeExplore==='function')window.hcFlow.closeExplore(false);
   if(search.hidden)searchReturn=document.activeElement;
   if(originalOverflow===null)originalOverflow=document.body.style.overflow;
   search.hidden=false;
@@ -294,9 +308,11 @@ window.hcOpenGlobalSearch=openSearch;window.hcCloseGlobalSearch=closeSearch;
 // The visible Home search and bottom Search share this one searchable, keyboard-ready view.
 const observer=new MutationObserver(syncButtons);
 observer.observe(home,{attributes:true,attributeFilter:['class']});
-// The Home tab must always return to the large navigator, not a stale detail page.
+// The Home tab must always return to the classic Home view, and leaving Home clears detail state.
 const originalShow=window.show;
 if(typeof originalShow==='function')window.show=function(id){
+ if(!search.hidden)closeSearch();
+ if(id!=='home'&&home.classList.contains('hc-bubble-detail'))setMode('classic',false);
  const result=originalShow.apply(this,arguments);
  if(id==='home'){
   setMode('classic',false);

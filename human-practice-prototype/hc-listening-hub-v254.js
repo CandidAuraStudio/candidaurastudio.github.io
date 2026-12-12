@@ -214,7 +214,10 @@ window.show=function(){
  return out;
 };
 window.hcOpenAllListening=function(){
+ if(typeof window.hcStopClosingStillness==='function')window.hcStopClosingStillness(true);
  if(typeof hcCloseMiniLibrary==='function')hcCloseMiniLibrary();
+ if(typeof window.hcFlow?.closeExplore==='function')window.hcFlow.closeExplore(false);
+ if(typeof window.hcCloseGlobalSearch==='function')window.hcCloseGlobalSearch();
  if(!$('hcListening').classList.contains('active'))window.show('hcListening');
  else{choose('all');synchronize()}
  window.scrollTo(0,0);

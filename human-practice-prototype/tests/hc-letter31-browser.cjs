@@ -1,4 +1,4 @@
-/* Real Chromium mobile + desktop navigation & service worker offline recovery (HC v307).
+/* Real Chromium mobile + desktop navigation & service worker offline recovery (HC v308).
    Run against python3 -m http.server 8765 from repository root. */
 'use strict';
 const {chromium}=require('playwright');
@@ -145,7 +145,7 @@ async function blockExternal(context){
   await page.locator('#hcCinemaLibrary').waitFor({state:'visible'});
   await context.close();
 
-  // 9. Real Service Worker (heartclear-v307) offline reload for English, Tamil, and Arabic + preserved heartclear-media-v1.
+  // 9. Real Service Worker (heartclear-v308) offline reload for English, Tamil, and Arabic + preserved heartclear-media-v1.
   const offline=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   await blockExternal(offline);
   const reader=await offline.newPage();
@@ -159,7 +159,7 @@ async function blockExternal(context){
    await saved.put(new URL('./letter31-preservation-probe.mp3',location.href),new Response('saved-original'));
   });
   await reader.waitForFunction(async()=>{
-   const names=await caches.keys();const name=names.find(n=>n==='heartclear-v307');if(!name)return false;
+   const names=await caches.keys();const name=names.find(n=>n==='heartclear-v308');if(!name)return false;
    const cache=await caches.open(name);
    return !!(await cache.match('./human-knowledge/ali-letter-31.html'))
     &&!!(await cache.match('./human-knowledge/ali-letter-31-arabic.js'))
@@ -193,7 +193,7 @@ async function blockExternal(context){
   await offline.close();
 
   assert.equal(errors.length,0,'Zero uncaught pageerrors expected: '+errors.join('; '));
-  console.log('PASS: HC v307 Letter 31 in-app EN/TA/AR reader, EN & TA language defaults, 320/390/1280 layouts, external proof footer, persistent notes, 3 canonical routes, real heartclear-v307 offline reload, and preserved heartclear-media-v1');
+  console.log('PASS: HC v308 Letter 31 in-app EN/TA/AR reader, EN & TA language defaults, 320/390/1280 layouts, external proof footer, persistent notes, 3 canonical routes, real heartclear-v308 offline reload, and preserved heartclear-media-v1');
  }finally{
   await browser.close();
  }

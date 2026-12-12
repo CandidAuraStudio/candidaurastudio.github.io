@@ -32,7 +32,7 @@ assert.match(html,/if\(!window\.hcLocalListeningAudio\?\.has\(item\.key\)\)retur
 assert.doesNotMatch(html,/Add your MP3\/WAV once/,'No mini-library upload prompt');
 assert.doesNotMatch(html,/else openHcDriveMedia\(item\.key\);/,'No misleading video substitution');
 assert.match(html,/hc-listening-local-audio-v290\.js\?v=293/);
-assert.match(html,/hc-listening-hub-v254\.js\?v=306/);
+assert.match(html,/hc-listening-hub-v254\.js\?v=308/);
 assert.match(html,/hc-home-player-compact-v303\.css\?v=303/);
 assert.match(compact,/grid-template-columns:minmax\(65px,1fr\) 40px 48px 40px 40px/,'Home mini-player stays compact and horizontal on desktop');
 assert.match(compact,/width:min\(440px/,'Home player has a laptop-friendly maximum width');

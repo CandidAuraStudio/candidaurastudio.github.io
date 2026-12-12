@@ -3846,7 +3846,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v307</div>
+    <div class="app-version">HeartClear · HC v308</div>
   </div>
 </section>
 
@@ -3880,11 +3880,12 @@ window.setTimeout(function(){
     <div class="completion-time" id="completionPractice">Deep Wake Up</div>
     <div class="hub-note" style="margin:18px 0">
       <b style="display:block;margin-bottom:8px">Continue in stillness</b>
-      <p>After the guided practice, stay in a comfortable position and listen gently. Press Play to start the closing soundtrack.</p>
+      <p>The full guided practice has ended. This optional 2-minute closing preview is ready to play; the 3- and 5-minute versions are awaiting audio approval.</p>
       <audio id="hcClosingAudio" class="heartclear-stillness-audio" controls playsinline preload="metadata" src="./media/HeartClear_DeepSleep_Stillness_2min_PREVIEW.mp3" style="width:100%;margin:10px 0;display:block"></audio>
       <p id="hcClosingSoundStatus" role="status" aria-live="polite" style="font-size:12px;margin:8px 0 0"></p>
+      <button type="button" class="btn secondary" id="hcClosingFinishBtn" onclick="hcFinishClosingSound()" style="margin:8px 0 6px">Skip / Finish closing sound</button>
       <div style="font-size:12px;margin-top:8px"><a href="./media/HeartClear_DeepSleep_Stillness_2min_PREVIEW.mp3" target="_blank" rel="noopener">Open 2-minute MP3 directly</a></div>
-      <div style="font-size:12px;margin-top:8px">Longer previews: <a href="https://drive.google.com/file/d/17WzV9SRm0EHqe4vWSAadEZq27GpEZYNa/view" target="_blank" rel="noopener">3 min</a> · <a href="https://drive.google.com/file/d/1q9ljNUjNyrptWvubnKrz3sNsYqO4CDqy/view" target="_blank" rel="noopener">5 min</a> (open in Drive)</div>
+      <div style="font-size:12px;margin-top:8px">Unapproved longer audio previews (external only): <a href="https://drive.google.com/file/d/17WzV9SRm0EHqe4vWSAadEZq27GpEZYNa/view" target="_blank" rel="noopener">3 min</a> · <a href="https://drive.google.com/file/d/1q9ljNUjNyrptWvubnKrz3sNsYqO4CDqy/view" target="_blank" rel="noopener">5 min</a>. Not yet playable offline or within HeartClear.</div>
     </div>
 
     <div class="reflection-label">What do you notice now? <span style="color:var(--hc-ui-secondary)">Optional</span></div>
@@ -4795,6 +4796,7 @@ function hcPauseOtherAudioForReels(){
   try{saveBookBookmark()}catch(e){}
   try{hcStoreSoundLabPosition()}catch(e){}
   try{if(audio&&Number(audio.currentTime)>0&&chosenUrl)rememberLastSession(audio.currentTime)}catch(e){}
+  if(typeof hcStopClosingStillness==='function')hcStopClosingStillness(true);
   for(const el of [audio,adhkarAudio,soundLabAudio,bookAudioEl,fearAudio,humanSoundAudio]){
     if(el && !el.paused)el.pause();
   }
@@ -4911,13 +4913,19 @@ function hcReelRender(){
  hcReelUpdatePlayButton();
  if(hcReelAutoload)hcReelToggle();
 }
+let hcReelsReturnScreen='home';
+const hcReelsSkipReturn=new Set(['hcReels','completion','aftercare','intro','prep','hcDriveMedia','omVideo','quietTimer']);
 function hcOpenReels(){
+ hcReelsReturnScreen=currentScreenId&&!hcReelsSkipReturn.has(currentScreenId)&&document.getElementById(currentScreenId)?.classList.contains('screen')?currentScreenId:'home';
  hcReelShuffle();hcReelAutoload=true;
  hcPauseOtherAudioForReels();show('hcReels');
 }
 function hcCloseReels(){
  hcMarkCurrentReelSeen();
- hcReelAutoload=false;hcReelStop();show('home');
+ hcReelAutoload=false;hcReelStop();
+ const dest=hcReelsReturnScreen&&!hcReelsSkipReturn.has(hcReelsReturnScreen)&&document.getElementById(hcReelsReturnScreen)?.classList.contains('screen')?hcReelsReturnScreen:'home';
+ hcReelsReturnScreen='home';
+ show(dest);
 }
 function hcReelNext(){hcAdvanceUnseenReel('next')}
 function hcReelPrevious(){hcAdvanceUnseenReel('previous')}
@@ -5024,6 +5032,18 @@ function hcBackFromHistory(){
 }
 
 function show(id){
+  const previousScreen=currentScreenId;
+  if(typeof hcStopClosingStillness==='function' && (id!=='completion' || previousScreen!=='completion')){
+    hcStopClosingStillness(true);
+  }
+  if(typeof closeHomeSheets==='function')closeHomeSheets();
+  if(typeof hcCloseMiniLibrary==='function')hcCloseMiniLibrary();
+  document.getElementById('installSheet')?.classList.remove('show');
+  const creditSheet=document.getElementById('hcSoundCreditSheet');
+  if(creditSheet)creditSheet.hidden=true;
+  if(id==='hcReels' && previousScreen!=='hcReels'){
+    hcReelsReturnScreen=previousScreen&&!hcReelsSkipReturn.has(previousScreen)&&document.getElementById(previousScreen)?.classList.contains('screen')?previousScreen:'home';
+  }
   if(id==='history' && currentScreenId!=='history'){
     hcHistoryReturnScreen=document.getElementById(currentScreenId)?.classList.contains('screen')
       ? currentScreenId : 'home';
@@ -5205,9 +5225,10 @@ function getActiveMediaState(){
   ];
 
   // Audio-first fallback for native recordings without a dedicated mini controller.
+  // Closing stillness belongs strictly to #completion and stops on exit, never hijacking the mini-player.
   const covered=new Set(options.map(x=>x.el).filter(Boolean));
   document.querySelectorAll('audio').forEach((el,i)=>{
-    if(!el.getAttribute('src')||covered.has(el))return;
+    if(!el.getAttribute('src')||covered.has(el)||el.id==='hcClosingAudio')return;
     if(typeof hcMixDecks!=='undefined'&&hcMixDecks.some(deck=>deck.audio===el))return;
     const section=el.closest('.screen'),screen=section?.id||'home';
     const title=el.getAttribute('aria-label')||section?.querySelector('h2,h3')?.textContent?.trim()||'Audio recording';
@@ -8452,8 +8473,12 @@ function renderSettings(){
   updateOfflineStorageText();
 }
 
-/* Closing audio is opt-in; never start on navigation, refresh, or an unfinished session. */
+/* Closing audio is opt-in; never start on navigation, refresh, or an unfinished session.
+   Any Skip, Finish, view/overlay exit, other playback, or backgrounding cleanly stops it. */
 let hcClosingAutoplayFallback=false;
+let hcClosingPlayToken=0;
+let hcClosingActive=false;
+let hcClosingTimer=null;
 function hcClosingAutoplayEnabled(){
   try{const stored=localStorage.getItem('heartclearClosingAutoplay');
     return stored===null?hcClosingAutoplayFallback:stored==='1';
@@ -8468,23 +8493,124 @@ function hcToggleClosingAutoplay(){
   try{localStorage.setItem('heartclearClosingAutoplay',hcClosingAutoplayFallback?'1':'0')}catch(_){}
   hcUpdateClosingAutoplaySwitch();
 }
+function hcClearClosingTimer(){
+  if(hcClosingTimer!==null){
+    if(typeof clearTimeout==='function')clearTimeout(hcClosingTimer);
+    hcClosingTimer=null;
+  }
+}
+function hcClosingIsVisible(){
+  if(typeof document==='undefined')return true;
+  if(document.hidden===true)return false;
+  const completion=typeof document.getElementById==='function'?document.getElementById('completion'):null;
+  if(completion&&completion.classList&&typeof completion.classList.contains==='function'&&!completion.classList.contains('active'))return false;
+  const explore=typeof document.getElementById==='function'?document.getElementById('hcFlowExplore'):null;
+  if(explore&&explore.hidden===false)return false;
+  const search=typeof document.getElementById==='function'?document.getElementById('hcBubbleSearchPanel'):null;
+  if(search&&search.hidden===false)return false;
+  const dialog=typeof document.getElementById==='function'?document.getElementById('hcExploreDialog'):null;
+  if(dialog&&dialog.open===true)return false;
+  return true;
+}
+function hcPauseOtherPlayersForClosing(player){
+  try{if(typeof hcStopDriveVideo==='function'&&typeof hcDriveActiveKey!=='undefined'&&hcDriveActiveKey)hcStopDriveVideo(true)}catch(_){}
+  try{if(typeof hcCloseOneTapDrive==='function')hcCloseOneTapDrive()}catch(_){}
+  try{if(typeof hcMixStop==='function'&&((typeof hcMixRunning!=='undefined'&&hcMixRunning)||(typeof hcMixDecks!=='undefined'&&hcMixDecks.length)))hcMixStop(false)}catch(_){}
+  if(typeof document!=='undefined'&&typeof document.querySelectorAll==='function'){
+    document.querySelectorAll('audio,video').forEach(el=>{
+      if(el&&el!==player&&!el.paused){try{el.pause()}catch(_){}}
+    });
+  }
+}
+/* Closing audio is separate from guided narration, mini-player state, and practice history. */
+function hcStopClosingStillness(silent=true,message=''){
+  hcClosingPlayToken++;
+  hcClearClosingTimer();
+  const player=document.getElementById('hcClosingAudio');
+  const status=document.getElementById('hcClosingSoundStatus');
+  const wasActive=hcClosingActive||!!(player&&player.paused===false)||!!(player&&Number(player.currentTime)>0);
+  hcClosingActive=false;
+  if(player){
+    if(typeof player.pause==='function'){try{player.pause()}catch(_){}}
+    try{player.currentTime=0}catch(_){}
+  }
+  if(typeof hcMiniPinnedKey!=='undefined'&&hcMiniPinnedKey==='extra-hcClosingAudio')hcMiniPinnedKey=null;
+  if(status){
+    if(!silent)status.textContent=message||'Closing sound finished. You can add a reflection or choose Done.';
+    else if(wasActive||status.textContent)status.textContent='';
+  }
+  if(typeof renderGlobalMini==='function'&&wasActive){try{renderGlobalMini()}catch(_){}}
+  return wasActive;
+}
+function hcFinishClosingSound(silent=false){
+  return hcStopClosingStillness(silent,'Closing sound finished. You can add a reflection or choose Done.');
+}
 function hcTryAutoplayClosingSound(){
   if(!hcClosingAutoplayEnabled())return;
+  if(!hcClosingIsVisible())return;
   const player=document.getElementById('hcClosingAudio');
   const status=document.getElementById('hcClosingSoundStatus');
   if(!player)return;
+  hcClearClosingTimer();
+  hcPauseOtherPlayersForClosing(player);
+  const token=++hcClosingPlayToken;
+  hcClosingActive=true;
   if(status)status.textContent='Starting your selected closing stillness…';
   try{
     player.currentTime=0;
     const started=player.play();
     if(started&&typeof started.then==='function')started.then(()=>{
+      if(token!==hcClosingPlayToken||!hcClosingIsVisible()){
+        hcStopClosingStillness(true);
+        return;
+      }
+      hcClosingActive=true;
       if(status)status.textContent='Closing stillness is playing.';
     }).catch(()=>{
+      if(token!==hcClosingPlayToken)return;
+      hcClosingActive=false;
       if(status)status.textContent='Automatic playback was blocked. Press Play on the stillness player when ready.';
     });
   }catch(_){
+    if(token!==hcClosingPlayToken)return;
+    hcClosingActive=false;
     if(status)status.textContent='Press Play on the stillness player when ready.';
   }
+}
+const hcClosingMedia=document.getElementById('hcClosingAudio');
+if(hcClosingMedia&&typeof hcClosingMedia.addEventListener==='function'){
+  hcClosingMedia.addEventListener('play',()=>{
+    if(!hcClosingIsVisible()){hcStopClosingStillness(true);return;}
+    hcPauseOtherPlayersForClosing(hcClosingMedia);
+    hcClosingActive=true;
+    const status=document.getElementById('hcClosingSoundStatus');
+    if(status)status.textContent='Closing stillness is playing.';
+  });
+  hcClosingMedia.addEventListener('ended',()=>{
+    hcClosingPlayToken++;
+    hcClearClosingTimer();
+    hcClosingActive=false;
+    try{hcClosingMedia.currentTime=0}catch(_){}
+    const status=document.getElementById('hcClosingSoundStatus');
+    if(status)status.textContent='Closing sound finished. You can add a reflection or choose Done.';
+  });
+  hcClosingMedia.addEventListener('error',()=>{
+    hcClosingPlayToken++;
+    hcClearClosingTimer();
+    hcClosingActive=false;
+    const status=document.getElementById('hcClosingSoundStatus');
+    if(status)status.textContent='Closing audio could not be loaded. You can skip the sound and finish.';
+  });
+}
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function'){
+  document.addEventListener('play',event=>{
+    const target=event&&event.target;
+    if(target&&target.id!=='hcClosingAudio'&&(target.tagName==='AUDIO'||target.tagName==='VIDEO')){
+      if(hcClosingActive||(hcClosingMedia&&hcClosingMedia.paused===false)){
+        hcStopClosingStillness(true);
+      }
+    }
+  },true);
 }
 
 function toggleReduceMotion(){
@@ -9406,12 +9532,14 @@ function saveReflection(value,el){
 }
 
 function doneCompletion(){
+  hcFinishClosingSound(true);
   audio.currentTime=0;
   sync();
   show('home');
 }
 
 function repeatPractice(){
+  hcFinishClosingSound(true);
   audio.currentTime=0;
   sessionStartedAt=0;
   sessionRecorded=false;
@@ -9541,7 +9669,7 @@ function restart(){
   sync();
 }
 
-function finish(){ if(playbackPhase==='nature'||playbackPhase==='handoff'){finishNature();show('home');return;} completeSession(false);show('home'); }
+function finish(){ if(playbackPhase==='nature'||playbackPhase==='handoff'){finishNature();hcStopClosingStillness(true);show('home');return;} completeSession(false);hcStopClosingStillness(true);show('home'); }
 
 function sync(){
   if(playbackPhase==='handoff')return;
@@ -9684,7 +9812,8 @@ document.querySelector('#player .player-artwork').addEventListener('keydown',e=>
 window.addEventListener('pagehide',()=>{
   hcCaptureReturnState(true);
   hcReelStop();
-  // Keep media elements untouched. Save position only; do not pause a playing track.
+  hcStopClosingStillness(true);
+  // Keep other media elements untouched. Save position only; do not pause a playing track.
   hcStoreSoundLabPosition();
   if(typeof saveBookBookmark==='function')saveBookBookmark();
   if(playbackPhase==='meditation' && audio.currentTime>20)rememberLastSession(audio.currentTime);
@@ -9702,7 +9831,7 @@ window.addEventListener('pageshow',event=>{
   }
 });
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){hcCaptureReturnState(true);hcStoreSoundLabPosition();hcReelStop()}
+  if(document.hidden){hcCaptureReturnState(true);hcStoreSoundLabPosition();hcReelStop();hcStopClosingStillness(true)}
   const pv=document.getElementById('practiceVisual');
   const av=document.getElementById('adhkarVisual');
   if(document.hidden){
@@ -9782,7 +9911,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=307');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=308');
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
       if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
@@ -9859,15 +9988,15 @@ const heartclearAutoInstallPrompt=false;
 <script src="./hc-infinity-depth-v258.js?v=265"></script>
 <script src="./hc-infinity-journey-v211.js?v=299"></script>
 <link rel="stylesheet" href="./hc-bubble-v207.css?v=299">
-<script src="./hc-bubble-v207.js?v=299"></script>
+<script src="./hc-bubble-v207.js?v=308"></script>
 <script src="./hc-mantra-one-place-v216.js?v=299"></script>
 <link rel="stylesheet" href="./hc-flow-v220.css?v=299">
-<script src="./hc-flow-v220.js?v=305"></script>
+<script src="./hc-flow-v220.js?v=308"></script>
 <script src="./hc-meditation-navigation-v237.js?v=237"></script>
 <script src="./hc-kitchen-language-v234.js?v=304"></script>
 <script src="./hc-kitchen-akmal-guides-v300.js?v=304"></script>
 <link rel="stylesheet" href="./hc-cinema-v239.css?v=299">
-<script src="./hc-cinema-v239.js?v=284"></script>
+<script src="./hc-cinema-v239.js?v=308"></script>
 <link rel="stylesheet" href="./hc-content-stability-v243.css?v=299">
 <link rel="stylesheet" href="./hc-global-language-v245.css?v=299">
 <script src="./hc-global-language-v245.js?v=263"></script>
@@ -9878,13 +10007,13 @@ const heartclearAutoInstallPrompt=false;
 <!-- HeartClear v303: compact Home mini-player and simplified All Listening presentation. -->
 <script src="./hc-listening-local-audio-v290.js?v=293"></script>
 <script src="./hc-private-audio-v306.js?v=306"></script>
-<script src="./hc-listening-hub-v254.js?v=306"></script>
+<script src="./hc-listening-hub-v254.js?v=308"></script>
 <script src="./hc-home-layout-v256.js?v=257"></script>
 <script src="./hc-home-core-paths-v259.js?v=299"></script>
 <link rel="stylesheet" href="./hc-unified-visual-v259.css?v=299">
 <link rel="stylesheet" href="./hc-home-visible-v268.css?v=295">
 <link rel="stylesheet" href="./hc-home-tamil-calendar-v297.css?v=304">
-<script src="./hc-home-visible-v268.js?v=307"></script>
+<script src="./hc-home-visible-v268.js?v=308"></script>
 <script src="./hc-home-tamil-calendar-v297.js?v=297"></script>
 
 <!-- HeartClear v299: one shared warm palette across static and dynamically opened modules. -->
