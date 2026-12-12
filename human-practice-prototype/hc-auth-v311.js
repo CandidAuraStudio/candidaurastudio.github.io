@@ -1,6 +1,7 @@
-/* HeartClear v311 — Invite-only Supabase Email Auth gate & visible UI cleanup.
+/* HeartClear v318 — One-time Invite-Code login + Admin/Email Auth gate,
+   automatic usage event logging, two-tier Settings dashboard, and unified 15-edition audio list.
    Uses ONLY public SUPABASE_URL and SUPABASE_ANON_KEY (zero service_role tokens).
-   Signups are disabled server-side (disable_signup: true) and client-side (shouldCreateUser: false). */
+   Signups remain disabled server-side (disable_signup: true) and client-side (shouldCreateUser: false). */
 (function () {
   'use strict';
   if (window.__hcAuthV311Loaded) return;
@@ -11,14 +12,28 @@
   const SUPABASE_CDN_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
   const STORAGE_KEY = 'sb-usowucqnxbzwleoyngty-auth-token';
   const PENDING_NAME_KEY = 'hcPendingAuthFirstNameV311';
+  const MEMBER_SESSION_KEY = 'hcMemberSessionV318';
+  const DEVICE_ID_KEY = 'hcDeviceMemberIdV318';
+  const ADMIN_EMAIL = 'mathihul@gmail.com';
   const PRODUCTION_REDIRECT_URL = 'https://candidaurastudio.github.io/human-practice-prototype/';
 
   let supabaseClient = null;
   let currentSession = null;
+  let currentMember = null;
   let isLocked = true;
   let isReady = false;
   let nameSyncInFlight = null;
   let sdkLoadPromise = null;
+  let appOpenLoggedForSession = false;
+  let lastLoggedScreen = '';
+  let screenLogTimer = null;
+  let lastAudioPlayKey = '';
+  let lastAudioPlayAt = 0;
+  let audioTrackingWired = false;
+  let screenObserverWired = false;
+  let myUsageLoading = false;
+  let adminDashLoading = false;
+  const audioPlayTrackers = new WeakMap();
 
   function getRedirectUrl() {
     try {
@@ -34,6 +49,69 @@
     return PRODUCTION_REDIRECT_URL;
   }
 
+  function generateUuidV4() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+    } catch (_) {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+      const r = (Math.random() * 16) | 0;
+      const v = c === 'x' ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
+  }
+
+  function getOrCreateDeviceId() {
+    try {
+      const existing = String(window.localStorage.getItem(DEVICE_ID_KEY) || '').trim();
+      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(existing)) {
+        return existing;
+      }
+      const created = generateUuidV4();
+      window.localStorage.setItem(DEVICE_ID_KEY, created);
+      return created;
+    } catch (_) {
+      return generateUuidV4();
+    }
+  }
+
+  function readPersistedMemberSession() {
+    try {
+      const raw = window.localStorage.getItem(MEMBER_SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (
+        parsed &&
+        typeof parsed.displayName === 'string' &&
+        parsed.displayName.trim().length > 0 &&
+        typeof parsed.inviteCode === 'string' &&
+        parsed.inviteCode.trim().length > 0 &&
+        (parsed.mode === 'supabase' || parsed.mode === 'guest')
+      ) {
+        return {
+          mode: parsed.mode,
+          userId: String(parsed.userId || ''),
+          deviceId: String(parsed.deviceId || ''),
+          displayName: parsed.displayName.trim(),
+          inviteCode: parsed.inviteCode.trim().toUpperCase(),
+          isAdmin: Boolean(parsed.isAdmin)
+        };
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function writePersistedMemberSession(member) {
+    try {
+      if (member) {
+        window.localStorage.setItem(MEMBER_SESSION_KEY, JSON.stringify(member));
+      } else {
+        window.localStorage.removeItem(MEMBER_SESSION_KEY);
+      }
+    } catch (_) {}
+  }
+
   function readPersistedSession() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -44,11 +122,15 @@
         session &&
         typeof session.access_token === 'string' &&
         session.access_token.length > 0 &&
-        session.user &&
-        typeof session.user.email === 'string' &&
-        session.user.email.includes('@')
+        session.user
       ) {
-        return session;
+        const hasEmail = typeof session.user.email === 'string' && session.user.email.includes('@');
+        if (hasEmail) return session;
+        // Anonymous Supabase session is valid only when paired with a redeemed invite profile.
+        const member = readPersistedMemberSession();
+        if (member && member.mode === 'supabase' && session.user.id) {
+          return session;
+        }
       }
     } catch (_) {}
     return null;
@@ -58,6 +140,7 @@
     try {
       window.localStorage.removeItem(STORAGE_KEY);
       window.localStorage.removeItem(PENDING_NAME_KEY);
+      window.localStorage.removeItem(MEMBER_SESSION_KEY);
     } catch (_) {}
   }
 
@@ -78,14 +161,45 @@
   }
 
   function getUserFullName(user) {
-    if (!user) return '';
-    const meta = user.user_metadata || {};
-    return String(meta.full_name || meta.first_name || meta.name || '').trim();
+    if (user) {
+      const meta = user.user_metadata || {};
+      const fromMeta = String(meta.full_name || meta.first_name || meta.name || '').trim();
+      if (fromMeta) return fromMeta;
+    }
+    if (currentMember && currentMember.displayName) return currentMember.displayName;
+    return '';
   }
 
-  function getDisplayIdentity(user) {
-    if (!user) return '';
-    return getUserFullName(user) || String(user.email || '').trim();
+  function getDisplayIdentity(user, member) {
+    const activeMember = member !== undefined ? member : currentMember;
+    if (user) {
+      const meta = user.user_metadata || {};
+      const fromMeta = String(meta.full_name || meta.first_name || meta.name || '').trim();
+      if (fromMeta) return fromMeta;
+    }
+    if (activeMember && activeMember.displayName) return activeMember.displayName;
+    if (user && user.email) return String(user.email).trim();
+    return '';
+  }
+
+  function isCurrentMemberAdmin(session, member) {
+    const s = session !== undefined ? session : currentSession;
+    const m = member !== undefined ? member : currentMember;
+    const email = s && s.user && s.user.email ? String(s.user.email).trim().toLowerCase() : '';
+    if (email === ADMIN_EMAIL) return true;
+    return Boolean(m && m.isAdmin);
+  }
+
+  function isSessionUnlocked(session, member) {
+    if (session && session.user) {
+      const hasEmail = typeof session.user.email === 'string' && session.user.email.includes('@');
+      if (hasEmail) return true;
+      if (member && member.inviteCode && member.displayName) return true;
+    }
+    if (member && member.mode === 'guest' && member.deviceId && member.inviteCode && member.displayName) {
+      return true;
+    }
+    return false;
   }
 
   const GUIDED_MEDITATIONS_15 = [
@@ -138,6 +252,9 @@
         if (res && typeof res.catch === 'function') res.catch(() => {});
       }
     } catch (_) {}
+    if (item) {
+      logUsageEvent('audio_play', item.title, 0);
+    }
     syncGuidedMeditationCards();
   }
 
@@ -250,7 +367,7 @@
       else library.prepend(card);
     }
 
-    // Deduplicate All Listening rows so the 7 base editions never appear twice.
+    // Deduplicate All Listening rows so the base editions never appear twice.
     dedupeListeningResults();
     const results = document.getElementById('hclResults');
     if (results && !results.dataset.hcDedupObserved && typeof MutationObserver === 'function') {
@@ -302,6 +419,186 @@
     } catch (_) {}
   }
 
+  /* === Usage Event Logging (silently degrades offline) === */
+  const SCREEN_LABELS = {
+    home: 'Home',
+    hcListening: 'All Listening',
+    library: 'Library',
+    practices: 'Practices',
+    quietTimer: 'Quiet Timer',
+    humanSession: 'Human Practice',
+    hcReels: 'Reels',
+    settings: 'Settings',
+    sacred: 'Sacred Sound',
+    sacredDetail: 'Sacred Detail',
+    soundHub: 'Sound Hub',
+    soundLab: 'Sound Lab',
+    history: 'History',
+    downloads: 'Downloads',
+    collection: 'Collection',
+    hcJourneys: 'Journeys'
+  };
+
+  function resolveAudioTitle(audioEl) {
+    try {
+      if (audioEl && audioEl.id === 'soundLabAudio' && typeof currentSoundKey === 'string' && currentSoundKey) {
+        const guided = GUIDED_MEDITATIONS_15.find(x => x.key === currentSoundKey);
+        if (guided) return guided.title;
+        if (typeof soundLabTracks !== 'undefined' && soundLabTracks && soundLabTracks[currentSoundKey]) {
+          return String(soundLabTracks[currentSoundKey].title || currentSoundKey);
+        }
+      }
+      if (audioEl && audioEl.closest && audioEl.closest('#hcGitaOriginalPanel') && typeof window.hcGitaPlayerState === 'function') {
+        const st = window.hcGitaPlayerState();
+        if (st && st.title) return String(st.title);
+      }
+      const miniTitle = document.getElementById('globalMiniTitle');
+      if (miniTitle && miniTitle.textContent && miniTitle.textContent.trim()) {
+        return miniTitle.textContent.trim();
+      }
+      const map = {
+        adhkarAudio: 'Morning Adhkar',
+        hcClosingAudio: 'Closing Stillness',
+        bookAudioEl: 'Audiobook',
+        hcIslamPrivateAudio: 'Allahu Hu - Breath Reflection',
+        fearAudio: 'Guided Practice',
+        humanSoundAudio: 'Human Practice Sound'
+      };
+      if (audioEl && audioEl.id && map[audioEl.id]) return map[audioEl.id];
+      if (audioEl && audioEl.getAttribute('aria-label')) return audioEl.getAttribute('aria-label');
+    } catch (_) {}
+    return 'Audio Session';
+  }
+
+  async function logUsageEvent(eventType, itemTitle, durationSec) {
+    if (isLocked) return;
+    if (!['app_open', 'screen_view', 'audio_play', 'audio_complete'].includes(eventType)) return;
+
+    const cleanTitle = String(itemTitle || '').trim().slice(0, 160);
+    const cleanDuration = Math.max(0, Math.min(86400, Math.round(Number(durationSec) || 0)));
+
+    if (eventType === 'audio_play') {
+      const now = Date.now();
+      if (cleanTitle && cleanTitle === lastAudioPlayKey && now - lastAudioPlayAt < 3000) {
+        return;
+      }
+      lastAudioPlayKey = cleanTitle;
+      lastAudioPlayAt = now;
+    }
+
+    try {
+      const client = await ensureClient(false);
+      if (!client) return;
+
+      if (currentSession && currentSession.user && currentSession.user.id) {
+        const memberName = getDisplayIdentity(currentSession.user, currentMember) || 'Member';
+        if (typeof client.from === 'function') {
+          await client.from('hc_usage_events').insert({
+            user_id: currentSession.user.id,
+            member_name: memberName,
+            event_type: eventType,
+            item_title: cleanTitle,
+            duration_sec: cleanDuration
+          });
+          if (eventType === 'app_open') {
+            try {
+              await client
+                .from('hc_member_profiles')
+                .update({ last_seen_at: new Date().toISOString() })
+                .eq('user_id', currentSession.user.id);
+            } catch (_) {}
+          }
+        }
+        return;
+      }
+
+      if (currentMember && currentMember.mode === 'guest' && currentMember.deviceId && typeof client.rpc === 'function') {
+        await client.rpc('hc_log_guest_event', {
+          p_device_id: currentMember.deviceId,
+          p_event_type: eventType,
+          p_item_title: cleanTitle,
+          p_duration_sec: cleanDuration
+        });
+      }
+    } catch (_) {
+      // Fail silently offline or when analytics network calls are blocked.
+    }
+  }
+
+  function scheduleScreenViewLog() {
+    if (isLocked) return;
+    const active = document.querySelector('.screen.active');
+    if (!active || !active.id) return;
+    const screenId = active.id;
+
+    if (screenId === 'settings') {
+      refreshUsageDashboards();
+    }
+
+    if (screenId === lastLoggedScreen) return;
+    if (screenLogTimer) window.clearTimeout(screenLogTimer);
+    screenLogTimer = window.setTimeout(() => {
+      if (isLocked) return;
+      const nowActive = document.querySelector('.screen.active');
+      if (!nowActive || nowActive.id !== screenId) return;
+      lastLoggedScreen = screenId;
+      logUsageEvent('screen_view', SCREEN_LABELS[screenId] || screenId, 0);
+    }, 600);
+  }
+
+  function wireUsageTracking() {
+    if (!audioTrackingWired) {
+      audioTrackingWired = true;
+      document.addEventListener('play', (event) => {
+        const target = event && event.target;
+        if (!target || target.tagName !== 'AUDIO' || isLocked) return;
+        const title = resolveAudioTitle(target);
+        audioPlayTrackers.set(target, {
+          title,
+          startedAt: Date.now()
+        });
+        logUsageEvent('audio_play', title, 0);
+      }, true);
+
+      document.addEventListener('ended', (event) => {
+        const target = event && event.target;
+        if (!target || target.tagName !== 'AUDIO' || isLocked) return;
+        const tracker = audioPlayTrackers.get(target);
+        audioPlayTrackers.delete(target);
+        const title = (tracker && tracker.title) || resolveAudioTitle(target);
+        const elapsed = tracker ? Math.round((Date.now() - tracker.startedAt) / 1000) : 0;
+        const dur = Number.isFinite(target.duration) && target.duration > 0 ? Math.round(target.duration) : 0;
+        const reported = Math.max(1, elapsed > 0 ? elapsed : dur);
+        logUsageEvent('audio_complete', title, reported);
+      }, true);
+
+      document.addEventListener('pause', (event) => {
+        const target = event && event.target;
+        if (!target || target.tagName !== 'AUDIO' || target.ended || isLocked) return;
+        const tracker = audioPlayTrackers.get(target);
+        if (!tracker) return;
+        const elapsed = Math.round((Date.now() - tracker.startedAt) / 1000);
+        audioPlayTrackers.delete(target);
+        if (elapsed >= 15) {
+          logUsageEvent('audio_complete', tracker.title, elapsed);
+        }
+      }, true);
+    }
+
+    if (!screenObserverWired && typeof MutationObserver === 'function') {
+      screenObserverWired = true;
+      const app = document.querySelector('.app');
+      if (app) {
+        new MutationObserver(() => scheduleScreenViewLog()).observe(app, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['class']
+        });
+      }
+    }
+  }
+
+  /* === Gate Markup (Invite Code primary + collapsible Admin / Email Sign-In) === */
   function buildGateMarkup() {
     let gate = document.getElementById('hcAuthGate');
     if (gate) return gate;
@@ -318,27 +615,43 @@
           '</div>' +
           '<div class="hc-auth-kicker">Invite-Only Access</div>' +
           '<h1 id="hcAuthTitle" class="hc-auth-title">Welcome to HeartClear</h1>' +
-          '<p class="hc-auth-subtitle">Enter your invited email to receive a sign-in link or verify with your 6-digit email code.</p>' +
+          '<p class="hc-auth-subtitle">Enter your first name and one-time invite code to step inside. This device stays remembered.</p>' +
         '</div>' +
-        '<form id="hcAuthRequestForm" class="hc-auth-form" novalidate>' +
+        '<form id="hcAuthInviteForm" class="hc-auth-form" novalidate>' +
           '<div class="hc-auth-field">' +
-            '<label for="hcAuthFirstName">First Name <span>(optional)</span></label>' +
-            '<input id="hcAuthFirstName" class="hc-auth-input" type="text" maxlength="60" autocomplete="given-name" placeholder="Your first name">' +
+            '<label for="hcInviteFirstName">First Name</label>' +
+            '<input id="hcInviteFirstName" class="hc-auth-input" type="text" maxlength="60" autocomplete="given-name" required placeholder="Your first name">' +
           '</div>' +
           '<div class="hc-auth-field">' +
-            '<label for="hcAuthEmail">Email Address</label>' +
-            '<input id="hcAuthEmail" class="hc-auth-input" type="email" maxlength="200" autocomplete="email" inputmode="email" required placeholder="you@example.com">' +
+            '<label for="hcInviteCode">Invite Code</label>' +
+            '<input id="hcInviteCode" class="hc-auth-input hc-auth-code-input" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="HEART2026">' +
           '</div>' +
-          '<button id="hcAuthSendBtn" class="hc-auth-btn hc-auth-btn-primary" type="submit">Send Sign-In Link</button>' +
+          '<button id="hcInviteSubmitBtn" class="hc-auth-btn hc-auth-btn-primary" type="submit">Enter HeartClear</button>' +
         '</form>' +
-        '<div class="hc-auth-divider" aria-hidden="true"><span>Or enter your 6-digit email code</span></div>' +
-        '<form id="hcAuthVerifyForm" class="hc-auth-form" novalidate>' +
-          '<div class="hc-auth-field">' +
-            '<label for="hcAuthOtpCode">6-Digit Email Code</label>' +
-            '<input id="hcAuthOtpCode" class="hc-auth-input hc-auth-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" aria-describedby="hcAuthStatus">' +
+        '<details id="hcAuthEmailToggle" class="hc-auth-email-details">' +
+          '<summary id="hcAuthEmailSummary" class="hc-auth-email-summary">Admin / Email Sign-In</summary>' +
+          '<div class="hc-auth-email-body">' +
+            '<form id="hcAuthRequestForm" class="hc-auth-form" novalidate>' +
+              '<div class="hc-auth-field">' +
+                '<label for="hcAuthFirstName">First Name <span>(optional)</span></label>' +
+                '<input id="hcAuthFirstName" class="hc-auth-input" type="text" maxlength="60" autocomplete="given-name" placeholder="Your first name">' +
+              '</div>' +
+              '<div class="hc-auth-field">' +
+                '<label for="hcAuthEmail">Email Address</label>' +
+                '<input id="hcAuthEmail" class="hc-auth-input" type="email" maxlength="200" autocomplete="email" inputmode="email" required placeholder="you@example.com">' +
+              '</div>' +
+              '<button id="hcAuthSendBtn" class="hc-auth-btn hc-auth-btn-primary" type="submit">Send Sign-In Link</button>' +
+            '</form>' +
+            '<div class="hc-auth-divider" aria-hidden="true"><span>Or enter your 6-digit email code</span></div>' +
+            '<form id="hcAuthVerifyForm" class="hc-auth-form" novalidate>' +
+              '<div class="hc-auth-field">' +
+                '<label for="hcAuthOtpCode">6-Digit Email Code</label>' +
+                '<input id="hcAuthOtpCode" class="hc-auth-input hc-auth-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" aria-describedby="hcAuthStatus">' +
+              '</div>' +
+              '<button id="hcAuthVerifyBtn" class="hc-auth-btn hc-auth-btn-secondary" type="submit">Verify 6-Digit Code</button>' +
+            '</form>' +
           '</div>' +
-          '<button id="hcAuthVerifyBtn" class="hc-auth-btn hc-auth-btn-secondary" type="submit">Verify 6-Digit Code</button>' +
-        '</form>' +
+        '</details>' +
         '<div id="hcAuthStatus" class="hc-auth-status" role="status" aria-live="polite" hidden></div>' +
         '<p class="hc-auth-footnote">HeartClear is currently invite-only. Your session stays signed in on this device.</p>' +
       '</div>';
@@ -391,6 +704,496 @@
     return row;
   }
 
+  /* === Two-Tier Settings Dashboards (#hcMyUsageCard + #hcAdminDashboardCard) === */
+  function formatRelativeTime(iso) {
+    if (!iso) return 'Just now';
+    try {
+      const ts = new Date(iso).getTime();
+      if (!Number.isFinite(ts)) return 'Recently';
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return 'Just now';
+      if (diffSec < 3600) return Math.floor(diffSec / 60) + 'm ago';
+      if (diffSec < 86400) return Math.floor(diffSec / 3600) + 'h ago';
+      const days = Math.floor(diffSec / 86400);
+      if (days < 14) return days + 'd ago';
+      return new Date(ts).toLocaleDateString();
+    } catch (_) {
+      return 'Recently';
+    }
+  }
+
+  function describeEventType(type) {
+    if (type === 'app_open') return 'Opened app';
+    if (type === 'screen_view') return 'Visited';
+    if (type === 'audio_play') return 'Played';
+    if (type === 'audio_complete') return 'Listened';
+    return String(type || 'Activity');
+  }
+
+  function ensureSettingsDashboards() {
+    const stack = document.querySelector('#settings .hc-settings-stack');
+    if (!stack) return;
+    const authRow = ensureSettingsAccountRow();
+
+    let myCard = document.getElementById('hcMyUsageCard');
+    if (!myCard) {
+      myCard = document.createElement('section');
+      myCard.id = 'hcMyUsageCard';
+      myCard.className = 'hc-dash-card';
+      myCard.setAttribute('aria-label', 'My Practice & Listening');
+      myCard.hidden = true;
+      myCard.innerHTML =
+        '<div class="hc-dash-head">' +
+          '<div>' +
+            '<span class="hc-dash-kicker">MY PRACTICE</span>' +
+            '<h3>My Practice &amp; Listening</h3>' +
+          '</div>' +
+          '<button type="button" id="hcMyUsageRefreshBtn" class="hc-dash-refresh">Refresh</button>' +
+        '</div>' +
+        '<div id="hcMyUsageIdentity" class="hc-dash-meta"></div>' +
+        '<div class="hc-dash-stats">' +
+          '<div class="hc-dash-stat"><b id="hcMyStatSessions">0</b><span>Sessions</span></div>' +
+          '<div class="hc-dash-stat"><b id="hcMyStatPlays">0</b><span>Tracks Played</span></div>' +
+          '<div class="hc-dash-stat"><b id="hcMyStatMinutes">0</b><span>Minutes Listened</span></div>' +
+        '</div>' +
+        '<div class="hc-dash-sub">' +
+          '<h4>Top Meditations</h4>' +
+          '<ul id="hcMyTopTracks" class="hc-dash-list"></ul>' +
+        '</div>' +
+        '<div class="hc-dash-sub">' +
+          '<h4>Recent Activity</h4>' +
+          '<ul id="hcMyRecentActivity" class="hc-dash-list"></ul>' +
+        '</div>';
+      if (authRow) authRow.insertAdjacentElement('afterend', myCard);
+      else stack.prepend(myCard);
+
+      const refreshBtn = myCard.querySelector('#hcMyUsageRefreshBtn');
+      if (refreshBtn) refreshBtn.addEventListener('click', () => loadMyUsageSummary());
+    }
+
+    let adminCard = document.getElementById('hcAdminDashboardCard');
+    if (!adminCard) {
+      adminCard = document.createElement('section');
+      adminCard.id = 'hcAdminDashboardCard';
+      adminCard.className = 'hc-dash-card';
+      adminCard.setAttribute('aria-label', 'Invite Codes & Community Usage (Admin)');
+      adminCard.hidden = true;
+      adminCard.innerHTML =
+        '<div class="hc-dash-head">' +
+          '<div>' +
+            '<span class="hc-dash-kicker">ADMIN MONITOR</span>' +
+            '<h3>Invite Codes &amp; Community Usage (Admin)</h3>' +
+          '</div>' +
+          '<button type="button" id="hcAdminRefreshBtn" class="hc-dash-refresh">Refresh</button>' +
+        '</div>' +
+        '<p id="hcAdminDashStatus" class="hc-dash-status" role="status" aria-live="polite" hidden></p>' +
+        '<div class="hc-dash-sub">' +
+          '<h4>Create Invite Code</h4>' +
+          '<form id="hcAdminCreateCodeForm" class="hc-admin-code-form" novalidate>' +
+            '<div class="hc-admin-field">' +
+              '<label for="hcAdminNewCode">Code</label>' +
+              '<input id="hcAdminNewCode" type="text" maxlength="40" placeholder="CIRCLE2026" autocapitalize="characters">' +
+            '</div>' +
+            '<div class="hc-admin-field">' +
+              '<label for="hcAdminNewLabel">Label</label>' +
+              '<input id="hcAdminNewLabel" type="text" maxlength="80" placeholder="Close Friends">' +
+            '</div>' +
+            '<div class="hc-admin-field">' +
+              '<label for="hcAdminNewMaxUses">Max Uses</label>' +
+              '<input id="hcAdminNewMaxUses" type="number" min="1" max="10000" value="50">' +
+            '</div>' +
+            '<button type="submit" id="hcAdminCreateCodeBtn">Create Invite Code</button>' +
+          '</form>' +
+        '</div>' +
+        '<div class="hc-dash-sub">' +
+          '<h4>Invite Codes</h4>' +
+          '<div id="hcAdminCodesList" class="hc-dash-list"></div>' +
+        '</div>' +
+        '<div class="hc-dash-sub">' +
+          '<h4>Members &amp; Activity</h4>' +
+          '<div class="hc-admin-table-wrap">' +
+            '<table id="hcAdminMembersTable" class="hc-admin-table">' +
+              '<thead><tr><th>Name</th><th>Code Used</th><th>Sessions</th><th>Plays</th><th>Minutes</th><th>Last Active</th></tr></thead>' +
+              '<tbody id="hcAdminMembersBody"></tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hc-dash-sub">' +
+          '<h4>Most Played Tracks Across Community</h4>' +
+          '<ul id="hcAdminTopTracks" class="hc-dash-list"></ul>' +
+        '</div>';
+      myCard.insertAdjacentElement('afterend', adminCard);
+
+      const adminRefresh = adminCard.querySelector('#hcAdminRefreshBtn');
+      if (adminRefresh) adminRefresh.addEventListener('click', () => loadAdminDashboard());
+
+      const createForm = adminCard.querySelector('#hcAdminCreateCodeForm');
+      if (createForm) createForm.addEventListener('submit', handleAdminCreateCode);
+
+      const newCodeInput = adminCard.querySelector('#hcAdminNewCode');
+      if (newCodeInput) {
+        newCodeInput.addEventListener('input', () => {
+          const upper = newCodeInput.value.toUpperCase().replace(/[^A-Z0-9_-]+/g, '');
+          if (newCodeInput.value !== upper) newCodeInput.value = upper;
+        });
+      }
+    }
+  }
+
+  function setAdminDashStatus(msg) {
+    const el = document.getElementById('hcAdminDashStatus');
+    if (!el) return;
+    const clean = String(msg || '').trim();
+    if (!clean) {
+      el.textContent = '';
+      el.hidden = true;
+    } else {
+      el.textContent = clean;
+      el.hidden = false;
+    }
+  }
+
+  function renderMyUsageSummary(data) {
+    const identity = document.getElementById('hcMyUsageIdentity');
+    const sessionsEl = document.getElementById('hcMyStatSessions');
+    const playsEl = document.getElementById('hcMyStatPlays');
+    const minsEl = document.getElementById('hcMyStatMinutes');
+    const topEl = document.getElementById('hcMyTopTracks');
+    const recentEl = document.getElementById('hcMyRecentActivity');
+
+    const fallbackName = getDisplayIdentity(currentSession && currentSession.user, currentMember) || 'Member';
+    const displayName = (data && data.display_name) || fallbackName;
+    const inviteCode = (data && data.invite_code) || (currentMember && currentMember.inviteCode) || '';
+
+    if (identity) {
+      identity.textContent = '';
+      const nameStrong = document.createElement('strong');
+      nameStrong.textContent = displayName;
+      identity.append(nameStrong);
+      if (inviteCode) {
+        const codePill = document.createElement('span');
+        codePill.className = 'hc-dash-badge';
+        codePill.textContent = 'Code: ' + inviteCode;
+        identity.append(codePill);
+      }
+      if (data && data.last_seen_at) {
+        const seen = document.createElement('span');
+        seen.textContent = 'Active ' + formatRelativeTime(data.last_seen_at);
+        identity.append(seen);
+      }
+    }
+
+    if (sessionsEl) sessionsEl.textContent = String((data && data.total_sessions) || 0);
+    if (playsEl) playsEl.textContent = String((data && data.total_plays) || 0);
+    if (minsEl) minsEl.textContent = String((data && data.total_minutes) || 0);
+
+    if (topEl) {
+      topEl.textContent = '';
+      const tracks = (data && Array.isArray(data.top_tracks)) ? data.top_tracks : [];
+      if (tracks.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'Play any guided meditation to build your top list.';
+        topEl.append(li);
+      } else {
+        for (const t of tracks) {
+          const li = document.createElement('li');
+          const st = document.createElement('strong');
+          st.textContent = String(t.title || 'Meditation');
+          const sp = document.createElement('span');
+          const mins = Number(t.minutes) || 0;
+          sp.textContent = (Number(t.plays) || 0) + ' plays' + (mins > 0 ? ' · ' + mins + 'm' : '');
+          li.append(st, sp);
+          topEl.append(li);
+        }
+      }
+    }
+
+    if (recentEl) {
+      recentEl.textContent = '';
+      const events = (data && Array.isArray(data.recent_activity)) ? data.recent_activity : [];
+      if (events.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'No recent sessions logged yet.';
+        recentEl.append(li);
+      } else {
+        for (const ev of events.slice(0, 8)) {
+          const li = document.createElement('li');
+          const st = document.createElement('strong');
+          const label = describeEventType(ev.event_type);
+          st.textContent = ev.item_title ? label + ' · ' + ev.item_title : label;
+          const sp = document.createElement('span');
+          sp.textContent = formatRelativeTime(ev.created_at);
+          li.append(st, sp);
+          recentEl.append(li);
+        }
+      }
+    }
+  }
+
+  async function loadMyUsageSummary() {
+    if (isLocked || myUsageLoading) return;
+    ensureSettingsDashboards();
+    const myCard = document.getElementById('hcMyUsageCard');
+    if (myCard) myCard.hidden = false;
+
+    const btn = document.getElementById('hcMyUsageRefreshBtn');
+    myUsageLoading = true;
+    if (btn) btn.disabled = true;
+
+    try {
+      const client = await ensureClient(false);
+      if (!client || typeof client.rpc !== 'function') {
+        renderMyUsageSummary(null);
+        return;
+      }
+
+      let res = null;
+      if (currentSession && currentSession.user) {
+        res = await client.rpc('hc_my_usage_summary');
+      } else if (currentMember && currentMember.mode === 'guest' && currentMember.deviceId) {
+        res = await client.rpc('hc_guest_usage_summary', { p_device_id: currentMember.deviceId });
+      }
+
+      if (res && !res.error && res.data && res.data.ok) {
+        renderMyUsageSummary(res.data);
+        if (res.data.is_admin && !isCurrentMemberAdmin()) {
+          if (currentMember) {
+            currentMember.isAdmin = true;
+            writePersistedMemberSession(currentMember);
+          }
+          const adminCard = document.getElementById('hcAdminDashboardCard');
+          if (adminCard) adminCard.hidden = false;
+          loadAdminDashboard();
+        }
+      } else {
+        renderMyUsageSummary(null);
+      }
+    } catch (_) {
+      renderMyUsageSummary(null);
+    } finally {
+      myUsageLoading = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function renderAdminDashboard(data) {
+    const codesEl = document.getElementById('hcAdminCodesList');
+    const membersBody = document.getElementById('hcAdminMembersBody');
+    const topEl = document.getElementById('hcAdminTopTracks');
+
+    if (codesEl) {
+      codesEl.textContent = '';
+      const codes = (data && Array.isArray(data.codes)) ? data.codes : [];
+      if (codes.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'hc-dash-empty';
+        p.textContent = 'No invite codes yet.';
+        codesEl.append(p);
+      } else {
+        for (const c of codes) {
+          const row = document.createElement('div');
+          row.className = 'hc-admin-code-row';
+
+          const info = document.createElement('div');
+          info.className = 'hc-admin-code-info';
+
+          const top = document.createElement('div');
+          top.className = 'hc-admin-code-top';
+          const codeBadge = document.createElement('span');
+          codeBadge.className = 'hc-dash-badge';
+          codeBadge.textContent = String(c.code || '');
+          const stateBadge = document.createElement('span');
+          stateBadge.className = 'hc-dash-badge ' + (c.active ? 'is-active' : 'is-paused');
+          stateBadge.textContent = c.active ? 'Active' : 'Paused';
+          top.append(codeBadge, stateBadge);
+
+          const sub = document.createElement('div');
+          sub.className = 'hc-admin-code-sub';
+          const uses = Number(c.uses_count) || 0;
+          const maxUses = c.max_uses != null ? Number(c.max_uses) : 50;
+          sub.textContent = (c.label ? c.label + ' · ' : '') + uses + ' / ' + maxUses + ' uses';
+
+          info.append(top, sub);
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'hc-admin-toggle-btn';
+          toggleBtn.dataset.adminToggleCode = String(c.code || '');
+          toggleBtn.dataset.adminNextActive = c.active ? 'false' : 'true';
+          toggleBtn.textContent = c.active ? 'Pause' : 'Activate';
+          toggleBtn.addEventListener('click', () => handleAdminToggleCode(c.code, !c.active, toggleBtn));
+
+          row.append(info, toggleBtn);
+          codesEl.append(row);
+        }
+      }
+    }
+
+    if (membersBody) {
+      membersBody.textContent = '';
+      const members = (data && Array.isArray(data.members)) ? data.members : [];
+      if (members.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.textContent = 'No members recorded yet.';
+        tr.append(td);
+        membersBody.append(tr);
+      } else {
+        for (const m of members) {
+          const tr = document.createElement('tr');
+          const cells = [
+            String(m.display_name || m.email || 'Member') + (m.is_admin ? ' (Admin)' : ''),
+            String(m.invite_code || (m.is_admin ? 'Admin' : '—')),
+            String(Number(m.sessions) || 0),
+            String(Number(m.plays) || 0),
+            String(Number(m.minutes) || 0) + 'm',
+            formatRelativeTime(m.last_seen_at)
+          ];
+          for (const val of cells) {
+            const td = document.createElement('td');
+            td.textContent = val;
+            tr.append(td);
+          }
+          membersBody.append(tr);
+        }
+      }
+    }
+
+    if (topEl) {
+      topEl.textContent = '';
+      const tracks = (data && Array.isArray(data.top_tracks)) ? data.top_tracks : [];
+      if (tracks.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'No community playback recorded yet.';
+        topEl.append(li);
+      } else {
+        for (const t of tracks) {
+          const li = document.createElement('li');
+          const st = document.createElement('strong');
+          st.textContent = String(t.title || 'Meditation');
+          const sp = document.createElement('span');
+          const mins = Number(t.minutes) || 0;
+          sp.textContent = (Number(t.plays) || 0) + ' plays' + (mins > 0 ? ' · ' + mins + 'm' : '');
+          li.append(st, sp);
+          topEl.append(li);
+        }
+      }
+    }
+  }
+
+  async function loadAdminDashboard() {
+    if (isLocked || !isCurrentMemberAdmin() || adminDashLoading) return;
+    ensureSettingsDashboards();
+    const adminCard = document.getElementById('hcAdminDashboardCard');
+    if (adminCard) adminCard.hidden = false;
+
+    const btn = document.getElementById('hcAdminRefreshBtn');
+    adminDashLoading = true;
+    if (btn) btn.disabled = true;
+
+    try {
+      const client = await ensureClient(false);
+      if (!client || typeof client.rpc !== 'function') {
+        renderAdminDashboard(null);
+        return;
+      }
+      const res = await client.rpc('hc_admin_dashboard');
+      if (res && !res.error && res.data && res.data.ok) {
+        setAdminDashStatus('');
+        renderAdminDashboard(res.data);
+      } else {
+        renderAdminDashboard(null);
+      }
+    } catch (_) {
+      renderAdminDashboard(null);
+    } finally {
+      adminDashLoading = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function handleAdminCreateCode(event) {
+    event.preventDefault();
+    if (!isCurrentMemberAdmin()) return;
+    const codeEl = document.getElementById('hcAdminNewCode');
+    const labelEl = document.getElementById('hcAdminNewLabel');
+    const maxEl = document.getElementById('hcAdminNewMaxUses');
+    const btn = document.getElementById('hcAdminCreateCodeBtn');
+
+    const code = String((codeEl && codeEl.value) || '').trim().toUpperCase().replace(/[^A-Z0-9_-]+/g, '');
+    const label = String((labelEl && labelEl.value) || '').trim();
+    const maxUses = Math.max(1, Math.min(10000, Number((maxEl && maxEl.value) || 50) || 50));
+
+    if (code.length < 3) {
+      setAdminDashStatus('Please enter an invite code (at least 3 letters or numbers).');
+      if (codeEl) codeEl.focus();
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    setAdminDashStatus('Creating invite code ' + code + '…');
+    try {
+      const client = await ensureClient(true);
+      if (!client || typeof client.rpc !== 'function') {
+        setAdminDashStatus('Could not reach Supabase right now.');
+        return;
+      }
+      const res = await client.rpc('hc_admin_create_code', {
+        p_code: code,
+        p_label: label,
+        p_max_uses: maxUses
+      });
+      if (res && !res.error && res.data && res.data.ok) {
+        if (codeEl) codeEl.value = '';
+        if (labelEl) labelEl.value = '';
+        setAdminDashStatus('Invite code ' + res.data.code + ' is ready to share.');
+        await loadAdminDashboard();
+      } else {
+        setAdminDashStatus((res && res.data && res.data.error) || (res && res.error && res.error.message) || 'Could not create invite code.');
+      }
+    } catch (_) {
+      setAdminDashStatus('Could not create invite code right now.');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function handleAdminToggleCode(code, nextActive, btn) {
+    if (!isCurrentMemberAdmin() || !code) return;
+    if (btn) btn.disabled = true;
+    try {
+      const client = await ensureClient(true);
+      if (!client || typeof client.rpc !== 'function') return;
+      const res = await client.rpc('hc_admin_toggle_code', {
+        p_code: code,
+        p_active: Boolean(nextActive)
+      });
+      if (res && !res.error && res.data && res.data.ok) {
+        setAdminDashStatus('Invite code ' + code + (nextActive ? ' activated.' : ' paused.'));
+        await loadAdminDashboard();
+      } else {
+        setAdminDashStatus((res && res.data && res.data.error) || 'Could not update invite code.');
+      }
+    } catch (_) {
+      setAdminDashStatus('Could not update invite code right now.');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function refreshUsageDashboards() {
+    if (isLocked) return;
+    ensureSettingsDashboards();
+    loadMyUsageSummary();
+    if (isCurrentMemberAdmin()) {
+      loadAdminDashboard();
+    } else {
+      const adminCard = document.getElementById('hcAdminDashboardCard');
+      if (adminCard) adminCard.hidden = true;
+    }
+  }
+
   function setStatus(message, tone) {
     const el = document.getElementById('hcAuthStatus');
     if (!el) return;
@@ -426,15 +1229,28 @@
     }
   }
 
-  function applySessionState(session) {
+  function applySessionState(session, memberOverride) {
     currentSession = session && session.user ? session : null;
+    if (memberOverride !== undefined) {
+      currentMember = memberOverride;
+    } else if (!currentSession) {
+      currentMember = readPersistedMemberSession();
+    } else {
+      const persistedMember = readPersistedMemberSession();
+      if (persistedMember) currentMember = persistedMember;
+    }
+
+    const unlocked = isSessionUnlocked(currentSession, currentMember);
     const gate = buildGateMarkup();
     const bar = buildHeaderPill();
     const settingsRow = ensureSettingsAccountRow();
+    ensureSettingsDashboards();
     const identityEl = document.getElementById('hcAuthIdentity');
     const settingsDetail = document.getElementById('hcSettingsAuthDetail');
+    const myUsageCard = document.getElementById('hcMyUsageCard');
+    const adminCard = document.getElementById('hcAdminDashboardCard');
 
-    if (currentSession && currentSession.user) {
+    if (unlocked) {
       isLocked = false;
       document.documentElement.classList.remove('hc-auth-locked');
       document.body.classList.remove('hc-auth-locked');
@@ -443,23 +1259,41 @@
       gate.hidden = true;
       setAppInteractivity(false);
 
-      const display = getDisplayIdentity(currentSession.user);
-      const email = String(currentSession.user.email || '').trim();
+      const display = getDisplayIdentity(currentSession && currentSession.user, currentMember) || 'Friend';
+      const email = currentSession && currentSession.user ? String(currentSession.user.email || '').trim() : '';
+      const inviteCode = currentMember && currentMember.inviteCode ? currentMember.inviteCode : '';
       if (identityEl) {
         identityEl.textContent = 'Signed in as ' + display;
-        identityEl.title = email || display;
+        identityEl.title = email || (inviteCode ? display + ' · ' + inviteCode : display);
       }
       if (settingsDetail) {
-        settingsDetail.textContent = display && email && display !== email
-          ? 'Signed in as ' + display + ' (' + email + ')'
-          : 'Signed in as ' + (display || email);
+        if (email && display !== email) {
+          settingsDetail.textContent = 'Signed in as ' + display + ' (' + email + ')';
+        } else if (inviteCode) {
+          settingsDetail.textContent = 'Signed in as ' + display + ' (Code: ' + inviteCode + ')';
+        } else {
+          settingsDetail.textContent = 'Signed in as ' + (display || email);
+        }
       }
       if (settingsRow) settingsRow.hidden = false;
+      if (myUsageCard) myUsageCard.hidden = false;
+      if (adminCard) adminCard.hidden = !isCurrentMemberAdmin();
       bar.hidden = false;
       hideLegacyPreviewChrome();
       mountGuidedMeditationsCards();
+      wireUsageTracking();
+
+      if (!appOpenLoggedForSession) {
+        appOpenLoggedForSession = true;
+        logUsageEvent('app_open', 'HeartClear', 0);
+      }
+      if (document.getElementById('settings')?.classList.contains('active')) {
+        refreshUsageDashboards();
+      }
     } else {
       isLocked = true;
+      appOpenLoggedForSession = false;
+      lastLoggedScreen = '';
       document.documentElement.classList.add('hc-auth-locked');
       document.body.classList.add('hc-auth-locked');
       document.documentElement.classList.remove('hc-auth-unlocked');
@@ -468,6 +1302,8 @@
       if (identityEl) identityEl.textContent = '';
       if (settingsDetail) settingsDetail.textContent = 'Signed out';
       if (settingsRow) settingsRow.hidden = true;
+      if (myUsageCard) myUsageCard.hidden = true;
+      if (adminCard) adminCard.hidden = true;
       gate.hidden = false;
       setAppInteractivity(true);
     }
@@ -672,6 +1508,135 @@
     return nameSyncInFlight;
   }
 
+  /* === One-Time Invite Code Redemption (Primary Entry Flow) === */
+  async function handleInviteCodeSubmit(event) {
+    event.preventDefault();
+    const nameEl = document.getElementById('hcInviteFirstName');
+    const codeEl = document.getElementById('hcInviteCode');
+    const submitBtn = document.getElementById('hcInviteSubmitBtn');
+
+    const firstName = String((nameEl && nameEl.value) || '').trim().slice(0, 60);
+    const inviteCode = String((codeEl && codeEl.value) || '').trim().toUpperCase().replace(/[^A-Z0-9_-]+/g, '');
+    if (codeEl) codeEl.value = inviteCode;
+
+    if (!firstName) {
+      setStatus('Please enter your first name.', 'error');
+      if (nameEl) nameEl.focus();
+      return;
+    }
+    if (inviteCode.length < 3) {
+      setStatus('Please enter your invite code.', 'error');
+      if (codeEl) codeEl.focus();
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Entering…';
+    }
+    setStatus('Checking your invite code…', 'info');
+
+    try {
+      const client = await ensureClient(true);
+      if (!client) {
+        setStatus('Could not reach HeartClear sign-in. Please check your internet connection and try again.', 'error');
+        return;
+      }
+
+      // 1. Prefer native Supabase anonymous auth session so device gets a real auth.uid() JWT.
+      let activeSession = null;
+      let anonSupported = false;
+      try {
+        const existing = await client.auth.getSession();
+        activeSession = (existing && existing.data && existing.data.session) || null;
+        if (!activeSession && typeof client.auth.signInAnonymously === 'function') {
+          const anonRes = await client.auth.signInAnonymously({
+            options: { data: { full_name: firstName } }
+          });
+          if (anonRes && !anonRes.error && anonRes.data && anonRes.data.session) {
+            activeSession = anonRes.data.session;
+          }
+        }
+        if (activeSession && activeSession.user) {
+          anonSupported = true;
+        }
+      } catch (_) {
+        anonSupported = false;
+      }
+
+      if (anonSupported && activeSession && activeSession.user && typeof client.rpc === 'function') {
+        const redeemRes = await client.rpc('hc_redeem_invite_code', {
+          p_code: inviteCode,
+          p_name: firstName
+        });
+
+        if (redeemRes && !redeemRes.error && redeemRes.data && redeemRes.data.ok) {
+          activeSession = await syncPendingFirstName(activeSession, firstName);
+          const member = {
+            mode: 'supabase',
+            userId: String(activeSession.user.id || ''),
+            deviceId: '',
+            displayName: String(redeemRes.data.display_name || firstName),
+            inviteCode: String(redeemRes.data.invite_code || inviteCode),
+            isAdmin: Boolean(redeemRes.data.is_admin)
+          };
+          writePersistedMemberSession(member);
+          setStatus('', 'info');
+          applySessionState(activeSession, member);
+          return;
+        }
+
+        const errMsg = (redeemRes && redeemRes.data && redeemRes.data.error) ||
+          (redeemRes && redeemRes.error && redeemRes.error.message) ||
+          'That invite code is not valid or is currently paused.';
+        setStatus(errMsg, 'invite');
+        return;
+      }
+
+      // 2. Seamless fallback when anonymous sign-ins are disabled on the Supabase Auth server:
+      //    validate & persist via device-bound RPC so invite codes work out-of-the-box without email rate limits.
+      if (typeof client.rpc === 'function') {
+        const deviceId = getOrCreateDeviceId();
+        const guestRes = await client.rpc('hc_redeem_invite_code_guest', {
+          p_code: inviteCode,
+          p_name: firstName,
+          p_device_id: deviceId
+        });
+
+        if (guestRes && !guestRes.error && guestRes.data && guestRes.data.ok) {
+          const member = {
+            mode: 'guest',
+            userId: '',
+            deviceId,
+            displayName: String(guestRes.data.display_name || firstName),
+            inviteCode: String(guestRes.data.invite_code || inviteCode),
+            isAdmin: false
+          };
+          writePersistedMemberSession(member);
+          setStatus('', 'info');
+          applySessionState(null, member);
+          return;
+        }
+
+        const errMsg = (guestRes && guestRes.data && guestRes.data.error) ||
+          (guestRes && guestRes.error && guestRes.error.message) ||
+          'That invite code is not valid or is currently paused.';
+        setStatus(errMsg, 'invite');
+        return;
+      }
+
+      setStatus('Invite code sign-in is temporarily unavailable. Please try again.', 'error');
+    } catch (err) {
+      const mapped = classifyAuthError(err, 'invite_code');
+      setStatus(mapped.message, mapped.tone);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enter HeartClear';
+      }
+    }
+  }
+
   async function handleSendOtp(event) {
     event.preventDefault();
     const firstNameEl = document.getElementById('hcAuthFirstName');
@@ -798,7 +1763,7 @@
       activeSession = await syncPendingFirstName(activeSession, firstName);
       if (otpEl) otpEl.value = '';
       setStatus('', 'info');
-      applySessionState(activeSession);
+      applySessionState(activeSession, null);
       cleanAuthUrlParams();
     } catch (err) {
       const mapped = classifyAuthError(err, 'otp_verify');
@@ -823,12 +1788,25 @@
     clearPersistedSession();
     const otpEl = document.getElementById('hcAuthOtpCode');
     if (otpEl) otpEl.value = '';
-    applySessionState(null);
+    applySessionState(null, null);
     setStatus('You have signed out of HeartClear.', 'info');
     if (btn) btn.disabled = false;
   }
 
   function wireEvents() {
+    const inviteForm = document.getElementById('hcAuthInviteForm');
+    if (inviteForm && !inviteForm.dataset.hcWired) {
+      inviteForm.dataset.hcWired = '1';
+      inviteForm.addEventListener('submit', handleInviteCodeSubmit);
+    }
+    const inviteCodeEl = document.getElementById('hcInviteCode');
+    if (inviteCodeEl && !inviteCodeEl.dataset.hcWired) {
+      inviteCodeEl.dataset.hcWired = '1';
+      inviteCodeEl.addEventListener('input', () => {
+        const clean = inviteCodeEl.value.toUpperCase().replace(/[^A-Z0-9_-]+/g, '').slice(0, 40);
+        if (inviteCodeEl.value !== clean) inviteCodeEl.value = clean;
+      });
+    }
     const reqForm = document.getElementById('hcAuthRequestForm');
     if (reqForm && !reqForm.dataset.hcWired) {
       reqForm.dataset.hcWired = '1';
@@ -870,31 +1848,51 @@
     try {
       client.auth.onAuthStateChange(async (event, session) => {
         if (event === 'SIGNED_OUT') {
+          const guestMember = readPersistedMemberSession();
+          if (guestMember && guestMember.mode === 'guest') {
+            applySessionState(null, guestMember);
+            return;
+          }
           clearPersistedSession();
-          applySessionState(null);
+          applySessionState(null, null);
           return;
         }
         if (session && session.user) {
           const synced = await syncPendingFirstName(session);
-          applySessionState(synced);
-          cleanAuthUrlParams();
+          const persistedMember = readPersistedMemberSession();
+          if (isSessionUnlocked(synced, persistedMember)) {
+            applySessionState(synced, persistedMember);
+            cleanAuthUrlParams();
+          }
         } else if (event === 'INITIAL_SESSION') {
-          applySessionState(null);
+          const guestMember = readPersistedMemberSession();
+          if (guestMember && guestMember.mode === 'guest') {
+            applySessionState(null, guestMember);
+          } else {
+            applySessionState(null, null);
+          }
         }
       });
 
       const { data } = await client.auth.getSession();
       const liveSession = (data && data.session) || null;
+      const persistedMember = readPersistedMemberSession();
       if (liveSession && liveSession.user) {
         const synced = await syncPendingFirstName(liveSession);
-        applySessionState(synced);
-        cleanAuthUrlParams();
+        if (isSessionUnlocked(synced, persistedMember)) {
+          applySessionState(synced, persistedMember);
+          cleanAuthUrlParams();
+        } else {
+          applySessionState(null, null);
+        }
+      } else if (persistedMember && persistedMember.mode === 'guest') {
+        applySessionState(null, persistedMember);
       } else {
-        applySessionState(null);
+        applySessionState(null, null);
       }
     } catch (_) {
       // Preserve offline persisted session if present; remain locked otherwise.
-      applySessionState(readPersistedSession());
+      applySessionState(readPersistedSession(), readPersistedMemberSession());
     } finally {
       isReady = true;
     }
@@ -904,6 +1902,7 @@
     buildGateMarkup();
     buildHeaderPill();
     ensureSettingsAccountRow();
+    ensureSettingsDashboards();
     wireEvents();
     hideLegacyPreviewChrome();
     mountGuidedMeditationsCards();
@@ -911,7 +1910,8 @@
     // Synchronous initial state avoids any unlocked flash for signed-out visitors
     // while allowing already signed-in PWA users to open smoothly offline.
     const persisted = readPersistedSession();
-    applySessionState(persisted);
+    const persistedMember = readPersistedMemberSession();
+    applySessionState(persisted, persistedMember);
 
     hydrateAuth();
   }
@@ -920,7 +1920,10 @@
     SUPABASE_URL,
     SUPABASE_ANON_KEY,
     STORAGE_KEY,
+    MEMBER_SESSION_KEY,
     signOut: handleSignOut,
+    refreshDashboards: refreshUsageDashboards,
+    logEvent: logUsageEvent,
     getState() {
       const user = currentSession && currentSession.user ? currentSession.user : null;
       return {
@@ -929,7 +1932,9 @@
         ready: isReady,
         email: user ? String(user.email || '') : '',
         name: getUserFullName(user),
-        displayIdentity: getDisplayIdentity(user),
+        inviteCode: currentMember ? currentMember.inviteCode : '',
+        isAdmin: isCurrentMemberAdmin(),
+        displayIdentity: getDisplayIdentity(user, currentMember),
         hasClient: Boolean(supabaseClient)
       };
     }

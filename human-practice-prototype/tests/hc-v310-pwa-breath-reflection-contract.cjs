@@ -35,7 +35,7 @@ assert(inlineScriptCount>=3,'Expected inline scripts in index.html');
 
 // 2. Version & SW source contract checks.
 const appCacheMatch=swJs.match(/const APP_CACHE='(heartclear-v31\d[^']*)';/);
-assert(appCacheMatch,'sw.js must set APP_CACHE to a fresh heartclear-v317* key');
+assert(appCacheMatch,'sw.js must set APP_CACHE to a fresh heartclear-v318* key');
 const activeAppCache=appCacheMatch[1];
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"),'sw.js must preserve MEDIA_CACHE heartclear-media-v1');
 assert(swJs.includes("if(request.destination==='video')return;"),'sw.js must keep video destination passthrough');
@@ -45,10 +45,10 @@ assert(swJs.includes('./hc-home-visible-v268.js?v=310'),'sw.js precache must tra
 const installBlock=swJs.slice(swJs.indexOf("self.addEventListener('install'"),swJs.indexOf("self.addEventListener('message'"));
 assert(installBlock.includes('self.skipWaiting('),'sw.js install must call self.skipWaiting() immediately to clear stale caches');
 
-assert(indexHtml.includes('HeartClear · HC v317'),'index.html must display HC v317 stamp');
-assert(indexHtml.includes("register('./sw.js?v=317')"),'index.html must register ./sw.js?v=317');
+assert(indexHtml.includes('HeartClear · HC v318'),'index.html must display HC v318 stamp');
+assert(indexHtml.includes("register('./sw.js?v=318')"),'index.html must register ./sw.js?v=318');
 assert(indexHtml.includes('./hc-home-visible-v268.js?v=310'),'index.html must load ./hc-home-visible-v268.js?v=310');
-assert(homeVisibleJs.includes('HeartClear · HC v317'),'hc-home-visible-v268.js must stamp HC v317');
+assert(homeVisibleJs.includes('HeartClear · HC v318'),'hc-home-visible-v268.js must stamp HC v318');
 
 // 3. Update banner markers in index.html.
 for(const marker of [

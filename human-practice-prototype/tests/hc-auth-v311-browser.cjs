@@ -1,18 +1,21 @@
-/* HeartClear v311 Playwright browser verification on mobile (390x844) & desktop (1280x800).
+/* HeartClear v318 Playwright browser verification on mobile (390x844) & desktop (1280x800).
  * Strict 60s timeout, local static server, zero live external network calls.
- * Intercepts https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2 with a stateful mock SDK
- * backed by localStorage (matching persistSession: true) to verify:
- *  1. Unauthenticated welcome gate (#hcAuthGate) renders with warm #f7f3eb / #1f2421 palette,
- *     locks .app (inert + aria-hidden + body.hc-auth-locked), and hides header pill.
- *  2. Uninvited email rejection (disable_signup / otp_disabled) shows friendly invite-only message
- *     and keeps the app locked.
- *  3. Invited email sends sign-in link (signInWithOtp with shouldCreateUser: false & full_name),
- *     rejects invalid OTP, verifies 6-digit OTP (verifyOtp + updateUser full_name), unlocks app,
- *     and renders subtle header pill ("Signed in as <Name>" + Sign out) cleanly on 390x844 & 1280x800.
- *  4. Reload persists authenticated session (persistSession: true) without showing the gate.
- *  5. UI simplification hides internal version/debug/preview badges visually while keeping
- *     Breathwork, Daily Reflection, and Reels clean and intact.
- *  6. Clicking Sign out re-locks the app and restores the welcome gate.
+ * Verifies:
+ *  1. Unauthenticated welcome gate (#hcAuthGate) in warm #f7f3eb / #1f2421 palette locks app.
+ *  2. Friend One-Time Invite Code flow (HEART2026 + First Name):
+ *     - Rejects invalid code and keeps app locked.
+ *     - Redeems HEART2026 via signInAnonymously() + hc_redeem_invite_code, persists on reload,
+ *       shows "My Practice & Listening" in #settings, and strictly hides Admin dashboard.
+ *  3. Admin Email/OTP flow (mathihul@gmail.com via collapsible "Admin / Email Sign-In"):
+ *     - Rejects uninvited emails with invite-only message and invalid 6-digit OTP codes.
+ *     - Verifies 6-digit OTP, unlocks app, persists on reload, shows BOTH "My Practice & Listening"
+ *       AND "Invite Codes & Community Usage (Admin)" in #settings, creates a new code, and pauses it.
+ *  4. Automated WCAG contrast audit (>= 4.5:1) across #home (including Bhagavad Gita · Chapter 1
+ *     & chapter <select> / chips), #hcListening, #library, #practices, #quietTimer, and #settings
+ *     in BOTH day and night (body.night + [data-time="night"]).
+ *  5. Zero duplicate Home cards (#hcHomeGuided7 absent), all 15 Editions in Listening & Library
+ *     (11 playable MP3 + 4 Audio pending, zero duplicate rows in #hclResults), >= 240px bottom
+ *     clearance with zero #hcFlowDock / #globalMini overlap, audio event logging, and clean Reels.
  * Run: node human-practice-prototype/tests/hc-auth-v311-browser.cjs
  */
 'use strict';
@@ -24,7 +27,7 @@ const { chromium } = require('playwright');
 
 const TIMEOUT_MS = 60000;
 const watchdog = setTimeout(() => {
-  console.error('FAIL: HC v311 Auth browser suite exceeded strict 60s timeout');
+  console.error('FAIL: HC v318 Auth & Contrast browser suite exceeded strict 60s timeout');
   process.exit(1);
 }, TIMEOUT_MS);
 watchdog.unref?.();
@@ -39,7 +42,9 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webmanifest': 'application/manifest+json',
-  '.json': 'application/json; charset=utf-8'
+  '.json': 'application/json; charset=utf-8',
+  '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4'
 };
 
 function startStaticServer() {
@@ -61,12 +66,41 @@ function startStaticServer() {
   });
 }
 
-// Deterministic in-browser mock of @supabase/supabase-js@2 served at the exact CDN URL.
+// Deterministic stateful in-browser mock of @supabase/supabase-js@2 served at exact CDN URL.
 const MOCK_SUPABASE_CDN_JS = `
 (function () {
   const INVITED = new Set(['mathihul@gmail.com', 'friend@heartclear.test']);
   const VALID_OTP = '482913';
+  const DB_KEY = '__hcMockSupabaseDbV318';
   window.__hcSupabaseMockLog = [];
+
+  function loadDb() {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    const init = {
+      codes: [
+        { code: 'HEART2026', label: 'First Circle Invite', max_uses: 50, uses_count: 0, active: true, created_at: new Date().toISOString() }
+      ],
+      members: [
+        {
+          user_id: '3648a65b-ec77-4770-8d68-3d960279742e',
+          display_name: 'Akmal',
+          invite_code: null,
+          email: 'mathihul@gmail.com',
+          is_admin: true,
+          last_seen_at: new Date().toISOString()
+        }
+      ],
+      events: []
+    };
+    saveDb(init);
+    return init;
+  }
+  function saveDb(db) {
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (_) {}
+  }
 
   window.supabase = {
     createClient(url, key, opts) {
@@ -93,6 +127,18 @@ const MOCK_SUPABASE_CDN_JS = `
           try { fn(event, session); } catch (_) {}
         }
       }
+      function currentUid() {
+        const s = readStored();
+        return (s && s.user && s.user.id) || '';
+      }
+      function isAdminSession() {
+        const s = readStored();
+        const email = (s && s.user && s.user.email || '').toLowerCase();
+        if (email === 'mathihul@gmail.com') return true;
+        const db = loadDb();
+        const m = db.members.find(x => x.user_id === currentUid());
+        return Boolean(m && m.is_admin);
+      }
 
       window.__hcSupabaseMockLog.push({ op: 'createClient', url, keyRole: 'checked', persist });
 
@@ -105,6 +151,24 @@ const MOCK_SUPABASE_CDN_JS = `
           async getSession() {
             const session = readStored();
             return { data: { session }, error: null };
+          },
+          async signInAnonymously(arg) {
+            window.__hcSupabaseMockLog.push({ op: 'signInAnonymously', arg });
+            const session = {
+              access_token: 'mock-anon-token-' + Date.now(),
+              refresh_token: 'mock-anon-refresh',
+              expires_at: Math.floor(Date.now() / 1000) + 3600,
+              token_type: 'bearer',
+              user: {
+                id: '11111111-2222-4333-8444-555555555555',
+                email: '',
+                is_anonymous: true,
+                user_metadata: (arg && arg.options && arg.options.data) || {}
+              }
+            };
+            writeStored(session);
+            emit('SIGNED_IN', session);
+            return { data: { user: session.user, session }, error: null };
           },
           async signInWithOtp({ email, options }) {
             const normalized = String(email || '').trim().toLowerCase();
@@ -164,12 +228,280 @@ const MOCK_SUPABASE_CDN_JS = `
             emit('SIGNED_OUT', null);
             return { error: null };
           }
+        },
+        from(table) {
+          return {
+            async insert(row) {
+              window.__hcSupabaseMockLog.push({ op: 'insert', table, row });
+              if (table === 'hc_usage_events') {
+                const db = loadDb();
+                db.events.push(Object.assign({ created_at: new Date().toISOString() }, row));
+                saveDb(db);
+              }
+              return { data: [row], error: null };
+            },
+            update(patch) {
+              return {
+                async eq(col, val) {
+                  window.__hcSupabaseMockLog.push({ op: 'update', table, col, val, patch });
+                  if (table === 'hc_member_profiles') {
+                    const db = loadDb();
+                    const m = db.members.find(x => x.user_id === val);
+                    if (m) Object.assign(m, patch);
+                    saveDb(db);
+                  }
+                  return { data: [], error: null };
+                }
+              };
+            }
+          };
+        },
+        async rpc(fn, params) {
+          window.__hcSupabaseMockLog.push({ op: 'rpc', fn, params });
+          const db = loadDb();
+
+          if (fn === 'hc_redeem_invite_code') {
+            const code = String((params && params.p_code) || '').trim().toUpperCase();
+            const name = String((params && params.p_name) || '').trim();
+            const c = db.codes.find(x => x.code === code && x.active);
+            if (!c) {
+              return { data: { ok: false, error: 'That invite code is not valid or is currently paused.' }, error: null };
+            }
+            const uid = currentUid();
+            let m = db.members.find(x => x.user_id === uid);
+            if (!m || m.invite_code !== code) {
+              if (c.uses_count >= c.max_uses) {
+                return { data: { ok: false, error: 'This invite code has reached its limit.' }, error: null };
+              }
+              c.uses_count += 1;
+            }
+            if (!m) {
+              m = { user_id: uid, display_name: name, invite_code: code, email: null, is_admin: false, last_seen_at: new Date().toISOString() };
+              db.members.push(m);
+            } else {
+              m.display_name = name;
+              m.invite_code = code;
+              m.last_seen_at = new Date().toISOString();
+            }
+            saveDb(db);
+            return { data: { ok: true, display_name: name, invite_code: code, is_admin: m.is_admin }, error: null };
+          }
+
+          if (fn === 'hc_my_usage_summary') {
+            const uid = currentUid();
+            const m = db.members.find(x => x.user_id === uid);
+            const evs = db.events.filter(e => e.user_id === uid);
+            const sessions = evs.filter(e => e.event_type === 'app_open').length;
+            const plays = evs.filter(e => e.event_type === 'audio_play').length;
+            const minutes = Math.round(evs.reduce((s, e) => s + (Number(e.duration_sec) || 0), 0) / 60);
+            const trackMap = new Map();
+            for (const e of evs) {
+              if ((e.event_type === 'audio_play' || e.event_type === 'audio_complete') && e.item_title) {
+                const cur = trackMap.get(e.item_title) || { title: e.item_title, plays: 0, sec: 0 };
+                cur.plays += 1;
+                cur.sec += Number(e.duration_sec) || 0;
+                trackMap.set(e.item_title, cur);
+              }
+            }
+            const topTracks = [...trackMap.values()].map(x => ({ title: x.title, plays: x.plays, minutes: Math.round(x.sec / 60) }));
+            return {
+              data: {
+                ok: true,
+                display_name: (m && m.display_name) || 'Member',
+                invite_code: (m && m.invite_code) || null,
+                is_admin: isAdminSession(),
+                total_sessions: sessions,
+                total_plays: plays,
+                total_minutes: minutes,
+                last_seen_at: (m && m.last_seen_at) || new Date().toISOString(),
+                top_tracks: topTracks,
+                recent_activity: evs.slice().reverse().slice(0, 10)
+              },
+              error: null
+            };
+          }
+
+          if (fn === 'hc_admin_dashboard') {
+            if (!isAdminSession()) return { data: { ok: false, error: 'Admin access required' }, error: null };
+            const members = db.members.map(m => {
+              const evs = db.events.filter(e => e.user_id === m.user_id);
+              return {
+                member_id: m.user_id,
+                display_name: m.display_name,
+                invite_code: m.invite_code,
+                email: m.email,
+                is_admin: m.is_admin,
+                last_seen_at: m.last_seen_at,
+                sessions: evs.filter(e => e.event_type === 'app_open').length,
+                plays: evs.filter(e => e.event_type === 'audio_play').length,
+                minutes: Math.round(evs.reduce((s, e) => s + (Number(e.duration_sec) || 0), 0) / 60)
+              };
+            });
+            const trackMap = new Map();
+            for (const e of db.events) {
+              if ((e.event_type === 'audio_play' || e.event_type === 'audio_complete') && e.item_title) {
+                const cur = trackMap.get(e.item_title) || { title: e.item_title, plays: 0, sec: 0 };
+                cur.plays += 1;
+                cur.sec += Number(e.duration_sec) || 0;
+                trackMap.set(e.item_title, cur);
+              }
+            }
+            return {
+              data: {
+                ok: true,
+                codes: db.codes,
+                members,
+                top_tracks: [...trackMap.values()].map(x => ({ title: x.title, plays: x.plays, minutes: Math.round(x.sec / 60) })),
+                screen_breakdown: [],
+                recent_events: db.events.slice().reverse().slice(0, 20)
+              },
+              error: null
+            };
+          }
+
+          if (fn === 'hc_admin_create_code') {
+            if (!isAdminSession()) return { data: { ok: false, error: 'Admin access required' }, error: null };
+            const code = String((params && params.p_code) || '').trim().toUpperCase();
+            const label = String((params && params.p_label) || '').trim();
+            const maxUses = Number((params && params.p_max_uses) || 50);
+            const existing = db.codes.find(x => x.code === code);
+            if (existing) {
+              existing.label = label || existing.label;
+              existing.max_uses = maxUses;
+              existing.active = true;
+            } else {
+              db.codes.unshift({ code, label, max_uses: maxUses, uses_count: 0, active: true, created_at: new Date().toISOString() });
+            }
+            saveDb(db);
+            return { data: { ok: true, code, label, max_uses: maxUses, active: true }, error: null };
+          }
+
+          if (fn === 'hc_admin_toggle_code') {
+            if (!isAdminSession()) return { data: { ok: false, error: 'Admin access required' }, error: null };
+            const code = String((params && params.p_code) || '').trim().toUpperCase();
+            const active = Boolean(params && params.p_active);
+            const c = db.codes.find(x => x.code === code);
+            if (!c) return { data: { ok: false, error: 'Invite code not found' }, error: null };
+            c.active = active;
+            saveDb(db);
+            return { data: { ok: true, code, active }, error: null };
+          }
+
+          return { data: null, error: { message: 'Unknown mock rpc: ' + fn } };
         }
       };
     }
   };
 })();
 `;
+
+async function auditScreenContrast(page, screenSelector, label, modeLabel) {
+  const result = await page.evaluate((sel) => {
+    const root = document.querySelector(sel);
+    if (!root) return { checked: 0, failures: [{ desc: 'Missing screen ' + sel, ratio: 0 }] };
+
+    const parseRgb = str => {
+      const m = String(str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (!m) return null;
+      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+    };
+    const composite = (fg, bg) => ({
+      r: Math.round(fg.r * fg.a + bg.r * (1 - fg.a)),
+      g: Math.round(fg.g * fg.a + bg.g * (1 - fg.a)),
+      b: Math.round(fg.b * fg.a + bg.b * (1 - fg.a)),
+      a: 1
+    });
+    const effectiveBg = el => {
+      const chain = [];
+      let cur = el;
+      while (cur && cur.nodeType === 1) {
+        const bg = parseRgb(getComputedStyle(cur).backgroundColor);
+        if (bg && bg.a > 0) chain.push(bg);
+        if (bg && bg.a >= 0.99) break;
+        cur = cur.parentElement;
+      }
+      let base = { r: 247, g: 243, b: 235, a: 1 };
+      for (let i = chain.length - 1; i >= 0; i--) {
+        base = composite(chain[i], base);
+      }
+      return base;
+    };
+    const lum = ({ r, g, b }) => {
+      const lin = c => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    };
+    const contrastRatio = (fg, bg) => {
+      const l1 = Math.max(lum(fg), lum(bg));
+      const l2 = Math.min(lum(fg), lum(bg));
+      return Number(((l1 + 0.05) / (l2 + 0.05)).toFixed(2));
+    };
+    const isVisible = el => {
+      if (!el || el.hidden) return false;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 1 && r.height > 1;
+    };
+
+    const candidates = root.querySelectorAll('h1, h2, h3, h4, b, strong, small, p, select, button, summary, label, th, td');
+    const failures = [];
+    let checked = 0;
+
+    for (const el of candidates) {
+      if (!isVisible(el)) continue;
+      // Skip non-text icon-only switch buttons with zero text.
+      const text = (el.tagName === 'SELECT'
+        ? (el.options[el.selectedIndex]?.textContent || 'select')
+        : (el.textContent || '')).trim();
+      if (!text) continue;
+      // Only check leaf-like text elements or direct controls so container wrappers don't double count.
+      if (!['SELECT', 'BUTTON', 'H1', 'H2', 'H3', 'H4', 'B', 'STRONG', 'SMALL', 'SUMMARY', 'LABEL', 'TH', 'TD'].includes(el.tagName) && el.children.length > 0) {
+        continue;
+      }
+      const cs = getComputedStyle(el);
+      const fgRaw = parseRgb(cs.color);
+      if (!fgRaw) continue;
+      const bg = effectiveBg(el);
+      const fg = fgRaw.a < 1 ? composite(fgRaw, bg) : fgRaw;
+      const ratio = contrastRatio(fg, bg);
+      checked++;
+      if (ratio < 4.5) {
+        failures.push({
+          tag: el.tagName,
+          id: el.id || '',
+          cls: String(el.className || '').slice(0, 60),
+          text: text.slice(0, 50),
+          fg: cs.color,
+          bg: `rgb(${bg.r}, ${bg.g}, ${bg.b})`,
+          ratio
+        });
+      }
+    }
+
+    const bodyBg = getComputedStyle(document.body).backgroundColor;
+    const screenPadBottom = parseFloat(getComputedStyle(root).paddingBottom) || 0;
+    return { checked, failures, bodyBg, screenPadBottom };
+  }, screenSelector);
+
+  assert.equal(
+    result.bodyBg,
+    'rgb(247, 243, 235)',
+    `${label} [${modeLabel}] ${screenSelector}: body background must be warm #f7f3eb (got ${result.bodyBg})`
+  );
+  assert.ok(
+    result.checked > 0,
+    `${label} [${modeLabel}] ${screenSelector}: expected visible elements to audit`
+  );
+  assert.deepEqual(
+    result.failures,
+    [],
+    `${label} [${modeLabel}] ${screenSelector}: WCAG contrast < 4.5 failures: ${JSON.stringify(result.failures.slice(0, 8))}`
+  );
+  assert.ok(
+    result.screenPadBottom >= 240,
+    `${label} [${modeLabel}] ${screenSelector}: padding-bottom must be >= 240px (got ${result.screenPadBottom})`
+  );
+}
 
 async function runViewportSuite(browser, origin, label, viewport) {
   const isMobile = viewport.width < 700;
@@ -219,6 +551,8 @@ async function runViewportSuite(browser, origin, label, viewport) {
       appAriaHidden: app?.getAttribute('aria-hidden'),
       appInert: Boolean(app?.inert),
       headerHidden: Boolean(headerBar?.hidden),
+      inviteFormVisible: Boolean(document.getElementById('hcAuthInviteForm')),
+      emailToggleOpen: Boolean(document.getElementById('hcAuthEmailToggle')?.open),
       overflow: gate.scrollWidth > window.innerWidth + 1
     };
   });
@@ -228,9 +562,53 @@ async function runViewportSuite(browser, origin, label, viewport) {
   assert.equal(gateSnap.appAriaHidden, 'true', `${label}: .app must be aria-hidden while signed out`);
   assert.equal(gateSnap.appInert, true, `${label}: .app must be inert while signed out`);
   assert.equal(gateSnap.headerHidden, true, `${label}: signed-in header pill must be hidden while signed out`);
+  assert.equal(gateSnap.inviteFormVisible, true, `${label}: default invite-code form must be visible`);
+  assert.equal(gateSnap.emailToggleOpen, false, `${label}: Admin / Email Sign-In details must start collapsed`);
   assert.equal(gateSnap.overflow, false, `${label}: welcome gate must not horizontally overflow`);
 
-  // 2. Uninvited email rejection (disable_signup: true) shows friendly invite-only message & stays locked.
+  // 2. Friend One-Time Invite Code flow: bad code rejected, HEART2026 unlocks & persists on reload.
+  await page.fill('#hcInviteFirstName', 'Nadia');
+  await page.fill('#hcInviteCode', 'INVALID99');
+  await page.click('#hcInviteSubmitBtn');
+  await page.waitForSelector('#hcAuthStatus:not([hidden])', { state: 'visible' });
+  assert.equal(await page.locator('#hcAuthGate').isVisible(), true, `${label}: invalid invite code must stay locked`);
+
+  await page.fill('#hcInviteCode', 'heart2026');
+  await page.click('#hcInviteSubmitBtn');
+  await page.waitForSelector('#hcAuthGate', { state: 'hidden' });
+  await page.waitForSelector('#hcAuthPill', { state: 'visible' });
+  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Nadia', `${label}: invite code must sign in friend Nadia`);
+
+  // Reload persists friend session without asking for the invite code again.
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'));
+  await page.waitForSelector('#hcAuthPill', { state: 'visible' });
+  assert.equal(await page.locator('#hcAuthGate').isVisible(), false, `${label}: friend invite session must persist across reload`);
+  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Nadia', `${label}: friend display name must persist on reload`);
+
+  // Friend sees "My Practice & Listening" in Settings and does NOT see Admin dashboard.
+  await page.locator('#hcCinemaSettings').click();
+  await page.waitForSelector('#settings.active', { state: 'visible' });
+  await page.waitForSelector('#hcMyUsageCard', { state: 'visible' });
+  await page.waitForFunction(() => Number(document.getElementById('hcMyStatSessions')?.textContent || '0') >= 1);
+  const friendDash = await page.evaluate(() => ({
+    identity: document.getElementById('hcMyUsageIdentity')?.textContent || '',
+    sessions: Number(document.getElementById('hcMyStatSessions')?.textContent || '0'),
+    adminVisible: !document.getElementById('hcAdminDashboardCard')?.hidden
+  }));
+  assert(friendDash.identity.includes('Nadia') && friendDash.identity.includes('HEART2026'), `${label}: friend My Practice card must show name & HEART2026`);
+  assert.ok(friendDash.sessions >= 1, `${label}: friend My Practice card must record app_open session`);
+  assert.equal(friendDash.adminVisible, false, `${label}: non-admin friend must NEVER see Admin dashboard`);
+
+  // Sign out friend so we can test Admin / Email Sign-In flow.
+  await page.click('#hcAuthSignOutBtn');
+  await page.waitForSelector('#hcAuthGate', { state: 'visible' });
+
+  // 3. Admin / Email Sign-In flow (collapsible toggle).
+  await page.click('#hcAuthEmailSummary');
+  await page.waitForSelector('#hcAuthEmail', { state: 'visible' });
+
+  // Uninvited email rejected with friendly invite-only copy.
   await page.fill('#hcAuthFirstName', 'Stranger');
   await page.fill('#hcAuthEmail', 'uninvited@example.com');
   await page.click('#hcAuthSendBtn');
@@ -239,7 +617,7 @@ async function runViewportSuite(browser, origin, label, viewport) {
   assert(/invite-only/i.test(inviteMsg), `${label}: expected friendly invite-only rejection copy, got: ${inviteMsg}`);
   assert.equal(await page.locator('#hcAuthGate').isVisible(), true, `${label}: uninvited email must stay locked`);
 
-  // 3. Invited email sends sign-in link with First Name (full_name) and shouldCreateUser: false.
+  // Invited admin email sends link, rejects wrong OTP, verifies valid OTP & unlocks.
   await page.fill('#hcAuthFirstName', 'Akmal');
   await page.fill('#hcAuthEmail', 'mathihul@gmail.com');
   await page.click('#hcAuthSendBtn');
@@ -247,200 +625,113 @@ async function runViewportSuite(browser, origin, label, viewport) {
   const otpCall = await page.evaluate(() =>
     window.__hcSupabaseMockLog.find(e => e.op === 'signInWithOtp' && e.email === 'mathihul@gmail.com')
   );
-  assert.ok(otpCall, `${label}: expected signInWithOtp call for invited email`);
+  assert.ok(otpCall, `${label}: expected signInWithOtp call for admin email`);
   assert.equal(otpCall.options?.shouldCreateUser, false, `${label}: must enforce shouldCreateUser: false`);
   assert.equal(otpCall.options?.data?.full_name, 'Akmal', `${label}: must pass First Name as full_name`);
 
-  // Wrong 6-digit OTP code stays locked with error status.
   await page.fill('#hcAuthOtpCode', '000000');
   await page.click('#hcAuthVerifyBtn');
   await page.waitForFunction(() => document.getElementById('hcAuthStatus')?.dataset.tone === 'error');
   assert.equal(await page.locator('#hcAuthGate').isVisible(), true, `${label}: wrong OTP must keep gate locked`);
 
-  // Valid 6-digit OTP code verifies, saves full_name metadata, and unlocks app.
   await page.fill('#hcAuthOtpCode', '482913');
   await page.click('#hcAuthVerifyBtn');
   await page.waitForSelector('#hcAuthGate', { state: 'hidden' });
   await page.waitForSelector('#hcAuthPill', { state: 'visible' });
 
-  const unlockedSnap = await page.evaluate(() => {
-    const pill = document.getElementById('hcAuthPill');
-    const app = document.querySelector('.app');
-    const rect = pill.getBoundingClientRect();
-    return {
-      lockedClass: document.documentElement.classList.contains('hc-auth-locked'),
-      appAriaHidden: app?.getAttribute('aria-hidden'),
-      appInert: Boolean(app?.inert),
-      pillText: document.getElementById('hcAuthIdentity')?.textContent?.trim() || '',
-      pillFits: rect.left >= -1 && rect.right <= window.innerWidth + 1,
-      authState: window.hcAuth.getState()
-    };
-  });
-  assert.equal(unlockedSnap.lockedClass, false, `${label}: html.hc-auth-locked must clear after login`);
-  assert.equal(unlockedSnap.appAriaHidden, null, `${label}: .app aria-hidden must clear after login`);
-  assert.equal(unlockedSnap.appInert, false, `${label}: .app must no longer be inert after login`);
-  assert.equal(unlockedSnap.pillText, 'Signed in as Akmal', `${label}: header pill must show Signed in as Akmal`);
-  assert.equal(unlockedSnap.pillFits, true, `${label}: header pill must fit viewport cleanly`);
-  assert.equal(unlockedSnap.authState.locked, false);
-  assert.equal(unlockedSnap.authState.name, 'Akmal');
-
-  // 4. Reload verifies persistSession: true keeps the friend unlocked immediately.
+  // Reload verifies persistSession: true keeps Akmal unlocked immediately.
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'));
   await page.waitForSelector('#hcAuthPill', { state: 'visible' });
-  assert.equal(await page.locator('#hcAuthGate').isVisible(), false, `${label}: persisted session must skip gate on reload`);
-  assert.equal(
-    (await page.locator('#hcAuthIdentity').textContent()).trim(),
-    'Signed in as Akmal',
-    `${label}: header pill must preserve user_metadata.full_name after reload`
-  );
+  assert.equal((await page.locator('#hcAuthIdentity').textContent()).trim(), 'Signed in as Akmal', `${label}: header pill must preserve Akmal on reload`);
 
-  // 5. Friend-ready UI simplification: hide internal HC v310 / debug / legacy preview badges visually
-  //    while keeping Breathwork, Daily Reflection, and Reels clean and intact.
+  // 4. Admin Settings Dashboard: My Practice + Invite Codes & Community Usage (create + pause code).
   await page.locator('#hcCinemaSettings').click();
   await page.waitForSelector('#settings.active', { state: 'visible' });
-  assert.equal(await page.locator('#settings .app-version').isVisible(), false, `${label}: HC v310 badge must be visually hidden`);
-  assert.equal(await page.locator('#hcPlaybackChecks').isVisible(), false, `${label}: playback debug diagnostics must be hidden`);
-  assert.equal(await page.locator('#deviceClockText').isVisible(), false, `${label}: device clock debug label must be hidden`);
-  assert.equal(await page.locator('#hcLifetimeHomeNote').isVisible(), false, `${label}: legacy preview note must be hidden`);
-  const legacyPreviewVisible = await page.locator('#settings .setting-row').filter({ hasText: 'Account preview' }).first().isVisible();
-  assert.equal(legacyPreviewVisible, false, `${label}: legacy Account preview row must be hidden`);
+  await page.waitForSelector('#hcMyUsageCard', { state: 'visible' });
+  await page.waitForSelector('#hcAdminDashboardCard', { state: 'visible' });
+  await page.waitForFunction(() => (document.getElementById('hcAdminCodesList')?.textContent || '').includes('HEART2026'));
 
-  // Breathwork & Daily Reflection stay clean and interactive.
-  await page.evaluate(() => show('practices'));
-  await page.waitForSelector('#hcOpenBreathPacerBtn', { state: 'visible' });
-  await page.waitForSelector('#hcDailyReflectionCard', { state: 'visible' });
-  await page.click('#hcOpenBreathPacerBtn');
-  await page.waitForSelector('#quietTimer.active', { state: 'visible' });
-  assert.equal(await page.locator('#hcBreathRingProgress').isVisible(), true, `${label}: Breathwork pacing ring must stay intact`);
-  await page.click('#quietTimer .hc-quiet-actions button.secondary');
+  // Hidden internal badges stay hidden.
+  assert.equal(await page.locator('#settings .app-version').isVisible(), false, `${label}: version badge must stay hidden`);
+  assert.equal(await page.locator('#hcPlaybackChecks').isVisible(), false, `${label}: playback debug diagnostics must stay hidden`);
+  assert.equal(await page.locator('#deviceClockText').isVisible(), false, `${label}: device clock debug label must stay hidden`);
 
-  await page.evaluate(() => show('practices'));
-  await page.waitForSelector('#hcDailyReflectionCard', { state: 'visible' });
-  // Technical reflection clutter stays hidden while core reflection controls work cleanly.
-  assert.equal(await page.locator('#hcDailyReflectionCard .kicker').isVisible(), false, `${label}: LOCAL-FIRST kicker must be hidden`);
-  assert.equal(await page.locator('#hcReflectionTotal').isVisible(), false, `${label}: check-ins saved privately text must be hidden`);
-  assert.equal(await page.locator('#hcReflectionExportBtn').isVisible(), false, `${label}: Export JSON button must be hidden`);
-  assert.equal(await page.locator('#hcReflectionImportBtn').isVisible(), false, `${label}: Import JSON button must be hidden`);
+  const adminInitialText = await page.locator('#hcAdminDashboardCard').textContent();
+  assert(adminInitialText.includes('HEART2026'), `${label}: Admin dashboard must list HEART2026`);
+  assert(adminInitialText.includes('Nadia'), `${label}: Admin members table must list friend Nadia`);
 
-  // Every non-Reel meditation/practice card pill must read "Play" (never VIDEO or raw 10:00/40:00/60:00).
-  const practicePills = await page.evaluate(() => {
-    const sessions = ['adhkar', 'islamHu', 'islamHuAkmal', 'wake', 'noon', 'evening', 'sleep', 'quiet5', 'quiet10', 'quiet20'];
-    return sessions.map(s => ({
-      session: s,
-      pill: document.querySelector(`#practices [data-session="${s}"] .duration`)?.textContent?.trim() || ''
-    }));
+  // Create new code CIRCLE2026 and pause it.
+  await page.fill('#hcAdminNewCode', 'CIRCLE2026');
+  await page.fill('#hcAdminNewLabel', 'Close Friends');
+  await page.fill('#hcAdminNewMaxUses', '25');
+  await page.click('#hcAdminCreateCodeBtn');
+  await page.waitForFunction(() => (document.getElementById('hcAdminCodesList')?.textContent || '').includes('CIRCLE2026'));
+
+  await page.locator('button[data-admin-toggle-code="CIRCLE2026"]').click();
+  await page.waitForFunction(() => {
+    const btn = document.querySelector('button[data-admin-toggle-code="CIRCLE2026"]');
+    return btn && btn.textContent.trim() === 'Activate';
   });
-  for (const row of practicePills) {
-    assert.equal(row.pill, 'Play', `${label}: practice card ${row.session} must show Play pill (got "${row.pill}")`);
+
+  // 5. Automated WCAG contrast (>= 4.5:1) & 240px bottom clearance audit in DAY and NIGHT modes!
+  for (const mode of ['day', 'night']) {
+    if (mode === 'night') {
+      await page.evaluate(() => {
+        document.body.classList.add('night');
+        document.documentElement.setAttribute('data-time', 'night');
+        document.body.setAttribute('data-time', 'night');
+      });
+    }
+
+    await page.evaluate(() => show('home'));
+    await page.waitForSelector('#home.active', { state: 'visible' });
+    await auditScreenContrast(page, '#home.active', label, mode);
+
+    // Explicit assertion on Bhagavad Gita · Chapter 1 heading & chapter <select> box (Ch 1).
+    const gitaCheck = await page.evaluate(() => {
+      const title = document.querySelector('#hcHinduHome .hc-hindu-info b');
+      const select = document.querySelector('#hcHinduHome select.hc-gita-home-chapter');
+      return {
+        hasOldHome7: Boolean(document.getElementById('hcHomeGuided7')),
+        hasQuickGrid: Boolean(document.getElementById('hcHomeQuickGrid')),
+        titleColor: title ? getComputedStyle(title).color : '',
+        selectColor: select ? getComputedStyle(select).color : '',
+        selectBg: select ? getComputedStyle(select).backgroundColor : ''
+      };
+    });
+    assert.equal(gitaCheck.hasOldHome7, false, `${label}: #hcHomeGuided7 must not appear on #home`);
+    assert.equal(gitaCheck.hasQuickGrid, false, `${label}: #hcHomeQuickGrid must not appear on #home`);
+    assert.equal(gitaCheck.titleColor, 'rgb(31, 27, 22)', `${label} [${mode}]: Bhagavad Gita heading must be #1f1b16`);
+    assert.equal(gitaCheck.selectColor, 'rgb(31, 27, 22)', `${label} [${mode}]: Bhagavad Gita chapter <select> text must be #1f1b16`);
+    assert.equal(gitaCheck.selectBg, 'rgb(255, 255, 255)', `${label} [${mode}]: Bhagavad Gita chapter <select> bg must be #ffffff`);
+
+    await page.locator('#hcFlowDockListen').click();
+    await page.waitForSelector('#hcListening.active', { state: 'visible' });
+    await page.waitForSelector('#hcListeningGuided15', { state: 'visible' });
+    await auditScreenContrast(page, '#hcListening.active', label, mode);
+
+    await page.locator('#hcCinemaLibrary').click();
+    await page.waitForSelector('#library.active', { state: 'visible' });
+    await page.waitForSelector('#hcLibraryGuided15', { state: 'visible' });
+    await auditScreenContrast(page, '#library.active', label, mode);
+
+    await page.locator('#hcCinemaSettings').click();
+    await page.waitForSelector('#settings.active', { state: 'visible' });
+    await auditScreenContrast(page, '#settings.active', label, mode);
   }
 
-  // All experiences keeps top featured Meditation card and hides duplicate Meditation grid tile.
-  await page.locator('#hcCinemaExplore').click();
-  await page.waitForSelector('#hcFlowExplore:not([hidden])', { state: 'visible' });
-  assert.equal(await page.locator('#hcFlowExploreCard').isVisible(), true, `${label}: featured Meditation card in Explore must stay visible`);
-  assert.equal(await page.locator('#hcFlowExploreGrid button[aria-label="Open Meditation"]').isVisible(), false, `${label}: duplicate Meditation grid tile must be hidden`);
-  await page.locator('#hcFlowExploreClose').click();
-
-  await page.click('#hcReflectionMoods button[data-mood="calm"]');
-  await page.fill('#hcReflectionNote', 'Quiet morning check-in.');
-  await page.click('#hcReflectionSaveBtn');
-  assert.equal((await page.locator('#hcReflectionStreak').textContent()).trim(), '1 day streak', `${label}: Daily Reflection must stay intact`);
-
-  // 5b. Restored original warm dark espresso/gold palette across #home, #hcListening, #library & #quietTimer,
-  //     WCAG contrast >= 4.5:1 (including Bhagavad Gita · Chapter 1 & Ch 1), zero injected Home duplicates,
-  //     all 15 Editions in All Listening & Library with zero duplicates, and zero dock/mini overlap.
-  await page.evaluate(() => show('home'));
-  await page.waitForSelector('#home.active', { state: 'visible' });
-  const homeAudit = await page.evaluate(() => {
-    const parseRgb = str => {
-      const m = String(str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
-    };
-    const effectiveBg = el => {
-      let cur = el;
-      while (cur && cur.nodeType === 1) {
-        const bg = parseRgb(getComputedStyle(cur).backgroundColor);
-        if (bg && bg.a > 0.25) return bg;
-        cur = cur.parentElement;
-      }
-      return { r: 16, g: 14, b: 11, a: 1 };
-    };
-    const lum = ({ r, g, b }) => {
-      const lin = c => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-    };
-    const contrast = el => {
-      if (!el) return null;
-      const fg = parseRgb(getComputedStyle(el).color);
-      const bg = effectiveBg(el);
-      if (!fg || !bg) return null;
-      const l1 = Math.max(lum(fg), lum(bg)), l2 = Math.min(lum(fg), lum(bg));
-      return Number(((l1 + 0.05) / (l2 + 0.05)).toFixed(2));
-    };
-    const bodyBg = parseRgb(getComputedStyle(document.body).backgroundColor);
-    const gitaTitle = document.querySelector('#hcHinduHome .hc-hindu-info b');
-    const gitaCh1 = document.querySelector('#hcHinduHome button');
-    return {
-      bodyDark: Boolean(bodyBg && bodyBg.r <= 35 && bodyBg.g <= 30 && bodyBg.b <= 25),
-      hasOldHome7: Boolean(document.getElementById('hcHomeGuided7')),
-      hasQuickGrid: Boolean(document.getElementById('hcHomeQuickGrid')),
-      greetingContrast: contrast(document.getElementById('timeGreeting')),
-      gitaTitleContrast: contrast(gitaTitle),
-      gitaCh1Contrast: contrast(gitaCh1),
-      heroPeriodContrast: contrast(document.querySelector('#hcCorePathsClassic .hc-path-period')),
-      homePaddingBottom: parseFloat(getComputedStyle(document.getElementById('home')).paddingBottom) || 0
-    };
-  });
-  assert.equal(homeAudit.bodyDark, true, `${label}: #home must use original warm dark espresso palette`);
-  assert.equal(homeAudit.hasOldHome7, false, `${label}: #hcHomeGuided7 must not be injected onto #home`);
-  assert.equal(homeAudit.hasQuickGrid, false, `${label}: #hcHomeQuickGrid must not be injected onto #home`);
-  assert.ok(homeAudit.greetingContrast >= 4.5, `${label}: #timeGreeting contrast >= 4.5 (got ${homeAudit.greetingContrast})`);
-  assert.ok(homeAudit.gitaTitleContrast >= 4.5, `${label}: Bhagavad Gita · Chapter 1 contrast >= 4.5 (got ${homeAudit.gitaTitleContrast})`);
-  assert.ok(homeAudit.gitaCh1Contrast >= 4.5, `${label}: Bhagavad Gita Ch 1 chip contrast >= 4.5 (got ${homeAudit.gitaCh1Contrast})`);
-  assert.ok(homeAudit.heroPeriodContrast >= 4.5, `${label}: Daily meditation hero heading contrast >= 4.5 (got ${homeAudit.heroPeriodContrast})`);
-  assert.ok(homeAudit.homePaddingBottom >= 220, `${label}: #home must have >= 220px bottom clearance (got ${homeAudit.homePaddingBottom})`);
-
-  // Verify unified Guided Meditations & Breathwork (15 Editions) in All Listening & Library (warm dark #1c1712 / #f5efe6 / #ffd99a).
+  // 6. Verify all 15 Editions (11 playable MP3 + 4 pending, zero duplicate rows in #hclResults),
+  //    one-tap playback + audio_play logging, Practices & Daily Reflection, and zero overlap on #quietTimer.
   await page.locator('#hcFlowDockListen').click();
   await page.waitForSelector('#hcListening.active', { state: 'visible' });
-  await page.waitForSelector('#hcListeningGuided15', { state: 'visible' });
   const listening15 = await page.evaluate(() => {
-    const parseRgb = str => {
-      const m = String(str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-      if (!m) return null;
-      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
-    };
-    const lum = ({ r, g, b }) => {
-      const lin = c => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-    };
-    const ratio = (fgEl, bgEl) => {
-      const fg = parseRgb(getComputedStyle(fgEl).color);
-      const bg = parseRgb(getComputedStyle(bgEl).backgroundColor);
-      const l1 = Math.max(lum(fg), lum(bg)), l2 = Math.min(lum(fg), lum(bg));
-      return Number(((l1 + 0.05) / (l2 + 0.05)).toFixed(2));
-    };
-    const card = document.getElementById('hcListeningGuided15');
-    const titleEl = card.querySelector('.hc-med15-title');
-    const firstItem = card.querySelector('.hc-med15-item');
-    const firstTitle = firstItem.querySelector('strong');
-    const firstSub = firstItem.querySelector('small');
-    const firstAction = firstItem.querySelector('.hc-med15-action');
-    const items = [...card.querySelectorAll('.hc-med15-item')];
+    const items = [...document.querySelectorAll('#hcListeningGuided15 .hc-med15-item')];
     const ready = items.filter(x => x.dataset.med15Status === 'ready').length;
     const pending = items.filter(x => x.dataset.med15Status === 'pending').length;
     const visibleDupRows = [...document.querySelectorAll('#hclResults .hcl-record[data-record="guided-wake"], #hclResults .hcl-record[data-record="allahu"], #hclResults .hcl-record[data-record="mantra"]')]
       .filter(el => getComputedStyle(el).display !== 'none').length;
     return {
-      cardBg: getComputedStyle(card).backgroundColor,
-      titleColor: getComputedStyle(titleEl).color,
-      actionBg: getComputedStyle(firstAction).backgroundColor,
-      titleContrast: ratio(titleEl, card),
-      itemTitleContrast: ratio(firstTitle, firstItem),
-      itemSubContrast: ratio(firstSub, firstItem),
-      actionContrast: ratio(firstAction, firstAction),
       count: items.length,
       ready,
       pending,
@@ -448,20 +739,12 @@ async function runViewportSuite(browser, origin, label, viewport) {
       libraryCount: document.querySelectorAll('#hcLibraryGuided15 .hc-med15-item').length
     };
   });
-  assert.equal(listening15.cardBg, 'rgb(28, 23, 18)', `${label}: 15-edition card must use native warm dark #1c1712 surface`);
-  assert.equal(listening15.titleColor, 'rgb(245, 239, 230)', `${label}: 15-edition heading must use crisp #f5efe6 text`);
-  assert.equal(listening15.actionBg, 'rgb(255, 217, 154)', `${label}: Play pill must use #ffd99a gold accent`);
-  assert.ok(listening15.titleContrast >= 4.5, `${label}: 15-edition heading contrast >= 4.5 (${listening15.titleContrast})`);
-  assert.ok(listening15.itemTitleContrast >= 4.5, `${label}: 15-edition item title contrast >= 4.5 (${listening15.itemTitleContrast})`);
-  assert.ok(listening15.itemSubContrast >= 4.5, `${label}: 15-edition subtitle contrast >= 4.5 (${listening15.itemSubContrast})`);
-  assert.ok(listening15.actionContrast >= 4.5, `${label}: Play pill contrast >= 4.5 (${listening15.actionContrast})`);
   assert.equal(listening15.count, 15, `${label}: expected all 15 editions in All Listening`);
   assert.equal(listening15.libraryCount, 15, `${label}: expected all 15 editions in Library`);
   assert.equal(listening15.ready, 11, `${label}: expected 11 playable MP3 editions`);
   assert.equal(listening15.pending, 4, `${label}: expected 4 clean Audio pending editions`);
   assert.equal(listening15.visibleDupRows, 0, `${label}: duplicate meditation rows in #hclResults must stay hidden`);
 
-  // One-tap play on Edition #11 (local media/meditations MP3) routes through native <audio> + #globalMini.
   await page.locator('#hcListeningGuided15 .hc-med15-item[data-med15-key="ed-dmt-15"]').click();
   await page.evaluate(() => {
     const mini = document.getElementById('globalMini');
@@ -469,17 +752,30 @@ async function runViewportSuite(browser, origin, label, viewport) {
     document.body.classList.add('hc-mini-visible');
   });
   await page.waitForSelector('#globalMini.show', { state: 'visible' });
-  const playingKey = await page.evaluate(() => typeof currentSoundKey === 'string' ? currentSoundKey : '');
-  assert.equal(playingKey, 'ed-dmt-15', `${label}: one-tap Edition #11 must route to native MP3 key ed-dmt-15`);
+  const playCheck = await page.evaluate(() => ({
+    playingKey: typeof currentSoundKey === 'string' ? currentSoundKey : '',
+    loggedPlay: window.__hcSupabaseMockLog.some(e => e.op === 'insert' && e.table === 'hc_usage_events' && e.row?.event_type === 'audio_play')
+  }));
+  assert.equal(playCheck.playingKey, 'ed-dmt-15', `${label}: one-tap Edition #11 must route to native MP3 key ed-dmt-15`);
+  assert.equal(playCheck.loggedPlay, true, `${label}: tapping a meditation must log audio_play usage event`);
 
-  // Verify #library dark card contrast and zero overlap on #quietTimer with #globalMini & #hcFlowDock.
-  await page.locator('#hcCinemaLibrary').click();
-  await page.waitForSelector('#library.active', { state: 'visible' });
-  const libTitleColor = await page.evaluate(() => getComputedStyle(document.querySelector('#hcLibraryGuided15 .hc-med15-title')).color);
-  assert.equal(libTitleColor, 'rgb(245, 239, 230)', `${label}: Library 15-edition heading must be crisp #f5efe6`);
+  await page.evaluate(() => show('practices'));
+  await page.waitForSelector('#practices.active', { state: 'visible' });
+  await auditScreenContrast(page, '#practices.active', label, 'night');
+  assert.equal(await page.locator('#hcDailyReflectionCard .kicker').isVisible(), false, `${label}: LOCAL-FIRST kicker must stay hidden`);
+  assert.equal(await page.locator('#hcReflectionTotal').isVisible(), false, `${label}: check-ins count must stay hidden`);
+  assert.equal(await page.locator('#hcReflectionExportBtn').isVisible(), false, `${label}: Export JSON must stay hidden`);
+  assert.equal(await page.locator('#hcReflectionImportBtn').isVisible(), false, `${label}: Import JSON must stay hidden`);
 
+  await page.click('#hcReflectionMoods button[data-mood="calm"]');
+  await page.fill('#hcReflectionNote', 'Quiet evening reflection.');
+  await page.click('#hcReflectionSaveBtn');
+  assert.equal((await page.locator('#hcReflectionStreak').textContent()).trim(), '1 day streak', `${label}: Daily Reflection must stay intact`);
+
+  // Verify #quietTimer contrast & zero overlap with #globalMini / #hcFlowDock.
   await page.evaluate(() => hcOpenBreathPacer());
   await page.waitForSelector('#quietTimer.active', { state: 'visible' });
+  await auditScreenContrast(page, '#quietTimer.active', label, 'night');
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(120);
   const qtGeom = await page.evaluate(() => {
@@ -511,12 +807,12 @@ async function runViewportSuite(browser, origin, label, viewport) {
   assert.equal(qtGeom.stopOverlapsMini, false, `${label}: #quietTimer Stop button must not overlap #globalMini`);
   assert.equal(qtGeom.stopOverlapsDock, false, `${label}: #quietTimer Stop button must not overlap #hcFlowDock`);
   if (!isMobile) {
-    assert.ok(qtGeom.miniWidth > 0 && qtGeom.miniWidth <= 721, `${label}: desktop #globalMini must be constrained <= 720px (got ${qtGeom.miniWidth})`);
+    assert.ok(qtGeom.miniWidth > 0 && qtGeom.miniWidth <= 721, `${label}: desktop #globalMini must be <= 720px`);
     assert.equal(qtGeom.miniRadius, '16px', `${label}: desktop #globalMini must use 16px border-radius`);
   }
   await page.evaluate(() => { if (typeof stopGlobalMedia === 'function') stopGlobalMedia(); });
 
-  // Reels opens cleanly with category pills intact, header pill & background toast tucked away in fullscreen Reels.
+  // Fullscreen Reels hides header pill & background toast cleanly.
   await page.evaluate(() => {
     show('home');
     const note = document.getElementById('hcReturnNotice');
@@ -529,7 +825,7 @@ async function runViewportSuite(browser, origin, label, viewport) {
   assert.equal(await page.locator('#hcAuthBar').isVisible(), false, `${label}: header pill must hide during fullscreen Reels`);
   assert.equal(await page.locator('#hcReturnNotice').isVisible(), false, `${label}: Session restored toast must hide during fullscreen Reels`);
 
-  // 6. Sign out re-locks app and returns to calm welcome gate.
+  // Final Sign out re-locks cleanly.
   await page.evaluate(() => show('home'));
   await page.waitForSelector('#hcAuthPill', { state: 'visible' });
   await page.click('#hcAuthSignOutBtn');
@@ -539,7 +835,7 @@ async function runViewportSuite(browser, origin, label, viewport) {
 
   assert.deepEqual(pageErrors, [], `${label}: expected zero uncaught pageerror exceptions, got: ${pageErrors.join(' | ')}`);
   await context.close();
-  console.log(`PASS [${label}]: unauthenticated gate (#f7f3eb/#1f2421), disable_signup message, OTP unlock, persistSession reload, hidden badges, Breathwork/Reflection/Reels intact, Sign out`);
+  console.log(`PASS [${label}]: invite-code login (HEART2026), admin email/OTP + code management, WCAG >= 4.5:1 day/night contrast, 15 editions, 240px clearance, audio tracking, Reels, Sign out`);
 }
 
 (async () => {

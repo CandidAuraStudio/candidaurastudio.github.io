@@ -100,11 +100,11 @@ const walk=(dir)=>{
 };
 assert.deepEqual(walk(root),[],'human-practice-prototype/ must contain zero video binaries on disk');
 
-// 5. Shell v310, SW precache, video streaming passthrough, and preserved caches/subsystems.
-assert.match(html,/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=310'\)/);
-assert.match(html,/HeartClear · HC v310/);
-assert.match(homeVisibleJs,/HeartClear · HC v310/);
-assert.match(sw,/const APP_CACHE='heartclear-v310';/);
+// 5. Shell v310+, SW precache, video streaming passthrough, and preserved caches/subsystems.
+assert.match(html,/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=31\d'\)/);
+assert.match(html,/HeartClear · HC v31\d/);
+assert.match(homeVisibleJs,/HeartClear · HC v31\d/);
+assert.match(sw,/const APP_CACHE='heartclear-v31\d[^']*';/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1';/,'MEDIA_CACHE must stay untouched');
 assert.match(sw,/if\(request\.destination==='video'\)return;/,'SW must let video Range streams pass natively');
 for(const asset of [
