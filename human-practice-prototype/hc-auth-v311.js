@@ -223,79 +223,14 @@
     }
   }
 
-  function mountHomeQuickGrid() {
-    const paths = document.getElementById('hcCorePathsClassic');
-    if (!paths || document.getElementById('hcHomeQuickGrid')) return;
-    const grid = document.createElement('nav');
-    grid.id = 'hcHomeQuickGrid';
-    grid.className = 'hc-quick-access-grid';
-    grid.setAttribute('aria-label', 'Quick access');
-
-    const tiles = [
-      { id: 'meditations', label: 'All 15 Meditations', sub: 'Guided & breathwork', action: () => {
-        if (typeof window.hcOpenAllListening === 'function') window.hcOpenAllListening();
-        else if (typeof window.show === 'function') window.show('hcListening');
-      }},
-      { id: 'quran', label: 'Qur’an', sub: 'Surahs & audio', action: () => {
-        const q = document.getElementById('hcQuranFirst');
-        if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        else if (typeof window.hcOpenQuranStudy === 'function') window.hcOpenQuranStudy();
-      }},
-      { id: 'bible', label: 'Bible', sub: 'Genesis reader', action: () => {
-        const b = document.getElementById('hcGenesisCard');
-        if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }},
-      { id: 'gita', label: 'Bhagavad Gita', sub: '18 chapters', action: () => {
-        const g = document.getElementById('hcHinduHome');
-        if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }},
-      { id: 'books', label: 'Bookshelf', sub: 'Read & listen', action: () => window.show?.('library') },
-      { id: 'nature', label: 'Nature', sub: 'Ambient sound', action: () => {
-        if (typeof window.openSoundLab === 'function') window.openSoundLab();
-        else window.show?.('soundHub');
-      }},
-      { id: 'kitchen', label: 'Kitchen', sub: 'Recipes & guides', action: () => {
-        const home = document.getElementById('home');
-        if (home && typeof window.hcBubbleHome?.detail === 'function') {
-          window.hcBubbleHome.detail('recipes', 'Kitchen');
-        } else {
-          const btn = document.querySelector('#hcFlowExploreGrid button[aria-label="Open Recipes"]');
-          if (btn) btn.click();
-        }
-      }},
-      { id: 'explore', label: 'Explore', sub: 'All experiences', action: () => {
-        if (typeof window.hcFlow?.openExplore === 'function') window.hcFlow.openExplore();
-      }}
-    ];
-
-    for (const tile of tiles) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'hc-quick-access-tile';
-      btn.dataset.hcQuick = tile.id;
-      const title = document.createElement('strong');
-      title.textContent = tile.label;
-      const sub = document.createElement('small');
-      sub.textContent = tile.sub;
-      btn.append(title, sub);
-      btn.addEventListener('click', tile.action);
-      grid.appendChild(btn);
-    }
-
-    const hero = paths.querySelector('.hc-path-hero');
-    if (hero) hero.insertAdjacentElement('afterend', grid);
-    else paths.appendChild(grid);
-  }
-
   function mountGuidedMeditationsCards() {
     ensureGuidedTracksRegistered();
 
-    // Remove legacy duplicate #hcHomeGuided7 card on #home if ever present.
+    // Ensure no legacy duplicate cards are injected onto #home.
     const oldHome7 = document.getElementById('hcHomeGuided7');
     if (oldHome7) oldHome7.remove();
-
-    // Mount compact Quick-Access grid on #home.
-    mountHomeQuickGrid();
+    const oldQuickGrid = document.getElementById('hcHomeQuickGrid');
+    if (oldQuickGrid) oldQuickGrid.remove();
 
     // 1. Pin unified Guided Meditations & Breathwork (15 Editions) at the top of All Listening (#hcListening).
     const listeningPage = document.querySelector('#hcListening .hcl-page');

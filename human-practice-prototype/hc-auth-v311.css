@@ -317,12 +317,11 @@ body.hc-reels-active #globalMini.show {
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  padding: 4px 5px 4px 12px;
+  padding: 4px 5px 4px 11px;
   border-radius: 999px;
-  background-color: #fbf8f2;
-  border: 1px solid rgba(31, 27, 22, 0.14);
-  box-shadow: 0 4px 14px rgba(31, 27, 22, 0.06);
-  color: #1f1b16;
+  background-color: rgba(28, 23, 18, 0.94);
+  border: 1px solid rgba(255, 217, 154, 0.3);
+  color: #f5efe6;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 12px;
   line-height: 1.2;
@@ -333,12 +332,12 @@ body.hc-reels-active #globalMini.show {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #2c3e35;
+  background-color: #ffd99a;
   flex: 0 0 auto;
 }
 
 .hc-auth-pill-text {
-  color: #1f1b16;
+  color: #f5efe6;
   font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -349,11 +348,11 @@ body.hc-reels-active #globalMini.show {
 .hc-auth-signout {
   flex: 0 0 auto;
   min-height: 30px;
-  padding: 5px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(31, 27, 22, 0.16);
-  background-color: #efe8db;
-  color: #1f1b16;
+  border: 1px solid rgba(245, 239, 230, 0.22);
+  background-color: rgba(245, 239, 230, 0.1);
+  color: #f5efe6;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -363,11 +362,11 @@ body.hc-reels-active #globalMini.show {
 }
 
 .hc-auth-signout:hover {
-  background-color: #e4dac8;
+  background-color: rgba(245, 239, 230, 0.18);
 }
 
 .hc-auth-signout:focus-visible {
-  outline: 2px solid #2c3e35;
+  outline: 2px solid #ffd99a;
   outline-offset: 2px;
 }
 
@@ -410,352 +409,7 @@ html body.hc-cinema #hcFlowExplore #hcFlowExploreGrid button[aria-label="Open Me
   }
 }
 
-/* === 5. Unified Warm #f7f3eb Design Language Across Every Inside Screen (Day & Night) === */
-html.hc-auth-unlocked:not(.hc-booting):not(:has(#hcReels.active)),
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-flow-enabled:not(.hc-reels-active),
-html.hc-auth-unlocked:not(.hc-booting) body.night:not(.hc-reels-active),
-html.hc-auth-unlocked:not(.hc-booting) [data-time="night"] {
-  --hc-ui-bg: #f7f3eb;
-  --hc-ui-surface: #fbf8f2;
-  --hc-ui-raised: #ffffff;
-  --hc-ui-border: rgba(31, 27, 22, 0.12);
-  --hc-ui-type: #1f1b16;
-  --hc-ui-secondary: #5c5349;
-  --hc-ui-gold: #8b6a35;
-  --hc-ui-gold-soft: #b8893f;
-  --hc-ui-active: #2c3e35;
-  --hc-ui-contrast: #fbf8f2;
-  background: #f7f3eb !important;
-  background-color: #f7f3eb !important;
-  color: #1f1b16 !important;
-  color-scheme: light;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcCinemaBackdrop,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not([data-hc-cinema-scene="reels"]) #hcCinemaBackdrop {
-  background: #f7f3eb !important;
-  background-image: radial-gradient(circle at 50% 0%, #fffdf8 0%, #f7f3eb 64%, #efe8db 100%) !important;
-  opacity: 1 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) .app,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema.hc-mini-visible:not(.hc-reels-active) .app {
-  background: transparent !important;
-  color: #1f1b16 !important;
-  min-height: 100dvh !important;
-  overflow-x: clip;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) {
-  color: #1f1b16 !important;
-  row-gap: 14px !important;
-}
-
-/* Crisp dark espresso headings & warm secondary copy (fixes white-on-cream invisible text). */
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(h1, h2, h3, h4),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcCinemaTitle,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .home-greeting,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHomeWordmarkDesign,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcCorePathsClassic .hc-path-period,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(.hub-card, .human-card, .sacred-card, .fear-card, .practice-card, .choice, .hcl-record) :is(b, strong) {
-  color: #1f1b16 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(p, li, small, .kicker, .eyebrow, .hub-note, .library-label, .setting-row small, .hc-settings-toggle small, .hub-card small, .hc-daily-family, .hc-path-head, .hc-path-subtitle),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcCinemaSubtitle,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcCinemaEyebrow,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening .hcl-record-info small,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(.hub-card, .human-card, .sacred-card, .fear-card, .practice-card) small {
-  color: #5c5349 !important;
-}
-
-/* Unified warm cream card surfaces across every screen. */
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(
-  .glass, .choice, .hub-card, .human-card, .sacred-card, .fear-card, .practice-card,
-  .hc-mix-card, .hc-personal, .hc-settings-clean, .hc-settings-section, .hcqs-verse,
-  .hc-home-section, .hc-recommended-card, .hc-secondary-resume, .hc-sound-row,
-  .hc-sounds-hub-card, .hc-drive-card, .hc-sacred-quick, .hc-practice-timer,
-  .hc-simple-start, #hcQuranFirst, #hcGenesisCard, #hcHinduHome, #hcEverydayCareV182,
-  #hcDailyReflectionCard, #hcHomeKitchenQuickV155
-),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#home):not(#hcReels) > #hcCinemaHero,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active.hc-bubble-detail > #hcCinemaHero,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcCorePathsClassic > .hc-path-hero,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings > .glass,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening button.hcl-record,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #collection .collection-list :is(button, .choice, .collection-item) {
-  background: #fbf8f2 !important;
-  background-color: #fbf8f2 !important;
-  border: 1px solid rgba(31, 27, 22, 0.12) !important;
-  border-radius: 20px !important;
-  box-shadow: 0 8px 24px rgba(31, 27, 22, 0.06) !important;
-  color: #1f1b16 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(input:not([type="checkbox"]):not([type="range"]), textarea, select),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening #hclSearch {
-  background: #ffffff !important;
-  background-color: #ffffff !important;
-  border: 1px solid rgba(31, 27, 22, 0.16) !important;
-  color: #1f1b16 !important;
-  border-radius: 12px !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(input, textarea)::placeholder {
-  color: #6b655b !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening .hcl-record-icon,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #library .hub-icon,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(.hub-icon, .human-symbol, .sacred-symbol, .practice-art) {
-  background: #efe8db !important;
-  border: 1px solid rgba(31, 27, 22, 0.1) !important;
-  color: #2c3e35 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-simple-audio-list > button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-simple-paths button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening #hclTabs button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening .hcl-group-title button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(.category-tabs, .hc-sound-filters, .hcq-langs, .hcqs-langs) button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHomeBrandBar #hcAppLanguageHome,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHomeBrandBar #hcAppLanguageHome button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowTop button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHinduHome button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcQuranFirst button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcGenesisCard button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcReflectionMoods button {
-  background: #ffffff !important;
-  border: 1px solid rgba(31, 27, 22, 0.14) !important;
-  color: #1f1b16 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-simple-audio-list > button b,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcQuranFirst :is(b, strong, h2, h3),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcGenesisCard :is(b, strong, h2, h3),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcHinduHome :is(b, strong, h2, h3),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcEverydayCareV182 :is(summary, b, strong),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings :is(strong, summary, label) {
-  color: #1f1b16 !important;
-}
-
-/* Primary action pills (#2c3e35 solid forest-espresso with crisp #fbf8f2 text). */
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(
-  .btn.primary, .control.main, .hc-home-primary-btn, .hc-path-begin,
-  #hcReflectionSaveBtn, #hcOpenBreathPacerBtn, #hcGenPlay, #hcqPlay
-),
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcCorePathsClassic .hc-path-begin,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHomeBrandBar #hcAppLanguageHome button[aria-pressed="true"],
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening #hclTabs button[aria-pressed="true"],
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcReflectionMoods button[aria-pressed="true"],
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(.category-tabs, .hc-sound-filters, .hcq-langs, .hcqs-langs) button[aria-pressed="true"],
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) .practice-card .duration,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening .hcl-record-action {
-  background: #2c3e35 !important;
-  background-color: #2c3e35 !important;
-  border-color: #2c3e35 !important;
-  color: #fbf8f2 !important;
-  border-radius: 999px !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-simple-play {
-  background: #2c3e35 !important;
-  color: #fbf8f2 !important;
-  border-radius: 999px !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) .practice-card .duration,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening .hcl-record-action {
-  padding: 6px 12px !important;
-  font-size: 12px !important;
-  font-weight: 650 !important;
-  line-height: 1.15 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowTop .hc-flow-name::before {
-  background-color: #1f1b16 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowTop button svg {
-  stroke: #1f1b16 !important;
-}
-
-/* Cohesive warm frosted Explore modal (#hcFlowExplore). */
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore {
-  background: rgba(247, 243, 235, 0.98) !important;
-  color: #1f1b16 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore .hc-flow-explore-inner header strong,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore #hcFlowExploreTitle,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore #hcFlowExploreGrid button strong {
-  color: #1f1b16 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore #hcFlowExploreDesc,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore .hc-flow-explore-help,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore #hcFlowExploreCount,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore #hcFlowExploreGrid button small {
-  color: #5c5349 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore #hcFlowExploreCard,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore #hcFlowExploreGrid button,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore #hcFlowExploreClose,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore .hc-flow-explore-pager button {
-  background: #fbf8f2 !important;
-  border: 1px solid rgba(31, 27, 22, 0.14) !important;
-  color: #1f1b16 !important;
-  border-radius: 18px !important;
-  box-shadow: 0 8px 24px rgba(31, 27, 22, 0.06) !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowExplore #hcFlowExploreOpen {
-  background: #2c3e35 !important;
-  border-color: #2c3e35 !important;
-  color: #fbf8f2 !important;
-  border-radius: 999px !important;
-}
-
-/* Cohesive frosted warm cream bottom dock (#hcFlowDock) & mini-player (#globalMini). */
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock {
-  background: rgba(251, 248, 242, 0.96) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(31, 27, 22, 0.14) !important;
-  box-shadow: 0 10px 28px rgba(31, 27, 22, 0.12) !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock button {
-  color: #5c5349 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock button[aria-current="page"] {
-  background: #2c3e35 !important;
-  color: #fbf8f2 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini {
-  background: rgba(251, 248, 242, 0.96) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(31, 27, 22, 0.14) !important;
-  box-shadow: 0 10px 28px rgba(31, 27, 22, 0.12) !important;
-  color: #1f1b16 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .global-mini-copy b {
-  color: #1f1b16 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .global-mini-copy small {
-  color: #5c5349 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .global-mini-btn {
-  background: #ffffff !important;
-  border: 1px solid rgba(31, 27, 22, 0.14) !important;
-  color: #1f1b16 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .global-mini-btn.primary {
-  background: #2c3e35 !important;
-  border-color: #2c3e35 !important;
-  color: #fbf8f2 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .hc-global-mini-progress {
-  background: rgba(31, 27, 22, 0.12) !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .hc-global-mini-progress span {
-  background: #2c3e35 !important;
-}
-
-/* === 6. Clean, Clutter-Free Home (#home) & Balanced Quick-Access Grid === */
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail) {
-  gap: 14px !important;
-}
-
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail) > * {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-/* Hide inline Kitchen search form and redundant legacy Home clutter (Kitchen stays inside Kitchen view). */
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHomeKitchenQuickV155,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcKitchenDrawer,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcAnimalsV192,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcExploreOpen,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHomeMore,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hciHomeEntry,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcDeepHeritageV185,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHomeMorePaths268,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHomeInstallBtn,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHomeCalendarMonth,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHinduHomeStatus,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcCorePathsClassic .hc-path-faith,
-html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHomeWorldsDesign {
-  display: none !important;
-}
-
-.hc-quick-access-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-@media (min-width: 768px) {
-  .hc-quick-access-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-}
-
-.hc-quick-access-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 3px;
-  min-height: 66px;
-  padding: 12px 14px;
-  border-radius: 16px !important;
-  border: 1px solid rgba(31, 27, 22, 0.12) !important;
-  background-color: #fbf8f2 !important;
-  box-shadow: 0 6px 18px rgba(31, 27, 22, 0.05) !important;
-  color: #1f1b16 !important;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.hc-quick-access-tile:hover {
-  border-color: #2c3e35 !important;
-  background-color: #ffffff !important;
-}
-
-.hc-quick-access-tile strong {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: #1f1b16 !important;
-}
-
-.hc-quick-access-tile small {
-  font-size: 12px;
-  line-height: 1.3;
-  color: #5c5349 !important;
-}
-
-/* === 7. Unified Guided Meditations & Breathwork (15 Editions) === */
+/* === 5. Unified Guided Meditations & Breathwork (15 Editions) — Native Warm Dark Espresso/Gold === */
 .hc-med15-card {
   display: flex;
   flex-direction: column;
@@ -763,11 +417,10 @@ html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHome
   width: 100%;
   margin: 0 0 14px;
   padding: 16px;
-  border-radius: 20px;
-  background-color: #fbf8f2;
-  border: 1px solid rgba(31, 27, 22, 0.12);
-  box-shadow: 0 8px 24px rgba(31, 27, 22, 0.06);
-  color: #1f1b16;
+  border-radius: 18px;
+  background-color: #1c1712;
+  border: 1px solid rgba(255, 217, 154, 0.22);
+  color: #f5efe6;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   box-sizing: border-box;
 }
@@ -784,17 +437,18 @@ html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHome
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #2c3e35 !important;
+  color: #ffd99a !important;
   margin-bottom: 4px;
 }
 
+body.hc-cinema .screen.active:not(#hcReels) .hc-med15-card .hc-med15-title,
 .hc-med15-title {
   margin: 0;
   font-size: clamp(19px, 3.2vw, 23px);
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.22;
-  color: #1f1b16 !important;
+  color: #f5efe6 !important;
 }
 
 .hc-med15-list {
@@ -818,10 +472,10 @@ html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHome
   width: 100%;
   min-height: 58px;
   padding: 11px 13px;
-  border-radius: 16px !important;
-  border: 1px solid rgba(31, 27, 22, 0.12) !important;
-  background-color: #ffffff !important;
-  color: #1f1b16 !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 217, 154, 0.18) !important;
+  background-color: #251e18 !important;
+  color: #f5efe6 !important;
   text-align: left;
   font-family: inherit;
   cursor: pointer;
@@ -829,23 +483,23 @@ html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHome
 }
 
 .hc-med15-item:hover:not(.is-pending) {
-  border-color: #2c3e35 !important;
-  background-color: #fbf8f2 !important;
+  border-color: rgba(255, 217, 154, 0.5) !important;
+  background-color: #2e261e !important;
 }
 
 .hc-med15-item.is-playing {
-  border-color: #2c3e35 !important;
-  background-color: #edf3ef !important;
+  border-color: #ffd99a !important;
+  background-color: #32281e !important;
 }
 
 .hc-med15-item.is-pending {
   cursor: default;
-  background-color: #f7f3eb !important;
-  opacity: 0.88;
+  background-color: #17130f !important;
+  border-color: rgba(245, 239, 230, 0.12) !important;
 }
 
 .hc-med15-item:focus-visible {
-  outline: 2px solid #2c3e35 !important;
+  outline: 2px solid #ffd99a !important;
   outline-offset: 2px;
 }
 
@@ -855,16 +509,16 @@ html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHome
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background-color: #efe8db;
-  color: #1f1b16 !important;
+  background-color: rgba(255, 217, 154, 0.14);
+  color: #ffd99a !important;
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .hc-med15-item.is-playing .hc-med15-num {
-  background-color: #2c3e35;
-  color: #fbf8f2 !important;
+  background-color: #ffd99a;
+  color: #100e0b !important;
 }
 
 .hc-med15-copy {
@@ -878,7 +532,7 @@ html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHome
   font-size: 14px;
   font-weight: 650;
   line-height: 1.25;
-  color: #1f1b16 !important;
+  color: #f5efe6 !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -887,7 +541,7 @@ html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHome
 .hc-med15-copy small {
   font-size: 12px;
   line-height: 1.3;
-  color: #5c5349 !important;
+  color: #cbbba6 !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -896,18 +550,18 @@ html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHome
 .hc-med15-action {
   padding: 6px 13px;
   border-radius: 999px;
-  background-color: #2c3e35;
-  color: #fbf8f2 !important;
+  background-color: #ffd99a;
+  color: #100e0b !important;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
 }
 
 .hc-med15-action.is-pending {
-  background-color: #efe8db;
-  border: 1px solid rgba(31, 27, 22, 0.14);
-  color: #5c5349 !important;
+  background-color: rgba(245, 239, 230, 0.08);
+  border: 1px solid rgba(245, 239, 230, 0.16);
+  color: #cbbba6 !important;
   font-weight: 600;
 }
 
@@ -924,7 +578,30 @@ html.hc-auth-unlocked body.hc-cinema #home.active:not(.hc-bubble-detail) #hcHome
   box-sizing: border-box !important;
 }
 
-/* === 8. Global 240px Bottom Clearance & Cleanly Docked #globalMini === */
+/* Ensure crisp dark-surface contrast on Bhagavad Gita selects/chips and compact Home spacing. */
+body.hc-cinema #home.active #hcHinduHome select,
+body.hc-cinema #home.active #hcHinduHome button {
+  background-color: #251e18 !important;
+  color: #f5efe6 !important;
+  border-color: rgba(255, 217, 154, 0.24) !important;
+}
+
+body.hc-cinema #home.active #hcHinduHome button[aria-pressed="true"],
+body.hc-cinema #home.active #hcHinduHome button.active {
+  background-color: #ffd99a !important;
+  color: #100e0b !important;
+  border-color: #ffd99a !important;
+}
+
+body.hc-cinema.hc-mini-visible:not(.hc-reels-active) .app {
+  min-height: 100dvh !important;
+}
+
+.app:not(:has(#hcReels.active)) {
+  overflow-x: clip;
+}
+
+/* === 6. Global 220px Bottom Clearance & Cleanly Docked #globalMini === */
 main:not(:has(#hcReels.active)),
 .app:not(:has(#hcReels.active)),
 .view.active:not(#hcReels),
@@ -945,7 +622,7 @@ body.hc-mini-visible .screen.active:not(#hcReels),
 #hcJourneys.active,
 #hcInfinityJourney.active,
 #hcFlowExplore .hc-flow-explore-inner {
-  padding-bottom: calc(240px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: calc(220px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 body.hc-cinema #globalMini.show,
@@ -963,94 +640,4 @@ body.hc-cinema.hc-mini-visible:has(#home.active) #globalMini.show,
   border-radius: 16px !important;
   z-index: 900 !important;
   box-sizing: border-box !important;
-}
-
-/* === 9. Warm Theme on #quietTimer & #humanSession (Speak With Intention) === */
-html.hc-auth-unlocked body.hc-cinema.hc-flow-enabled #quietTimer.screen.active:not(#hcReels):not(#hcListening) > .glass,
-html.hc-auth-unlocked body.hc-cinema.hc-flow-enabled #humanSession.screen.active:not(#hcReels):not(#hcListening) > .glass,
-html body.hc-cinema #quietTimer.screen.active > .glass,
-html body.hc-cinema #humanSession.screen.active > .glass {
-  background: #f7f3eb !important;
-  background-color: #f7f3eb !important;
-  border: 1px solid rgba(31, 27, 22, 0.12) !important;
-  border-radius: 22px !important;
-  color: #1f2421 !important;
-  box-shadow: 0 8px 24px rgba(31, 27, 22, 0.06) !important;
-}
-
-#quietTimer .hc-quiet-options,
-#humanSession .human-practice-card {
-  background: #fbf8f2 !important;
-  border: 1px solid rgba(31, 27, 22, 0.12) !important;
-  border-radius: 16px !important;
-  padding: 14px !important;
-  color: #1f2421 !important;
-}
-
-#quietTimer h2,
-#quietTimer h3,
-#quietTimer strong,
-#quietTimer label,
-#quietTimer .hc-quiet-time,
-#quietTimer .hc-quiet-disc,
-#quietTimer .hc-quiet-disc span,
-#humanSession h2,
-#humanSession h3,
-#humanSession strong,
-#humanSession label,
-#humanSession .human-timer {
-  color: #1f2421 !important;
-}
-
-#quietTimer p,
-#quietTimer small,
-#quietTimer .player-status,
-#humanSession p,
-#humanSession small {
-  color: #5c5349 !important;
-}
-
-#quietTimer .kicker,
-#humanSession .kicker {
-  color: #2d5a46 !important;
-}
-
-#quietTimer select,
-#quietTimer input[type="number"],
-#humanSession select {
-  background-color: #ffffff !important;
-  color: #1f2421 !important;
-  border: 1px solid rgba(31, 27, 22, 0.16) !important;
-}
-
-#quietTimer .hc-breath-presets button,
-#quietTimer .btn.secondary,
-#quietTimer .collection-back,
-#humanSession .btn.secondary,
-#humanSession .collection-back,
-#humanSession #humanSoundBtn {
-  background-color: #ffffff !important;
-  color: #1f2421 !important;
-  border: 1px solid rgba(31, 27, 22, 0.16) !important;
-}
-
-#quietTimer .hc-breath-presets button[aria-pressed="true"],
-#quietTimer #hcTimerStart,
-#humanSession .btn:not(.secondary) {
-  background-color: #2d5a46 !important;
-  border-color: #2d5a46 !important;
-  color: #fbf8f2 !important;
-}
-
-#quietTimer .hc-breath-ring-track {
-  stroke: #dfd6c7 !important;
-}
-
-#quietTimer .hc-breath-ring-progress {
-  stroke: #2d5a46 !important;
-}
-
-#quietTimer .hc-quiet-disc {
-  background-color: #ffffff !important;
-  border: 1px solid rgba(31, 27, 22, 0.12) !important;
 }

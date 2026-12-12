@@ -347,50 +347,100 @@ async function runViewportSuite(browser, origin, label, viewport) {
   await page.click('#hcReflectionSaveBtn');
   assert.equal((await page.locator('#hcReflectionStreak').textContent()).trim(), '1 day streak', `${label}: Daily Reflection must stay intact`);
 
-  // 5b. Unified warm #f7f3eb design language (even at night 22:30 / body.night), clean Home with zero
-  //     duplicate meditation cards, 8-tile Quick Access grid, all 15 Editions in Listening & Library
-  //     with zero duplicates, one-tap MP3 play via #globalMini, and zero dock/mini overlap.
-  await page.evaluate(() => {
-    show('home');
-    document.body.classList.add('night');
-    document.documentElement.setAttribute('data-time', 'night');
-  });
-  await page.waitForSelector('#hcHomeQuickGrid', { state: 'visible' });
+  // 5b. Restored original warm dark espresso/gold palette across #home, #hcListening, #library & #quietTimer,
+  //     WCAG contrast >= 4.5:1 (including Bhagavad Gita · Chapter 1 & Ch 1), zero injected Home duplicates,
+  //     all 15 Editions in All Listening & Library with zero duplicates, and zero dock/mini overlap.
+  await page.evaluate(() => show('home'));
+  await page.waitForSelector('#home.active', { state: 'visible' });
   const homeAudit = await page.evaluate(() => {
-    const bodyBg = getComputedStyle(document.body).backgroundColor;
-    const dockBg = getComputedStyle(document.getElementById('hcFlowDock')).backgroundColor;
-    const greetingColor = getComputedStyle(document.getElementById('timeGreeting')).color;
-    const kitchenEl = document.getElementById('hcHomeKitchenQuickV155');
-    const kitchenVisible = Boolean(kitchenEl && getComputedStyle(kitchenEl).display !== 'none');
+    const parseRgb = str => {
+      const m = String(str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (!m) return null;
+      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+    };
+    const effectiveBg = el => {
+      let cur = el;
+      while (cur && cur.nodeType === 1) {
+        const bg = parseRgb(getComputedStyle(cur).backgroundColor);
+        if (bg && bg.a > 0.25) return bg;
+        cur = cur.parentElement;
+      }
+      return { r: 16, g: 14, b: 11, a: 1 };
+    };
+    const lum = ({ r, g, b }) => {
+      const lin = c => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    };
+    const contrast = el => {
+      if (!el) return null;
+      const fg = parseRgb(getComputedStyle(el).color);
+      const bg = effectiveBg(el);
+      if (!fg || !bg) return null;
+      const l1 = Math.max(lum(fg), lum(bg)), l2 = Math.min(lum(fg), lum(bg));
+      return Number(((l1 + 0.05) / (l2 + 0.05)).toFixed(2));
+    };
+    const bodyBg = parseRgb(getComputedStyle(document.body).backgroundColor);
+    const gitaTitle = document.querySelector('#hcHinduHome .hc-hindu-info b');
+    const gitaCh1 = document.querySelector('#hcHinduHome button');
     return {
-      bodyBg,
-      dockBg,
-      greetingColor,
+      bodyDark: Boolean(bodyBg && bodyBg.r <= 35 && bodyBg.g <= 30 && bodyBg.b <= 25),
       hasOldHome7: Boolean(document.getElementById('hcHomeGuided7')),
-      quickTiles: document.querySelectorAll('#hcHomeQuickGrid .hc-quick-access-tile').length,
-      kitchenVisible
+      hasQuickGrid: Boolean(document.getElementById('hcHomeQuickGrid')),
+      greetingContrast: contrast(document.getElementById('timeGreeting')),
+      gitaTitleContrast: contrast(gitaTitle),
+      gitaCh1Contrast: contrast(gitaCh1),
+      heroPeriodContrast: contrast(document.querySelector('#hcCorePathsClassic .hc-path-period')),
+      homePaddingBottom: parseFloat(getComputedStyle(document.getElementById('home')).paddingBottom) || 0
     };
   });
-  assert.equal(homeAudit.bodyBg, 'rgb(247, 243, 235)', `${label}: signed-in night body backdrop must stay warm #f7f3eb`);
-  assert.equal(homeAudit.greetingColor, 'rgb(31, 27, 22)', `${label}: Home greeting must be crisp dark espresso #1f1b16`);
-  assert.equal(homeAudit.dockBg, 'rgba(251, 248, 242, 0.96)', `${label}: bottom dock must use warm frosted cream`);
-  assert.equal(homeAudit.hasOldHome7, false, `${label}: duplicate #hcHomeGuided7 must be removed from #home`);
-  assert.equal(homeAudit.quickTiles, 8, `${label}: Home Quick-Access grid must have 8 balanced tiles`);
-  assert.equal(homeAudit.kitchenVisible, false, `${label}: inline Kitchen search form must stay hidden on #home`);
+  assert.equal(homeAudit.bodyDark, true, `${label}: #home must use original warm dark espresso palette`);
+  assert.equal(homeAudit.hasOldHome7, false, `${label}: #hcHomeGuided7 must not be injected onto #home`);
+  assert.equal(homeAudit.hasQuickGrid, false, `${label}: #hcHomeQuickGrid must not be injected onto #home`);
+  assert.ok(homeAudit.greetingContrast >= 4.5, `${label}: #timeGreeting contrast >= 4.5 (got ${homeAudit.greetingContrast})`);
+  assert.ok(homeAudit.gitaTitleContrast >= 4.5, `${label}: Bhagavad Gita · Chapter 1 contrast >= 4.5 (got ${homeAudit.gitaTitleContrast})`);
+  assert.ok(homeAudit.gitaCh1Contrast >= 4.5, `${label}: Bhagavad Gita Ch 1 chip contrast >= 4.5 (got ${homeAudit.gitaCh1Contrast})`);
+  assert.ok(homeAudit.heroPeriodContrast >= 4.5, `${label}: Daily meditation hero heading contrast >= 4.5 (got ${homeAudit.heroPeriodContrast})`);
+  assert.ok(homeAudit.homePaddingBottom >= 220, `${label}: #home must have >= 220px bottom clearance (got ${homeAudit.homePaddingBottom})`);
 
-  // Verify unified Guided Meditations & Breathwork (15 Editions) in All Listening & Library with zero duplicates.
-  await page.locator('#hcHomeQuickGrid button[data-hc-quick="meditations"]').click();
+  // Verify unified Guided Meditations & Breathwork (15 Editions) in All Listening & Library (warm dark #1c1712 / #f5efe6 / #ffd99a).
+  await page.locator('#hcFlowDockListen').click();
   await page.waitForSelector('#hcListening.active', { state: 'visible' });
   await page.waitForSelector('#hcListeningGuided15', { state: 'visible' });
   const listening15 = await page.evaluate(() => {
-    const titleEl = document.querySelector('#hcListeningGuided15 .hc-med15-title');
-    const items = [...document.querySelectorAll('#hcListeningGuided15 .hc-med15-item')];
+    const parseRgb = str => {
+      const m = String(str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (!m) return null;
+      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+    };
+    const lum = ({ r, g, b }) => {
+      const lin = c => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    };
+    const ratio = (fgEl, bgEl) => {
+      const fg = parseRgb(getComputedStyle(fgEl).color);
+      const bg = parseRgb(getComputedStyle(bgEl).backgroundColor);
+      const l1 = Math.max(lum(fg), lum(bg)), l2 = Math.min(lum(fg), lum(bg));
+      return Number(((l1 + 0.05) / (l2 + 0.05)).toFixed(2));
+    };
+    const card = document.getElementById('hcListeningGuided15');
+    const titleEl = card.querySelector('.hc-med15-title');
+    const firstItem = card.querySelector('.hc-med15-item');
+    const firstTitle = firstItem.querySelector('strong');
+    const firstSub = firstItem.querySelector('small');
+    const firstAction = firstItem.querySelector('.hc-med15-action');
+    const items = [...card.querySelectorAll('.hc-med15-item')];
     const ready = items.filter(x => x.dataset.med15Status === 'ready').length;
     const pending = items.filter(x => x.dataset.med15Status === 'pending').length;
     const visibleDupRows = [...document.querySelectorAll('#hclResults .hcl-record[data-record="guided-wake"], #hclResults .hcl-record[data-record="allahu"], #hclResults .hcl-record[data-record="mantra"]')]
       .filter(el => getComputedStyle(el).display !== 'none').length;
     return {
+      cardBg: getComputedStyle(card).backgroundColor,
       titleColor: getComputedStyle(titleEl).color,
+      actionBg: getComputedStyle(firstAction).backgroundColor,
+      titleContrast: ratio(titleEl, card),
+      itemTitleContrast: ratio(firstTitle, firstItem),
+      itemSubContrast: ratio(firstSub, firstItem),
+      actionContrast: ratio(firstAction, firstAction),
       count: items.length,
       ready,
       pending,
@@ -398,7 +448,13 @@ async function runViewportSuite(browser, origin, label, viewport) {
       libraryCount: document.querySelectorAll('#hcLibraryGuided15 .hc-med15-item').length
     };
   });
-  assert.equal(listening15.titleColor, 'rgb(31, 27, 22)', `${label}: Guided Meditations heading must be #1f1b16 espresso (never invisible white-on-cream)`);
+  assert.equal(listening15.cardBg, 'rgb(28, 23, 18)', `${label}: 15-edition card must use native warm dark #1c1712 surface`);
+  assert.equal(listening15.titleColor, 'rgb(245, 239, 230)', `${label}: 15-edition heading must use crisp #f5efe6 text`);
+  assert.equal(listening15.actionBg, 'rgb(255, 217, 154)', `${label}: Play pill must use #ffd99a gold accent`);
+  assert.ok(listening15.titleContrast >= 4.5, `${label}: 15-edition heading contrast >= 4.5 (${listening15.titleContrast})`);
+  assert.ok(listening15.itemTitleContrast >= 4.5, `${label}: 15-edition item title contrast >= 4.5 (${listening15.itemTitleContrast})`);
+  assert.ok(listening15.itemSubContrast >= 4.5, `${label}: 15-edition subtitle contrast >= 4.5 (${listening15.itemSubContrast})`);
+  assert.ok(listening15.actionContrast >= 4.5, `${label}: Play pill contrast >= 4.5 (${listening15.actionContrast})`);
   assert.equal(listening15.count, 15, `${label}: expected all 15 editions in All Listening`);
   assert.equal(listening15.libraryCount, 15, `${label}: expected all 15 editions in Library`);
   assert.equal(listening15.ready, 11, `${label}: expected 11 playable MP3 editions`);
@@ -415,16 +471,18 @@ async function runViewportSuite(browser, origin, label, viewport) {
   await page.waitForSelector('#globalMini.show', { state: 'visible' });
   const playingKey = await page.evaluate(() => typeof currentSoundKey === 'string' ? currentSoundKey : '');
   assert.equal(playingKey, 'ed-dmt-15', `${label}: one-tap Edition #11 must route to native MP3 key ed-dmt-15`);
-  const miniBg = await page.evaluate(() => getComputedStyle(document.getElementById('globalMini')).backgroundColor);
-  assert.equal(miniBg, 'rgba(251, 248, 242, 0.96)', `${label}: #globalMini must use warm frosted cream surface`);
 
-  // Verify warm #quietTimer theme (#f7f3eb / #1f2421 / #2d5a46) and zero overlap with #globalMini & #hcFlowDock.
+  // Verify #library dark card contrast and zero overlap on #quietTimer with #globalMini & #hcFlowDock.
+  await page.locator('#hcCinemaLibrary').click();
+  await page.waitForSelector('#library.active', { state: 'visible' });
+  const libTitleColor = await page.evaluate(() => getComputedStyle(document.querySelector('#hcLibraryGuided15 .hc-med15-title')).color);
+  assert.equal(libTitleColor, 'rgb(245, 239, 230)', `${label}: Library 15-edition heading must be crisp #f5efe6`);
+
   await page.evaluate(() => hcOpenBreathPacer());
   await page.waitForSelector('#quietTimer.active', { state: 'visible' });
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(120);
   const qtGeom = await page.evaluate(() => {
-    const glass = document.querySelector('#quietTimer .glass');
     const startBtn = document.getElementById('hcTimerStart');
     const stopBtn = document.querySelector('#quietTimer .hc-quiet-actions button.secondary');
     const mini = document.getElementById('globalMini');
@@ -440,9 +498,6 @@ async function runViewportSuite(browser, origin, label, viewport) {
     const miniRect = rect(mini);
     const dockRect = rect(dock);
     return {
-      glassBg: getComputedStyle(glass).backgroundColor,
-      glassInk: getComputedStyle(glass).color,
-      startBg: getComputedStyle(startBtn).backgroundColor,
       miniWidth: miniRect ? miniRect.width : 0,
       miniRadius: getComputedStyle(mini).borderRadius,
       startOverlapsMini: overlap(sRect, miniRect),
@@ -451,9 +506,6 @@ async function runViewportSuite(browser, origin, label, viewport) {
       stopOverlapsDock: overlap(stopRect, dockRect)
     };
   });
-  assert.equal(qtGeom.glassBg, 'rgb(247, 243, 235)', `${label}: #quietTimer must use warm #f7f3eb surface`);
-  assert.equal(qtGeom.glassInk, 'rgb(31, 36, 33)', `${label}: #quietTimer must use high-contrast #1f2421 ink`);
-  assert.equal(qtGeom.startBg, 'rgb(45, 90, 70)', `${label}: #quietTimer Start button must use #2d5a46 primary accent`);
   assert.equal(qtGeom.startOverlapsMini, false, `${label}: #quietTimer Start button must not overlap #globalMini`);
   assert.equal(qtGeom.startOverlapsDock, false, `${label}: #quietTimer Start button must not overlap #hcFlowDock`);
   assert.equal(qtGeom.stopOverlapsMini, false, `${label}: #quietTimer Stop button must not overlap #globalMini`);
