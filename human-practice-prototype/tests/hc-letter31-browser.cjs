@@ -159,7 +159,7 @@ async function blockExternal(context){
    await saved.put(new URL('./letter31-preservation-probe.mp3',location.href),new Response('saved-original'));
   });
   await reader.waitForFunction(async()=>{
-   const names=await caches.keys();const name=names.find(n=>n==='heartclear-v308');if(!name)return false;
+   const names=await caches.keys();const name=names.find(n=>n==='heartclear-v309');if(!name)return false;
    const cache=await caches.open(name);
    return !!(await cache.match('./human-knowledge/ali-letter-31.html'))
     &&!!(await cache.match('./human-knowledge/ali-letter-31-arabic.js'))
@@ -193,7 +193,7 @@ async function blockExternal(context){
   await offline.close();
 
   assert.equal(errors.length,0,'Zero uncaught pageerrors expected: '+errors.join('; '));
-  console.log('PASS: HC v308 Letter 31 in-app EN/TA/AR reader, EN & TA language defaults, 320/390/1280 layouts, external proof footer, persistent notes, 3 canonical routes, real heartclear-v308 offline reload, and preserved heartclear-media-v1');
+  console.log('PASS: HC v309 Letter 31 in-app EN/TA/AR reader, EN & TA language defaults, 320/390/1280 layouts, external proof footer, persistent notes, 3 canonical routes, real heartclear-v309 offline reload, and preserved heartclear-media-v1');
  }finally{
   await browser.close();
  }

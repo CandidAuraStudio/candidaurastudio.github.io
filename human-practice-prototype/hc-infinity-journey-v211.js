@@ -220,7 +220,7 @@ function route(name){
   }else if(kitchen)requestAnimationFrame(()=>kitchen.scrollIntoView({block:'start',behavior:'auto'}));
  }
  else if(name==='books')typeof show==='function'&&show('library');
- else if(name==='reels'&&typeof show==='function')show('hcReels');
+ else if(name==='reels'){if(typeof window.hcOpenReels==='function')window.hcOpenReels();else if(typeof show==='function')show('hcReels');}
  else if(name==='sounds'&&typeof openSoundLab==='function')openSoundLab();
  else if(typeof show==='function')show('practices');
 }

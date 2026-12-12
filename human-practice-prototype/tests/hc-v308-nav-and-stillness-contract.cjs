@@ -31,14 +31,14 @@ for(const [name,src] of [
  assert.doesNotThrow(()=>new vm.Script(src,{filename:name}),name+' must parse cleanly');
 }
 
-// 2. Shell, SW precache, version stamps, and preserved caches alignment (HC v308).
-assert.match(html,/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=308'\)/,'SW registered at v308');
-assert.match(html,/HeartClear · HC v308/,'Settings stamp synced to v308');
-assert.match(homeVisible,/HeartClear · HC v308/,'Runtime Home stamp synced to v308');
-assert.match(sw,/const APP_CACHE='heartclear-v308';/,'APP_CACHE synced to heartclear-v308');
+// 2. Shell, SW precache, version stamps, and preserved caches alignment (HC v309).
+assert.match(html,/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=309'\)/,'SW registered at v309');
+assert.match(html,/HeartClear · HC v309/,'Settings stamp synced to v309');
+assert.match(homeVisible,/HeartClear · HC v309/,'Runtime Home stamp synced to v309');
+assert.match(sw,/const APP_CACHE='heartclear-v309';/,'APP_CACHE synced to heartclear-v309');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1';/,'MEDIA_CACHE must stay untouched');
-assert.match(spec,/heartclear-v308/,'Master spec documents HC v308');
-for(const asset of ['hc-bubble-v207.js?v=308','hc-flow-v220.js?v=308','hc-cinema-v239.js?v=308','hc-listening-hub-v254.js?v=308','hc-home-visible-v268.js?v=308']){
+assert.match(spec,/heartclear-v309/,'Master spec documents HC v309');
+for(const asset of ['hc-bubble-v207.js?v=308','hc-flow-v220.js?v=308','hc-cinema-v239.js?v=308','hc-listening-hub-v254.js?v=308','hc-home-visible-v268.js?v=309']){
  assert(html.includes('./'+asset),'index.html loads ./'+asset);
  assert(sw.includes("'./"+asset+"'"),'sw.js precaches ./'+asset);
 }

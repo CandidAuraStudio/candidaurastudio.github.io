@@ -100,12 +100,20 @@ function closeDrive(){
 }
 document.getElementById('hcOtClose').addEventListener('click',closeDrive);
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&activeDriveKey){closeDrive();event.preventDefault();}});
-function pauseNative(){
+function pauseNative(excludeEl){
  try{if(typeof saveBookBookmark==='function')saveBookBookmark()}catch(e){}
  try{if(typeof hcStoreSoundLabPosition==='function')hcStoreSoundLabPosition()}catch(e){}
  try{if(typeof audio!=='undefined'&&audio?.currentTime>0&&typeof chosenUrl!=='undefined'&&chosenUrl&&typeof rememberLastSession==='function')rememberLastSession(audio.currentTime)}catch(e){}
+ try{if(typeof hcStopClosingStillness==='function')hcStopClosingStillness(true)}catch(e){}
+ try{window.speechSynthesis?.cancel()}catch(e){}
+ try{if(typeof hcStopDriveVideo==='function'&&typeof hcDriveActiveKey!=='undefined'&&hcDriveActiveKey)hcStopDriveVideo(true)}catch(e){}
+ try{if(typeof hcStopCompactDriveAudio==='function')hcStopCompactDriveAudio()}catch(e){}
+ try{if(typeof window.hcStopOmAudioMini==='function')window.hcStopOmAudioMini(false)}catch(e){}
  try{if(typeof hcMixStop==='function'&&typeof hcMixDecks!=='undefined'&&hcMixDecks.length)hcMixStop(false)}catch(e){}
- document.querySelectorAll('audio,video').forEach(el=>{if(!el.paused)try{el.pause()}catch(e){}});
+ document.querySelectorAll('audio,video').forEach(el=>{
+  if(!el||el===excludeEl||el.id==='hcReelNativePreload')return;
+  if(!el.paused)try{el.pause()}catch(e){}
+ });
 }
 const originalDrive=window.openHcDriveMedia;
 window.openHcDriveMedia=function(key,sourceScreen){
@@ -121,6 +129,7 @@ window.openHcDriveMedia=function(key,sourceScreen){
  }
  closeDrive();
  pauseNative();
+ try{if(typeof window.hcReelStop==='function')window.hcReelStop()}catch(e){}
  try{if(typeof hcStopDriveVideo==='function')hcStopDriveVideo(true)}catch(e){}
  try{if(typeof hcStopCompactDriveAudio==='function')hcStopCompactDriveAudio()}catch(e){}
  activeDriveKey=key;
@@ -181,10 +190,20 @@ if(typeof originalReels==='function')window.hcOpenReels=function(){
 document.addEventListener('play',event=>{
  const target=event.target;
  if(!(target instanceof HTMLMediaElement))return;
- if(typeof hcMixDecks!=='undefined'&&hcMixDecks.some(deck=>deck.audio===target))return;
+ if(target.id==='hcReelNativePreload')return;
+ if(typeof hcMixDecks!=='undefined'&&hcMixDecks.some(deck=>deck.audio===target)){
+  try{if(typeof window.hcReelStop==='function'&&(window.HCNativeReels?.isActive?.()||document.getElementById('hcReelFrame')?.getAttribute('src')))window.hcReelStop()}catch(e){}
+  return;
+ }
+ if(target.id==='hcReelNativeVideo'){
+  closeDrive();
+  pauseNative(target);
+  return;
+ }
  closeDrive();
+ try{if(typeof window.hcReelStop==='function'&&(window.HCNativeReels?.isActive?.()||document.getElementById('hcReelFrame')?.getAttribute('src')))window.hcReelStop()}catch(e){}
  try{if(typeof hcMixStop==='function'&&typeof hcMixDecks!=='undefined'&&hcMixDecks.length)hcMixStop(false)}catch(e){}
- document.querySelectorAll('audio,video').forEach(el=>{if(el!==target&&!el.paused)try{el.pause()}catch(e){}});
+ document.querySelectorAll('audio,video').forEach(el=>{if(el!==target&&el.id!=='hcReelNativePreload'&&!el.paused)try{el.pause()}catch(e){}});
  queueMicrotask(()=>{
   if(target.paused)return;
   if(typeof getActiveMediaState==='function'){

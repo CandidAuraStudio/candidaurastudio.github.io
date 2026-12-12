@@ -105,9 +105,9 @@ assert(app.includes('2 books · 1 historical letter'),'Keep HeartClear-authored 
 assert(app.includes("language==='en'"),'Keep Reading Books language shelf intact');
 assert(app.includes('BOOK ONE · ENGLISH')&&app.includes('BOOK TWO · ENGLISH')&&app.includes('Your two books'),'Retain original authored-books collection');
 assert(!app.includes('Book Three · Imam Ali'),'Do not misrepresent Imam Ali as author of a HeartClear original book');
-assert(app.includes('HC v308')&&app.includes('./sw.js?v=308'),'App label and SW registration must agree on v308');
-assert(read('hc-home-visible-v268.js').includes('HeartClear · HC v308'),'Runtime Home stamp must agree on v308');
-assert(sw.includes("const APP_CACHE='heartclear-v308';"),'SW APP_CACHE must be heartclear-v308');
+assert(app.includes('HC v309')&&app.includes('./sw.js?v=309'),'App label and SW registration must agree on v309');
+assert(read('hc-home-visible-v268.js').includes('HeartClear · HC v309'),'Runtime Home stamp must agree on v309');
+assert(sw.includes("const APP_CACHE='heartclear-v309';"),'SW APP_CACHE must be heartclear-v309');
 assert(sw.includes("const MEDIA_CACHE='heartclear-media-v1';"),'SW MEDIA_CACHE must remain heartclear-media-v1');
 for(const precacheAsset of ['./human-knowledge/ali-letter-31.html','./human-knowledge/ali-letter-31-arabic.js','./human-knowledge/ali-letter-31-english.js','./human-knowledge/ali-letter-31-tamil.js']){
  assert(sw.includes("'"+precacheAsset+"'"),'sw.js must precache '+precacheAsset);
@@ -116,4 +116,4 @@ for(const [file,asset,ver] of [['index.html','hc-flow-v220.js','308'],['index.ht
  assert(read(file).includes('./'+asset+'?v='+ver),'Changed loader must use coordinated reader version: '+file);
  assert(sw.includes('./'+asset+'?v='+ver),'Precache must match loader: '+asset);
 }
-console.log('HeartClear Letter 31 (HC v308): Arabic SHA-256 (2,488 words), English ('+enWords.length+' words), Tamil ('+taWords.length+' Tamil tokens), reader UI, Library and precache checks passed.');
+console.log('HeartClear Letter 31 (HC v309): Arabic SHA-256 (2,488 words), English ('+enWords.length+' words), Tamil ('+taWords.length+' Tamil tokens), reader UI, Library and precache checks passed.');

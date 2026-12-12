@@ -1,0 +1,189 @@
+/* HeartClear Reels native media mode v309 (Option B).
+ * Applies only while a verified direct HTTPS MP4/WebM is active on #hcReelsStage.
+ * Cross-origin Google Drive fallback retains the original iframe & wide-swipe styling.
+ * Uses shared warm espresso/charcoal/gold HeartClear tokens (zero blue/cyan literals).
+ */
+#hcReels.active .hc-reels-stage.hc-native-reel-mode{
+  touch-action:none!important;
+  overscroll-behavior:contain;
+  background:var(--hc-ui-bg,#100e0b);
+}
+#hcReels.active .hc-reels-stage.hc-native-reel-mode #hcReelNativeVideo{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:var(--hc-ui-bg,#100e0b);
+  touch-action:none;
+  cursor:pointer;
+  border:0;
+}
+#hcReels #hcReelNativeVideo[hidden],
+#hcReels #hcReelNativePreload[hidden],
+#hcReels #hcReelNativeControls[hidden],
+#hcReels #hcReelNativeFallback[hidden]{
+  display:none!important;
+}
+/* In native mode, full-stage touch/wheel gestures own vertical swipe; hide BOTH Drive side lanes. */
+#hcReels.active .hc-reels-stage.hc-native-reel-mode #hcReelSwipeLeft,
+#hcReels.active .hc-reels-stage.hc-native-reel-mode #hcReelSwipeRail,
+#hcReels.active .hc-reels-stage.hc-native-reel-mode .hc-reels-copy,
+#hcReels.active .hc-reels-stage.hc-native-reel-mode .hc-reels-screen-shade,
+#hcReels.active .hc-reels-stage.hc-native-reel-mode .hc-reels-progress{
+  display:none!important;
+  pointer-events:none!important;
+}
+#hcReels.active .hc-reels-stage.hc-native-reel-mode .hc-reels-badge{
+  display:inline-flex!important;
+  align-items:center;
+  z-index:31!important;
+  top:calc(14px + env(safe-area-inset-top,0px))!important;
+  right:12px!important;
+  background:rgba(16,14,11,.68)!important;
+  border:1px solid rgba(216,180,119,.28)!important;
+  color:var(--hc-ui-type,#f5f1e8)!important;
+  pointer-events:none!important;
+}
+#hcReels .hc-native-reel-controls{
+  position:absolute;
+  z-index:33;
+  left:10px;
+  right:10px;
+  bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;
+  display:grid;
+  gap:8px;
+  max-width:min(calc(100% - 20px),570px);
+  margin-inline:auto;
+  padding:10px 11px 9px;
+  border-radius:17px;
+  background:linear-gradient(180deg,rgba(33,27,21,.78),rgba(16,14,11,.92));
+  border:1px solid rgba(216,180,119,.28);
+  color:var(--hc-ui-type,#f5f1e8);
+  touch-action:manipulation;
+}
+#hcReels .hc-native-reel-seek{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:9px;
+}
+#hcReels #hcReelNativeSeek{
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:32px;
+  margin:0;
+  padding:0;
+  accent-color:var(--hc-ui-gold,#d8b477);
+  cursor:pointer;
+  touch-action:pan-x;
+}
+#hcReels #hcReelNativeTime{
+  font:500 11px/1.25 system-ui,-apple-system,sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--hc-ui-type,#f5f1e8);
+  min-width:68px;
+  text-align:right;
+}
+#hcReels .hc-native-reel-actions{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:center;
+  gap:7px;
+}
+#hcReels .hc-native-reel-actions button{
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  margin:0;
+  padding:5px 2px;
+  border-radius:12px;
+  border:1px solid var(--hc-ui-border,#514333);
+  background:var(--hc-ui-surface,#211b15);
+  color:var(--hc-ui-type,#f5f1e8);
+  cursor:pointer;
+  font:650 15px/1.1 system-ui,-apple-system,sans-serif;
+  touch-action:manipulation;
+  white-space:nowrap;
+}
+#hcReels .hc-native-reel-actions button[data-hcr=play]{
+  background:var(--hc-ui-type,#f5f1e8);
+  color:var(--hc-ui-contrast,#100e0b);
+  border-color:var(--hc-ui-type,#f5f1e8);
+  font-size:19px;
+}
+#hcReels .hc-native-reel-actions button:focus-visible,
+#hcReels #hcReelNativeSeek:focus-visible,
+#hcReels .hc-native-reel-fallback button:focus-visible{
+  outline:3px solid var(--hc-ui-gold,#d8b477);
+  outline-offset:2px;
+}
+#hcReels .hc-native-reel-message{
+  font:500 11px/1.35 system-ui,-apple-system,sans-serif;
+  color:var(--hc-ui-gold,#d8b477);
+  text-align:center;
+}
+#hcReels .hc-native-reel-message:empty{
+  display:none;
+}
+#hcReels .hc-native-reel-fallback{
+  position:absolute;
+  z-index:30;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:24px;
+  text-align:center;
+  background:linear-gradient(160deg,var(--hc-ui-surface,#211b15),var(--hc-ui-bg,#100e0b));
+  color:var(--hc-ui-type,#f5f1e8);
+}
+#hcReels .hc-native-reel-fallback p{
+  margin:0;
+  max-width:290px;
+  font:500 14px/1.5 system-ui,-apple-system,sans-serif;
+  color:var(--hc-ui-type,#f5f1e8);
+}
+#hcReels .hc-native-reel-fallback-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+#hcReels .hc-native-reel-fallback button{
+  min-height:44px;
+  padding:10px 18px;
+  border-radius:12px;
+  border:1px solid var(--hc-ui-border,#514333);
+  background:var(--hc-ui-surface,#211b15);
+  color:var(--hc-ui-type,#f5f1e8);
+  font:650 14px/1.2 system-ui,-apple-system,sans-serif;
+  cursor:pointer;
+}
+#hcReels .hc-native-reel-fallback button[data-hcrf=next]{
+  background:var(--hc-ui-type,#f5f1e8);
+  color:var(--hc-ui-contrast,#100e0b);
+  border-color:var(--hc-ui-type,#f5f1e8);
+}
+@media(max-width:355px){
+  #hcReels .hc-native-reel-controls{left:5px;right:5px;padding:8px;gap:6px}
+  #hcReels .hc-native-reel-actions{gap:5px}
+  #hcReels .hc-native-reel-actions button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  #hcReels .hc-native-reel-controls *,
+  #hcReels .hc-native-reel-fallback *{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}

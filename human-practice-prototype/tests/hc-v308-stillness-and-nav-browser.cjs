@@ -91,7 +91,7 @@ async function runViewportChecks(browser,origin,label,viewport){
   await page.locator('#home.active').waitFor({timeout:12000});
 
   // 1. Version stamp & locked 6-tab bottom dock order + geometry.
-  assert.equal((await page.locator('#settings .app-version').textContent()).trim(),'HeartClear · HC v308',label+' version stamp');
+  assert.equal((await page.locator('#settings .app-version').textContent()).trim(),'HeartClear · HC v309',label+' version stamp');
   const expectedOrder=['hcFlowDockHome','hcFlowDockListen','hcCinemaReels','hcCinemaExplore','hcCinemaLibrary','hcCinemaSettings'];
   const actualOrder=await page.locator('#hcFlowDock > button').evaluateAll(nodes=>nodes.map(n=>n.id));
   assert.deepEqual(actualOrder,expectedOrder,label+' locked 6-tab dock order');

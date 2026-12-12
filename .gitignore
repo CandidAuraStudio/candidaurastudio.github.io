@@ -1,0 +1,14 @@
+# HeartClear: keep video binaries and local media staging folders outside Git.
+*.mp4
+*.webm
+*.mov
+*.m4v
+*.mkv
+*.avi
+human-practice-prototype/reels-media/
+human-practice-prototype/raw-videos/
+human-practice-prototype/converted-mp3/
+raw-videos/
+converted-mp3/
+node_modules/
+.DS_Store

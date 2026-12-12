@@ -168,6 +168,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)preserve()}
 const originalOm=window.hcOpenOmVoice;
 window.hcOpenOmVoice=openOm;
 window.hcOpenOmAudioMini=openOm;
+window.hcStopOmAudioMini=(clear=false)=>stop(clear);
 // Capture the multiple existing controls, including the earlier non-window-scoped
 // openHcDriveMedia() in the Sacred quick list, before legacy click handlers run.
 document.addEventListener('click',event=>{

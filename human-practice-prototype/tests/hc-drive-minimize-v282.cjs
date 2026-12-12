@@ -14,12 +14,12 @@ assert.match(source,/hc-ot-collapsed iframe\{position:relative/);
 assert.doesNotMatch(source,/hc-ot-collapsed iframe\{position:absolute!important;width:1px/);
 assert.match(source,/hc-ot-resume/);
 assert.match(source,/heartclearDriveLastOpenV1/);
-assert.match(html,/hc-playback-one-tap-v174\.js\?v=284/);
+assert.match(html,/hc-playback-one-tap-v174\.js\?v=309/);
 const appVersion=html.match(/register\('\.\/sw\.js\?v=(\d+)'\)/)?.[1];
 assert.ok(appVersion,'The application must register a versioned service worker');
 assert.match(sw,new RegExp("const APP_CACHE='heartclear-v"+appVersion+"'"));
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
-assert.match(sw,/hc-playback-one-tap-v174\.js\?v=284/);
+assert.match(sw,/hc-playback-one-tap-v174\.js\?v=309/);
 const memory=new Map();
 function launch(){
  const els=new Map();

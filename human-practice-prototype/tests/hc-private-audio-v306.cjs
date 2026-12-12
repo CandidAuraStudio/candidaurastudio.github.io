@@ -26,12 +26,12 @@ assert.match(mod, /VIDEO_EXT=new Set\(\['\.mp4'/, 'Must reject raw video files')
 assert.match(mod, /Confirm remove/, 'Must require deliberate confirmation before deleting an imported track');
 assert.doesNotMatch(mod, /fetch\(|XMLHttpRequest/, 'Must never upload private audio over the network');
 
-// 2. Shell, precache & Listening integration alignment (v308 shell, v306 private audio module).
+// 2. Shell, precache & Listening integration alignment (v309 shell, v306 private audio module).
 assert.match(html, /<script src="\.\/hc-private-audio-v306\.js\?v=306"><\/script>/, 'index.html loads private audio module');
-assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js\?v=308'\)/, 'SW registered at v308');
-assert.match(html, /HeartClear · HC v308/, 'Settings stamp updated to v308');
-assert.match(read('hc-home-visible-v268.js'), /HeartClear · HC v308/, 'Runtime Home module stamp updated to v308');
-assert.match(sw, /const APP_CACHE='heartclear-v308';/, 'APP_CACHE updated to heartclear-v308');
+assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js\?v=309'\)/, 'SW registered at v309');
+assert.match(html, /HeartClear · HC v309/, 'Settings stamp updated to v309');
+assert.match(read('hc-home-visible-v268.js'), /HeartClear · HC v309/, 'Runtime Home module stamp updated to v309');
+assert.match(sw, /const APP_CACHE='heartclear-v309';/, 'APP_CACHE updated to heartclear-v309');
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1';/, 'MEDIA_CACHE untouched');
 assert.match(sw, /'\.\/hc-private-audio-v306\.js\?v=306'/, 'sw.js precaches private audio module');
 assert.match(hub, /window\.hcPrivateAudio\?\.list/, 'All Listening surfaces saved private tracks without adding upload prompts');
@@ -40,4 +40,4 @@ assert.match(hub, /window\.hcPrivateAudio\?\.list/, 'All Listening surfaces save
 assert.equal(fs.existsSync(path.join(root, 'raw-videos')), false, 'No raw-videos folder in repo');
 assert.equal(fs.existsSync(path.join(root, 'converted-mp3')), false, 'No converted-mp3 folder in repo');
 
-console.log('PASS: HeartClear v306 private on-device IndexedDB audio contract, single-player routing, isolation, and v308 shell alignment');
+console.log('PASS: HeartClear v306 private on-device IndexedDB audio contract, single-player routing, isolation, and v309 shell alignment');
