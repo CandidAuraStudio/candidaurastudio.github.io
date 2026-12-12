@@ -74,15 +74,10 @@ for(const [name,src] of [['hc-reels-native-v309.css',nativeCss],['hc-reels-nativ
  }
 }
 
-// 3. Shipped external manifest config: schema 2, verified R2 externalManifestUrl, empty inline items (no local binaries).
+// 3. Shipped external manifest config: schema 2, empty externalManifestUrl and empty inline items until verified & approved.
 assert.equal(manifest.schema,2,'Manifest uses schema v2');
-assert.equal(
- manifest.externalManifestUrl,
- 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json',
- 'externalManifestUrl must point to verified Cloudflare R2 manifest'
-);
-assert.match(manifest.externalManifestUrl,/^https:\/\/[a-z0-9.-]+\/reels-manifest\.json$/);
-assert.deepEqual(manifest.items,[],'inline items must stay empty (video list lives in external R2 manifest)');
+assert.equal(manifest.externalManifestUrl,'','externalManifestUrl must remain empty until approved');
+assert.deepEqual(manifest.items,[],'inline items must stay empty');
 assert.ok(manifest.maxItems>=100,'Manifest maxItems supports at least 100 public videos');
 assert.match(onboardingDoc,/externalManifestUrl/);
 assert.match(onboardingDoc,/100/);

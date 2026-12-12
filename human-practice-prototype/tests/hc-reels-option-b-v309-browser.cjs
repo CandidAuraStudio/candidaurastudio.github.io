@@ -138,12 +138,8 @@ async function runViewportChecks(browser,origin,label,viewport){
    assert.equal((await page.locator('#settings .app-version').textContent()).trim(),'HeartClear · HC v310',label+' v310 stamp');
    const defaultStatus=await page.evaluate(()=>window.HCNativeReels.getStatus());
    assert.equal(defaultStatus.ready,true,label+' manifest loader ready');
-   assert.equal(defaultStatus.mapped,0,label+' blocked external R2 falls back cleanly with 0 mapped');
-   assert.equal(
-    defaultStatus.externalUrl,
-    'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json',
-    label+' configured Cloudflare R2 externalManifestUrl recognized'
-   );
+   assert.equal(defaultStatus.mapped,0,label+' empty manifest keeps 0 native items mapped');
+   assert.equal(defaultStatus.externalUrl,'',label+' externalManifestUrl stays empty until approved');
 
    // Fresh session: open Reels from Infinity Journey ("Watch Reels") without opening Reels first.
    await page.evaluate(()=>window.HCInfinityJourney.open());
