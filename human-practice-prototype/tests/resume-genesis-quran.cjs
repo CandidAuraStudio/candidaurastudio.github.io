@@ -6,6 +6,12 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const test=async(kind,snapshot,expected)=>{
   const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true});
+  await context.addInitScript(()=>{
+   try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+    access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+    user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+   }));}catch(_){}
+  });
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   // The external audio/verse servers must not affect an offline-safe resume test.
@@ -73,6 +79,12 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
  };
  const testGita=async()=>{
   const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true});
+  await context.addInitScript(()=>{
+   try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+    access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+    user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+   }));}catch(_){}
+  });
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8765/')?route.continue():route.abort());

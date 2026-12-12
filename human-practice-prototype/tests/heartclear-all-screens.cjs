@@ -3,7 +3,14 @@ const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  for(const width of [393,1280]){
-  const page=await browser.newPage({viewport:{width,height:850},serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block'});
+  await context.addInitScript(()=>{
+   try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+    access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+    user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+   }));}catch(_){}
+  });
+  const page=await context.newPage();
   page.setDefaultTimeout(4500);
   const errors=[];
   page.on('pageerror',e=>{errors.push(e.stack||e.message);console.error('PAGE ERROR',e.stack||e.message)});
@@ -84,6 +91,8 @@ const assert=require('node:assert/strict');
   await page.evaluate(()=>show('practices'));
   assert.ok(await page.locator('#practices .practice-card').count()>6,'Meditation entries missing');
   await page.locator('#practices [data-session="wake"]').first().click();
+  assert.equal(await page.evaluate(()=>typeof currentSoundKey==='string'?currentSoundKey:''),'hcl-wake','Direct MP3 playback for Deep Wake Up');
+  await page.evaluate(()=>hcStartGuidedByTitle('Deep Wake Up'));
   await page.locator('#player.active').waitFor();
   await page.locator('#hcGuidedNext').click();
   assert.match(await page.locator('#sessionKicker').innerText(),/Noon Reset/i);
@@ -115,7 +124,7 @@ const assert=require('node:assert/strict');
   assert.equal(await profile.evaluate(x=>x.open),false,'Settings profile did not collapse');
   assert.deepEqual(errors,[],width+' JavaScript exceptions');
   console.log('PASS',width,'screens',screens.length,'meditation, player, search, no exceptions');
-  await page.close();
+  await context.close();
  }
  await browser.close();
 })().catch(e=>{console.error('SITEWIDE AUDIT FAILURE',e.stack||e);process.exit(1)});

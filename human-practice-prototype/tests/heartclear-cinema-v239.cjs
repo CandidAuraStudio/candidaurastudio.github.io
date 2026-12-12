@@ -6,7 +6,14 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
  try{
   for(const width of [360,393,1280]){
-   const page=await browser.newPage({viewport:{width,height:850},isMobile:width<700,hasTouch:width<700,serviceWorkers:'block'});
+   const context=await browser.newContext({viewport:{width,height:850},isMobile:width<700,hasTouch:width<700,serviceWorkers:'block'});
+   await context.addInitScript(()=>{
+    try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+     access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+     user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+    }));}catch(_){}
+   });
+   const page=await context.newPage();
    page.setDefaultTimeout(6000);
    const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message));
    await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8765/')?route.continue():route.abort());
@@ -82,6 +89,8 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
    assert.deepEqual(defects,[],'Incomplete scene coverage: '+JSON.stringify(defects));
    await page.evaluate(()=>show('practices'));
    await page.locator('#practices [data-session="wake"]').first().click();
+   assert.equal(await page.evaluate(()=>typeof currentSoundKey==='string'?currentSoundKey:''),'hcl-wake','Direct MP3 playback for Deep Wake Up');
+   await page.evaluate(()=>hcStartGuidedByTitle('Deep Wake Up'));
    await page.locator('#player.active').waitFor();
    await page.locator('#hcGuidedNext').click();
    assert.match(await page.locator('#sessionKicker').innerText(),/Noon Reset/i);
@@ -89,7 +98,7 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
    assert.equal(await page.locator('#optionsPanel').evaluate(el=>el.classList.contains('open')),true);
    assert.deepEqual(errors,[],'Unexpected JavaScript errors');
    console.log('PASS: cinematic '+width+'px — 6-icon dock, Settings, Explore, Reels, Search engine, '+(ids.length-1)+' screens, playback controls');
-   await page.close();
+   await context.close();
   }
  }finally{await browser.close()}
 })().catch(e=>{console.error('CINEMATIC SITEWIDE FAIL',e.stack||e);process.exit(1)});

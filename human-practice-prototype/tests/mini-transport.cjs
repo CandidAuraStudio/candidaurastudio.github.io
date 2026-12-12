@@ -12,7 +12,7 @@ assert.ok(registrationIndex>=0,'HeartClear must register a versioned service wor
 const shellVersion=html.slice(registrationIndex+SW_REGISTER_PREFIX.length).split("'")[0];
 assert.ok(/^\d+$/.test(shellVersion),'Service worker registration must have a numeric version');
 assert.ok(html.includes('HeartClear · HC v'+shellVersion),'Settings must display the active shell version');
-assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"';"),'Service-worker shell cache must match the registration');
+assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"'")||sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"-"),'Service-worker shell cache must match the registration');
 function assertAssetPrecached(file){
  const marker='<script src="./'+file+'?v=';
  const start=html.indexOf(marker);
@@ -27,6 +27,12 @@ assert.ok(sw.includes("const MEDIA_CACHE='heartclear-media-v1';"),'Personal offl
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true});
+ await context.addInitScript(()=>{
+  try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+   access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+   user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+  }));}catch(_){}
+ });
  const page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const base='http://127.0.0.1:8765/human-practice-prototype/';

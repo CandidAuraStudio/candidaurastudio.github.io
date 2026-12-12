@@ -71,10 +71,10 @@ const html=read('index.html');
 const sw=read('sw.js');
 const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'310','App shell v310 adds SW network-first + SKIP_WAITING update banner, breathwork pacing ring & Daily Reflection onto v309');
-assert.match(html,/HeartClear · HC v310/);
+assert.equal(shell[1],'311','App shell v311 adds invite-only auth, guided meditations, unified polish & fresh SW cache');
+assert.match(html,/HeartClear · HC v311/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v310'/);
+assert.match(sw,/const APP_CACHE='heartclear-v311/);
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-english\.js'/,'SW precaches in-app Letter 31 English translation');
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-tamil\.js'/,'SW precaches in-app Letter 31 Tamil translation');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
@@ -85,9 +85,9 @@ assert.match(sw,/'\.\/icon\.svg\?v=297'/,'SW precache icon.svg query string matc
 
 for(const name of themedFiles.filter(name=>name!=='index.html'&&name!=='human-knowledge/ali-letter-31.html')){
   const escaped=name.replace(/\./g,'\\.');
-  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306|307|308|309|310)');
+  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306|307|308|309|310|311[a-z]?)');
   assert.ok(versioned.test(html)||versioned.test(sw),
-    name+' must be versioned (v299/v303/v304/v305/v306/v307/v308/v309/v310) in the app shell or offline precache');
+    name+' must be versioned (v299..v311) in the app shell or offline precache');
 }
 
 // Lazy-loaded modules must request the same cache-busted source as the PWA precache.
