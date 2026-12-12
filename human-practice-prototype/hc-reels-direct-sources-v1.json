@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "externalManifestUrl": "",
+  "externalManifestUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json",
   "maxItems": 200,
-  "description": "HeartClear Reels external video manifest. Video binaries stay outside Git; original Google Drive IDs remain authoritative fallback until verified HTTPS MP4/WebM sources are configured.",
+  "description": "HeartClear Reels external video manifest. Video binaries stay outside Git; original Google Drive IDs remain authoritative fallback.",
   "items": []
 }
