@@ -88,159 +88,6 @@
     return getUserFullName(user) || String(user.email || '').trim();
   }
 
-  function getGreetingPrefix() {
-    const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) return 'Good morning';
-    if (hour >= 12 && hour < 17) return 'Good afternoon';
-    if (hour >= 17 && hour < 21) return 'Good evening';
-    return 'Good night';
-  }
-
-  function openBreathWithPreset(cadence) {
-    try {
-      if (typeof window.hcOpenBreathPacer === 'function') window.hcOpenBreathPacer();
-      else if (typeof window.show === 'function') window.show('quietTimer');
-      if (cadence && typeof window.hcSelectBreathPreset === 'function') {
-        window.hcSelectBreathPreset(cadence);
-      }
-    } catch (_) {}
-  }
-
-  function openDailyReflectionSection() {
-    try {
-      if (typeof window.show === 'function') window.show('practices');
-      window.requestAnimationFrame(() => {
-        const card = document.getElementById('hcDailyReflectionCard');
-        if (card && typeof card.scrollIntoView === 'function') {
-          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    } catch (_) {}
-  }
-
-  function openReelsSection() {
-    try {
-      if (typeof window.hcOpenReels === 'function') window.hcOpenReels();
-      else if (typeof window.show === 'function') window.show('hcReels');
-    } catch (_) {}
-  }
-
-  function buildHomeCoreHub() {
-    const home = document.getElementById('home');
-    if (!home) return null;
-    let hub = document.getElementById('hcHomeCoreHub');
-    if (hub) return hub;
-    hub = document.createElement('div');
-    hub.id = 'hcHomeCoreHub';
-    hub.className = 'hc-core-hub';
-    hub.innerHTML =
-      '<header class="hc-core-header">' +
-        '<div class="hc-core-brand">' +
-          '<span class="hc-core-brand-mark" aria-hidden="true"><img src="./icon.svg?v=297" width="22" height="22" alt=""></span>' +
-          '<span class="hc-core-brand-name">HeartClear</span>' +
-        '</div>' +
-        '<h1 id="hcCoreGreeting" class="hc-core-greeting">Welcome</h1>' +
-        '<p class="hc-core-subtitle">A calm space for breath, daily reflection, and quiet presence.</p>' +
-      '</header>' +
-      '<div class="hc-core-grid" role="region" aria-label="Core HeartClear practices">' +
-        '<article id="hcCoreBreathCard" class="hc-core-card">' +
-          '<div class="hc-core-card-top">' +
-            '<span class="hc-core-badge">Breath</span>' +
-            '<span class="hc-core-meta">Pacing ring · chimes</span>' +
-          '</div>' +
-          '<h2 class="hc-core-card-title">Breathwork</h2>' +
-          '<p class="hc-core-card-desc">Follow a gentle pacing ring at your own rhythm, with optional soft harmonic chimes.</p>' +
-          '<div class="hc-core-presets" role="group" aria-label="Quick breathwork cadences">' +
-            '<button type="button" class="hc-core-chip" data-hc-breath="4,4,4,4">Box 4-4-4-4</button>' +
-            '<button type="button" class="hc-core-chip" data-hc-breath="4,7,8,0">4-7-8 Relax</button>' +
-            '<button type="button" class="hc-core-chip" data-hc-breath="5.5,0,5.5,0">Coherent 5.5</button>' +
-          '</div>' +
-          '<button type="button" id="hcCoreOpenBreathBtn" class="hc-core-cta hc-core-cta-primary">Start Breathwork</button>' +
-        '</article>' +
-        '<article id="hcCoreReflectionCard" class="hc-core-card">' +
-          '<div class="hc-core-card-top">' +
-            '<span class="hc-core-badge">Check-in</span>' +
-            '<span id="hcCoreStreakPill" class="hc-core-streak">0 day streak</span>' +
-          '</div>' +
-          '<h2 class="hc-core-card-title">Daily Reflection</h2>' +
-          '<p id="hcCoreReflectionSummary" class="hc-core-card-desc">Pause for a one-tap mood check-in and a private note, saved quietly on this device.</p>' +
-          '<button type="button" id="hcCoreOpenReflectionBtn" class="hc-core-cta">Open Daily Reflection</button>' +
-        '</article>' +
-        '<article id="hcCoreReelsCard" class="hc-core-card">' +
-          '<div class="hc-core-card-top">' +
-            '<span class="hc-core-badge">Watch</span>' +
-            '<span class="hc-core-meta">Swipe gently</span>' +
-          '</div>' +
-          '<h2 class="hc-core-card-title">Reels</h2>' +
-          '<p class="hc-core-card-desc">Short, unhurried clips for awareness and quiet reflection—mute or unmute anytime.</p>' +
-          '<button type="button" id="hcCoreOpenReelsBtn" class="hc-core-cta">Watch Reels</button>' +
-        '</article>' +
-      '</div>';
-
-    home.prepend(hub);
-
-    hub.addEventListener('click', (event) => {
-      const presetBtn = event.target.closest('button[data-hc-breath]');
-      if (presetBtn) {
-        openBreathWithPreset(presetBtn.dataset.hcBreath);
-        return;
-      }
-      if (event.target.closest('#hcCoreOpenBreathBtn')) {
-        openBreathWithPreset('');
-        return;
-      }
-      if (event.target.closest('#hcCoreOpenReflectionBtn')) {
-        openDailyReflectionSection();
-        return;
-      }
-      if (event.target.closest('#hcCoreOpenReelsBtn')) {
-        openReelsSection();
-      }
-    });
-
-    return hub;
-  }
-
-  function syncHomeCoreHub() {
-    const greetingEl = document.getElementById('hcCoreGreeting');
-    if (greetingEl) {
-      const name = currentSession && currentSession.user ? getUserFullName(currentSession.user) : '';
-      const prefix = getGreetingPrefix();
-      greetingEl.textContent = name ? prefix + ', ' + name : prefix;
-    }
-
-    const streakEl = document.getElementById('hcCoreStreakPill');
-    const summaryEl = document.getElementById('hcCoreReflectionSummary');
-    if (streakEl || summaryEl) {
-      let streakText = '';
-      const liveStreak = document.getElementById('hcReflectionStreak');
-      if (liveStreak && liveStreak.textContent) {
-        streakText = liveStreak.textContent.trim();
-      }
-      if (streakEl) {
-        streakEl.textContent = streakText || '0 day streak';
-      }
-      if (summaryEl) {
-        let todayMood = '';
-        try {
-          const raw = window.localStorage.getItem('heartclearDailyReflectionV1');
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            const dt = new Date();
-            const key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
-            const entry = parsed && parsed.entries && parsed.entries[key];
-            if (entry && entry.mood) {
-              todayMood = String(entry.mood).charAt(0).toUpperCase() + String(entry.mood).slice(1);
-            }
-          }
-        } catch (_) {}
-        summaryEl.textContent = todayMood
-          ? 'Checked in today feeling ' + todayMood + '. Add or update your private note anytime.'
-          : 'Pause for a one-tap mood check-in and a private note, saved quietly on this device.';
-      }
-    }
-  }
-
   function hideLegacyPreviewChrome() {
     try {
       const settingsRows = document.querySelectorAll('#settings .setting-row');
@@ -405,7 +252,6 @@
     const gate = buildGateMarkup();
     const bar = buildHeaderPill();
     const settingsRow = ensureSettingsAccountRow();
-    buildHomeCoreHub();
     const identityEl = document.getElementById('hcAuthIdentity');
     const settingsDetail = document.getElementById('hcSettingsAuthDetail');
 
@@ -432,7 +278,6 @@
       if (settingsRow) settingsRow.hidden = false;
       bar.hidden = false;
       hideLegacyPreviewChrome();
-      syncHomeCoreHub();
     } else {
       isLocked = true;
       document.documentElement.classList.add('hc-auth-locked');
@@ -878,22 +723,9 @@
   function init() {
     buildGateMarkup();
     buildHeaderPill();
-    buildHomeCoreHub();
     ensureSettingsAccountRow();
     wireEvents();
     hideLegacyPreviewChrome();
-
-    // Keep Daily Reflection streak & summary synced when returning Home or saving a reflection.
-    const homeEl = document.getElementById('home');
-    if (homeEl && typeof MutationObserver === 'function') {
-      new MutationObserver(() => {
-        if (homeEl.classList.contains('active')) syncHomeCoreHub();
-      }).observe(homeEl, { attributes: true, attributeFilter: ['class'] });
-    }
-    const streakNode = document.getElementById('hcReflectionStreak');
-    if (streakNode && typeof MutationObserver === 'function') {
-      new MutationObserver(() => syncHomeCoreHub()).observe(streakNode, { childList: true, characterData: true, subtree: true });
-    }
 
     // Synchronous initial state avoids any unlocked flash for signed-out visitors
     // while allowing already signed-in PWA users to open smoothly offline.

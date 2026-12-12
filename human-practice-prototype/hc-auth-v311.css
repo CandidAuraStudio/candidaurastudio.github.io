@@ -296,17 +296,7 @@ html.hc-booting #hcAuthBar {
 }
 
 body:has(#hcReels.active) #hcAuthBar,
-body.hc-reels-active #hcAuthBar,
-body:has(#hcReels.active) #hcFlowDock,
-body.hc-reels-active #hcFlowDock,
-body:has(#hcReels.active) #hcFlowTop,
-body.hc-reels-active #hcFlowTop,
-body:has(#hcReels.active) #hcCinemaHero,
-body.hc-reels-active #hcCinemaHero,
-body:has(#hcReels.active) #globalMini,
-body.hc-reels-active #globalMini,
-body:has(#hcReels.active) #updateBanner,
-body.hc-reels-active #updateBanner {
+body.hc-reels-active #hcAuthBar {
   display: none !important;
 }
 
@@ -315,12 +305,11 @@ body.hc-reels-active #updateBanner {
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  padding: 4px 5px 4px 12px;
+  padding: 4px 5px 4px 11px;
   border-radius: 999px;
-  background-color: #fffdf9;
-  border: 1px solid #dfd6c7;
-  color: #1f2421;
-  box-shadow: 0 2px 10px rgba(31, 36, 33, 0.05);
+  background-color: rgba(33, 27, 21, 0.92);
+  border: 1px solid rgba(216, 180, 119, 0.3);
+  color: #f5f1e8;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 12px;
   line-height: 1.2;
@@ -331,12 +320,12 @@ body.hc-reels-active #updateBanner {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #8b6a35;
+  background-color: #d8b477;
   flex: 0 0 auto;
 }
 
 .hc-auth-pill-text {
-  color: #1f2421;
+  color: #f5f1e8;
   font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -347,27 +336,25 @@ body.hc-reels-active #updateBanner {
 .hc-auth-signout {
   flex: 0 0 auto;
   min-height: 30px;
-  padding: 5px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid #cfc4b1;
-  background-color: #efe8db;
-  color: #1f2421;
+  border: 1px solid rgba(245, 241, 232, 0.2);
+  background-color: rgba(245, 241, 232, 0.1);
+  color: #f5f1e8;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.1;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .hc-auth-signout:hover {
-  background-color: #e4dac8;
-  border-color: #b8893f;
+  background-color: rgba(245, 241, 232, 0.18);
 }
 
 .hc-auth-signout:focus-visible {
-  outline: 2px solid #b8893f;
+  outline: 2px solid #d8b477;
   outline-offset: 2px;
 }
 
@@ -381,442 +368,6 @@ body.hc-reels-active #updateBanner {
 #hcLocalProfileCard .hc-settings-hint,
 .hc-auth-hide-legacy-preview {
   display: none !important;
-}
-
-/* === 5. Calm Warm-Linen Experience: Three Core Sections (Breathwork, Daily Reflection, Reels) === */
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) {
-  background-color: #f7f3eb !important;
-  background-image: radial-gradient(circle at 50% 0%, #fffdf8 0%, #f7f3eb 64%, #efe8db 100%) !important;
-  color: #1f2421 !important;
-  color-scheme: light;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) #hcCinemaBackdrop {
-  display: none !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) .app {
-  max-width: 980px !important;
-  margin-inline: auto !important;
-  padding: calc(12px + env(safe-area-inset-top, 0px)) clamp(14px, 3.2vw, 28px) calc(96px + env(safe-area-inset-bottom, 0px)) !important;
-  background: transparent !important;
-  color: #1f2421 !important;
-}
-
-/* Keep ONLY the three core sections visible on Home (preserve #home.hc-bubble-detail for Explore views). */
-html.hc-auth-unlocked body.hc-cinema #home.screen.active:not(.hc-bubble-mode):not(.hc-bubble-detail) > :not(#hcHomeCoreHub),
-html.hc-auth-unlocked body.hc-cinema #home.screen.active.hc-home-layout-268:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcHomeBrandBar,
-html.hc-auth-unlocked body.hc-cinema #home.screen.active.hc-home-layout-268:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcCorePathsClassic,
-html.hc-auth-unlocked body.hc-cinema #home.screen.active.hc-home-layout-268:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcQuranFirst,
-html.hc-auth-unlocked body.hc-cinema #home.screen.active.hc-home-layout-268:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcGenesisCard,
-html.hc-auth-unlocked body.hc-cinema #home.screen.active.hc-home-layout-268:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcHinduHome,
-html.hc-auth-unlocked body.hc-cinema #home.screen.active.hc-home-layout-268:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcHinduHomeStatus,
-html.hc-auth-unlocked body.hc-cinema #home.screen.active.hc-home-layout-268:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcHomeCalendarMonth,
-#home:not(.hc-bubble-detail) > :not(#hcHomeCoreHub) {
-  display: none !important;
-}
-
-#home.hc-bubble-detail #hcHomeCoreHub {
-  display: none !important;
-}
-
-#hcHomeCoreHub {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(18px, 3vw, 28px);
-  padding: clamp(6px, 1.5vw, 16px) 0 12px;
-  color: #1f2421;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  box-sizing: border-box;
-}
-
-#hcHomeCoreHub *,
-#hcHomeCoreHub *::before,
-#hcHomeCoreHub *::after {
-  box-sizing: border-box;
-}
-
-.hc-core-header {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 620px;
-}
-
-.hc-core-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.hc-core-brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background-color: #1f2421;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 12px rgba(31, 36, 33, 0.12);
-}
-
-.hc-core-brand-mark img {
-  width: 22px;
-  height: 22px;
-  display: block;
-}
-
-.hc-core-brand-name {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8b6a35;
-}
-
-.hc-core-greeting {
-  margin: 0;
-  font-size: clamp(26px, 5vw, 38px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: #1f2421;
-}
-
-.hc-core-subtitle {
-  margin: 0;
-  font-size: clamp(14px, 2vw, 16px);
-  line-height: 1.5;
-  color: #5a564e;
-}
-
-.hc-core-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-@media (min-width: 820px) {
-  .hc-core-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-  }
-}
-
-.hc-core-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: clamp(20px, 3vw, 26px);
-  border-radius: 22px;
-  background-color: #fffdf9;
-  border: 1px solid #dfd6c7;
-  box-shadow: 0 10px 28px rgba(31, 36, 33, 0.06);
-  color: #1f2421;
-}
-
-.hc-core-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.hc-core-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: #efe8db;
-  color: #6b5228;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hc-core-meta {
-  font-size: 12px;
-  color: #6b655b;
-}
-
-.hc-core-streak {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: #f4ead6;
-  border: 1px solid #dcc79d;
-  color: #5c4318;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.hc-core-card-title {
-  margin: 0;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: #1f2421;
-}
-
-.hc-core-card-desc {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #5a564e;
-  flex: 1 1 auto;
-}
-
-.hc-core-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 2px;
-}
-
-.hc-core-chip {
-  min-height: 34px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid #cfc4b1;
-  background-color: #f7f3eb;
-  color: #1f2421;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.hc-core-chip:hover {
-  background-color: #efe8db;
-  border-color: #8b6a35;
-}
-
-.hc-core-cta {
-  width: 100%;
-  min-height: 46px;
-  margin-top: 4px;
-  padding: 11px 16px;
-  border-radius: 13px;
-  border: 1px solid #cfc4b1;
-  background-color: #efe8db;
-  color: #1f2421;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.hc-core-cta:hover {
-  background-color: #e5dcc9;
-  border-color: #b8893f;
-}
-
-.hc-core-cta-primary {
-  background-color: #1f2421;
-  border-color: #1f2421;
-  color: #f7f3eb;
-}
-
-.hc-core-cta-primary:hover {
-  background-color: #2e3531;
-  border-color: #2e3531;
-}
-
-.hc-core-chip:focus-visible,
-.hc-core-cta:focus-visible {
-  outline: 2px solid #b8893f;
-  outline-offset: 2px;
-}
-
-/* Simplify #practices to focus cleanly on Breathwork & Daily Reflection. */
-#practices .category-tabs,
-#practices .hc-practice-group,
-#practices [data-session="livingQuran"],
-#practices .hc-practice-timer:not(:has(#hcOpenBreathPacerBtn)),
-#practices .hc-practice-intro {
-  display: none !important;
-}
-
-#practices .hc-practice-timer:has(#hcOpenBreathPacerBtn),
-#practices #hcDailyReflectionCard {
-  background: #fffdf9 !important;
-  border: 1px solid #dfd6c7 !important;
-  border-radius: 20px !important;
-  color: #1f2421 !important;
-  box-shadow: 0 10px 28px rgba(31, 36, 33, 0.06) !important;
-}
-
-#practices .hc-practice-timer:has(#hcOpenBreathPacerBtn) b,
-#practices #hcDailyReflectionCard h3,
-#practices #hcDailyReflectionCard summary {
-  color: #1f2421 !important;
-}
-
-#practices .hc-practice-timer:has(#hcOpenBreathPacerBtn) small,
-#practices #hcDailyReflectionCard small,
-#practices #hcDailyReflectionCard label,
-#practices #hcDailyReflectionCard .hc-reflection-status {
-  color: #5a564e !important;
-}
-
-#practices #hcDailyReflectionCard .kicker {
-  color: #8b6a35 !important;
-}
-
-#practices .hc-practice-timer:has(#hcOpenBreathPacerBtn) button,
-#practices #hcReflectionSaveBtn {
-  background: #1f2421 !important;
-  color: #f7f3eb !important;
-  border-color: #1f2421 !important;
-}
-
-#practices #hcReflectionMoods button {
-  background: #f7f3eb !important;
-  color: #1f2421 !important;
-  border: 1px solid #cfc4b1 !important;
-}
-
-#practices #hcReflectionMoods button[aria-pressed="true"] {
-  background: #1f2421 !important;
-  color: #f7f3eb !important;
-  border-color: #1f2421 !important;
-}
-
-#practices #hcReflectionNote {
-  background: #f7f3eb !important;
-  color: #1f2421 !important;
-  border: 1px solid #cfc4b1 !important;
-}
-
-#practices .hc-reflection-io {
-  background: #efe8db !important;
-  color: #1f2421 !important;
-  border: 1px solid #cfc4b1 !important;
-}
-
-#practices #hcReflectionStreak {
-  background: #f4ead6 !important;
-  color: #5c4318 !important;
-  border: 1px solid #dcc79d !important;
-}
-
-/* Calm warm-linen treatment for Breathwork (#quietTimer) and top chrome. */
-#quietTimer .glass {
-  background: #fffdf9 !important;
-  border: 1px solid #dfd6c7 !important;
-  border-radius: 22px !important;
-  color: #1f2421 !important;
-  box-shadow: 0 12px 32px rgba(31, 36, 33, 0.06) !important;
-}
-
-#quietTimer h2,
-#quietTimer label,
-#quietTimer .hc-quiet-time,
-#quietTimer .hc-quiet-disc,
-#quietTimer .hc-quiet-disc strong,
-#quietTimer .hc-quiet-disc span {
-  color: #1f2421 !important;
-}
-
-#quietTimer p,
-#quietTimer .hc-quiet-disc small,
-#quietTimer .player-status {
-  color: #5a564e !important;
-}
-
-#quietTimer .kicker {
-  color: #8b6a35 !important;
-}
-
-#quietTimer .glass > p:last-of-type {
-  display: none !important;
-}
-
-#quietTimer select,
-#quietTimer input[type="number"] {
-  background: #f7f3eb !important;
-  color: #1f2421 !important;
-  border: 1px solid #cfc4b1 !important;
-}
-
-#quietTimer .hc-breath-presets button {
-  background: #f7f3eb !important;
-  color: #1f2421 !important;
-  border: 1px solid #cfc4b1 !important;
-}
-
-#quietTimer .hc-breath-presets button[aria-pressed="true"],
-#quietTimer #hcTimerStart {
-  background: #1f2421 !important;
-  color: #f7f3eb !important;
-  border-color: #1f2421 !important;
-}
-
-#quietTimer .btn.secondary,
-#quietTimer .collection-back {
-  background: #efe8db !important;
-  color: #1f2421 !important;
-  border: 1px solid #cfc4b1 !important;
-}
-
-#quietTimer .hc-breath-ring-track {
-  stroke: #dfd6c7 !important;
-}
-
-#quietTimer .hc-breath-ring-progress {
-  stroke: #8b6a35 !important;
-}
-
-#quietTimer .hc-quiet-disc {
-  background: #f7f3eb !important;
-  border: 1px solid #dfd6c7 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) #hcCinemaHero {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  padding: 6px 2px 10px !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) #hcCinemaEyebrow {
-  color: #8b6a35 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) #hcCinemaTitle {
-  color: #1f2421 !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) #hcCinemaSubtitle {
-  color: #5a564e !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) #hcFlowDock {
-  background: rgba(255, 253, 249, 0.94) !important;
-  border: 1px solid #dfd6c7 !important;
-  box-shadow: 0 10px 28px rgba(31, 36, 33, 0.1) !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) #hcFlowDock button {
-  color: #5a564e !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) #hcFlowDock button[aria-current="page"] {
-  background: #1f2421 !important;
-  color: #f7f3eb !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active) #hcFlowTop button {
-  background: #fffdf9 !important;
-  color: #1f2421 !important;
-  border: 1px solid #dfd6c7 !important;
 }
 
 @media (max-width: 390px) {
