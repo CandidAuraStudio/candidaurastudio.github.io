@@ -34,19 +34,21 @@ for(const match of indexHtml.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/
 assert(inlineScriptCount>=3,'Expected inline scripts in index.html');
 
 // 2. Version & SW source contract checks.
-assert(swJs.includes("const APP_CACHE='heartclear-v310';"),'sw.js must set APP_CACHE to heartclear-v310');
+const appCacheMatch=swJs.match(/const APP_CACHE='(heartclear-v311[^']*)';/);
+assert(appCacheMatch,'sw.js must set APP_CACHE to a fresh heartclear-v311* key');
+const activeAppCache=appCacheMatch[1];
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"),'sw.js must preserve MEDIA_CACHE heartclear-media-v1');
 assert(swJs.includes("if(request.destination==='video')return;"),'sw.js must keep video destination passthrough');
 assert(swJs.includes("event.data.type==='SKIP_WAITING'"),'sw.js must handle explicit SKIP_WAITING messages');
 assert(swJs.includes('isCoreAppShellRequest'),'sw.js must define isCoreAppShellRequest');
 assert(swJs.includes('./hc-home-visible-v268.js?v=310'),'sw.js precache must track hc-home-visible-v268.js?v=310');
 const installBlock=swJs.slice(swJs.indexOf("self.addEventListener('install'"),swJs.indexOf("self.addEventListener('message'"));
-assert(!installBlock.includes('self.skipWaiting('),'sw.js install must not force skipWaiting() before user taps update banner');
+assert(installBlock.includes('self.skipWaiting('),'sw.js install must call self.skipWaiting() immediately to clear stale caches');
 
-assert(indexHtml.includes('HeartClear · HC v310'),'index.html must display HC v310 stamp');
-assert(indexHtml.includes("register('./sw.js?v=310')"),'index.html must register ./sw.js?v=310');
+assert(indexHtml.includes('HeartClear · HC v311'),'index.html must display HC v311 stamp');
+assert(indexHtml.includes("register('./sw.js?v=311')"),'index.html must register ./sw.js?v=311');
 assert(indexHtml.includes('./hc-home-visible-v268.js?v=310'),'index.html must load ./hc-home-visible-v268.js?v=310');
-assert(homeVisibleJs.includes('HeartClear · HC v310'),'hc-home-visible-v268.js must stamp HC v310');
+assert(homeVisibleJs.includes('HeartClear · HC v311'),'hc-home-visible-v268.js must stamp HC v311');
 
 // 3. Update banner markers in index.html.
 for(const marker of [
@@ -201,25 +203,25 @@ assert.deepEqual(trackedVideos,[],'Git must contain zero tracked video binaries'
     return p;
   };
 
-  // Seed preserved media cache and an old version cache to confirm cleanup + preservation.
+  // Seed preserved media cache and older app caches to confirm cleanup + preservation.
   const media=await caches.open('heartclear-media-v1');
   await media.put('./media/saved-private.mp3',new Response('saved-offline-audio'));
-  const oldApp=await caches.open('heartclear-v309');
-  await oldApp.put('./index.html',new Response('stale-v309'));
+  const oldApp=await caches.open('heartclear-v310');
+  await oldApp.put('./index.html',new Response('stale-v310'));
 
-  // Install must NOT auto-call skipWaiting().
+  // Install calls skipWaiting() immediately so browsers never stay stuck on v310.
   await runLifecycle('install');
-  assert.equal(skipWaitingCalls,0,'install must wait for explicit SKIP_WAITING before skipping wait');
+  assert.equal(skipWaitingCalls,1,'install must invoke self.skipWaiting() immediately');
 
-  // Unrelated message must NOT call skipWaiting(); SKIP_WAITING must call it.
+  // Unrelated message must NOT call skipWaiting(); SKIP_WAITING must still call it.
   handlers.message({data:{type:'NOOP'}});
-  assert.equal(skipWaitingCalls,0,'unrelated message must not trigger skipWaiting');
+  assert.equal(skipWaitingCalls,1,'unrelated message must not trigger skipWaiting');
   handlers.message({data:{type:'SKIP_WAITING'}});
-  assert.equal(skipWaitingCalls,1,'SKIP_WAITING message must invoke self.skipWaiting()');
+  assert.equal(skipWaitingCalls,2,'SKIP_WAITING message must invoke self.skipWaiting()');
 
-  // Activate removes old heartclear-v309 but keeps heartclear-media-v1 intact.
+  // Activate removes old heartclear-v310 but keeps heartclear-media-v1 intact.
   await runLifecycle('activate');
-  assert(!stores.has('heartclear-v309'),'activate must prune older heartclear-v* cache');
+  assert(!stores.has('heartclear-v310'),'activate must prune older heartclear-* app cache');
   assert.equal(await (await media.match('./media/saved-private.mp3')).text(),'saved-offline-audio','heartclear-media-v1 must stay untouched');
 
   // Network-first for index.html updates APP_CACHE online and serves fresh HTML offline.
@@ -236,7 +238,7 @@ assert.deepEqual(trackedVideos,[],'Git must contain zero tracked video binaries'
   // Media binaries must NOT be written into APP_CACHE.
   const liveMedia=await runAsset('./media/sample.mp3','audio');
   assert.equal(await liveMedia.text(),'MP3DATA');
-  const appStore=stores.get('heartclear-v310');
+  const appStore=stores.get(activeAppCache);
   assert(!appStore.has(abs('./media/sample.mp3')),'media/ binary must never be written into APP_CACHE');
 
   // Video destination must pass straight through without respondWith.
