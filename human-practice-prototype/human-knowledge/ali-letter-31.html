@@ -7,37 +7,48 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=297">
 <title>A Letter to a Son — A Letter for Every Human · HeartClear</title>
-<meta name="description" content="Letter 31 of Nahj al-Balagha: the complete transmitted Arabic, source information, a linked full published English translation, and your own private notes.">
+<meta name="description" content="Letter 31 of Nahj al-Balagha: complete in-app English, clear modern Tamil, and transmitted classical Arabic readings inside HeartClear, plus private notes and external source proof.">
 <style>
 :root{--hc-ui-bg:#100e0b;--hc-ui-surface:#211b15;--hc-ui-raised:#2a241d;--hc-ui-border:#514333;--hc-ui-type:#f5f1e8;--hc-ui-secondary:#c8bfaf;--hc-ui-gold:#d8b477;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--hc-ui-type);background:var(--hc-ui-bg);font-size:16px}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--hc-ui-bg);color:var(--hc-ui-type)}body{line-height:1.6}
-main,header{max-width:720px;margin:auto;padding:18px clamp(16px,4vw,30px)}
+main,header{max-width:740px;margin:auto;padding:18px clamp(16px,4vw,30px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--hc-ui-border)}
 header a,.source-link{color:var(--hc-ui-type)}header a{font-size:.9rem;text-decoration:none;padding:10px 0;font-weight:600}header a:hover{color:var(--hc-ui-gold)}
 .brand{display:inline-flex;align-items:center;gap:8px;font-size:1rem;letter-spacing:.01em;font-weight:700;color:var(--hc-ui-type)}
 .brand img{display:block;width:28px;height:28px;border-radius:8px;object-fit:contain}
 .kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--hc-ui-gold);font-weight:700}
 h1{font-size:clamp(1.9rem,6vw,3rem);letter-spacing:-.035em;line-height:1.15;margin:10px 0;color:var(--hc-ui-type)}
-h2{color:var(--hc-ui-type)}
+h2{color:var(--hc-ui-type);margin-top:6px;margin-bottom:10px}
 .subtitle{font-size:1.15rem;color:var(--hc-ui-secondary);margin:0 0 20px}
 .pill{display:inline-block;border:1px solid var(--hc-ui-gold);border-radius:100px;padding:4px 10px;font-size:.72rem;letter-spacing:.04em;color:var(--hc-ui-gold);background:var(--hc-ui-surface)}
 .note{padding:15px;border:1px solid var(--hc-ui-border);border-radius:14px;background:var(--hc-ui-surface);margin:18px 0}
 .note strong{color:var(--hc-ui-gold)}
 .note p{margin:4px 0 0;color:var(--hc-ui-secondary);font-size:.92rem}
-nav{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
-button,.btn{font:inherit;min-height:44px;color:var(--hc-ui-type);border:1px solid var(--hc-ui-border);border-radius:12px;padding:10px 15px;background:var(--hc-ui-raised);cursor:pointer;text-decoration:none}
+.trans-badge{padding:12px 14px;border:1px solid var(--hc-ui-border);border-left:3px solid var(--hc-ui-gold);border-radius:12px;background:var(--hc-ui-surface);margin:12px 0 20px;color:var(--hc-ui-secondary);font-size:.88rem;line-height:1.55}
+.trans-badge strong{color:var(--hc-ui-gold);display:block;margin-bottom:3px;font-size:.82rem;letter-spacing:.03em}
+nav[role=tablist]{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+button,.btn{font:inherit;min-height:44px;color:var(--hc-ui-type);border:1px solid var(--hc-ui-border);border-radius:12px;padding:10px 14px;background:var(--hc-ui-raised);cursor:pointer;text-decoration:none;white-space:nowrap}
 button[aria-selected=true]{color:var(--hc-ui-bg);background:var(--hc-ui-type);border-color:var(--hc-ui-gold);font-weight:650}
 section[hidden]{display:none!important}section{min-width:0}
-.arabic{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;direction:rtl;text-align:right;font-size:clamp(1.35rem,4.4vw,1.65rem);line-height:2.25;letter-spacing:0;unicode-bidi:plaintext;color:var(--hc-ui-type)}
+.reading-prose{font-size:clamp(1.03rem,2.8vw,1.12rem);line-height:1.82;color:var(--hc-ui-type);overflow-wrap:break-word}
+.reading-prose p{margin:0 0 1.25em}
+.reading-prose p:first-child{color:var(--hc-ui-gold);font-size:.96rem;padding-bottom:10px;border-bottom:1px solid var(--hc-ui-border)}
+.reading-prose.tamil{font-family:"Noto Sans Tamil","Tamil Sangam MN","Latha",system-ui,sans-serif;font-size:clamp(1.01rem,2.8vw,1.1rem);line-height:1.95}
+.arabic{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;direction:rtl;text-align:right;font-size:clamp(1.35rem,4.4vw,1.65rem);line-height:2.25;letter-spacing:0;unicode-bidi:plaintext;color:var(--hc-ui-type);overflow-wrap:break-word}
 .arabic p{margin:0 0 1.35em}
-.source-link{display:block;padding:16px;margin:13px 0;border:1px solid var(--hc-ui-border);background:var(--hc-ui-surface);border-radius:12px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hc-ui-gold);overflow-wrap:anywhere}
-.source-link:hover{border-color:var(--hc-ui-gold)}
+.source-footer{margin:26px 0 14px;padding:16px;border:1px solid var(--hc-ui-border);border-radius:14px;background:var(--hc-ui-surface)}
+.source-footer h2{font-size:1rem;margin:0 0 8px;color:var(--hc-ui-gold);letter-spacing:.02em}
+.source-footer p{margin:0 0 10px;color:var(--hc-ui-secondary);font-size:.86rem;line-height:1.55}
+.source-links{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.source-link{display:block;padding:12px 14px;border:1px solid var(--hc-ui-border);background:var(--hc-ui-raised);border-radius:10px;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hc-ui-gold);overflow-wrap:anywhere}
+.source-link:hover{border-color:var(--hc-ui-gold);color:var(--hc-ui-gold)}
 .disclaimer{color:var(--hc-ui-secondary);font-size:.86rem}
+label[for=myNote]{display:block;margin-bottom:6px;color:var(--hc-ui-gold);font-size:.9rem;font-weight:600}
 textarea{width:100%;min-height:170px;font:inherit;font-size:1rem;line-height:1.65;color:var(--hc-ui-type);background:var(--hc-ui-surface);border:1px solid var(--hc-ui-border);border-radius:14px;padding:14px;resize:vertical}
 textarea::placeholder{color:var(--hc-ui-secondary)}
 .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
-#noteStatus{font-size:.8rem;color:var(--hc-ui-gold)}hr{border:0;border-top:1px solid var(--hc-ui-border);margin:22px 0}
-footer{color:var(--hc-ui-secondary);font-size:.77rem;margin:40px 0 10px}
+#noteStatus{font-size:.82rem;color:var(--hc-ui-gold)}hr{border:0;border-top:1px solid var(--hc-ui-border);margin:24px 0}
+footer{color:var(--hc-ui-secondary);font-size:.77rem;margin:28px 0 10px}
 :focus-visible{outline:3px solid var(--hc-ui-gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -49,45 +60,63 @@ footer{color:var(--hc-ui-secondary);font-size:.77rem;margin:40px 0 10px}
 <h1>A Letter to a Son</h1>
 <p class="subtitle">A Letter for Every Human</p>
 <span class="pill">Nahj al-Balagha · Letter 31</span>
-<p>Traditionally attributed to Imam Ali ibn Abi Talib, addressing al-Hasan. The Arabic below is the transmitted letter in a historical printed recension, <strong>not a surviving manuscript in Ali's own handwriting</strong>. The collection was compiled by al-Sharif al-Radi around 1010 CE.</p>
-<div class="note"><strong>HeartClear reflection · Before you read</strong><p>This was addressed to one son. You may find yourself in the place of the son as you read. The letter is preserved apart from any modern reflection, so its words and our understanding are never confused.</p></div>
+<p>Traditionally attributed to Imam Ali ibn Abi Talib, addressing al-Hasan. The Arabic preserved here is the transmitted letter in a historical printed recension, <strong>not a surviving manuscript in Ali's own handwriting</strong>. The collection was compiled by al-Sharif al-Radi around 1010 CE.</p>
+<div class="note"><strong>HeartClear reflection · Before you read</strong><p>This was addressed to one son. You may find yourself in the place of the son as you read. The transmitted Arabic text, HeartClear's direct English and Tamil translations, and your Private Notes are each clearly labelled and kept separate so they are never confused.</p></div>
 <nav role="tablist" aria-label="Letter reader sections">
-<button id="tabArabic" role="tab" aria-controls="sectionArabic" aria-selected="true" type="button">Original Arabic</button>
-<button id="tabEnglish" role="tab" aria-controls="sectionEnglish" aria-selected="false" type="button">English edition</button>
-<button id="tabNotes" role="tab" aria-controls="sectionNotes" aria-selected="false" type="button">My note</button>
+<button id="tabEnglish" role="tab" aria-controls="sectionEnglish" aria-selected="true" type="button">English</button>
+<button id="tabTamil" role="tab" aria-controls="sectionTamil" aria-selected="false" type="button" lang="ta">தமிழ்</button>
+<button id="tabArabic" role="tab" aria-controls="sectionArabic" aria-selected="false" type="button" lang="ar">العربية</button>
+<button id="tabNotes" role="tab" aria-controls="sectionNotes" aria-selected="false" type="button">Private Notes</button>
 </nav>
-<section id="sectionArabic" role="tabpanel" aria-labelledby="tabArabic">
-<h2>Complete Arabic text</h2>
-<p class="disclaimer">Letter 31 alone. Printer's page labels, marginal explanations and footnote numbers were omitted; the Arabic wording itself has not been rewritten.</p>
-<div id="arabicLetter" class="arabic" lang="ar" dir="rtl">Loading the preserved Arabic text…</div>
-<p class="disclaimer">Source: Muhammad Abduh edition, Nahj al-Balagha, volume 3, Letter 31. <a class="source-link" href="https://github.com/libarabia/nahj-albalagha/blob/main/abdu/ch006.md" target="_blank" rel="noopener noreferrer">Check this Arabic edition against the digitized source</a></p>
+<section id="sectionEnglish" role="tabpanel" aria-labelledby="tabEnglish">
+<h2>Complete English reading</h2>
+<div class="trans-badge"><strong>HeartClear direct English translation · Readable offline</strong>Original complete translation directly from the transmitted 2,488-word classical Arabic text (Muhammad Abduh recension), written specifically for HeartClear with no omissions. Kept separate from Private Notes and from the external Sayyid Ali Reza reference linked in the footer.</div>
+<div id="englishLetter" class="reading-prose" lang="en">Loading the direct English translation…</div>
 </section>
-<section id="sectionEnglish" role="tabpanel" aria-labelledby="tabEnglish" hidden>
-<h2>Read the complete published English translation</h2>
-<p class="disclaimer"><strong>External source · internet required.</strong> The English translation is not stored in HeartClear and is unavailable offline. The complete Arabic text can be read offline once saved.</p>
-<p>Imam Ali spoke and wrote in seventh-century Arabic. There is no English translation from his lifetime. The linked version is a later published English translation, credited to <strong>Sayyid Ali Reza</strong>; it is not presented as an original English manuscript.</p>
-<a class="source-link" target="_blank" rel="noopener noreferrer" href="https://al-islam.org/nahjul-balagha-part-2-letters-and-sayings/letter-31-advice-one-his-sons-after-returning-battle">Open the entire Letter 31 in published English alongside the Arabic ↗</a>
-<p class="disclaimer">The English edition opens at its original publisher/source so that the complete, unmodified translation can be read without silently copying a copyrighted translation into HeartClear. A fully in-app English edition requires reproduction permission or a separately checked new translation. This is not an empty or invented English text.</p>
+<section id="sectionTamil" role="tabpanel" aria-labelledby="tabTamil" hidden>
+<h2 lang="ta">முழுமையான தமிழ் வாசிப்பு</h2>
+<div class="trans-badge" lang="ta"><strong>HeartClear நேரடி நவீன தமிழ் மொழிபெயர்ப்பு · இணையமின்றி வாசிக்கலாம்</strong>மரபுவழி வந்த 2,488 சொற்கள் கொண்ட மூல அரபி உரையிலிருந்து (முஹம்மது அப்துஹ் பதிப்பு) சுருக்கமோ நீக்கமோ இன்றி நேரடியாகச் செய்யப்பட்ட தெளிவான நவீன தமிழ் மொழிபெயர்ப்பு. இது உங்கள் தனிப்பட்ட குறிப்புகளிலிருந்து (Private Notes) தனித்து வைக்கப்பட்டுள்ளது.</div>
+<div id="tamilLetter" class="reading-prose tamil" lang="ta">தமிழ் மொழிபெயர்ப்பு ஏற்றப்படுகிறது…</div>
+</section>
+<section id="sectionArabic" role="tabpanel" aria-labelledby="tabArabic" hidden>
+<h2>Complete Arabic text</h2>
+<p class="disclaimer">Letter 31 alone (2,488 words). Printer's page labels, marginal explanations and footnote numbers were omitted; the transmitted Arabic wording itself has not been rewritten.</p>
+<div id="arabicLetter" class="arabic" lang="ar" dir="rtl">Loading the preserved Arabic text…</div>
 </section>
 <section id="sectionNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
-<h2>My understanding</h2>
-<p>Leave this blank until you have something you wish to write. Your note belongs to you; it will never be inserted into the attributed letter.</p>
+<h2>Private Notes</h2>
+<p>Leave this blank until you have something you wish to write. Your private note belongs solely to you; it is kept completely separate from the transmitted Arabic letter and HeartClear's English and Tamil translations.</p>
 <label for="myNote">Private reflection</label>
 <textarea id="myNote" aria-label="My private reflection" placeholder="Your words, whenever you are ready…"></textarea>
 <div class="actions"><button id="saveNote" type="button">Save on this device</button><span id="noteStatus" aria-live="polite"></span></div>
 <p class="disclaimer">Saved privately in this browser's storage. It does not synchronize across devices or accounts. Clearing browser data may erase it.</p>
 </section>
 <hr>
-<p class="disclaimer">Historical note: Letter 31 is traditionally attributed to Ali and survives through later textual transmission. Its precise original wording cannot be verified against an autograph. HeartClear reflections are editorial and should not be mistaken for his words. No unrelated sermons have been added.</p>
-<footer>HeartClear · Human Knowledge · Source text and personal interpretation are kept separate.</footer>
+<aside id="sourceFooter" class="source-footer" aria-label="Source and External Reference">
+<h2>Source &amp; External Reference</h2>
+<p>You can read the complete Letter 31 in English, Tamil, and classical Arabic directly inside HeartClear, including offline. For independent source proof and comparison, the external digitized Arabic edition and the credited published English translation by <strong>Sayyid Ali Reza</strong> are linked below (internet required to open external sites).</p>
+<div class="source-links">
+<a class="source-link" href="https://al-islam.org/nahjul-balagha-part-2-letters-and-sayings/letter-31-advice-one-his-sons-after-returning-battle" target="_blank" rel="noopener noreferrer">Published English reference · Sayyid Ali Reza on al-islam.org ↗</a>
+<a class="source-link" href="https://github.com/libarabia/nahj-albalagha/blob/main/abdu/ch006.md" target="_blank" rel="noopener noreferrer">Digitized Arabic edition · Muhammad Abduh recension (GitHub) ↗</a>
+</div>
+</aside>
+<p class="disclaimer">Historical note: Letter 31 is traditionally attributed to Ali and survives through later textual transmission. Its precise original wording cannot be verified against an autograph. HeartClear reflections and direct translations are clearly labelled and kept apart from the transmitted Arabic and your Private Notes. No unrelated sermons have been added.</p>
+<footer>HeartClear · Human Knowledge · Source text, direct translations, and personal notes are kept separate.</footer>
 </main>
 <script src="./ali-letter-31-arabic.js"></script>
+<script src="./ali-letter-31-english.js"></script>
+<script src="./ali-letter-31-tamil.js"></script>
 <script>
 (function(){
 'use strict';
-var pages={tabArabic:'sectionArabic',tabEnglish:'sectionEnglish',tabNotes:'sectionNotes'};
+var pages={tabEnglish:'sectionEnglish',tabTamil:'sectionTamil',tabArabic:'sectionArabic',tabNotes:'sectionNotes'};
 var tabs=Object.keys(pages);
+function preferredTab(){
+ try{if(localStorage.getItem('hcAppLanguageV245')==='ta')return 'tabTamil'}catch(_){}
+ return 'tabEnglish';
+}
 function selectTab(id,moveFocus){
+ if(!pages[id])id='tabEnglish';
  tabs.forEach(function(other){
   var active=other===id,control=document.getElementById(other);
   control.setAttribute('aria-selected',String(active));
@@ -96,9 +125,9 @@ function selectTab(id,moveFocus){
  });
  if(moveFocus)document.getElementById(id).focus();
 }
+var initialTab=preferredTab();
 tabs.forEach(function(id,index){
  var control=document.getElementById(id);
- control.tabIndex=id==='tabArabic'?0:-1;
  control.addEventListener('click',function(){selectTab(id,false)});
  control.addEventListener('keydown',function(event){
   var next=index;
@@ -111,15 +140,31 @@ tabs.forEach(function(id,index){
   selectTab(tabs[next],true);
  });
 });
-var data=window.HC_ALI_LETTER31_AR;
-var target=document.getElementById('arabicLetter');
-if(data && typeof data.text==='string' && data.text.length>10000 && data.text.endsWith('والسلام')){
- var sentences=data.text.split(/(?<=[.؟!])\s+/u);
- for(var i=0;i<sentences.length;i+=4){
-  var p=document.createElement('p');p.textContent=sentences.slice(i,i+4).join(' ');target.appendChild(p);
+selectTab(initialTab,false);
+function renderParagraphs(data,targetId,fallbackMessage){
+ var target=document.getElementById(targetId);
+ if(data && Array.isArray(data.paragraphs) && data.paragraphs.length>=20){
+  target.textContent='';
+  data.paragraphs.forEach(function(text){
+   var p=document.createElement('p');
+   p.textContent=text;
+   target.appendChild(p);
+  });
+ }else{
+  target.textContent=fallbackMessage;
  }
- target.removeChild(target.firstChild);
-}else target.textContent='The local Arabic text could not be loaded. Please check the source link.';
+}
+renderParagraphs(window.HC_ALI_LETTER31_EN,'englishLetter','The local English translation could not be loaded. Please check the external reference link below.');
+renderParagraphs(window.HC_ALI_LETTER31_TA,'tamilLetter','உள்ளூர் தமிழ் மொழிபெயர்ப்பை ஏற்ற முடியவில்லை. கீழே உள்ள ஆதார இணைப்பைப் பார்க்கவும்.');
+var arData=window.HC_ALI_LETTER31_AR;
+var arTarget=document.getElementById('arabicLetter');
+if(arData && typeof arData.text==='string' && arData.text.length>10000 && arData.text.endsWith('والسلام')){
+ var sentences=arData.text.split(/(?<=[.؟!])\s+/u);
+ for(var i=0;i<sentences.length;i+=4){
+  var p=document.createElement('p');p.textContent=sentences.slice(i,i+4).join(' ');arTarget.appendChild(p);
+ }
+ arTarget.removeChild(arTarget.firstChild);
+}else arTarget.textContent='The local Arabic text could not be loaded. Please check the source link below.';
 var key='hcKnowledgeAli31PrivateNoteV1',field=document.getElementById('myNote'),status=document.getElementById('noteStatus');
 try{field.value=localStorage.getItem(key)||''}catch(_){}
 document.getElementById('saveNote').addEventListener('click',function(){

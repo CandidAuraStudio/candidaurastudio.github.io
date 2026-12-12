@@ -71,10 +71,12 @@ const html=read('index.html');
 const sw=read('sw.js');
 const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'306','App shell v306 adds persistent on-device Private Audio onto v305');
-assert.match(html,/HeartClear · HC v306/);
+assert.equal(shell[1],'307','App shell v307 upgrades Letter 31 to a complete in-app EN/TA/AR reader onto v306');
+assert.match(html,/HeartClear · HC v307/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v306'/);
+assert.match(sw,/const APP_CACHE='heartclear-v307'/);
+assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-english\.js'/,'SW precaches in-app Letter 31 English translation');
+assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-tamil\.js'/,'SW precaches in-app Letter 31 Tamil translation');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
   'The separate saved-media cache must remain unchanged');
 assert.match(html,/href="\.\/icon\.svg\?v=297"/,'Favicon icon.svg query string matches precache');
@@ -83,9 +85,9 @@ assert.match(sw,/'\.\/icon\.svg\?v=297'/,'SW precache icon.svg query string matc
 
 for(const name of themedFiles.filter(name=>name!=='index.html'&&name!=='human-knowledge/ali-letter-31.html')){
   const escaped=name.replace(/\./g,'\\.');
-  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306)');
+  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306|307)');
   assert.ok(versioned.test(html)||versioned.test(sw),
-    name+' must be versioned (v299/v303/v304/v305/v306) in the app shell or offline precache');
+    name+' must be versioned (v299/v303/v304/v305/v306/v307) in the app shell or offline precache');
 }
 
 // Lazy-loaded modules must request the same cache-busted source as the PWA precache.
@@ -94,4 +96,4 @@ assert.match(read('hc-home-routine-v155.js'),/hc-daily-care-v182\.js\?v=305/);
 assert.match(read('hc-daily-care-v182.js'),/hc-body-science-v193\.js\?v=299/);
 assert.match(read('hc-kitchen-compact-v163.js'),/hc-kitchen-recipes-v181\.js\?v=299/);
 
-console.log('PASS: unified HeartClear warm palette (including Private Audio, Letter 31, Kitchen guides, Reels, Calendar), lazy loaders, icon parity, and v306 shell cache.');
+console.log('PASS: unified HeartClear warm palette (including Private Audio, Letter 31 EN/TA/AR, Kitchen guides, Reels, Calendar), lazy loaders, icon parity, and v307 shell cache.');

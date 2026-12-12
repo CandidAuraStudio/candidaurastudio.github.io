@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/heartclear-letter31-contract.yml'
       - 'human-practice-prototype/human-knowledge/ali-letter-31-arabic.js'
+      - 'human-practice-prototype/human-knowledge/ali-letter-31-english.js'
+      - 'human-practice-prototype/human-knowledge/ali-letter-31-tamil.js'
       - 'human-practice-prototype/human-knowledge/ali-letter-31.html'
       - 'human-practice-prototype/hc-heritage-reader-v189.js'
       - 'human-practice-prototype/hc-deep-heritage-v185.js'
@@ -20,6 +22,8 @@ on:
     paths:
       - '.github/workflows/heartclear-letter31-contract.yml'
       - 'human-practice-prototype/human-knowledge/ali-letter-31-arabic.js'
+      - 'human-practice-prototype/human-knowledge/ali-letter-31-english.js'
+      - 'human-practice-prototype/human-knowledge/ali-letter-31-tamil.js'
       - 'human-practice-prototype/human-knowledge/ali-letter-31.html'
       - 'human-practice-prototype/hc-heritage-reader-v189.js'
       - 'human-practice-prototype/hc-deep-heritage-v185.js'

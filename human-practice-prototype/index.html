@@ -3141,7 +3141,7 @@ window.setTimeout(function(){
     <!-- Historical wisdom is a separate shelf, never Book Three. -->
     <a class="hub-card" href="./human-knowledge/ali-letter-31.html" aria-label="Read A Letter to a Son, A Letter for Every Human from Stories and Letters" style="color:inherit;text-decoration:none">
       <span class="hub-icon" aria-hidden="true">✉</span>
-      <span><b>Stories &amp; Letters</b><small>Imam Ali · Letter 31 · preserved Arabic and credited English edition</small></span>
+      <span><b>Stories &amp; Letters</b><small>Imam Ali · Letter 31 · English, தமிழ் &amp; Arabic in-app reader</small></span>
       <span class="hub-arrow" aria-hidden="true">›</span>
     </a>
   </div>
@@ -3846,7 +3846,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v306</div>
+    <div class="app-version">HeartClear · HC v307</div>
   </div>
 </section>
 
@@ -6769,7 +6769,7 @@ function hcReadingBookShelf(language){
     ?'<div class="hc-human-reading-entry" lang="en"><div class="hc-human-reading-copy">'+
       '<div class="kicker">HISTORICAL LETTER · NAHJ AL-BALAGHA</div>'+
       '<h3>A Letter to a Son — A Letter for Every Human</h3>'+
-      '<p>Letter 31, traditionally attributed to Imam Ali · complete transmitted Arabic, linked published English edition, and private reflection.</p>'+
+      '<p>Letter 31, traditionally attributed to Imam Ali · complete in-app English, தமிழ் &amp; Arabic reader, external proof link, and private reflection.</p>'+
       '<a class="hc-human-reading-link" href="./human-knowledge/ali-letter-31.html">Read the letter ›</a>'+
       '</div></div>'
     :'';
@@ -9782,7 +9782,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=306');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=307');
       // Check for a newer worker when the app is opened or resumed.
       reg.update().catch(()=>{});
       if(reg.waiting && navigator.serviceWorker.controller)showUpdateBanner();
@@ -9884,7 +9884,7 @@ const heartclearAutoInstallPrompt=false;
 <link rel="stylesheet" href="./hc-unified-visual-v259.css?v=299">
 <link rel="stylesheet" href="./hc-home-visible-v268.css?v=295">
 <link rel="stylesheet" href="./hc-home-tamil-calendar-v297.css?v=304">
-<script src="./hc-home-visible-v268.js?v=306"></script>
+<script src="./hc-home-visible-v268.js?v=307"></script>
 <script src="./hc-home-tamil-calendar-v297.js?v=297"></script>
 
 <!-- HeartClear v299: one shared warm palette across static and dynamically opened modules. -->
