@@ -124,9 +124,9 @@ self.addEventListener('fetch',event=>{
 
     try{
       const response=await fetch(request,{cache:'no-store'});
-      // Repair a transient optional-install failure when these local texts are read online.
-      const letter31Assets=['./human-knowledge/ali-letter-31-arabic.js','./human-knowledge/ali-letter-31-english.js','./human-knowledge/ali-letter-31-tamil.js'].map(p=>new URL(p,self.registration.scope).href);
-      if(response.ok && letter31Assets.includes(request.url)){
+      // Repair transient optional-install failures and refresh Reels manifest config when online.
+      const refreshAssets=['./human-knowledge/ali-letter-31-arabic.js','./human-knowledge/ali-letter-31-english.js','./human-knowledge/ali-letter-31-tamil.js','./hc-reels-direct-sources-v1.json?v=309'].map(p=>new URL(p,self.registration.scope).href);
+      if(response.ok && refreshAssets.includes(request.url)){
         try{const cache=await caches.open(APP_CACHE);await cache.put(request,response.clone())}catch(_){}
       }
       return response;

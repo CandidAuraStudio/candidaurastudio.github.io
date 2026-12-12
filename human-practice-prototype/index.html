@@ -4873,13 +4873,16 @@ function hcReelShuffle(includeSeen=false){
  hcReelReplayMode=includeSeen;
  const seen=hcReelSeenIds();
  const eligible=hcReelItems.map((item,i)=>includeSeen||!seen.has(item.id)?i:-1).filter(i=>i>=0);
-  const newItems=eligible.filter(i=>!includeSeen&&hcReelItems[i].new);
-  const otherItems=eligible.filter(i=>includeSeen||!hcReelItems[i].new);
-  for(const list of [newItems,otherItems])for(let i=list.length-1;i>0;i--){
-   const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];
-  }
-  const order=[...newItems,...otherItems];
-  hcReelShuffleOrder=order;hcReelShuffleCursor=0;
+ const isNative=i=>Boolean(window.HCNativeReels?.sourceFor?.(hcReelItems[i]));
+ const nativeNew=eligible.filter(i=>isNative(i)&&!includeSeen&&hcReelItems[i].new);
+ const nativeOther=eligible.filter(i=>isNative(i)&&(includeSeen||!hcReelItems[i].new));
+ const driveNew=eligible.filter(i=>!isNative(i)&&!includeSeen&&hcReelItems[i].new);
+ const driveOther=eligible.filter(i=>!isNative(i)&&(includeSeen||!hcReelItems[i].new));
+ for(const list of [nativeNew,nativeOther,driveNew,driveOther])for(let i=list.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];
+ }
+ const order=[...nativeNew,...nativeOther,...driveNew,...driveOther];
+ hcReelShuffleOrder=order;hcReelShuffleCursor=0;
  if(order.length)hcReelIndex=order[0];
 }
 function hcReelReplayAll(){
@@ -5027,9 +5030,11 @@ function hcReelToggle(){
  const token=++hcReelLoadToken;
  if(window.HCNativeReels&&!window.HCNativeReels.isReady?.()){
   const beforeCount=hcReelItems.length;
-  window.HCNativeReels.whenReady?.(1500).then(()=>{
+  const beforeMapped=window.HCNativeReels.getStatus?.().mapped||0;
+  window.HCNativeReels.whenReady?.(2500).then(()=>{
    if(token!==hcReelLoadToken||currentScreenId!=='hcReels')return;
-   if(hcReelItems.length>beforeCount){
+   const afterMapped=window.HCNativeReels.getStatus?.().mapped||0;
+   if(hcReelItems.length>beforeCount||afterMapped>beforeMapped){
     hcReelShuffle(hcReelUnseenCount()===0);
     hcReelAutoload=true;
     hcReelRender();

@@ -13,7 +13,7 @@ const MANIFEST_CONFIG_URL='./hc-reels-direct-sources-v1.json?v=309';
 const PROGRESS_KEY='heartclearReelsNativePositionsV1';
 const MUTE_KEY='heartclearReelsNativeMutedV1';
 const MANIFEST_CACHE_KEY='heartclearReelsManifestCacheV1';
-const REMOTE_TIMEOUT_MS=2500;
+const REMOTE_TIMEOUT_MS=5000;
 const DEFAULT_MAX_ITEMS=200;
 const FORBIDDEN_HOST_RE=/(^|\.)drive\.google\.com$|(^|\.)drive\.usercontent\.google\.com$|(^|\.)youtube\.com$|(^|\.)youtu\.be$/i;
 const DRIVE_ID_RE=/^[A-Za-z0-9_-]{10,128}$/;

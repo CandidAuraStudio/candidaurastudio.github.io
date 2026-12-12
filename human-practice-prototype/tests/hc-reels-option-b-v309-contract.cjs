@@ -140,6 +140,9 @@ assert.match(minimalCss,/#hcReels\.active #hcReelSwipeLeft/,'Existing Drive wide
 
 // 7. Infinity Journey entry fix & audio-overlap cleanup contracts.
 assert.match(infinityJs,/else if\(name==='reels'\)\{if\(typeof window\.hcOpenReels==='function'\)window\.hcOpenReels\(\);else if\(typeof show==='function'\)show\('hcReels'\);\}/,'Infinity Journey must open Reels via hcOpenReels()');
+assert.match(html,/const isNative=i=>Boolean\(window\.HCNativeReels\?\.sourceFor\?\.\(hcReelItems\[i\]\)\);/,'hcReelShuffle must prioritize verified native Reels ahead of legacy Drive iframes');
+assert.match(html,/const order=\[\.\.\.nativeNew,\.\.\.nativeOther,\.\.\.driveNew,\.\.\.driveOther\];/,'Native Reels ordered first in shuffle queue');
+assert.match(html,/afterMapped>beforeMapped/,'Cold-start manifest readiness reshuffles for both Drive-backed and standalone entries');
 assert.match(html,/window\.hcRegisterExternalReelItems=function/);
 assert.match(html,/function hcReelStop\(\)\{[\s\S]{0,220}window\.HCNativeReels\?\.stop\(\);[\s\S]{0,160}about:blank/);
 assert.match(html,/if\(!hcReelShuffleInitialized&&hcReelItems\.length\)/,'Defense-in-depth queue initialization in hcReelRender');

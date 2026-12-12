@@ -287,9 +287,26 @@ async function runViewportChecks(browser,origin,label,viewport){
    });
    assert.equal(preOverlap.soundPausedBefore,false,label+' Test WAV playing before Reels');
 
-   // Open Reels and jump deterministically to Drive-backed valid native item #0 (clip-001.webm).
+   // First verify natural hcOpenReels() IMMEDIATELY prioritizes verified native R2/external videos ahead of legacy Drive iframes!
+   await page.evaluate(()=>hcOpenReels());
+   await page.waitForFunction(()=>window.HCNativeReels?.isActive?.()&&!document.getElementById('hcReelNativeVideo').hidden,{timeout:8000});
+   const firstNaturalCheck=await page.evaluate(()=>{
+    const firstIdx=hcReelShuffleOrder[0];
+    const firstItem=hcReelItemsForNative()[firstIdx];
+    return {
+     nativeActive:window.HCNativeReels.isActive(),
+     hasNativeSource:!!window.HCNativeReels.sourceFor(firstItem),
+     frameHidden:document.getElementById('hcReelFrame').hidden,
+     first100AllNative:hcReelShuffleOrder.slice(0,100).every(i=>!!window.HCNativeReels.sourceFor(hcReelItemsForNative()[i]))
+    };
+   });
+   assert.equal(firstNaturalCheck.nativeActive,true,label+' Natural hcOpenReels() must start native <video> immediately');
+   assert.equal(firstNaturalCheck.hasNativeSource,true,label+' First queued Reel must be a verified native video');
+   assert.equal(firstNaturalCheck.frameHidden,true,label+' Drive iframe must stay hidden when native Reels exist');
+   assert.equal(firstNaturalCheck.first100AllNative,true,label+' All 100 verified native videos queued ahead of legacy Drive-only items');
+
+   // Now jump deterministically through specific test indices (valid Drive-backed, broken Drive-backed, valid standalone, broken standalone).
    await page.evaluate(()=>{
-    hcOpenReels();
     hcReelShuffleOrder=[0,1,hcReelItemsForNative().findIndex(x=>x.id==='pub-051'),hcReelItemsForNative().findIndex(x=>x.id==='pub-broken')];
     hcReelShuffleCursor=0;
     hcReelIndex=0;
