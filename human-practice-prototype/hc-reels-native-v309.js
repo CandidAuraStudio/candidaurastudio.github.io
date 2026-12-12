@@ -261,6 +261,10 @@ function validatePosterUrl(raw){
   return url.href;
  }catch(_){return ''}
 }
+function normalizeCategory(raw){
+ const val=typeof raw==='string'?raw.trim().toLowerCase():'';
+ return val==='my-talks'?'my-talks':'awareness';
+}
 function validateRow(row,approvedDriveIds){
  if(!row||typeof row!=='object')return null;
  const type=typeof row.type==='string'?row.type.trim().toLowerCase():'';
@@ -289,6 +293,7 @@ function validateRow(row,approvedDriveIds){
   id,
   driveId:driveId||null,
   matchedDrive:hasApprovedDrive,
+  category:normalizeCategory(row.category),
   url:url.href,
   type,
   poster:validatePosterUrl(row.poster),
@@ -304,6 +309,7 @@ function applyManifestItems(rawItems,limit){
  const driveIds=new Set((window.hcReelItemsForNative?.()||[]).filter(x=>x&&!x.externalOnly&&typeof x.id==='string').map(x=>x.id));
  const seen=new Set();
  const standalone=[];
+ const driveOverrides=[];
  sources.clear();
  for(const row of (Array.isArray(rawItems)?rawItems:[])){
   if(seen.size>=cap)break;
@@ -311,11 +317,19 @@ function applyManifestItems(rawItems,limit){
   if(!parsed||seen.has(parsed.id))continue;
   seen.add(parsed.id);
   sources.set(parsed.id,parsed);
-  if(!parsed.matchedDrive){
+  if(parsed.matchedDrive){
+   driveOverrides.push({
+    id:parsed.id,
+    category:parsed.category,
+    title:parsed.title,
+    caption:parsed.caption
+   });
+  }else{
    standalone.push({
     id:parsed.id,
     driveId:parsed.driveId,
     externalOnly:!parsed.driveId,
+    category:parsed.category,
     title:parsed.title,
     caption:parsed.caption,
     new:parsed.new,
@@ -325,7 +339,7 @@ function applyManifestItems(rawItems,limit){
  }
  standaloneCount=standalone.length;
  if(typeof window.hcRegisterExternalReelItems==='function'){
-  window.hcRegisterExternalReelItems(standalone);
+  window.hcRegisterExternalReelItems(standalone,driveOverrides);
  }
  return seen.size;
 }
@@ -473,7 +487,7 @@ function handleSwipe(direction){
  else window.hcReelNativePrevious?.();
 }
 function gestureExcluded(target){
- return !!target?.closest?.('#hcReelNativeControls, #hcReelNativeFallback, #hcReelSwipeRail, #hcReelSwipeLeft, button, input, a');
+ return !!target?.closest?.('#hcReelNativeControls, #hcReelNativeFallback, #hcReelSwipeRail, #hcReelSwipeLeft, #hcReelCategories, .hc-reels-head, .hc-reel-attribution, button, input, a');
 }
 stage.addEventListener('touchstart',event=>{
  if(!active||event.touches.length!==1||gestureExcluded(event.target)){touchStart=null;return}

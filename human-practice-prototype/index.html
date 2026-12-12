@@ -2269,6 +2269,11 @@ body.hc-reels-active #updateBanner{display:none!important;pointer-events:none!im
  border-radius:13px;padding:12px 19px;min-height:48px;border:1px solid white;
  font:inherit;font-weight:750;color:var(--hc-ui-contrast);background:#fff
 }
+#hcReels .hc-reel-all-seen button[hidden]{display:none!important}
+#hcReels .hc-reel-all-seen button.hc-reel-secondary-btn{
+ background:var(--hc-ui-surface,#211b15);color:var(--hc-ui-type,#f5f1e8);
+ border-color:var(--hc-ui-border,#514333)
+}
 /* v127: Audio-first guided sessions, original calm artwork preserved. */
 body.hc-audio-only #practiceVisual,body.hc-audio-only #practicePipBtn,body.hc-audio-only .adhkar-visual-wrap{display:none!important}
 .hc-audio-pref{display:flex;align-items:flex-start;gap:12px;margin:14px 0;padding:14px;border:1px solid rgba(81,67,51,.22);border-radius:14px;background:rgba(16,14,11,.48);color:var(--hc-ui-type);cursor:pointer}
@@ -2687,9 +2692,14 @@ window.setTimeout(function(){
   </details>
 </section>
 
-<section class="screen" id="hcReels" aria-labelledby="hcReelsHeading">
+<section class="screen" id="hcReels" aria-labelledby="hcReelsHeading" data-active-category="all">
    <div class="hc-reels-head">
       <button class="hc-reels-back" type="button" onclick="hcCloseReels()" aria-label="Close Reels and return Home"><span aria-hidden="true">×</span><span class="hc-reels-back-label"> Close</span></button>
+      <div class="hc-reel-cat-bar" id="hcReelCategories" role="group" aria-label="Filter Reels by stream">
+        <button type="button" class="hc-reel-cat-pill" data-reel-category="all" aria-pressed="true" onclick="hcSetReelCategory('all')">All</button>
+        <button type="button" class="hc-reel-cat-pill" data-reel-category="my-talks" aria-pressed="false" onclick="hcSetReelCategory('my-talks')">My Talks &amp; Reflections</button>
+        <button type="button" class="hc-reel-cat-pill" data-reel-category="awareness" aria-pressed="false" onclick="hcSetReelCategory('awareness')">Awareness Reels</button>
+      </div>
       <span class="kicker">HEARTCLEAR · REELS</span>
       <h2 id="hcReelsHeading">Reels</h2>
       <p>Swipe up or down · left or right side</p>
@@ -2705,8 +2715,9 @@ window.setTimeout(function(){
       </div>
      <div class="hc-reels-screen-shade" aria-hidden="true"></div>
      <div class="hc-reels-progress" aria-hidden="true"><span id="hcReelProgress"></span></div>
-     <div class="hc-reel-all-seen" id="hcReelAllSeen" hidden role="status"><h3>All caught up</h3><p>You've opened all available reels on this device. You can replay older reels or return when new ones are uploaded.</p><button type="button" onclick="hcReelReplayAll()">Watch again · மீண்டும் பார்க்க</button><button type="button" onclick="hcCloseReels()">Back to Home</button></div>
+     <div class="hc-reel-all-seen" id="hcReelAllSeen" hidden role="status"><h3 id="hcReelEmptyTitle">All caught up</h3><p id="hcReelEmptyText">You've opened all available reels on this device. You can replay older reels or return when new ones are uploaded.</p><button type="button" id="hcReelReplayBtn" onclick="hcReelReplayAll()">Watch again · மீண்டும் பார்க்க</button><button type="button" id="hcReelShowAllBtn" onclick="hcSetReelCategory('all')" hidden>Show All Reels</button><button type="button" class="hc-reel-secondary-btn" onclick="hcCloseReels()">Back to Home</button></div>
      <div class="hc-reels-badge" id="hcReelNumber">1 / 122</div>
+     <div class="hc-reel-attribution" id="hcReelAttribution" data-reel-category="awareness"><span class="hc-reel-attr-dot" aria-hidden="true"></span><span class="hc-reel-attr-label" id="hcReelAttributionLabel">Awareness</span></div>
      <div class="hc-reels-copy">
        <div class="hc-reels-kicker" id="hcReelKicker">UPLOADED REEL</div>
        <h3 id="hcReelTitle">Video 01</h3>
@@ -4893,13 +4904,77 @@ const hcReelItems=[{"id":"14rhxM8P88gM1xWLitLVjLNiihcnsIvFH","short":"01"},{"id"
 
 const HC_REELS_BASE_COUNT=hcReelItems.length;
 const HC_REEL_LAST_KEY='heartclearLastReelV1';
+const HC_REEL_CATEGORIES=Object.freeze({
+  all:'All',
+  'my-talks':'My Talks & Reflections',
+  awareness:'Awareness Reels'
+});
+const HC_REEL_ATTRIBUTIONS=Object.freeze({
+  'my-talks':'Akmal • Reflection',
+  awareness:'Awareness'
+});
+let hcReelActiveCategory='all';
+function hcReelNormalizeCategory(raw){
+  const v=typeof raw==='string'?raw.trim().toLowerCase():'';
+  return v==='my-talks'?'my-talks':'awareness';
+}
+function hcReelCategoryOf(item){
+  if(!item)return 'awareness';
+  const raw=item.category||window.HCNativeReels?.sourceFor?.(item)?.category||'';
+  return hcReelNormalizeCategory(raw);
+}
+function hcReelAttributionText(item){
+  return HC_REEL_ATTRIBUTIONS[hcReelCategoryOf(item)]||HC_REEL_ATTRIBUTIONS.awareness;
+}
+function hcReelMatchesCategory(item,category=hcReelActiveCategory){
+  if(!category||category==='all')return true;
+  return hcReelCategoryOf(item)===hcReelNormalizeCategory(category);
+}
+function hcReelCountForCategory(category='all'){
+  if(!category||category==='all')return hcReelItems.length;
+  return hcReelItems.filter(item=>hcReelMatchesCategory(item,category)).length;
+}
+function hcUpdateReelsCategoryUi(){
+  const root=document.getElementById('hcReels');
+  if(root)root.dataset.activeCategory=hcReelActiveCategory;
+  document.querySelectorAll('#hcReelCategories .hc-reel-cat-pill').forEach(btn=>{
+    const active=btn.dataset.reelCategory===hcReelActiveCategory;
+    btn.setAttribute('aria-pressed',String(active));
+    btn.classList.toggle('active',active);
+  });
+}
+function hcUpdateReelsAttribution(item){
+  const badge=document.getElementById('hcReelAttribution');
+  const label=document.getElementById('hcReelAttributionLabel');
+  if(!badge||!label)return;
+  if(!item){badge.hidden=true;return}
+  const cat=hcReelCategoryOf(item);
+  badge.dataset.reelCategory=cat;
+  label.textContent=HC_REEL_ATTRIBUTIONS[cat]||HC_REEL_ATTRIBUTIONS.awareness;
+  badge.hidden=false;
+}
 function hcReelDriveId(item){
   if(!item)return '';
   const candidate=typeof item.driveId==='string'&&item.driveId?item.driveId:(!item.externalOnly&&typeof item.id==='string'?item.id:'');
   return /^[A-Za-z0-9_-]{10,128}$/.test(candidate)?candidate:'';
 }
-window.hcRegisterExternalReelItems=function(entries){
+window.hcRegisterExternalReelItems=function(entries,driveOverrides){
   hcReelItems.length=HC_REELS_BASE_COUNT;
+  for(let i=0;i<HC_REELS_BASE_COUNT;i++){
+    delete hcReelItems[i].category;
+    delete hcReelItems[i].title;
+    delete hcReelItems[i].caption;
+  }
+  if(Array.isArray(driveOverrides)&&driveOverrides.length){
+    const byId=new Map(driveOverrides.filter(r=>r&&typeof r.id==='string').map(r=>[r.id,r]));
+    for(let i=0;i<HC_REELS_BASE_COUNT;i++){
+      const ov=byId.get(hcReelItems[i].id);
+      if(!ov)continue;
+      if(ov.category)hcReelItems[i].category=hcReelNormalizeCategory(ov.category);
+      if(ov.title)hcReelItems[i].title=ov.title;
+      if(ov.caption)hcReelItems[i].caption=ov.caption;
+    }
+  }
   const existing=new Set(hcReelItems.map(item=>item.id));
   for(const row of (Array.isArray(entries)?entries:[])){
     if(!row||typeof row.id!=='string'||!row.id||existing.has(row.id))continue;
@@ -4908,6 +4983,7 @@ window.hcRegisterExternalReelItems=function(entries){
       id:row.id,
       driveId:row.driveId||null,
       externalOnly:Boolean(row.externalOnly),
+      category:hcReelNormalizeCategory(row.category),
       title:row.title||'',
       caption:row.caption||'',
       new:Boolean(row.new),
@@ -4915,6 +4991,12 @@ window.hcRegisterExternalReelItems=function(entries){
     });
   }
   if(currentScreenId!=='hcReels')hcReelShuffleInitialized=false;
+  else if(hcReelShuffleOrder.length===0&&hcReelCountForCategory(hcReelActiveCategory)>0){
+    hcReelShuffle(hcReelUnseenCount(hcReelActiveCategory)===0);
+    hcReelAutoload=true;
+    hcReelRender();
+  }
+  hcUpdateReelsCategoryUi();
   hcUpdateReelsHomeMeta();
   return hcReelItems.length;
 };
@@ -4965,8 +5047,8 @@ function hcReelSeenIds(){
  }catch(e){}
  return hcReelSeenMemory;
 }
-function hcReelUnseenCount(){
- const seen=hcReelSeenIds();return hcReelItems.filter(item=>!seen.has(item.id)).length;
+function hcReelUnseenCount(category='all'){
+ const seen=hcReelSeenIds();return hcReelItems.filter(item=>hcReelMatchesCategory(item,category)&&!seen.has(item.id)).length;
 }
 function hcUpdateReelsHomeMeta(){
  const n=hcReelUnseenCount(),el=document.getElementById('hcReelsHomeMeta');
@@ -4984,7 +5066,7 @@ function hcReelShuffle(includeSeen=false){
  hcReelShuffleInitialized=true;
  hcReelReplayMode=includeSeen;
  const seen=hcReelSeenIds();
- const eligible=hcReelItems.map((item,i)=>includeSeen||!seen.has(item.id)?i:-1).filter(i=>i>=0);
+ const eligible=hcReelItems.map((item,i)=>hcReelMatchesCategory(item,hcReelActiveCategory)&&(includeSeen||!seen.has(item.id))?i:-1).filter(i=>i>=0);
  const isNative=i=>Boolean(window.HCNativeReels?.sourceFor?.(hcReelItems[i]));
  const nativeNew=eligible.filter(i=>isNative(i)&&!includeSeen&&hcReelItems[i].new);
  const nativeOther=eligible.filter(i=>isNative(i)&&(includeSeen||!hcReelItems[i].new));
@@ -4997,6 +5079,23 @@ function hcReelShuffle(includeSeen=false){
  hcReelShuffleOrder=order;hcReelShuffleCursor=0;
  if(order.length)hcReelIndex=order[0];
 }
+function hcSetReelCategory(category){
+ const next=category==='my-talks'||category==='awareness'?category:'all';
+ if(next===hcReelActiveCategory&&hcReelShuffleInitialized&&(hcReelShuffleOrder.length>0||hcReelCountForCategory(next)===0)){
+  hcUpdateReelsCategoryUi();
+  return next;
+ }
+ if(currentScreenId==='hcReels'&&hcReelFrameLoaded)hcMarkCurrentReelSeen();
+ hcReelActiveCategory=next;
+ hcUpdateReelsCategoryUi();
+ const total=hcReelCountForCategory(next);
+ const unseen=hcReelUnseenCount(next);
+ hcReelShuffle(total>0&&unseen===0);
+ hcReelAutoload=true;
+ if(currentScreenId==='hcReels')hcReelRender();
+ return next;
+}
+function hcGetReelCategory(){return hcReelActiveCategory}
 function hcReelReplayAll(){
  hcReelShuffle(true);
  hcReelAutoload=true;
@@ -5006,7 +5105,27 @@ function hcReelAllSeen(){
  hcReelStop();
  const el=document.getElementById('hcReelAllSeen');if(el)el.hidden=false;
  const poster=document.getElementById('hcReelPoster');if(poster)poster.hidden=true;
- const badge=document.getElementById('hcReelNumber');if(badge)badge.textContent='All seen';
+ const attr=document.getElementById('hcReelAttribution');if(attr)attr.hidden=true;
+ const titleEl=document.getElementById('hcReelEmptyTitle');
+ const textEl=document.getElementById('hcReelEmptyText');
+ const replayBtn=document.getElementById('hcReelReplayBtn');
+ const showAllBtn=document.getElementById('hcReelShowAllBtn');
+ const totalInCat=hcReelCountForCategory(hcReelActiveCategory);
+ const catLabel=HC_REEL_CATEGORIES[hcReelActiveCategory]||'Reels';
+ if(totalInCat===0&&hcReelActiveCategory!=='all'){
+  if(titleEl)titleEl.textContent=catLabel;
+  if(textEl)textEl.textContent='No videos are live in '+catLabel+' yet. Switch back to All Reels to keep watching.';
+  if(replayBtn)replayBtn.hidden=true;
+  if(showAllBtn)showAllBtn.hidden=false;
+  const badge=document.getElementById('hcReelNumber');if(badge)badge.textContent='0 reels';
+ }else{
+  if(titleEl)titleEl.textContent='All caught up';
+  if(textEl)textEl.textContent=hcReelActiveCategory==='all'?"You've opened all available reels on this device. You can replay older reels or return when new ones are uploaded.":"You've opened all available reels in "+catLabel+' on this device. Replay this stream or switch to All Reels.';
+  if(replayBtn)replayBtn.hidden=false;
+  if(showAllBtn)showAllBtn.hidden=hcReelActiveCategory==='all';
+  const badge=document.getElementById('hcReelNumber');if(badge)badge.textContent='All seen';
+ }
+ hcUpdateReelsCategoryUi();
  hcUpdateReelsHomeMeta();
 }
 function hcAdvanceUnseenReel(direction){
@@ -5054,7 +5173,7 @@ function hcReelStop(){
 function hcReelRender(){
  if(!document.getElementById('hcReelsStage'))return;
  if(!hcReelShuffleInitialized&&hcReelItems.length){
-  hcReelShuffle(hcReelUnseenCount()===0);
+  hcReelShuffle(hcReelUnseenCount(hcReelActiveCategory)===0&&hcReelCountForCategory(hcReelActiveCategory)>0);
   hcReelAutoload=true;
  }
  if(!hcReelShuffleOrder.length){hcReelAllSeen();return}
@@ -5062,7 +5181,9 @@ function hcReelRender(){
  hcReelIndex=(hcReelIndex+hcReelItems.length)%hcReelItems.length;
  hcReelStop();
  const item=hcReelItems[hcReelIndex];hcRememberReel();
- const count=document.getElementById('hcReelNumber');if(count)count.textContent=hcReelReplayMode?'Replay · '+(hcReelShuffleCursor+1)+' / '+hcReelShuffleOrder.length:hcReelUnseenCount()+' unseen';
+ hcUpdateReelsCategoryUi();
+ hcUpdateReelsAttribution(item);
+ const count=document.getElementById('hcReelNumber');if(count)count.textContent=hcReelReplayMode?'Replay · '+(hcReelShuffleCursor+1)+' / '+hcReelShuffleOrder.length:hcReelUnseenCount(hcReelActiveCategory)+' unseen';
  const kicker=document.getElementById('hcReelKicker');if(kicker)kicker.textContent=item.new?'NEW REEL':'UPLOADED REEL';
  const title=document.getElementById('hcReelTitle');if(title)title.textContent=item.title||'Reel';
  const caption=document.getElementById('hcReelCaption');if(caption)caption.textContent=item.caption||'Swipe up or down to change';
@@ -5147,7 +5268,7 @@ function hcReelToggle(){
    if(token!==hcReelLoadToken||currentScreenId!=='hcReels')return;
    const afterMapped=window.HCNativeReels.getStatus?.().mapped||0;
    if(hcReelItems.length>beforeCount||afterMapped>beforeMapped){
-    hcReelShuffle(hcReelUnseenCount()===0);
+    hcReelShuffle(hcReelUnseenCount(hcReelActiveCategory)===0&&hcReelCountForCategory(hcReelActiveCategory)>0);
     hcReelAutoload=true;
     hcReelRender();
     return;
@@ -5217,6 +5338,15 @@ function hcReelToggle(){
 window.hcReelItemsForNative=()=>hcReelItems;
 window.hcReelNativeNext=()=>hcReelNext();
 window.hcReelNativePrevious=()=>hcReelPrevious();
+window.hcReelsCategory={
+ set:hcSetReelCategory,
+ get:hcGetReelCategory,
+ normalize:hcReelNormalizeCategory,
+ categoryOf:hcReelCategoryOf,
+ attributionOf:hcReelAttributionText,
+ countFor:hcReelCountForCategory
+};
+hcUpdateReelsCategoryUi();
 hcUpdateReelsHomeMeta();
 window.addEventListener('pagehide',()=>{
  if(currentScreenId==='hcReels')hcMarkCurrentReelSeen();
@@ -5259,6 +5389,11 @@ function show(id){
   if(creditSheet)creditSheet.hidden=true;
   if(id==='hcReels' && previousScreen!=='hcReels'){
     hcReelsReturnScreen=previousScreen&&!hcReelsSkipReturn.has(previousScreen)&&document.getElementById(previousScreen)?.classList.contains('screen')?previousScreen:'home';
+    if(hcReelCountForCategory(hcReelActiveCategory)===0){
+      hcReelActiveCategory='all';
+      hcReelShuffle(hcReelUnseenCount('all')===0&&hcReelItems.length>0);
+    }
+    hcUpdateReelsCategoryUi();
   }
   if(id==='history' && currentScreenId!=='history'){
     hcHistoryReturnScreen=document.getElementById(currentScreenId)?.classList.contains('screen')

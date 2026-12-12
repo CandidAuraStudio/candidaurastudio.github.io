@@ -49,10 +49,18 @@ Each row in `items` (either inside the remote `externalManifestUrl` JSON or in `
      "url": "https://media.example.com/reels/pub-001.mp4",
      "type": "video/mp4",
      "driveId": null,
+     "category": "my-talks",
      "title": "Public Reel 01",
      "new": true
    }
    ```
+
+### Optional `category` field (two video streams)
+
+Each manifest entry may optionally specify `"category"`:
+- `"my-talks"` — shown under **All** and **My Talks & Reflections**, attributed with **`Akmal • Reflection`**.
+- `"awareness"` — shown under **All** and **Awareness Reels**, attributed with **`Awareness`**.
+- If `"category"` is omitted or unrecognized (including the 122 legacy Drive Reels), it defaults gracefully to `"awareness"`.
 
 ## Playback, caching & privacy guarantees
 

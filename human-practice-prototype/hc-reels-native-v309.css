@@ -181,9 +181,125 @@
 }
 @media(prefers-reduced-motion:reduce){
   #hcReels .hc-native-reel-controls *,
-  #hcReels .hc-native-reel-fallback *{
+  #hcReels .hc-native-reel-fallback *,
+  #hcReels.active .hc-reel-cat-pill{
     scroll-behavior:auto!important;
     transition:none!important;
     animation:none!important;
+  }
+}
+
+/* Reels two-stream category pill toggle & subtle creator/series attribution badges. */
+#hcReels.active .hc-reels-head{
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  width:auto!important;
+  max-width:calc(100vw - 20px)!important;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 10px 6px!important;
+  gap:6px!important;
+  z-index:34!important;
+}
+#hcReels.active .hc-reel-cat-bar{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  max-width:calc(100vw - 20px);
+  padding:3px;
+  border-radius:999px;
+  background:rgba(16,14,11,.74);
+  border:1px solid rgba(216,180,119,.24);
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  pointer-events:auto;
+}
+#hcReels.active .hc-reel-cat-bar::-webkit-scrollbar{
+  display:none;
+}
+#hcReels.active .hc-reel-cat-pill{
+  flex:0 0 auto;
+  min-height:32px;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--hc-ui-secondary,#c8bfaf);
+  font:600 12px/1.2 system-ui,-apple-system,sans-serif;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+#hcReels.active .hc-reel-cat-pill:hover{
+  color:var(--hc-ui-type,#f5f1e8);
+}
+#hcReels.active .hc-reel-cat-pill[aria-pressed="true"]{
+  background:linear-gradient(135deg,rgba(216,180,119,.26),rgba(181,142,84,.16));
+  border-color:rgba(216,180,119,.52);
+  color:var(--hc-ui-type,#f5f1e8);
+}
+#hcReels.active .hc-reel-cat-pill:focus-visible{
+  outline:2px solid var(--hc-ui-gold,#d8b477);
+  outline-offset:2px;
+}
+#hcReels.active .hc-reel-attribution{
+  position:absolute;
+  z-index:31;
+  left:12px;
+  bottom:calc(68px + env(safe-area-inset-bottom,0px));
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  max-width:calc(100% - 24px);
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(16,14,11,.68);
+  border:1px solid rgba(200,191,175,.24);
+  color:var(--hc-ui-secondary,#c8bfaf);
+  font:600 11px/1.25 system-ui,-apple-system,sans-serif;
+  letter-spacing:.02em;
+  pointer-events:none;
+  white-space:nowrap;
+}
+#hcReels.active .hc-reel-attribution[hidden]{
+  display:none!important;
+}
+#hcReels.active .hc-reel-attribution .hc-reel-attr-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  flex:none;
+  background:rgba(200,191,175,.72);
+}
+#hcReels.active .hc-reel-attribution[data-reel-category="my-talks"]{
+  background:rgba(33,27,21,.82);
+  border-color:rgba(216,180,119,.46);
+  color:#f5e6c8;
+}
+#hcReels.active .hc-reel-attribution[data-reel-category="my-talks"] .hc-reel-attr-dot{
+  background:var(--hc-ui-gold,#d8b477);
+}
+#hcReels.active .hc-reels-stage.hc-native-reel-mode .hc-reel-attribution{
+  bottom:calc(146px + env(safe-area-inset-bottom,0px));
+}
+#hcReels.active .hc-reels-stage:has(#hcReelAllSeen:not([hidden])) .hc-reel-attribution,
+#hcReels.active .hc-reels-stage:has(#hcReelNativeFallback:not([hidden])) .hc-reel-attribution{
+  display:none!important;
+}
+@media(min-width:700px){
+  #hcReels.active .hc-reels-head{
+    padding:12px 16px 8px!important;
+    gap:8px!important;
+  }
+}
+@media(max-height:650px){
+  #hcReels.active .hc-reels-head{
+    flex-direction:row!important;
+    align-items:center!important;
+    gap:8px!important;
+  }
+  #hcReels.active .hc-reel-cat-bar{
+    max-width:calc(100vw - 120px);
   }
 }
