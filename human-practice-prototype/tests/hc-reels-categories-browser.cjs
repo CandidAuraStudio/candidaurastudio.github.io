@@ -163,6 +163,12 @@ async function runViewportSuite(browser,origin,label,viewport){
     const context=await browser.newContext({
       viewport,isMobile,hasTouch:isMobile,serviceWorkers:'block',reducedMotion:'reduce'
     });
+    await context.addInitScript(()=>{
+      try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+        access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+        user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+      }));}catch(_){}
+    });
     const page=await context.newPage();
     page.setDefaultTimeout(12000);
     const pageErrors=[];
@@ -288,6 +294,12 @@ async function runViewportSuite(browser,origin,label,viewport){
   {
     const context=await browser.newContext({
       viewport,isMobile,hasTouch:isMobile,serviceWorkers:'block',reducedMotion:'reduce'
+    });
+    await context.addInitScript(()=>{
+      try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+        access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+        user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+      }));}catch(_){}
     });
     const page=await context.newPage();
     page.setDefaultTimeout(12000);

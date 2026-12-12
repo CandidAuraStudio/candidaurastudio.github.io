@@ -1,0 +1,361 @@
+/* HeartClear v311 Playwright browser verification on mobile (390x844) & desktop (1280x800).
+ * Strict 60s timeout, local static server, zero live external network calls.
+ * Intercepts https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2 with a stateful mock SDK
+ * backed by localStorage (matching persistSession: true) to verify:
+ *  1. Unauthenticated welcome gate (#hcAuthGate) renders with warm #f7f3eb / #1f2421 palette,
+ *     locks .app (inert + aria-hidden + body.hc-auth-locked), and hides header pill.
+ *  2. Uninvited email rejection (disable_signup / otp_disabled) shows friendly invite-only message
+ *     and keeps the app locked.
+ *  3. Invited email sends sign-in link (signInWithOtp with shouldCreateUser: false & full_name),
+ *     rejects invalid OTP, verifies 6-digit OTP (verifyOtp + updateUser full_name), unlocks app,
+ *     and renders subtle header pill ("Signed in as <Name>" + Sign out) cleanly on 390x844 & 1280x800.
+ *  4. Reload persists authenticated session (persistSession: true) without showing the gate.
+ *  5. UI simplification hides internal version/debug/preview badges visually while keeping
+ *     Breathwork, Daily Reflection, and Reels clean and intact.
+ *  6. Clicking Sign out re-locks the app and restores the welcome gate.
+ * Run: node human-practice-prototype/tests/hc-auth-v311-browser.cjs
+ */
+'use strict';
+const assert = require('node:assert/strict');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const TIMEOUT_MS = 60000;
+const watchdog = setTimeout(() => {
+  console.error('FAIL: HC v311 Auth browser suite exceeded strict 60s timeout');
+  process.exit(1);
+}, TIMEOUT_MS);
+watchdog.unref?.();
+
+const repoRoot = path.resolve(__dirname, '../..');
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webmanifest': 'application/manifest+json',
+  '.json': 'application/json; charset=utf-8'
+};
+
+function startStaticServer() {
+  const server = http.createServer((req, res) => {
+    const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    let filePath = path.join(repoRoot, reqPath);
+    if (reqPath.endsWith('/')) filePath = path.join(filePath, 'index.html');
+    if (!filePath.startsWith(repoRoot)) { res.writeHead(403); res.end(); return; }
+    fs.stat(filePath, (err, stat) => {
+      if (err || !stat.isFile()) { res.writeHead(404); res.end('Not found'); return; }
+      const ext = path.extname(filePath).toLowerCase();
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': stat.size });
+      fs.createReadStream(filePath).pipe(res);
+    });
+  });
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+}
+
+// Deterministic in-browser mock of @supabase/supabase-js@2 served at the exact CDN URL.
+const MOCK_SUPABASE_CDN_JS = `
+(function () {
+  const INVITED = new Set(['mathihul@gmail.com', 'friend@heartclear.test']);
+  const VALID_OTP = '482913';
+  window.__hcSupabaseMockLog = [];
+
+  window.supabase = {
+    createClient(url, key, opts) {
+      const storageKey = (opts && opts.auth && opts.auth.storageKey) || 'sb-usowucqnxbzwleoyngty-auth-token';
+      const persist = !!(opts && opts.auth && opts.auth.persistSession);
+      const listeners = [];
+
+      function readStored() {
+        if (!persist) return null;
+        try {
+          const raw = localStorage.getItem(storageKey);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      }
+      function writeStored(session) {
+        if (!persist) return;
+        try {
+          if (session) localStorage.setItem(storageKey, JSON.stringify(session));
+          else localStorage.removeItem(storageKey);
+        } catch (_) {}
+      }
+      function emit(event, session) {
+        for (const fn of listeners.slice()) {
+          try { fn(event, session); } catch (_) {}
+        }
+      }
+
+      window.__hcSupabaseMockLog.push({ op: 'createClient', url, keyRole: 'checked', persist });
+
+      return {
+        auth: {
+          onAuthStateChange(cb) {
+            listeners.push(cb);
+            return { data: { subscription: { unsubscribe() {} } } };
+          },
+          async getSession() {
+            const session = readStored();
+            return { data: { session }, error: null };
+          },
+          async signInWithOtp({ email, options }) {
+            const normalized = String(email || '').trim().toLowerCase();
+            window.__hcSupabaseMockLog.push({ op: 'signInWithOtp', email: normalized, options });
+            if (!INVITED.has(normalized)) {
+              return {
+                data: { user: null, session: null },
+                error: { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 }
+              };
+            }
+            return { data: { user: null, session: null }, error: null };
+          },
+          async verifyOtp({ email, token, type }) {
+            const normalized = String(email || '').trim().toLowerCase();
+            const code = String(token || '').trim();
+            window.__hcSupabaseMockLog.push({ op: 'verifyOtp', email: normalized, token: code, type });
+            if (!INVITED.has(normalized)) {
+              return {
+                data: { user: null, session: null },
+                error: { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 }
+              };
+            }
+            if (code !== VALID_OTP) {
+              return {
+                data: { user: null, session: null },
+                error: { message: 'Token has expired or is invalid', code: 'otp_expired', status: 403 }
+              };
+            }
+            const session = {
+              access_token: 'mock-session-token-' + Date.now(),
+              refresh_token: 'mock-refresh-token',
+              expires_at: Math.floor(Date.now() / 1000) + 3600,
+              token_type: 'bearer',
+              user: {
+                id: '3648a65b-ec77-4770-8d68-3d960279742e',
+                email: normalized,
+                user_metadata: {}
+              }
+            };
+            writeStored(session);
+            emit('SIGNED_IN', session);
+            return { data: { user: session.user, session }, error: null };
+          },
+          async updateUser({ data }) {
+            const session = readStored();
+            window.__hcSupabaseMockLog.push({ op: 'updateUser', data });
+            if (!session || !session.user) {
+              return { data: { user: null }, error: { message: 'Not authenticated' } };
+            }
+            session.user.user_metadata = Object.assign({}, session.user.user_metadata || {}, data || {});
+            writeStored(session);
+            return { data: { user: session.user }, error: null };
+          },
+          async signOut() {
+            window.__hcSupabaseMockLog.push({ op: 'signOut' });
+            writeStored(null);
+            emit('SIGNED_OUT', null);
+            return { error: null };
+          }
+        }
+      };
+    }
+  };
+})();
+`;
+
+async function runViewportSuite(browser, origin, label, viewport) {
+  const isMobile = viewport.width < 700;
+  const context = await browser.newContext({
+    viewport,
+    isMobile,
+    hasTouch: isMobile,
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce'
+  });
+
+  const page = await context.newPage();
+  page.setDefaultTimeout(12000);
+  const pageErrors = [];
+  page.on('pageerror', err => pageErrors.push(err.stack || err.message));
+
+  await page.route('**/*', route => {
+    const u = route.request().url();
+    if (u === 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2') {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/javascript; charset=utf-8',
+        body: MOCK_SUPABASE_CDN_JS
+      });
+    }
+    if (u.startsWith(origin) || u.startsWith('data:') || u.startsWith('blob:')) {
+      return route.continue();
+    }
+    return route.abort();
+  });
+
+  const appUrl = `${origin}/human-practice-prototype/`;
+  await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'));
+  await page.waitForSelector('#hcAuthGate', { state: 'visible' });
+
+  // 1. Unauthenticated welcome gate checks (warm #f7f3eb / #1f2421 palette, app locked, zero overflow).
+  const gateSnap = await page.evaluate(() => {
+    const gate = document.getElementById('hcAuthGate');
+    const app = document.querySelector('.app');
+    const headerBar = document.getElementById('hcAuthBar');
+    const cs = getComputedStyle(gate);
+    return {
+      bg: cs.backgroundColor,
+      color: cs.color,
+      lockedClass: document.documentElement.classList.contains('hc-auth-locked'),
+      appAriaHidden: app?.getAttribute('aria-hidden'),
+      appInert: Boolean(app?.inert),
+      headerHidden: Boolean(headerBar?.hidden),
+      overflow: gate.scrollWidth > window.innerWidth + 1
+    };
+  });
+  assert.equal(gateSnap.bg, 'rgb(247, 243, 235)', `${label}: gate background must be #f7f3eb`);
+  assert.equal(gateSnap.color, 'rgb(31, 36, 33)', `${label}: gate ink must be #1f2421`);
+  assert.equal(gateSnap.lockedClass, true, `${label}: html must have hc-auth-locked while signed out`);
+  assert.equal(gateSnap.appAriaHidden, 'true', `${label}: .app must be aria-hidden while signed out`);
+  assert.equal(gateSnap.appInert, true, `${label}: .app must be inert while signed out`);
+  assert.equal(gateSnap.headerHidden, true, `${label}: signed-in header pill must be hidden while signed out`);
+  assert.equal(gateSnap.overflow, false, `${label}: welcome gate must not horizontally overflow`);
+
+  // 2. Uninvited email rejection (disable_signup: true) shows friendly invite-only message & stays locked.
+  await page.fill('#hcAuthFirstName', 'Stranger');
+  await page.fill('#hcAuthEmail', 'uninvited@example.com');
+  await page.click('#hcAuthSendBtn');
+  await page.waitForSelector('#hcAuthStatus:not([hidden])', { state: 'visible' });
+  const inviteMsg = (await page.locator('#hcAuthStatus').textContent()).trim();
+  assert(/invite-only/i.test(inviteMsg), `${label}: expected friendly invite-only rejection copy, got: ${inviteMsg}`);
+  assert.equal(await page.locator('#hcAuthGate').isVisible(), true, `${label}: uninvited email must stay locked`);
+
+  // 3. Invited email sends sign-in link with First Name (full_name) and shouldCreateUser: false.
+  await page.fill('#hcAuthFirstName', 'Akmal');
+  await page.fill('#hcAuthEmail', 'mathihul@gmail.com');
+  await page.click('#hcAuthSendBtn');
+  await page.waitForFunction(() => document.getElementById('hcAuthStatus')?.dataset.tone === 'success');
+  const otpCall = await page.evaluate(() =>
+    window.__hcSupabaseMockLog.find(e => e.op === 'signInWithOtp' && e.email === 'mathihul@gmail.com')
+  );
+  assert.ok(otpCall, `${label}: expected signInWithOtp call for invited email`);
+  assert.equal(otpCall.options?.shouldCreateUser, false, `${label}: must enforce shouldCreateUser: false`);
+  assert.equal(otpCall.options?.data?.full_name, 'Akmal', `${label}: must pass First Name as full_name`);
+
+  // Wrong 6-digit OTP code stays locked with error status.
+  await page.fill('#hcAuthOtpCode', '000000');
+  await page.click('#hcAuthVerifyBtn');
+  await page.waitForFunction(() => document.getElementById('hcAuthStatus')?.dataset.tone === 'error');
+  assert.equal(await page.locator('#hcAuthGate').isVisible(), true, `${label}: wrong OTP must keep gate locked`);
+
+  // Valid 6-digit OTP code verifies, saves full_name metadata, and unlocks app.
+  await page.fill('#hcAuthOtpCode', '482913');
+  await page.click('#hcAuthVerifyBtn');
+  await page.waitForSelector('#hcAuthGate', { state: 'hidden' });
+  await page.waitForSelector('#hcAuthPill', { state: 'visible' });
+
+  const unlockedSnap = await page.evaluate(() => {
+    const pill = document.getElementById('hcAuthPill');
+    const app = document.querySelector('.app');
+    const rect = pill.getBoundingClientRect();
+    return {
+      lockedClass: document.documentElement.classList.contains('hc-auth-locked'),
+      appAriaHidden: app?.getAttribute('aria-hidden'),
+      appInert: Boolean(app?.inert),
+      pillText: document.getElementById('hcAuthIdentity')?.textContent?.trim() || '',
+      pillFits: rect.left >= -1 && rect.right <= window.innerWidth + 1,
+      authState: window.hcAuth.getState()
+    };
+  });
+  assert.equal(unlockedSnap.lockedClass, false, `${label}: html.hc-auth-locked must clear after login`);
+  assert.equal(unlockedSnap.appAriaHidden, null, `${label}: .app aria-hidden must clear after login`);
+  assert.equal(unlockedSnap.appInert, false, `${label}: .app must no longer be inert after login`);
+  assert.equal(unlockedSnap.pillText, 'Signed in as Akmal', `${label}: header pill must show Signed in as Akmal`);
+  assert.equal(unlockedSnap.pillFits, true, `${label}: header pill must fit viewport cleanly`);
+  assert.equal(unlockedSnap.authState.locked, false);
+  assert.equal(unlockedSnap.authState.name, 'Akmal');
+
+  // 4. Reload verifies persistSession: true keeps the friend unlocked immediately.
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'));
+  await page.waitForSelector('#hcAuthPill', { state: 'visible' });
+  assert.equal(await page.locator('#hcAuthGate').isVisible(), false, `${label}: persisted session must skip gate on reload`);
+  assert.equal(
+    (await page.locator('#hcAuthIdentity').textContent()).trim(),
+    'Signed in as Akmal',
+    `${label}: header pill must preserve user_metadata.full_name after reload`
+  );
+
+  // 5. Friend-ready UI simplification: hide internal HC v310 / debug / legacy preview badges visually
+  //    while keeping Breathwork, Daily Reflection, and Reels clean and intact.
+  await page.locator('#hcCinemaSettings').click();
+  await page.waitForSelector('#settings.active', { state: 'visible' });
+  assert.equal(await page.locator('#settings .app-version').isVisible(), false, `${label}: HC v310 badge must be visually hidden`);
+  assert.equal(await page.locator('#hcPlaybackChecks').isVisible(), false, `${label}: playback debug diagnostics must be hidden`);
+  assert.equal(await page.locator('#deviceClockText').isVisible(), false, `${label}: device clock debug label must be hidden`);
+  assert.equal(await page.locator('#hcLifetimeHomeNote').isVisible(), false, `${label}: legacy preview note must be hidden`);
+  const legacyPreviewVisible = await page.locator('#settings .setting-row').filter({ hasText: 'Account preview' }).first().isVisible();
+  assert.equal(legacyPreviewVisible, false, `${label}: legacy Account preview row must be hidden`);
+
+  // Breathwork & Daily Reflection stay clean and interactive.
+  await page.evaluate(() => show('practices'));
+  await page.waitForSelector('#hcOpenBreathPacerBtn', { state: 'visible' });
+  await page.waitForSelector('#hcDailyReflectionCard', { state: 'visible' });
+  await page.click('#hcOpenBreathPacerBtn');
+  await page.waitForSelector('#quietTimer.active', { state: 'visible' });
+  assert.equal(await page.locator('#hcBreathRingProgress').isVisible(), true, `${label}: Breathwork pacing ring must stay intact`);
+  await page.click('#quietTimer .hc-quiet-actions button.secondary');
+
+  await page.evaluate(() => show('practices'));
+  await page.waitForSelector('#hcDailyReflectionCard', { state: 'visible' });
+  await page.click('#hcReflectionMoods button[data-mood="calm"]');
+  await page.fill('#hcReflectionNote', 'Quiet morning check-in.');
+  await page.click('#hcReflectionSaveBtn');
+  assert.equal((await page.locator('#hcReflectionStreak').textContent()).trim(), '1 day streak', `${label}: Daily Reflection must stay intact`);
+
+  // Reels opens cleanly with category pills intact and header pill tucked away in fullscreen Reels.
+  await page.evaluate(() => show('home'));
+  await page.waitForSelector('#home.active', { state: 'visible' });
+  await page.locator('#hcCinemaReels').click();
+  await page.waitForSelector('#hcReels.active', { state: 'visible' });
+  await page.waitForSelector('#hcReelCategories', { state: 'visible' });
+  assert.equal(await page.locator('#hcAuthBar').isVisible(), false, `${label}: header pill must hide during fullscreen Reels`);
+
+  // 6. Sign out re-locks app and returns to calm welcome gate.
+  await page.evaluate(() => show('home'));
+  await page.waitForSelector('#hcAuthPill', { state: 'visible' });
+  await page.click('#hcAuthSignOutBtn');
+  await page.waitForSelector('#hcAuthGate', { state: 'visible' });
+  assert.equal(await page.locator('#hcAuthBar').isVisible(), false, `${label}: header pill must hide after Sign out`);
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains('hc-auth-locked')), true, `${label}: html must re-lock after Sign out`);
+
+  assert.deepEqual(pageErrors, [], `${label}: expected zero uncaught pageerror exceptions, got: ${pageErrors.join(' | ')}`);
+  await context.close();
+  console.log(`PASS [${label}]: unauthenticated gate (#f7f3eb/#1f2421), disable_signup message, OTP unlock, persistSession reload, hidden badges, Breathwork/Reflection/Reels intact, Sign out`);
+}
+
+(async () => {
+  const server = await startStaticServer();
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    await runViewportSuite(browser, origin, 'mobile-390x844', { width: 390, height: 844 });
+    await runViewportSuite(browser, origin, 'desktop-1280x800', { width: 1280, height: 800 });
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+    clearTimeout(watchdog);
+  }
+})().catch(err => {
+  console.error('FAIL:', err);
+  process.exit(1);
+});

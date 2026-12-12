@@ -6,7 +6,16 @@ const {chromium}=require('playwright');
   const browser=await chromium.launch({headless:true});
   try{
     const page=await browser.newPage({viewport:{width:390,height:844}});
+    await page.route('**/*',route=>{
+      const u=route.request().url();
+      if(u.startsWith('http://127.0.0.1:')||u.startsWith('http://localhost:')||u.startsWith('data:')||u.startsWith('blob:'))return route.continue();
+      return route.abort();
+    });
     await page.addInitScript(()=>{
+      try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+        access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+        user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+      }));}catch(_){}
       const NativeDate=Date;
       const fixedTime=NativeDate.UTC(2026,11,11,12,0,0);
       class FixedDate extends NativeDate{

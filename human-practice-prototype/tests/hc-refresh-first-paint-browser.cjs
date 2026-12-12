@@ -8,7 +8,14 @@ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
   const context=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'allow',reducedMotion:'reduce'});
+  await context.addInitScript(()=>{
+   try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+    access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+    user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+   }));}catch(_){}
+  });
   const page=await context.newPage();
+  await page.route(/cdn\.jsdelivr\.net|\.supabase\.co/,route=>route.abort());
   const errors=[];let navigations=0,delayed=0;
   page.on('framenavigated',frame=>{if(frame===page.mainFrame())navigations++});
   page.on('pageerror',err=>errors.push(err.message));

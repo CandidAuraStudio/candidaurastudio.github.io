@@ -1,0 +1,391 @@
+/* HeartClear v311 — Invite-only Supabase Email Auth welcome gate, header pill, and visible UI cleanup.
+   Uses warm linen (#f7f3eb) and deep charcoal-forest (#1f2421) for the signed-out welcome gate,
+   subtle warm charcoal pill for signed-in chrome, and hides internal prototype/version/debug badges. */
+
+/* === 1. Signed-out lock state === */
+html.hc-auth-locked:not(.hc-booting),
+html.hc-auth-locked:not(.hc-booting) body {
+  overflow: hidden !important;
+  height: 100% !important;
+  background-color: #f7f3eb !important;
+}
+
+html.hc-auth-locked .app,
+html.hc-auth-locked #hcFlowDock,
+html.hc-auth-locked #hcCinemaBackdrop,
+html.hc-auth-locked #globalMini,
+html.hc-auth-locked #hcMiniLibrary,
+html.hc-auth-locked #hcFlowExplore,
+html.hc-auth-locked #hcAuthBar {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html.hc-booting #hcAuthGate,
+html.hc-booting #hcAuthBar {
+  visibility: hidden !important;
+}
+
+/* === 2. Calm Warm-Themed Welcome Gate (#f7f3eb / #1f2421) === */
+#hcAuthGate {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background-color: #f7f3eb;
+  background-image: radial-gradient(circle at 50% 0%, #fffdf8 0%, #f7f3eb 62%, #efe8db 100%);
+  color: #1f2421;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+#hcAuthGate[hidden] {
+  display: none !important;
+}
+
+#hcAuthGate *,
+#hcAuthGate *::before,
+#hcAuthGate *::after {
+  box-sizing: border-box;
+}
+
+.hc-auth-card {
+  width: min(440px, 100%);
+  margin: auto;
+  background-color: #fffdf9;
+  border: 1px solid #dfd6c7;
+  border-radius: 24px;
+  padding: clamp(22px, 5vw, 32px);
+  box-shadow: 0 18px 48px rgba(31, 36, 33, 0.08);
+  color: #1f2421;
+}
+
+.hc-auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.hc-auth-emblem {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background-color: #1f2421;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(31, 36, 33, 0.14);
+}
+
+.hc-auth-emblem img {
+  width: 36px;
+  height: 36px;
+  display: block;
+  object-fit: contain;
+}
+
+.hc-auth-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8b6a35;
+  margin-top: 2px;
+}
+
+.hc-auth-title {
+  margin: 0;
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #1f2421;
+}
+
+.hc-auth-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5a564e;
+  max-width: 34ch;
+}
+
+.hc-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hc-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.hc-auth-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2421;
+}
+
+.hc-auth-field label span {
+  font-weight: 400;
+  color: #6b655b;
+}
+
+.hc-auth-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #cfc4b1;
+  background-color: #f7f3eb;
+  color: #1f2421;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.35;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hc-auth-input::placeholder {
+  color: #7d776c;
+}
+
+.hc-auth-input:focus {
+  border-color: #1f2421;
+  background-color: #fffdf9;
+  box-shadow: 0 0 0 3px rgba(184, 137, 63, 0.24);
+}
+
+.hc-auth-otp-input {
+  letter-spacing: 0.28em;
+  text-align: center;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-auth-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.hc-auth-btn:focus-visible {
+  outline: 2px solid #b8893f;
+  outline-offset: 2px;
+}
+
+.hc-auth-btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.hc-auth-btn-primary {
+  background-color: #1f2421;
+  color: #f7f3eb;
+  border-color: #1f2421;
+}
+
+.hc-auth-btn-primary:hover:not(:disabled) {
+  background-color: #2e3531;
+}
+
+.hc-auth-btn-secondary {
+  background-color: #efe8db;
+  color: #1f2421;
+  border-color: #cfc4b1;
+}
+
+.hc-auth-btn-secondary:hover:not(:disabled) {
+  background-color: #e7decb;
+}
+
+.hc-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 14px;
+  color: #6b655b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hc-auth-divider::before,
+.hc-auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #dfd6c7;
+}
+
+.hc-auth-status {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.48;
+  background-color: #f2ece0;
+  border: 1px solid #dfd6c7;
+  color: #1f2421;
+}
+
+.hc-auth-status[hidden] {
+  display: none !important;
+}
+
+.hc-auth-status[data-tone="invite"] {
+  background-color: #f7eedd;
+  border-color: #dcc79d;
+  color: #5c4318;
+}
+
+.hc-auth-status[data-tone="success"] {
+  background-color: #eaf1ec;
+  border-color: #c5d8cc;
+  color: #264937;
+}
+
+.hc-auth-status[data-tone="error"] {
+  background-color: #f9ece8;
+  border-color: #e0beb4;
+  color: #7c3024;
+}
+
+.hc-auth-footnote {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #6b655b;
+}
+
+/* === 3. Subtle Signed-In Header Pill === */
+#hcAuthBar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  position: relative;
+  z-index: 12;
+  box-sizing: border-box;
+}
+
+#hcAuthBar[hidden] {
+  display: none !important;
+}
+
+body:has(#hcReels.active) #hcAuthBar {
+  display: none !important;
+}
+
+.hc-auth-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 4px 5px 4px 11px;
+  border-radius: 999px;
+  background-color: rgba(33, 27, 21, 0.92);
+  border: 1px solid rgba(216, 180, 119, 0.3);
+  color: #f5f1e8;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+
+.hc-auth-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #d8b477;
+  flex: 0 0 auto;
+}
+
+.hc-auth-pill-text {
+  color: #f5f1e8;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: min(56vw, 290px);
+}
+
+.hc-auth-signout {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 241, 232, 0.2);
+  background-color: rgba(245, 241, 232, 0.1);
+  color: #f5f1e8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hc-auth-signout:hover {
+  background-color: rgba(245, 241, 232, 0.18);
+}
+
+.hc-auth-signout:focus-visible {
+  outline: 2px solid #d8b477;
+  outline-offset: 2px;
+}
+
+/* === 4. Simplify Visible UI: Hide Internal Prototype, Version & Debug Labels === */
+.app-version,
+#settings .app-version,
+#hcPlaybackChecks,
+#settings .setting-row:has(#deviceClockText),
+#deviceClockText,
+#hcLifetimeHomeNote,
+#hcLocalProfileCard .hc-settings-hint,
+.hc-auth-hide-legacy-preview {
+  display: none !important;
+}
+
+@media (max-width: 390px) {
+  #hcAuthGate {
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 12px calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  .hc-auth-card {
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+  .hc-auth-pill-text {
+    max-width: 52vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hcAuthGate *,
+  #hcAuthBar * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -75,8 +75,14 @@ async function runViewportSuite(browser,origin,label,viewport){
     serviceWorkers:'block'
   });
 
-  // Spy on Web Audio API oscillator synthesis so harmonic cues can be verified deterministically in headless Chromium.
+  // Seed authenticated invite-only friend session + spy on Web Audio API oscillator synthesis.
   await context.addInitScript(()=>{
+    try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+      access_token:'hc-test-session-token',
+      refresh_token:'hc-test-refresh-token',
+      expires_at:2100000000,
+      user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+    }));}catch(_){}
     window.__hcOscLog=[];
     class MockAudioContext{
       constructor(){this.state='running';this.currentTime=0;this.destination={}}

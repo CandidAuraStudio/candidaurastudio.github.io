@@ -24,6 +24,12 @@ async function blockExternal(context){
  const errors=[];
  try{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});
+  await context.addInitScript(()=>{
+   try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+    access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+    user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+   }));}catch(_){}
+  });
   await blockExternal(context);
   const page=await context.newPage();
   page.setDefaultTimeout(20000);
@@ -147,6 +153,12 @@ async function blockExternal(context){
 
   // 9. Real Service Worker (heartclear-v308) offline reload for English, Tamil, and Arabic + preserved heartclear-media-v1.
   const offline=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  await offline.addInitScript(()=>{
+   try{localStorage.setItem('sb-usowucqnxbzwleoyngty-auth-token',JSON.stringify({
+    access_token:'hc-test-session-token',refresh_token:'hc-test-refresh-token',expires_at:2100000000,
+    user:{id:'test-friend-v311',email:'friend@heartclear.test',user_metadata:{full_name:'Friend'}}
+   }));}catch(_){}
+  });
   await blockExternal(offline);
   const reader=await offline.newPage();
   reader.setDefaultTimeout(20000);
