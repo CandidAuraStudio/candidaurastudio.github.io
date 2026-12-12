@@ -88,6 +88,143 @@
     return getUserFullName(user) || String(user.email || '').trim();
   }
 
+  const GUIDED_MEDITATIONS_7 = [
+    { key: 'hcl-wake', title: 'Deep Wake Up', meta: '10 min · Morning guided breath', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/f4d262f6-56fe-40e3-84ea-930c11fe7c54.mp3', duration: 600 },
+    { key: 'hcl-noon', title: 'Noon Reset', meta: '40 min · Midday guided breath', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/b7f691a0-16a1-4449-b143-38e7b3be74df.mp3', duration: 2400 },
+    { key: 'hcl-evening', title: 'Evening Release', meta: '60 min · Evening guided breath', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/93c0e1fe-0e8b-4e7e-9277-47edf8dd0b63.mp3', duration: 3600 },
+    { key: 'hcl-sleep', title: 'Deep Sleep', meta: '60 min · Night restful meditation', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/74f43c24-d734-4ace-b1d0-f1c3263cb299.mp3', duration: 3600 },
+    { key: 'allahuAkmal', title: 'Allahu Hu · Breath Reflection — Akmal', meta: '24:32 · Guided devotional meditation', url: './media/voice/Allahu_Hu_Breath_Reflection_Akmal.m4a', duration: 1472 },
+    { key: 'deep', title: 'Deep Stillness', meta: '17 min · Long quiet meditation', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/e13e7587-23c0-408a-9f0c-b75177ce8fbe.mp3', duration: 1020 },
+    { key: 'mantra', title: 'Mantra Bed', meta: '8 min · Steady contemplative chant', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/24c10e62-fbde-483b-bb36-5646c5715d2d.mp3', duration: 480 }
+  ];
+
+  function ensureGuidedTracksRegistered() {
+    try {
+      if (typeof soundLabTracks === 'undefined' || !soundLabTracks) return;
+      for (const item of GUIDED_MEDITATIONS_7) {
+        if (!soundLabTracks[item.key]) {
+          soundLabTracks[item.key] = {
+            title: item.title,
+            desc: item.meta,
+            url: item.url,
+            duration: item.duration
+          };
+        }
+      }
+    } catch (_) {}
+  }
+
+  function playGuidedMeditation(key) {
+    ensureGuidedTracksRegistered();
+    try {
+      if (typeof window.hcQuickPlaySound === 'function') {
+        const res = window.hcQuickPlaySound(key);
+        if (res && typeof res.catch === 'function') res.catch(() => {});
+      }
+    } catch (_) {}
+    syncGuidedMeditationCards();
+  }
+
+  function createGuidedMeditationsCard(cardId) {
+    const existing = document.getElementById(cardId);
+    if (existing) return existing;
+    const section = document.createElement('section');
+    section.id = cardId;
+    section.className = 'hc-med7-card';
+    section.setAttribute('aria-label', 'Guided Meditations (7 Sessions)');
+
+    const head = document.createElement('div');
+    head.className = 'hc-med7-head';
+    head.innerHTML =
+      '<div>' +
+        '<span class="hc-med7-kicker">MP3 AUDIO · ONE-TAP PLAY</span>' +
+        '<h2 class="hc-med7-title">Guided Meditations (7 Sessions)</h2>' +
+      '</div>';
+
+    const list = document.createElement('div');
+    list.className = 'hc-med7-list';
+
+    GUIDED_MEDITATIONS_7.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hc-med7-item';
+      btn.dataset.med7Key = item.key;
+      btn.setAttribute('aria-label', 'Play ' + item.title + ' (' + item.meta + ')');
+      btn.innerHTML =
+        '<span class="hc-med7-num" aria-hidden="true">' + (idx + 1) + '</span>' +
+        '<span class="hc-med7-copy"><strong></strong><small></small></span>' +
+        '<span class="hc-med7-action" aria-hidden="true">▶ Play</span>';
+      btn.querySelector('strong').textContent = item.title;
+      btn.querySelector('small').textContent = item.meta;
+      btn.addEventListener('click', () => playGuidedMeditation(item.key));
+      list.appendChild(btn);
+    });
+
+    section.append(head, list);
+    return section;
+  }
+
+  function syncGuidedMeditationCards() {
+    const activeKey = typeof currentSoundKey === 'string' ? currentSoundKey : '';
+    const isPlaying = Boolean(
+      typeof soundLabAudio !== 'undefined' &&
+      soundLabAudio &&
+      !soundLabAudio.paused &&
+      activeKey
+    );
+    for (const btn of document.querySelectorAll('.hc-med7-item[data-med7-key]')) {
+      const playingThis = isPlaying && btn.dataset.med7Key === activeKey;
+      btn.classList.toggle('is-playing', playingThis);
+      btn.setAttribute('aria-pressed', playingThis ? 'true' : 'false');
+      const action = btn.querySelector('.hc-med7-action');
+      if (action) action.textContent = playingThis ? 'Ⅱ Pause' : '▶ Play';
+    }
+  }
+
+  function mountGuidedMeditationsCards() {
+    ensureGuidedTracksRegistered();
+
+    // 1. Mount directly near the top of Home (#home), immediately visible without sub-menus.
+    const home = document.getElementById('home');
+    if (home && !document.getElementById('hcHomeGuided7')) {
+      const card = createGuidedMeditationsCard('hcHomeGuided7');
+      const anchor =
+        document.getElementById('hcHomeCalendarMonth') ||
+        home.querySelector('.hc-home-greeting-row');
+      if (anchor && anchor.parentElement === home) {
+        anchor.insertAdjacentElement('afterend', card);
+      } else {
+        home.prepend(card);
+      }
+    }
+
+    // 2. Pin at the top of All Listening (#hcListening).
+    const listeningPage = document.querySelector('#hcListening .hcl-page');
+    if (listeningPage && !document.getElementById('hcListeningGuided7')) {
+      const card = createGuidedMeditationsCard('hcListeningGuided7');
+      const heading = listeningPage.querySelector('.hcl-heading');
+      if (heading) heading.insertAdjacentElement('afterend', card);
+      else listeningPage.prepend(card);
+    }
+
+    // 3. Pin at the top of Library (#library).
+    const library = document.getElementById('library');
+    if (library && !document.getElementById('hcLibraryGuided7')) {
+      const card = createGuidedMeditationsCard('hcLibraryGuided7');
+      const intro = library.querySelector('.library-intro');
+      if (intro) intro.insertAdjacentElement('afterend', card);
+      else library.prepend(card);
+    }
+
+    if (typeof soundLabAudio !== 'undefined' && soundLabAudio && !soundLabAudio.dataset.hcMed7Wired) {
+      soundLabAudio.dataset.hcMed7Wired = '1';
+      soundLabAudio.addEventListener('play', syncGuidedMeditationCards);
+      soundLabAudio.addEventListener('pause', syncGuidedMeditationCards);
+      soundLabAudio.addEventListener('ended', syncGuidedMeditationCards);
+    }
+    syncGuidedMeditationCards();
+  }
+
   function hideLegacyPreviewChrome() {
     try {
       const settingsRows = document.querySelectorAll('#settings .setting-row');
@@ -278,6 +415,7 @@
       if (settingsRow) settingsRow.hidden = false;
       bar.hidden = false;
       hideLegacyPreviewChrome();
+      mountGuidedMeditationsCards();
     } else {
       isLocked = true;
       document.documentElement.classList.add('hc-auth-locked');
@@ -726,6 +864,7 @@
     ensureSettingsAccountRow();
     wireEvents();
     hideLegacyPreviewChrome();
+    mountGuidedMeditationsCards();
 
     // Synchronous initial state avoids any unlocked flash for signed-out visitors
     // while allowing already signed-in PWA users to open smoothly offline.

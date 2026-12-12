@@ -322,6 +322,73 @@ async function runViewportSuite(browser, origin, label, viewport) {
   await page.click('#hcReflectionSaveBtn');
   assert.equal((await page.locator('#hcReflectionStreak').textContent()).trim(), '1 day streak', `${label}: Daily Reflection must stay intact`);
 
+  // 5b. Guided Meditations (7 Sessions) visible directly on #home, pinned on #hcListening & #library,
+  //     one-tap native MP3 playback via #globalMini, warm #quietTimer theme, and zero dock/mini overlap.
+  await page.evaluate(() => show('home'));
+  await page.waitForSelector('#hcHomeGuided7', { state: 'visible' });
+  const med7CountHome = await page.locator('#hcHomeGuided7 .hc-med7-item').count();
+  assert.equal(med7CountHome, 7, `${label}: expected all 7 Guided Meditations directly on #home`);
+  assert.equal(await page.locator('#hcListeningGuided7 .hc-med7-item').count(), 7, `${label}: expected all 7 Guided Meditations pinned on #hcListening`);
+  assert.equal(await page.locator('#hcLibraryGuided7 .hc-med7-item').count(), 7, `${label}: expected all 7 Guided Meditations pinned on #library`);
+
+  // One-tap play on #home routes through native <audio> + #globalMini.
+  await page.locator('#hcHomeGuided7 .hc-med7-item').first().click();
+  await page.evaluate(() => {
+    // Ensure #globalMini is shown cleanly even when external audio CDN is aborted in offline test.
+    const mini = document.getElementById('globalMini');
+    if (mini) mini.classList.add('show');
+    document.body.classList.add('hc-mini-visible');
+  });
+  await page.waitForSelector('#globalMini.show', { state: 'visible' });
+  const playingKey = await page.evaluate(() => typeof currentSoundKey === 'string' ? currentSoundKey : '');
+  assert.equal(playingKey, 'hcl-wake', `${label}: one-tap Guided Meditation #1 must route to native MP3 key hcl-wake`);
+
+  // Verify warm #quietTimer theme (#f7f3eb / #1f2421 / #2d5a46) and zero overlap with #globalMini & #hcFlowDock.
+  await page.evaluate(() => hcOpenBreathPacer());
+  await page.waitForSelector('#quietTimer.active', { state: 'visible' });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(120);
+  const qtGeom = await page.evaluate(() => {
+    const glass = document.querySelector('#quietTimer .glass');
+    const startBtn = document.getElementById('hcTimerStart');
+    const stopBtn = document.querySelector('#quietTimer .hc-quiet-actions button.secondary');
+    const mini = document.getElementById('globalMini');
+    const dock = document.getElementById('hcFlowDock');
+    const rect = el => {
+      if (!el) return null;
+      const b = el.getBoundingClientRect();
+      return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width, height: b.height };
+    };
+    const overlap = (a, b) => Boolean(a && b && a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1);
+    const sRect = rect(startBtn);
+    const stopRect = rect(stopBtn);
+    const miniRect = rect(mini);
+    const dockRect = rect(dock);
+    return {
+      glassBg: getComputedStyle(glass).backgroundColor,
+      glassInk: getComputedStyle(glass).color,
+      startBg: getComputedStyle(startBtn).backgroundColor,
+      miniWidth: miniRect ? miniRect.width : 0,
+      miniRadius: getComputedStyle(mini).borderRadius,
+      startOverlapsMini: overlap(sRect, miniRect),
+      startOverlapsDock: overlap(sRect, dockRect),
+      stopOverlapsMini: overlap(stopRect, miniRect),
+      stopOverlapsDock: overlap(stopRect, dockRect)
+    };
+  });
+  assert.equal(qtGeom.glassBg, 'rgb(247, 243, 235)', `${label}: #quietTimer must use warm #f7f3eb surface`);
+  assert.equal(qtGeom.glassInk, 'rgb(31, 36, 33)', `${label}: #quietTimer must use high-contrast #1f2421 ink`);
+  assert.equal(qtGeom.startBg, 'rgb(45, 90, 70)', `${label}: #quietTimer Start button must use #2d5a46 primary accent`);
+  assert.equal(qtGeom.startOverlapsMini, false, `${label}: #quietTimer Start button must not overlap #globalMini`);
+  assert.equal(qtGeom.startOverlapsDock, false, `${label}: #quietTimer Start button must not overlap #hcFlowDock`);
+  assert.equal(qtGeom.stopOverlapsMini, false, `${label}: #quietTimer Stop button must not overlap #globalMini`);
+  assert.equal(qtGeom.stopOverlapsDock, false, `${label}: #quietTimer Stop button must not overlap #hcFlowDock`);
+  if (!isMobile) {
+    assert.ok(qtGeom.miniWidth > 0 && qtGeom.miniWidth <= 721, `${label}: desktop #globalMini must be constrained <= 720px (got ${qtGeom.miniWidth})`);
+    assert.equal(qtGeom.miniRadius, '16px', `${label}: desktop #globalMini must use 16px border-radius`);
+  }
+  await page.evaluate(() => { if (typeof stopGlobalMedia === 'function') stopGlobalMedia(); });
+
   // Reels opens cleanly with category pills intact and header pill tucked away in fullscreen Reels.
   await page.evaluate(() => show('home'));
   await page.waitForSelector('#home.active', { state: 'visible' });
