@@ -2741,7 +2741,7 @@ window.setTimeout(function(){
 <button class="category-chip" data-practice-filter="human" onclick="filterPractices('human',this)" aria-pressed="false">Human <span class="hc-filter-num"></span></button>
 <button class="category-chip" data-practice-filter="sacred" onclick="filterPractices('sacred',this)" aria-pressed="false">Sacred <span class="hc-filter-num"></span></button>
 </div></header>
-<section class="hc-practice-group" data-group="sacred"><div class="kicker hc-group-heading">MORNING · SACRED LISTENING / காலை திக்ர்</div><div class="library-list"><button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="adhkar" data-tags="sacred morning" onclick="hcPlayAdhkar('listen')"><span class="practice-art" aria-hidden="true"><span class="hc-art-center">☾</span></span><span class="practice-copy"><b>Morning Adhkar · காலை திக்ர்</b><small>Supplication and remembrance</small></span><span class="duration">28:18</span></button><button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="fatiha" data-tags="sacred morning" onclick="show('hcFatiha')"><span class="practice-art" aria-hidden="true"><span class="hc-art-center">✦</span></span><span class="practice-copy"><b>Surah Al-Fatiha · ஃபாத்திஹா</b><small>Arabic · தமிழ் · English</small></span><span class="duration">READ</span></button></div></section>
+<section class="hc-practice-group" data-group="sacred"><div class="kicker hc-group-heading">MORNING · SACRED LISTENING / காலை திக்ர்</div><div class="library-list"><button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="adhkar" data-tags="sacred morning" onclick="hcPlayAdhkar('listen')"><span class="practice-art" aria-hidden="true"><span class="hc-art-center">☾</span></span><span class="practice-copy"><b>Morning Adhkar · காலை திக்ர்</b><small>28:18 · Supplication and remembrance</small></span><span class="duration">Play</span></button><button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="fatiha" data-tags="sacred morning" onclick="show('hcFatiha')"><span class="practice-art" aria-hidden="true"><span class="hc-art-center">✦</span></span><span class="practice-copy"><b>Surah Al-Fatiha · ஃபாத்திஹா</b><small>Arabic · தமிழ் · English</small></span><span class="duration">READ</span></button></div></section>
 <button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="livingQuran" data-tags="sacred morning" onclick="show('hcLivingQuran')" style="margin-bottom:12px" aria-label="Open the Three Qul Surahs and recitation routine"><span class="practice-art" aria-hidden="true"><span class="hc-art-center">✦</span></span><span class="practice-copy"><b>Three Qul · மூன்று குல்</b><small>Surahs 112, 113, 114 · Recite &amp; reflect</small></span><span class="duration">READ</span></button>
 <div class="hc-practice-timer hc-shared-session"><span class="hc-timer-thumb" aria-hidden="true">◷</span><span><b>Quiet Timer</b><small>Set your time · gentle bells optional</small></span><button type="button" onclick="hcQuickStartTimer('quiet',10)">Set time</button></div>
 <div class="hc-practice-timer hc-shared-session"><span class="hc-timer-thumb" aria-hidden="true">◌</span><span><b>Breathwork Pacer</b><small>Box 4-4-4-4 · 4-7-8 Relax · Coherent 5.5-5.5 · custom</small></span><button type="button" id="hcOpenBreathPacerBtn" onclick="hcOpenBreathPacer()">Open pacer</button></div>
@@ -2776,10 +2776,10 @@ window.setTimeout(function(){
   </details>
 </section>
 <section class="hc-practice-group" data-group="sacred"><div class="kicker hc-group-heading">SACRED · ISLAMIC LISTENING</div><div class="library-list">
-<button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="islamHu" data-tags="sacred deep" aria-label="Open Allahu Meditation, Hu Hu Allah video" onclick="openHcDriveMedia('islamHu','practices')">
+<button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="islamHu" data-tags="sacred deep" aria-label="Play Allahu Meditation, Hu Hu Allah audio" data-inline-audio="allahuAkmal" onclick="hcQuickPlaySound('allahuAkmal')">
   <span class="practice-art" aria-hidden="true"><span class="hc-art-center">☾</span></span>
-  <span class="practice-copy"><b>Allahu Meditation · Hu Hu Allah</b><small>Islamic · Sufi-style dhikr · listening</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
-  <span class="duration">VIDEO</span>
+  <span class="practice-copy"><b>Allahu Meditation · Hu Hu Allah</b><small>24:32 · Islamic · Sufi-style dhikr · MP3 audio</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
+  <span class="duration">Play</span>
 </button>
 <button class="choice practice-card hc-shared-session" data-kind="sacred" data-session="islamHuAkmal" data-tags="sacred deep" aria-label="Play or pause Allahu Hu Breath Reflection by Akmal" data-inline-audio="allahuAkmal" onclick="hcQuickPlaySound('allahuAkmal')">
   <span class="practice-art" aria-hidden="true"><span class="hc-art-center">▶</span></span>
@@ -2787,35 +2787,35 @@ window.setTimeout(function(){
   <span class="duration">Play</span>
 </button></div></section>
 <section class="hc-practice-group" data-group="guided"><div class="kicker hc-group-heading">GUIDED BREATH</div><div class="library-list">
-<button class="choice practice-card hc-shared-session" data-session="wake" data-kind="short" data-tags="short breath" aria-label="View Deep Wake Up session · 10 minutes" onclick="hcStartGuidedByTitle('Deep Wake Up')">
+<button class="choice practice-card hc-shared-session" data-session="wake" data-kind="short" data-tags="short breath" aria-label="Play Deep Wake Up session · 10 minutes" onclick="hcPlayMeditationMp3('hcl-wake')">
  <span class="practice-art" aria-hidden="true"><span class="hc-art-center">☀</span></span>
- <span class="practice-copy"><b>Deep Wake Up</b><small>Morning · guided breath</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
- <span class="duration">10:00</span>
+ <span class="practice-copy"><b>Deep Wake Up</b><small>10 min · Morning · guided breath</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
+ <span class="duration">Play</span>
  </button>
-<button class="choice practice-card hc-shared-session" data-session="noon" data-kind="deep" data-tags="deep breath" aria-label="View Noon Reset session · 40 minutes" onclick="hcStartGuidedByTitle('Noon Reset')">
+<button class="choice practice-card hc-shared-session" data-session="noon" data-kind="deep" data-tags="deep breath" aria-label="Play Noon Reset session · 40 minutes" onclick="hcPlayMeditationMp3('hcl-noon')">
  <span class="practice-art" aria-hidden="true"><span class="hc-art-center">◌</span></span>
- <span class="practice-copy"><b>Noon Reset</b><small>Midday · longer guided practice</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
- <span class="duration">40:00</span>
+ <span class="practice-copy"><b>Noon Reset</b><small>40 min · Midday · longer guided practice</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
+ <span class="duration">Play</span>
  </button>
-<button class="choice practice-card hc-shared-session" data-session="evening" data-kind="release" data-tags="deep breath" aria-label="View Evening Release session · 60 minutes" onclick="hcStartGuidedByTitle('Evening Release')">
+<button class="choice practice-card hc-shared-session" data-session="evening" data-kind="release" data-tags="deep breath" aria-label="Play Evening Release session · 60 minutes" onclick="hcPlayMeditationMp3('hcl-evening')">
  <span class="practice-art" aria-hidden="true"><span class="hc-art-center">☾</span></span>
- <span class="practice-copy"><b>Evening Release</b><small>Evening · guided practice</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
- <span class="duration">60:00</span>
+ <span class="practice-copy"><b>Evening Release</b><small>60 min · Evening · guided practice</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
+ <span class="duration">Play</span>
  </button>
 </div></section>
-<section class="hc-practice-group" data-group="short"><div class="kicker hc-group-heading">SHORT & FLEXIBLE · UNGUIDED</div><div class="library-list"><button class="choice practice-card hc-shared-session hc-quiet-card" data-session="quiet5" data-kind="short" data-tags="short breath" onclick="hcQuickStartTimer('quiet',5)" aria-label="Morning Quiet, 5 minute unguided timer">
+<section class="hc-practice-group" data-group="short"><div class="kicker hc-group-heading">SHORT & FLEXIBLE · UNGUIDED</div><div class="library-list"><button class="choice practice-card hc-shared-session hc-quiet-card" data-session="quiet5" data-kind="short" data-tags="short breath" onclick="hcPlayMeditationMp3('horizon')" aria-label="Play Morning Quiet, 5 minute quiet audio">
 <span class="practice-art" aria-hidden="true"><span class="hc-art-center">☼</span></span>
-<span class="practice-copy"><b>Morning Quiet</b><small>Morning · unguided quiet</small></span><span class="duration">5:00</span></button>
-<button class="choice practice-card hc-shared-session hc-quiet-card" data-session="quiet10" data-kind="short" data-tags="short breath" onclick="hcQuickStartTimer('quiet',10)" aria-label="Midday Pause, 10 minute unguided timer">
+<span class="practice-copy"><b>Morning Quiet</b><small>5 min · Morning · quiet ambient MP3</small></span><span class="duration">Play</span></button>
+<button class="choice practice-card hc-shared-session hc-quiet-card" data-session="quiet10" data-kind="short" data-tags="short breath" onclick="hcPlayMeditationMp3('mantra')" aria-label="Play Midday Pause, 10 minute quiet audio">
 <span class="practice-art" aria-hidden="true"><span class="hc-art-center">◌</span></span>
-<span class="practice-copy"><b>Midday Pause</b><small>Noon · unguided attention</small></span><span class="duration">10:00</span></button>
-<button class="choice practice-card hc-shared-session hc-quiet-card" data-session="quiet20" data-kind="short" data-tags="short breath" onclick="hcQuickStartTimer('quiet',20)" aria-label="Evening Quiet, 20 minute unguided timer">
+<span class="practice-copy"><b>Midday Pause</b><small>10 min · Noon · steady ambient MP3</small></span><span class="duration">Play</span></button>
+<button class="choice practice-card hc-shared-session hc-quiet-card" data-session="quiet20" data-kind="short" data-tags="short breath" onclick="hcPlayMeditationMp3('deep')" aria-label="Play Evening Quiet, 20 minute quiet audio">
 <span class="practice-art" aria-hidden="true"><span class="hc-art-center">☾</span></span>
-<span class="practice-copy"><b>Evening Quiet</b><small>Evening · unguided quiet</small></span><span class="duration">20:00</span></button></div></section>
-<section class="hc-practice-group" data-group="sleep"><div class="kicker hc-group-heading">SLEEP</div><div class="library-list"><button class="choice practice-card hc-shared-session" data-session="sleep" data-kind="sleep" data-tags="sleep" aria-label="View Deep Sleep session · 60 minutes" onclick="hcStartGuidedByTitle('Deep Sleep')">
+<span class="practice-copy"><b>Evening Quiet</b><small>20 min · Evening · deep stillness MP3</small></span><span class="duration">Play</span></button></div></section>
+<section class="hc-practice-group" data-group="sleep"><div class="kicker hc-group-heading">SLEEP</div><div class="library-list"><button class="choice practice-card hc-shared-session" data-session="sleep" data-kind="sleep" data-tags="sleep" aria-label="Play Deep Sleep session · 60 minutes" onclick="hcPlayMeditationMp3('hcl-sleep')">
  <span class="practice-art" aria-hidden="true"><span class="hc-art-center">✧</span></span>
- <span class="practice-copy"><b>Deep Sleep</b><small>Night · restful listening</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
- <span class="duration">60:00</span>
+ <span class="practice-copy"><b>Deep Sleep</b><small>60 min · Night · restful listening</small><span class="hc-practice-markers" aria-hidden="true"></span></span>
+ <span class="duration">Play</span>
  </button></div></section>
 <section class="hc-practice-group" data-group="human"><div class="kicker hc-group-heading">HUMAN PRACTICE</div><div class="library-list">
 <button class="choice practice-card hc-shared-session" data-kind="human" data-session="human" data-tags="human" aria-label="Open Human Practice" onclick="show('human')"><span class="practice-art" aria-hidden="true"><span class="hc-art-center">✦</span></span><span class="practice-copy"><b>Human Practice</b><small>Movement · observation · attention</small></span><span class="duration">4 areas</span></button>
@@ -5195,6 +5195,7 @@ function hcReelRender(){
 let hcReelsReturnScreen='home';
 const hcReelsSkipReturn=new Set(['hcReels','completion','aftercare','intro','prep','hcDriveMedia','omVideo','quietTimer']);
 function hcOpenReels(){
+ const note=document.getElementById('hcReturnNotice');if(note)note.hidden=true;
  hcReelsReturnScreen=currentScreenId&&!hcReelsSkipReturn.has(currentScreenId)&&document.getElementById(currentScreenId)?.classList.contains('screen')?currentScreenId:'home';
  hcReelShuffle();hcReelAutoload=true;
  hcPauseOtherAudioForReels();show('hcReels');
@@ -10824,9 +10825,9 @@ const heartclearAutoInstallPrompt=false;
 <link rel="stylesheet" href="./hc-design-unified-v279.css?v=299" onload="document.documentElement.classList.remove('hc-booting')" onerror="document.documentElement.classList.remove('hc-booting')">
 
 <!-- HeartClear v311: invite-only Supabase Email Auth gate & friend-ready UI simplification. -->
-<link rel="stylesheet" href="./hc-auth-v311.css?v=311b">
+<link rel="stylesheet" href="./hc-auth-v311.css?v=311c">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer onload="window.__hcSupabaseSdkState='loaded'" onerror="window.__hcSupabaseSdkState='error'"></script>
-<script src="./hc-auth-v311.js?v=311b" defer></script>
+<script src="./hc-auth-v311.js?v=311c" defer></script>
 </body>
 </html>
 

@@ -317,6 +317,31 @@ async function runViewportSuite(browser, origin, label, viewport) {
 
   await page.evaluate(() => show('practices'));
   await page.waitForSelector('#hcDailyReflectionCard', { state: 'visible' });
+  // Technical reflection clutter stays hidden while core reflection controls work cleanly.
+  assert.equal(await page.locator('#hcDailyReflectionCard .kicker').isVisible(), false, `${label}: LOCAL-FIRST kicker must be hidden`);
+  assert.equal(await page.locator('#hcReflectionTotal').isVisible(), false, `${label}: check-ins saved privately text must be hidden`);
+  assert.equal(await page.locator('#hcReflectionExportBtn').isVisible(), false, `${label}: Export JSON button must be hidden`);
+  assert.equal(await page.locator('#hcReflectionImportBtn').isVisible(), false, `${label}: Import JSON button must be hidden`);
+
+  // Every non-Reel meditation/practice card pill must read "Play" (never VIDEO or raw 10:00/40:00/60:00).
+  const practicePills = await page.evaluate(() => {
+    const sessions = ['adhkar', 'islamHu', 'islamHuAkmal', 'wake', 'noon', 'evening', 'sleep', 'quiet5', 'quiet10', 'quiet20'];
+    return sessions.map(s => ({
+      session: s,
+      pill: document.querySelector(`#practices [data-session="${s}"] .duration`)?.textContent?.trim() || ''
+    }));
+  });
+  for (const row of practicePills) {
+    assert.equal(row.pill, 'Play', `${label}: practice card ${row.session} must show Play pill (got "${row.pill}")`);
+  }
+
+  // All experiences keeps top featured Meditation card and hides duplicate Meditation grid tile.
+  await page.locator('#hcCinemaExplore').click();
+  await page.waitForSelector('#hcFlowExplore:not([hidden])', { state: 'visible' });
+  assert.equal(await page.locator('#hcFlowExploreCard').isVisible(), true, `${label}: featured Meditation card in Explore must stay visible`);
+  assert.equal(await page.locator('#hcFlowExploreGrid button[aria-label="Open Meditation"]').isVisible(), false, `${label}: duplicate Meditation grid tile must be hidden`);
+  await page.locator('#hcFlowExploreClose').click();
+
   await page.click('#hcReflectionMoods button[data-mood="calm"]');
   await page.fill('#hcReflectionNote', 'Quiet morning check-in.');
   await page.click('#hcReflectionSaveBtn');
@@ -389,13 +414,18 @@ async function runViewportSuite(browser, origin, label, viewport) {
   }
   await page.evaluate(() => { if (typeof stopGlobalMedia === 'function') stopGlobalMedia(); });
 
-  // Reels opens cleanly with category pills intact and header pill tucked away in fullscreen Reels.
-  await page.evaluate(() => show('home'));
+  // Reels opens cleanly with category pills intact, header pill & background toast tucked away in fullscreen Reels.
+  await page.evaluate(() => {
+    show('home');
+    const note = document.getElementById('hcReturnNotice');
+    if (note) { note.hidden = false; note.textContent = 'Session restored. Tap Play to continue listening.'; }
+  });
   await page.waitForSelector('#home.active', { state: 'visible' });
   await page.locator('#hcCinemaReels').click();
   await page.waitForSelector('#hcReels.active', { state: 'visible' });
   await page.waitForSelector('#hcReelCategories', { state: 'visible' });
   assert.equal(await page.locator('#hcAuthBar').isVisible(), false, `${label}: header pill must hide during fullscreen Reels`);
+  assert.equal(await page.locator('#hcReturnNotice').isVisible(), false, `${label}: Session restored toast must hide during fullscreen Reels`);
 
   // 6. Sign out re-locks app and returns to calm welcome gate.
   await page.evaluate(() => show('home'));

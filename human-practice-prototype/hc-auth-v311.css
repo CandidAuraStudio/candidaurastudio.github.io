@@ -296,7 +296,19 @@ html.hc-booting #hcAuthBar {
 }
 
 body:has(#hcReels.active) #hcAuthBar,
-body.hc-reels-active #hcAuthBar {
+body.hc-reels-active #hcAuthBar,
+body:has(#hcReels.active) #hcReturnNotice,
+body.hc-reels-active #hcReturnNotice,
+body:has(#hcReels.active) .hc-return-notice,
+body.hc-reels-active .hc-return-notice,
+body:has(#hcReels.active) #toast,
+body.hc-reels-active #toast,
+body:has(#hcReels.active) .toast,
+body.hc-reels-active .toast,
+body:has(#hcReels.active) #globalMini,
+body:has(#hcReels.active) #globalMini.show,
+body.hc-reels-active #globalMini,
+body.hc-reels-active #globalMini.show {
   display: none !important;
 }
 
@@ -358,7 +370,7 @@ body.hc-reels-active #hcAuthBar {
   outline-offset: 2px;
 }
 
-/* === 4. Simplify Visible UI: Hide Internal Prototype, Version & Debug Labels === */
+/* === 4. Simplify Visible UI: Hide Internal Prototype, Version, Debug & Reflection Clutter === */
 .app-version,
 #settings .app-version,
 #hcPlaybackChecks,
@@ -366,7 +378,13 @@ body.hc-reels-active #hcAuthBar {
 #deviceClockText,
 #hcLifetimeHomeNote,
 #hcLocalProfileCard .hc-settings-hint,
-.hc-auth-hide-legacy-preview {
+.hc-auth-hide-legacy-preview,
+#hcDailyReflectionCard .kicker,
+#hcReflectionTotal,
+#hcReflectionExportBtn,
+#hcReflectionImportBtn,
+html body.hc-cinema #hcFlowExplore #hcFlowExploreGrid button[aria-label="Open Meditation"],
+#hcFlowExplore #hcFlowExploreGrid button[aria-label="Open Meditation"] {
   display: none !important;
 }
 
@@ -538,29 +556,52 @@ body.hc-reels-active #hcAuthBar {
   display: none !important;
 }
 
-/* === 6. Bottom Mini-Player (#globalMini) & Dock (#hcFlowDock) Overlap Clearance === */
+#practices .category-tabs {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box !important;
+}
+
+/* === 6. Global Bottom Clearance on Every Screen & Cleanly Docked #globalMini === */
+.app:not(:has(#hcReels.active)) {
+  overflow-x: clip;
+}
+main:not(:has(#hcReels.active)),
+.app:not(:has(#hcReels.active)),
+.view.active:not(#hcReels),
+.screen.active:not(#hcReels),
 body.hc-flow-enabled .screen.active:not(#hcReels),
 body.hc-cinema .screen.active:not(#hcReels),
 body.hc-mini-visible .screen.active:not(#hcReels),
+#home.active,
+#hcListening.active,
+#library.active,
+#settings.active,
+#practices.active,
 #quietTimer.active,
 #humanSession.active,
-#home.active {
-  padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)) !important;
+#hcJourneys.active,
+#hcInfinityJourney.active,
+#hcFlowExplore .hc-flow-explore-inner {
+  padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
-@media (min-width: 768px) {
-  body.hc-cinema #globalMini.show,
-  body.hc-flow-enabled #globalMini.show,
-  #globalMini.show {
-    max-width: 720px !important;
-    width: min(720px, calc(100vw - 32px)) !important;
-    left: 50% !important;
-    right: auto !important;
-    transform: translateX(-50%) !important;
-    border-radius: 16px !important;
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
-    box-sizing: border-box !important;
-  }
+body.hc-cinema #globalMini.show,
+body.hc-flow-enabled #globalMini.show,
+body.hc-cinema.hc-mini-visible:has(#home.active) #globalMini.show,
+#globalMini.show {
+  position: fixed !important;
+  top: auto !important;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  max-width: 720px !important;
+  width: calc(100% - 32px) !important;
+  border-radius: 16px !important;
+  z-index: 900 !important;
+  box-sizing: border-box !important;
 }
 
 /* === 7. Warm Theme on #quietTimer & #humanSession (Speak With Intention) === */

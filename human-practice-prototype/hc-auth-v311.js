@@ -125,6 +125,8 @@
     syncGuidedMeditationCards();
   }
 
+  window.hcPlayMeditationMp3 = playGuidedMeditation;
+
   function createGuidedMeditationsCard(cardId) {
     const existing = document.getElementById(cardId);
     if (existing) return existing;
@@ -153,7 +155,7 @@
       btn.innerHTML =
         '<span class="hc-med7-num" aria-hidden="true">' + (idx + 1) + '</span>' +
         '<span class="hc-med7-copy"><strong></strong><small></small></span>' +
-        '<span class="hc-med7-action" aria-hidden="true">▶ Play</span>';
+        '<span class="hc-med7-action" aria-hidden="true">Play</span>';
       btn.querySelector('strong').textContent = item.title;
       btn.querySelector('small').textContent = item.meta;
       btn.addEventListener('click', () => playGuidedMeditation(item.key));
@@ -177,7 +179,7 @@
       btn.classList.toggle('is-playing', playingThis);
       btn.setAttribute('aria-pressed', playingThis ? 'true' : 'false');
       const action = btn.querySelector('.hc-med7-action');
-      if (action) action.textContent = playingThis ? 'Ⅱ Pause' : '▶ Play';
+      if (action) action.textContent = playingThis ? 'Pause' : 'Play';
     }
   }
 
