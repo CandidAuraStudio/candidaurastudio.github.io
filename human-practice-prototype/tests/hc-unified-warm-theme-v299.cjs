@@ -32,6 +32,8 @@ const themedFiles=[
   'hc-bubble-v207.css','hc-flow-v220.css','hc-listening-hub-v254.css',
   'hc-content-stability-v243.css','hc-global-language-v245.css',
   'hc-unified-visual-v259.css','hc-cinema-v239.css',
+  'hc-reels-minimal-v248.css','hc-home-tamil-calendar-v297.css',
+  'hc-home-player-compact-v303.css','hc-kitchen-akmal-guides-v300.js',
   'hc-kitchen-worldwide-v207.js','hc-kitchen-compact-v163.js',
   'hc-kitchen-recipes-v181.js','hc-family-kitchen-v144.js',
   'hc-kitchen-teaching-v149.js','hc-gita-original-audio-v163.js',
@@ -68,16 +70,21 @@ const html=read('index.html');
 const sw=read('sw.js');
 const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'303','App shell v303 adds the compact Home audio transport');
-assert.match(html,/HeartClear · HC v303/);
+assert.equal(shell[1],'304','App shell v304 integrates Kitchen guides, uniform warm tokens, and icon parity onto v303');
+assert.match(html,/HeartClear · HC v304/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v303'/);
+assert.match(sw,/const APP_CACHE='heartclear-v304'/);
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
   'The separate saved-media cache must remain unchanged');
+assert.match(html,/href="\.\/icon\.svg\?v=297"/,'Favicon icon.svg query string matches precache');
+assert.match(read('manifest.webmanifest'),/"src": "\.\/icon\.svg\?v=297"/,'Manifest icon.svg query string matches precache');
+assert.match(sw,/'\.\/icon\.svg\?v=297'/,'SW precache icon.svg query string matches index and manifest');
 
 for(const name of themedFiles.filter(name=>name!=='index.html')){
-  assert.ok(html.includes('./'+name+'?v=299')||sw.includes('./'+name+'?v=299'),
-    name+' must be versioned to v299 in the app shell or offline precache');
+  const escaped=name.replace(/\./g,'\\.');
+  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304)');
+  assert.ok(versioned.test(html)||versioned.test(sw),
+    name+' must be versioned (v299/v303/v304) in the app shell or offline precache');
 }
 
 // Lazy-loaded modules must request the same cache-busted source as the PWA precache.
@@ -86,4 +93,4 @@ assert.match(read('hc-home-routine-v155.js'),/hc-daily-care-v182\.js\?v=299/);
 assert.match(read('hc-daily-care-v182.js'),/hc-body-science-v193\.js\?v=299/);
 assert.match(read('hc-kitchen-compact-v163.js'),/hc-kitchen-recipes-v181\.js\?v=299/);
 
-console.log('PASS: unchanged HeartClear v299 warm palette, Kitchen/Scripture/Listening styles, lazy loaders and v303 shell cache.');
+console.log('PASS: unified HeartClear warm palette (including Kitchen guides, Reels, Calendar), lazy loaders, icon parity, and v304 shell cache.');

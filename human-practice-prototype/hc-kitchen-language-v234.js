@@ -22,25 +22,25 @@ kitchen.insertBefore(bar,kitchen.firstChild);
 const style=document.createElement('style');
 style.id='hcKitchenLanguageStyleV234';
 style.textContent=[
-'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155{background:var(--hc-ui-bg)!important;color:#edf3f5!important;border-color:var(--hc-ui-border)!important;max-width:100%;box-sizing:border-box;overflow:visible}',
+'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155{background:var(--hc-ui-bg)!important;color:var(--hc-ui-type)!important;border-color:var(--hc-ui-border)!important;max-width:100%;box-sizing:border-box;overflow:visible}',
 '#hcKitchenLanguageBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 22px;padding:0 0 15px;border-bottom:1px solid var(--hc-ui-border);box-sizing:border-box}',
-'#hcKitchenLanguageCaption{color:#eef2f3;font:650 clamp(17px,4.5vw,21px) system-ui}',
+'#hcKitchenLanguageCaption{color:var(--hc-ui-type);font:650 clamp(17px,4.5vw,21px) system-ui}',
 '#hcKitchenLanguageBar .hc-kitchen-lang-options{display:flex;align-items:center;gap:7px;flex-wrap:wrap}',
-'body.hc-flow-enabled #home.active #hcKitchenLanguageBar button{min-height:50px!important;width:auto!important;flex:none!important;padding:10px 15px!important;background:var(--hc-ui-surface)!important;color:#f2f6f7!important;border:1.5px solid var(--hc-ui-border)!important;border-radius:16px!important;font:700 clamp(17px,4.5vw,21px) system-ui!important}',
+'body.hc-flow-enabled #home.active #hcKitchenLanguageBar button{min-height:50px!important;width:auto!important;flex:none!important;padding:10px 15px!important;background:var(--hc-ui-surface)!important;color:var(--hc-ui-type)!important;border:1.5px solid var(--hc-ui-border)!important;border-radius:16px!important;font:700 clamp(17px,4.5vw,21px) system-ui!important}',
 'body.hc-flow-enabled #home.active #hcKitchenLanguageBar button[aria-pressed="true"]{background:var(--hc-ui-active)!important;color:var(--hc-ui-contrast)!important;border-color:var(--hc-ui-border)!important}',
 'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163{max-width:100%;min-width:0;box-sizing:border-box}',
 'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163 > label{font-size:clamp(20px,5.1vw,27px)!important;line-height:1.45!important;color:var(--hc-ui-type)!important;margin:0 0 15px!important;overflow-wrap:anywhere;letter-spacing:0!important}',
 'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163 .hc-search-line{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;width:100%;box-sizing:border-box}',
-'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163 :is(input[type="search"],select),body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenWorldV207 select{background:var(--hc-ui-surface)!important;color:#f6f8f9!important;border:1.5px solid var(--hc-ui-border)!important;border-radius:17px!important;box-shadow:none!important;min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:12px 16px!important;font-size:clamp(18px,4.7vw,22px)!important;min-height:58px!important;-webkit-text-fill-color:#f6f8f9!important;color-scheme:dark}',
+'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163 :is(input[type="search"],select),body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenWorldV207 select{background:var(--hc-ui-surface)!important;color:var(--hc-ui-type)!important;border:1.5px solid var(--hc-ui-border)!important;border-radius:17px!important;box-shadow:none!important;min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:12px 16px!important;font-size:clamp(18px,4.7vw,22px)!important;min-height:58px!important;-webkit-text-fill-color:var(--hc-ui-type)!important;color-scheme:dark}',
 'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskInput::placeholder{color:var(--hc-ui-secondary)!important;opacity:1!important;-webkit-text-fill-color:var(--hc-ui-secondary)!important}',
 'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163 .hc-cuisine-line{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;margin:18px 0 15px!important;max-width:100%}',
 'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163 .hc-cuisine-line label{white-space:normal!important;color:var(--hc-ui-type)!important;font-size:clamp(17px,4.5vw,21px)!important;line-height:1.45!important}',
-'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskSend{display:block;width:100%!important;max-width:100%!important;min-height:54px!important;flex:none!important;background:var(--hc-ui-surface)!important;color:#f9fbfc!important;border:1.5px solid var(--hc-ui-border)!important;font-size:clamp(18px,4.5vw,22px)!important;text-align:center!important}',
-'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenTomorrow{width:100%!important;max-width:100%!important;background:var(--hc-ui-surface)!important;color:#fff!important;border:1.5px solid var(--hc-ui-border)!important}',
+'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskSend{display:block;width:100%!important;max-width:100%!important;min-height:54px!important;flex:none!important;background:var(--hc-ui-surface)!important;color:var(--hc-ui-type)!important;border:1.5px solid var(--hc-ui-border)!important;font-size:clamp(18px,4.5vw,22px)!important;text-align:center!important}',
+'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenTomorrow{width:100%!important;max-width:100%!important;background:var(--hc-ui-surface)!important;color:var(--hc-ui-type)!important;border:1.5px solid var(--hc-ui-border)!important}',
 'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163 :is(button,summary){overflow-wrap:anywhere}',
-'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163 .hc-kitchen-search-results button,body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenWorldV207 button{background:var(--hc-ui-surface)!important;color:#f5f9fa!important;border-color:var(--hc-ui-border)!important;white-space:normal!important;text-align:left}',
-'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskReply{background:var(--hc-ui-bg)!important;color:#f4f7f8!important;white-space:pre-line!important;overflow-wrap:anywhere}',
-'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 :is(input,select,button):focus-visible{outline:3px solid #e7eeef!important;outline-offset:3px!important}',
+'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskV163 .hc-kitchen-search-results button,body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenWorldV207 button{background:var(--hc-ui-surface)!important;color:var(--hc-ui-type)!important;border-color:var(--hc-ui-border)!important;white-space:normal!important;text-align:left}',
+'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 #hcKitchenAskReply{background:var(--hc-ui-bg)!important;color:var(--hc-ui-type)!important;white-space:pre-line!important;overflow-wrap:anywhere}',
+'body.hc-flow-enabled #home.active #hcHomeKitchenQuickV155 :is(input,select,button):focus-visible{outline:3px solid var(--hc-ui-gold,#d8b477)!important;outline-offset:3px!important}',
 '@media(max-width:390px){#hcKitchenLanguageBar{align-items:stretch;gap:8px}#hcKitchenLanguageBar .hc-kitchen-lang-options{width:100%;display:grid;grid-template-columns:1fr 1fr}body.hc-flow-enabled #home.active #hcKitchenLanguageBar button{width:100%!important;padding-inline:8px!important}}'
 ].join('\n');
 document.head.appendChild(style);
@@ -76,11 +76,11 @@ function replyText(){
  const lines=[];
  for(let i=0;i<rows.length;i++){
   const s=rows[i],prev=rows[i-1]||'',next=rows[i+1]||'';
-  const pairAfter=!tamil.test(s)&&tamil.test(next)&&!/[A-Za-z]/.test(next)&&next.length>12;
-  const pairBefore=tamil.test(s)&&!tamil.test(prev)&&/[A-Za-z]/.test(prev)&&s.length>12;
+  const pairAfter=!tamil.test(s)&&tamil.test(next)&&!/[A-Za-z]/.test(next)&&next.trim().length>1;
+  const pairBefore=tamil.test(s)&&!tamil.test(prev)&&/[A-Za-z]/.test(prev)&&s.trim().length>1;
   if(hasTamilMethod&&lang==='ta'&&pairAfter)continue;
   if(hasTamilMethod&&lang==='en'&&pairBefore)continue;
-  if(lang==='en'&&tamil.test(s)&&!/[A-Za-z]/.test(s)&&s.length>12)continue;
+  if(lang==='en'&&tamil.test(s)&&!/[A-Za-z]/.test(s)&&s.trim().length>1)continue;
   lines.push(bilingual(s));
  }
  let updated=lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();

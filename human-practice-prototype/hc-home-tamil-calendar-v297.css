@@ -13,7 +13,7 @@
   border:1px solid rgba(215,166,99,.3);
   border-radius:16px;
   color:#f4f1e9;
-  background:linear-gradient(145deg,rgba(30,25,18,.96),rgba(12,15,17,.98) 72%);
+  background:linear-gradient(145deg,rgba(33,27,21,.96),rgba(16,14,11,.98) 72%);
 }
 .hc-home-calendar-heading{
   display:flex;
@@ -31,7 +31,7 @@
   line-height:1.4;
 }
 .hc-home-calendar-date{
-  color:#aeb8bb;
+  color:var(--hc-ui-secondary,#c8bfaf);
   font-size:10px;
   line-height:1.4;
   text-align:right;
@@ -64,7 +64,7 @@
 .hc-home-calendar-detail{
   display:block;
   margin-top:5px;
-  color:#aeb8bb;
+  color:var(--hc-ui-secondary,#c8bfaf);
   font-size:11px;
   line-height:1.4;
 }
@@ -91,7 +91,7 @@
 }
 .hc-home-calendar-note{
   margin:8px 0 0;
-  color:#89979b;
+  color:var(--hc-ui-secondary,#c8bfaf);
   font-size:9px;
   line-height:1.4;
 }

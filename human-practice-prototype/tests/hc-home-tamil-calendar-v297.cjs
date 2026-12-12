@@ -28,7 +28,7 @@ const {chromium}=require('playwright');
     assert.match(text,/Margazhi/);
     assert.match(text,/Begins 16 December/);
     assert.equal(await page.locator('.brand-mark img').getAttribute('src'),'./icon.svg?v=297');
-    assert.match(await page.locator('#settings .app-version').textContent(),/v303/);
+    assert.match(await page.locator('#settings .app-version').textContent(),/v304/);
     const position=await page.evaluate(()=>{
       const greeting=document.querySelector('.hc-home-greeting-row');
       return greeting?.nextElementSibling?.id||null;
@@ -58,7 +58,7 @@ const {chromium}=require('playwright');
     assert.match(text,/தை/);
     assert.match(text,/Thai/);
     assert.match(text,/Begins 15 January/);
-    console.log('HeartClear Tamil calendar desktop/home version v303: passed (Dec 11 → Dec 16, mobile layout).');
+    console.log('HeartClear Tamil calendar desktop/home version v304: passed (Dec 11 → Dec 16, mobile layout).');
   }finally{
     await browser.close();
   }
