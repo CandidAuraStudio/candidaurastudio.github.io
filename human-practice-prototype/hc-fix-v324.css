@@ -1,0 +1,52 @@
+/* HeartClear v324 layout & dock fix */
+[class*="universal-calm"],
+[class*="UniversalCalm"],
+[data-hc-calm-eyebrow],
+.hc-calm-eyebrow {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  writing-mode: horizontal-tb !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  letter-spacing: 0.14em !important;
+  flex: 0 0 100% !important;
+}
+
+.hc-calm-hero-heading,
+.hc-calm-title {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  writing-mode: horizontal-tb !important;
+}
+
+/* Prevent mid-word awkward breaks on feature cards */
+.hc-calm-cards,
+.hc-feature-cards,
+.hc-listening-cards {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.hc-calm-cards *,
+.hc-feature-cards *,
+.hc-listening-cards *,
+.hc-calm-card *,
+.hc-feature-card * {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  hyphens: none !important;
+  min-width: 0 !important;
+}
+
+/* Fix duplicate "Reels Reels" and active pill tint in bottom dock */
+#hcFlowDock .hc-dock-label,
+#hcFlowDock span,
+#hcFlowDock button {
+  white-space: nowrap !important;
+  line-height: 1.15 !important;
+}
