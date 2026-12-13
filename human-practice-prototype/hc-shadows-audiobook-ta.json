@@ -1,0 +1,637 @@
+{
+  "schema": 1,
+  "version": "v322",
+  "bookId": "shadows-of-truth-ta",
+  "title": "உண்மையின் நிழல்கள்",
+  "englishTitle": "Shadows of Truth",
+  "subtitle": "மனம் vs உடல் · தமிழ் ஒலிப்புத்தகம்",
+  "author": "Mathihul Akmal Mohamed Jabir",
+  "album": "உண்மையின் நிழல்கள் (Tamil Audiobook)",
+  "language": "ta",
+  "coverUrl": "./books/shadows-of-truth-cover.jpg",
+  "totalChapters": 60,
+  "totalDurationSec": 26269.2,
+  "totalSizeMB": 200.47,
+  "acts": [
+    {
+      "actNumber": 1,
+      "name": "பகுதி ஒன்று — தூதன்",
+      "startChapter": 1,
+      "endChapter": 20
+    },
+    {
+      "actNumber": 2,
+      "name": "பகுதி இரண்டு — கூண்டு",
+      "startChapter": 21,
+      "endChapter": 32
+    },
+    {
+      "actNumber": 3,
+      "name": "பகுதி மூன்று — மாடி",
+      "startChapter": 33,
+      "endChapter": 60
+    }
+  ],
+  "chapters": [
+    {
+      "chapterNumber": 1,
+      "title": "ஏற்கனவே கவனித்துக்கொண்டிருந்த சிறுவன்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 413.05,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-01.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 2,
+      "title": "படகு, சுனாமி, பார்த்துக்கொண்டிருந்த சிறுவன்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 521.56,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-02.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 3,
+      "title": "அம்பாறையின் தூதன்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 458.59,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-03.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 4,
+      "title": "சைக்கிளில் சென்ற மனிதன்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 593.45,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-04.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 5,
+      "title": "நான் சுமந்துகொண்டிருந்ததை அறியாத கேள்விகள்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 391.39,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-05.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 6,
+      "title": "விமானத்தில் கேட்ட சூரா",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 667.24,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-06.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 7,
+      "title": "பெயருக்குள் இருந்த நெருப்பு",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 637.8,
+      "lufsMeasured": -18.0,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-07.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 8,
+      "title": "அமைதியில் நான் சுமந்தவை",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 316.92,
+      "lufsMeasured": -18.0,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-08.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 9,
+      "title": "என் தந்தை பெயரிடாத அமைதி",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 590.62,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-09.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 10,
+      "title": "அவளுடைய நாளை எட்டாகப் பிரிக்க முடியாது",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 374.0,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-10.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 11,
+      "title": "கொழும்பு — பென்டியம் III மற்றும் பாய்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 289.23,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-11.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 12,
+      "title": "ஆர்ச்சி — இந்து ஆச்சி",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 181.97,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-12.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 13,
+      "title": "பெரகலா — ரோசியும் ஃபிரெட்டியும்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 461.19,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-13.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 14,
+      "title": "ஜைலானி — நடுநிசி மலை",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 367.64,
+      "lufsMeasured": -18.04,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-14.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 15,
+      "title": "ஒலுவில் — மறந்துபோன தட்டு",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 317.05,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-15.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 16,
+      "title": "அக்கான்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 361.3,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-16.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 17,
+      "title": "கத்தார் தான் முதல் வெளியேறல்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 404.85,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-17.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 18,
+      "title": "துபாய் என் உடலுக்கு உணவளித்தது",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 420.96,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-18.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 19,
+      "title": "இரட்டை படுக்கையும் அருவியும்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 396.88,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-19.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 20,
+      "title": "குதிரையும் சவாரியாளனும்",
+      "act": "பகுதி ஒன்று — தூதன்",
+      "actNumber": 1,
+      "durationSec": 473.07,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-20.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 21,
+      "title": "நீ அக்மலா?",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 766.21,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-21.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 22,
+      "title": "சிறை முதலில் உரித்தெடுத்தது",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 451.16,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-22.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 23,
+      "title": "செல் பதின்மூன்று",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 614.11,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-23.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 24,
+      "title": "நேரத்தின் ஒலி",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 481.21,
+      "lufsMeasured": -18.0,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-24.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 25,
+      "title": "என்னை மனிதனாக வைத்திருந்தவர்கள்",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 359.54,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-25.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 26,
+      "title": "முதல் புத்தகம்",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 488.3,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-26.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 27,
+      "title": "உடைந்த பேனாவும் மூன்று காகிதங்களும்",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 267.22,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-27.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 28,
+      "title": "விழிப்பு பாடல்கள்",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 417.74,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-28.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 29,
+      "title": "பதினொரு விதிகள்",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 503.77,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-29.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 30,
+      "title": "மைக் — இயற்பியல், ஆங்கிலம், அவரை விட நீண்ட நாட்கள் வாழ்ந்த குறிப்பேடு",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 454.54,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-30.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 31,
+      "title": "தலையின் உள்ளிருக்கும் புனிதப் பள்ளிவாசல்",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 1114.71,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-31.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 32,
+      "title": "தெருவைக் கடக்கும் நாற்பது அடிகள்",
+      "act": "பகுதி இரண்டு — கூண்டு",
+      "actNumber": 2,
+      "durationSec": 586.0,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-32.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 33,
+      "title": "கதவு கருப்பை போல திறக்கிறது",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 353.16,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-33.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 34,
+      "title": "பொறுமையும் மீள்கட்டுதலும்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 513.35,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-34.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 35,
+      "title": "சிறைக்குப் பிறகான முதல் அறை",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 596.04,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-35.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 36,
+      "title": "சிக்னலும் தொலைக்காட்சியும்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 370.43,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-36.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 37,
+      "title": "குன் — வார்த்தை உண்மையாகும் போது",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 375.86,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-37.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 38,
+      "title": "மூச்சும் ப்ளூடூத்தும்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 330.42,
+      "lufsMeasured": -18.0,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-38.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 39,
+      "title": "மனம் காண்பது",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 390.19,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-39.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 40,
+      "title": "மூன்று மனங்களும் பிச்சை கேட்கும் பெண்ணும்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 410.56,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-40.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 41,
+      "title": "ஒளி இருளாக இருக்கிறது",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 387.65,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-41.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 42,
+      "title": "இப்போது நெருப்பு உன்னை சமைத்துக்கொண்டிருக்கிறது",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 505.05,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-42.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 43,
+      "title": "ஒருநாள் அவர்கள் உன்னை மனிதன் என்று அழைப்பார்கள்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 261.35,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-43.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 44,
+      "title": "குன் என்ற ஒலி",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 474.9,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-44.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 45,
+      "title": "ஆணும் பெண்ணும் — அன்பு எடுத்த வடிவம்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 279.45,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-45.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 46,
+      "title": "விதி அமைதியான வெற்றிடத்திலிருந்து தொடங்குகிறது",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 312.0,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-46.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 47,
+      "title": "ஒரு பக்கம் போதும்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 239.9,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-47.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 48,
+      "title": "நன்றியுணர்வை பெற உழை",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 259.6,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-48.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 49,
+      "title": "சாலையில் இருக்கும் கல்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 397.65,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-49.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 50,
+      "title": "மலர்ச்சிக்கு முன்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 201.15,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-50.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 51,
+      "title": "சிறிய உடலில் இருந்த ஆசிரியர்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 316.75,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-51.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 52,
+      "title": "ஒரு குழந்தையை எப்படி வளர்ப்பது",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 487.87,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-52.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 53,
+      "title": "பயிற்சி",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 424.8,
+      "lufsMeasured": -18.0,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-53.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 54,
+      "title": "சாட்சிகள்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 435.55,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-54.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 55,
+      "title": "இரண்டு புத்தகங்கள்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 269.15,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-55.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 56,
+      "title": "அமைதியின் வேகம்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 267.7,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-56.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 57,
+      "title": "இதையெல்லாம் நான் ஏன் உங்களிடம் சொன்னேன்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 427.5,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-57.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 58,
+      "title": "என் பூமிக் காலத்தின் முழு சாட்சி",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 313.2,
+      "lufsMeasured": -18.01,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-58.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 59,
+      "title": "இந்தப் புத்தகம் உருவான விதம்",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 438.35,
+      "lufsMeasured": -18.03,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-59.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 60,
+      "title": "விரிவாக விளக்கப்பட்டது",
+      "act": "பகுதி மூன்று — மாடி",
+      "actNumber": 3,
+      "durationSec": 1086.35,
+      "lufsMeasured": -18.02,
+      "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-60.mp3",
+      "status": "ready"
+    }
+  ]
+}

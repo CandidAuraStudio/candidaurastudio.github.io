@@ -115,7 +115,7 @@ for(const asset of [
  'hc-playback-one-tap-v174.js?v=309',
  'hc-infinity-journey-v211.js?v=309',
  'hc-om-mini-v252.js?v=309',
- 'hc-home-visible-v268.js?v=310'
+ 'hc-home-visible-v268.js?v=322'
 ]){
  if(!asset.endsWith('.json?v=309')){
   assert.ok(html.includes('./'+asset),'index.html must load ./'+asset);

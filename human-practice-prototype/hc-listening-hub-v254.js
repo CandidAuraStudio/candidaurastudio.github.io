@@ -81,9 +81,20 @@ function choose(cat){
 groups.forEach(([category,title])=>{
  const b=document.createElement('button');b.type='button';b.dataset.category=category;b.textContent=title;b.setAttribute('aria-pressed',String(category==='all'));b.addEventListener('click',()=>choose(category));tabs.appendChild(b);
 });
+const badgeSvg=kind=>{
+ if(kind==='book'){
+  return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h6M9 12h4"/></svg>';
+ }
+ if(['bible','hindu-library','gita','practice'].includes(kind)){
+  return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>';
+ }
+ return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/></svg>';
+};
 function itemButton(item){
  const b=document.createElement('button');b.type='button';b.className='hcl-record';b.dataset.record=item.id;
- const icon=document.createElement('span');icon.className='hcl-record-icon';icon.textContent='▶';
+ const icon=document.createElement('span');icon.className='hcl-record-icon';
+ icon.dataset.hclBadge=item.kind==='book'?'audiobook':(['bible','hindu-library','gita','practice'].includes(item.kind)?'chapter':'audio');
+ icon.innerHTML=badgeSvg(item.kind);
  const info=document.createElement('span');info.className='hcl-record-info';
  const title=document.createElement('strong');title.textContent=item.name;
  const desc=document.createElement('small');desc.textContent=item.detail;

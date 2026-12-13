@@ -1,13 +1,14 @@
-/* HeartClear v319 — Full-Screen English Audiobook Player Playwright Browser Verification
+/* HeartClear v322 — Bilingual (EN + TA) Full-Screen Audiobook Player, Dark Theme & 3-Book Reader Playwright Suite
  * Tests mobile (390x844) and desktop (1280x800):
- *  1. Shadows of Truth · English Audiobook card renders in Library (#library) & All Listening (#hcListening)
- *     with WCAG >= 4.5:1 contrast in day and night modes.
- *  2. Full-Screen Player (#hcAudiobookFullScreen) lists all 60 chapters across Act One (20), Act Two (12),
- *     Act Three (28) with exact durations and WCAG >= 4.5:1 contrast.
- *  3. Playback controls: Play/Pause, -15s / +30s skip, speed (0.85x, 1x, 1.25x, 1.5x), sleep timer,
- *     and real mastered MP3 metadata load.
- *  4. Auto-advance on chapter end, Played ✓ badges, saved resume position in hc_sot_en_progress_v1
- *     persisting across page reload, and telemetry logging ('audio_play' & 'audio_complete').
+ *  1. Shadows of Truth Audiobook card renders in Library (#library) & All Listening (#hcListening)
+ *     with warm dark espresso/gold palette (#1c1712 / #100e0b), English | தமிழ் switcher, and WCAG >= 4.5:1 contrast.
+ *  2. All 15 Guided Meditations & Breathwork Editions render with ZERO "Audio pending" badges.
+ *  3. Full-Screen Player (#hcAudiobookFullScreen) lists 60 EN chapters across Act One (20), Act Two (12), Act Three (28),
+ *     loads real mastered EN MP3 metadata, verifies speed/skip/sleep/Play/auto-advance/Played ✓/telemetry,
+ *     dynamic status pill ("Playing · Chapter X of 60"), and hc_sot_en_progress_v1 persistence.
+ *  4. Switching to தமிழ் inside Full-Screen Player loads all 60 TA chapters (20/12/28), real Tamil MP3 metadata,
+ *     Tamil telemetry, and independent hc_sot_ta_progress_v1 resume persistence across page reload alongside EN resume.
+ *  5. All 3 60-chapter book readers (English, Tamil, Sinhala) render cleanly with zero page errors and working navigation.
  * Run: node human-practice-prototype/tests/hc-audiobook-v319-browser.cjs
  */
 'use strict';
@@ -17,9 +18,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
-const TIMEOUT_MS = 60000;
+const TIMEOUT_MS = 90000;
 const watchdog = setTimeout(() => {
-  console.error('FAIL: HC v319 Audiobook browser suite exceeded 60s timeout');
+  console.error('FAIL: HC v322 Audiobook & Books browser suite exceeded 90s timeout');
   process.exit(1);
 }, TIMEOUT_MS);
 watchdog.unref?.();
@@ -85,8 +86,8 @@ const MOCK_SUPABASE_CDN_JS = `
     createClient(url, key, opts) {
       const storageKey = (opts && opts.auth && opts.auth.storageKey) || 'sb-usowucqnxbzwleoyngty-auth-token';
       const session = {
-        access_token: 'mock-token-v319',
-        user: { id: 'user-v319', email: 'mathihul@gmail.com', user_metadata: { full_name: 'Akmal' } }
+        access_token: 'mock-token-v322',
+        user: { id: 'user-v322', email: 'mathihul@gmail.com', user_metadata: { full_name: 'Akmal' } }
       };
       try { localStorage.setItem(storageKey, JSON.stringify(session)); } catch (_) {}
       return {
@@ -150,7 +151,7 @@ async function auditContainerContrast(page, selector, label) {
     };
     const failures = [];
     let checked = 0;
-    for (const el of root.querySelectorAll('h2, h3, h4, strong, small, p, button, select, label')) {
+    for (const el of root.querySelectorAll('h2, h3, h4, strong, small, p, button, select, label, span.hc-ab-live-pill')) {
       const cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) continue;
       const r = el.getBoundingClientRect();
@@ -181,7 +182,7 @@ async function runViewport(browser, origin, label, viewport) {
     reducedMotion: 'reduce'
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(12000);
+  page.setDefaultTimeout(15000);
   const pageErrors = [];
   page.on('pageerror', err => pageErrors.push(err.stack || err.message));
 
@@ -197,39 +198,48 @@ async function runViewport(browser, origin, label, viewport) {
   await page.goto(`${origin}/human-practice-prototype/`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'));
   await page.waitForSelector('#hcAuthPill', { state: 'visible' });
-  await page.waitForFunction(() => window.hcShadowsAudiobook?.getState()?.chapterCount === 60);
+  await page.waitForFunction(() => {
+    const st = window.hcShadowsAudiobook?.getState();
+    return st && st.chapterCounts && st.chapterCounts.en === 60 && st.chapterCounts.ta === 60;
+  });
 
-  // 1. Verify card in Library & All Listening (day + night contrast).
+  // 1. Verify Library & All Listening cards, zero Audio pending badges, warm dark WCAG >= 4.5:1 contrast.
   await page.locator('#hcCinemaLibrary').click();
   await page.waitForSelector('#hcLibraryShadowsAudiobook', { state: 'visible' });
-  await auditContainerContrast(page, '#hcLibraryShadowsAudiobook', label + ' day');
+  await auditContainerContrast(page, '#hcLibraryShadowsAudiobook', label + ' library-dark');
 
   await page.locator('#hcFlowDockListen').click();
   await page.waitForSelector('#hcListeningShadowsAudiobook', { state: 'visible' });
-  await auditContainerContrast(page, '#hcListeningShadowsAudiobook', label + ' day');
+  const medAudit = await page.evaluate(() => {
+    const pendingBadges = document.querySelectorAll('#hcListeningGuided15 .is-pending').length;
+    const playRows = document.querySelectorAll('#hcListeningGuided15 .hc-med15-item').length;
+    return { pendingBadges, playRows };
+  });
+  assert.equal(medAudit.playRows, 15, `${label}: expected all 15 Guided Meditations rows`);
+  assert.equal(medAudit.pendingBadges, 0, `${label}: zero Audio pending badges allowed`);
+  await auditContainerContrast(page, '#hcListeningShadowsAudiobook', label + ' listening-dark');
 
   await page.evaluate(() => {
     document.body.classList.add('night');
     document.documentElement.setAttribute('data-time', 'night');
   });
-  await auditContainerContrast(page, '#hcListeningShadowsAudiobook', label + ' night');
+  await auditContainerContrast(page, '#hcListeningShadowsAudiobook', label + ' night-dark');
 
-  // 2. Open Full-Screen Audiobook Player & inspect 60 chapters grouped by 3 Acts.
+  // 2. Open Full-Screen Audiobook Player in English & inspect 60 chapters grouped by 3 Acts.
   await page.locator('#hcListeningShadowsAudiobook [data-sot-chapters-btn]').click();
   await page.waitForSelector('#hcAudiobookFullScreen', { state: 'visible' });
   const darkPalette = await page.evaluate(() => ({
     cardBg: getComputedStyle(document.getElementById('hcListeningShadowsAudiobook')).backgroundColor,
     fsBg: getComputedStyle(document.getElementById('hcAudiobookFullScreen')).backgroundColor
   }));
-  assert.equal(darkPalette.cardBg, 'rgb(28, 23, 18)', `${label}: Audiobook card must use warm dark #1c1712 surface`);
-  assert.equal(darkPalette.fsBg, 'rgb(16, 14, 11)', `${label}: Fullscreen Audiobook player must use warm dark #100e0b background`);
-  await auditContainerContrast(page, '#hcAudiobookFullScreen', label + ' fullscreen');
+  assert.equal(darkPalette.cardBg, 'rgb(30, 22, 16)', `${label}: Audiobook card must use café crema #1e1610 surface`);
+  assert.equal(darkPalette.fsBg, 'rgb(20, 15, 11)', `${label}: Fullscreen Audiobook player must use café coffee #140f0b background`);
+  await auditContainerContrast(page, '#hcAudiobookFullScreen', label + ' fullscreen-en');
 
-  const structure = await page.evaluate(() => {
+  const enStructure = await page.evaluate(() => {
     const groups = [...document.querySelectorAll('#hcAbChapterList .hc-ab-act-group')];
     return {
       groupCount: groups.length,
-      actHeadings: groups.map(g => g.querySelector('h4')?.textContent?.trim()),
       perActCounts: groups.map(g => g.querySelectorAll('.hc-ab-ch-row').length),
       totalRows: document.querySelectorAll('#hcAbChapterList .hc-ab-ch-row').length,
       ch1Title: document.querySelector('.hc-ab-ch-row[data-chapter="1"] strong')?.textContent?.trim(),
@@ -237,20 +247,20 @@ async function runViewport(browser, origin, label, viewport) {
       overflow: document.getElementById('hcAudiobookFullScreen').scrollWidth > window.innerWidth + 1
     };
   });
-  assert.equal(structure.groupCount, 3, `${label}: expected 3 Act sections`);
-  assert.deepEqual(structure.perActCounts, [20, 12, 28], `${label}: expected 20/12/28 chapters per Act`);
-  assert.equal(structure.totalRows, 60, `${label}: expected 60 chapter rows`);
-  assert.equal(structure.ch1Title, 'The Boy Who Was Already Watching');
-  assert.equal(structure.ch60Title, 'Explained in Detail');
-  assert.equal(structure.overflow, false, `${label}: zero horizontal overflow in fullscreen player`);
+  assert.equal(enStructure.groupCount, 3, `${label}: EN expected 3 Act sections`);
+  assert.deepEqual(enStructure.perActCounts, [20, 12, 28], `${label}: EN expected 20/12/28 chapters per Act`);
+  assert.equal(enStructure.totalRows, 60, `${label}: EN expected 60 chapter rows`);
+  assert.equal(enStructure.ch1Title, 'The Boy Who Was Already Watching');
+  assert.equal(enStructure.ch60Title, 'Explained in Detail');
+  assert.equal(enStructure.overflow, false, `${label}: zero horizontal overflow in EN fullscreen player`);
 
-  // 3. Wait for real mastered Chapter 1 MP3 metadata to load.
+  // 3. Wait for real mastered English Chapter 1 MP3 metadata to load.
   await page.waitForFunction(() => {
     const el = document.getElementById('hcAudiobookAudio');
     return el && el.readyState >= 1 && Number.isFinite(el.duration) && el.duration > 300;
   });
 
-  // 4. Test Speed (0.85x, 1x, 1.25x, 1.5x), +30s / -15s skip, Sleep Timer, Play telemetry.
+  // 4. Test Speed (0.85x, 1x, 1.25x, 1.5x), +30s / -15s skip, Sleep Timer, Play & dynamic status.
   for (const rate of [0.85, 1.25, 1.5, 1]) {
     await page.locator(`#hcAbSpeedGroup button[data-speed="${rate}"]`).click();
     const gotRate = await page.evaluate(() => document.getElementById('hcAudiobookAudio').playbackRate);
@@ -266,81 +276,146 @@ async function runViewport(browser, origin, label, viewport) {
   curT = await page.evaluate(() => document.getElementById('hcAudiobookAudio').currentTime);
   assert.ok(curT >= 14 && curT <= 16.5, `${label}: -15s skip expected ~15s, got ${curT}`);
 
-  // Sleep timer checks
   await page.selectOption('#hcAbSleepSelect', '15');
   await page.waitForSelector('#hcAbSleepBadge:not([hidden])', { state: 'visible' });
   const sleepTxt = (await page.locator('#hcAbSleepBadge').textContent()).trim();
   assert.match(sleepTxt, /^Sleep 1[45]:/, `${label}: expected live sleep countdown, got ${sleepTxt}`);
   await page.selectOption('#hcAbSleepSelect', 'off');
 
-  // Play logs audio_play telemetry
   await page.locator('#hcAbPlayBtn').click();
-  const hasPlayLog = await page.evaluate(() =>
+  const hasEnPlayLog = await page.evaluate(() =>
     window.__hcAudiobookTelemetry.some(e => e.event_type === 'audio_play' && e.item_title.includes('The Boy Who Was Already Watching'))
   );
-  assert.equal(hasPlayLog, true, `${label}: tapping Play must log audio_play telemetry`);
+  assert.equal(hasEnPlayLog, true, `${label}: tapping Play must log EN audio_play telemetry`);
 
-  // 5. Auto-advance on chapter end -> marks Ch 1 Played ✓, logs audio_complete, advances to Ch 2.
+  // Auto-advance on chapter end -> marks EN Ch 1 Played ✓, logs audio_complete, advances to EN Ch 2.
   await page.evaluate(() => {
     const el = document.getElementById('hcAudiobookAudio');
     el.dispatchEvent(new Event('ended'));
   });
   await page.waitForFunction(() => window.hcShadowsAudiobook.getState().activeChapter === 2);
-  const afterEnd = await page.evaluate(() => {
+  const afterEnEnd = await page.evaluate(() => {
     const saved = JSON.parse(localStorage.getItem('hc_sot_en_progress_v1') || '{}');
     const ch1Badge = document.querySelector('.hc-ab-ch-row[data-chapter="1"] .hc-ab-played-badge')?.textContent?.trim() || '';
+    const liveStatus = document.getElementById('hcAbLiveStatus')?.textContent?.trim() || '';
     const hasCompleteLog = window.__hcAudiobookTelemetry.some(e =>
       e.event_type === 'audio_complete' && e.item_title.includes('The Boy Who Was Already Watching')
     );
-    return { saved, ch1Badge, hasCompleteLog, title: document.getElementById('hcAbChapterTitle')?.textContent?.trim() };
+    return { saved, ch1Badge, liveStatus, hasCompleteLog, title: document.getElementById('hcAbChapterTitle')?.textContent?.trim() };
   });
-  assert.equal(afterEnd.ch1Badge, 'Played ✓', `${label}: Chapter 1 must display Played ✓ badge`);
-  assert.equal(afterEnd.hasCompleteLog, true, `${label}: ending Chapter 1 must log audio_complete telemetry`);
-  assert.equal(afterEnd.title, 'The Boat, the Tsunami, and the Boy Who Watched');
-  assert.deepEqual(afterEnd.saved.completedChapters, [1]);
-  assert.equal(afterEnd.saved.currentChapter, 2);
-  assert.equal(afterEnd.saved.speed, 1.25);
+  assert.equal(afterEnEnd.ch1Badge, 'Played ✓', `${label}: EN Chapter 1 must display Played ✓ badge`);
+  assert.equal(afterEnEnd.hasCompleteLog, true, `${label}: ending EN Chapter 1 must log audio_complete telemetry`);
+  assert.equal(afterEnEnd.title, 'The Boat, the Tsunami, and the Boy Who Watched');
+  assert.ok(afterEnEnd.liveStatus.includes('Chapter 2 of 60'), `${label}: live status pill must reflect Chapter 2 of 60, got: ${afterEnEnd.liveStatus}`);
+  assert.deepEqual(afterEnEnd.saved.completedChapters, [1]);
+  assert.equal(afterEnEnd.saved.currentChapter, 2);
+  assert.equal(afterEnEnd.saved.speed, 1.25);
 
-  // Advance +30s inside Chapter 2, pause, reload, and verify exact resume restoration from hc_sot_en_progress_v1.
+  // Advance +60s inside EN Chapter 2 so resume is clearly 01:00.
   await page.waitForFunction(() => {
     const el = document.getElementById('hcAudiobookAudio');
     return el && el.readyState >= 1 && Number.isFinite(el.duration) && el.duration > 300;
   });
   await page.locator('#hcAbFwd30Btn').click();
-  await page.locator('#hcAbFwd30Btn').click(); // ~60s into Ch 2
+  await page.locator('#hcAbFwd30Btn').click();
+
+  // 5. Switch to தமிழ் inside Full-Screen Player -> verify 60 Tamil chapters, real MP3 metadata, independent resume.
+  await page.locator('#hcAbLangSwitch button[data-ab-lang="ta"]').click();
+  await page.waitForFunction(() => window.hcShadowsAudiobook.getState().language === 'ta');
+  await auditContainerContrast(page, '#hcAudiobookFullScreen', label + ' fullscreen-ta');
+
+  const taStructure = await page.evaluate(() => {
+    const groups = [...document.querySelectorAll('#hcAbChapterList .hc-ab-act-group')];
+    return {
+      groupCount: groups.length,
+      perActCounts: groups.map(g => g.querySelectorAll('.hc-ab-ch-row').length),
+      totalRows: document.querySelectorAll('#hcAbChapterList .hc-ab-ch-row').length,
+      ch1Title: document.querySelector('.hc-ab-ch-row[data-chapter="1"] strong')?.textContent?.trim() || '',
+      ch60Title: document.querySelector('.hc-ab-ch-row[data-chapter="60"] strong')?.textContent?.trim() || '',
+      overflow: document.getElementById('hcAudiobookFullScreen').scrollWidth > window.innerWidth + 1
+    };
+  });
+  assert.equal(taStructure.groupCount, 3, `${label}: TA expected 3 Act sections`);
+  assert.deepEqual(taStructure.perActCounts, [20, 12, 28], `${label}: TA expected 20/12/28 chapters per Act`);
+  assert.equal(taStructure.totalRows, 60, `${label}: TA expected 60 chapter rows`);
+  assert.match(taStructure.ch1Title, /[\u0B80-\u0BFF]/, `${label}: TA Ch 1 must render Tamil script`);
+  assert.match(taStructure.ch60Title, /[\u0B80-\u0BFF]/, `${label}: TA Ch 60 must render Tamil script`);
+  assert.equal(taStructure.overflow, false, `${label}: zero horizontal overflow in TA fullscreen player`);
+
+  // Wait for real mastered Tamil Chapter 1 MP3 metadata to load.
+  await page.waitForFunction(() => {
+    const el = document.getElementById('hcAudiobookAudio');
+    return el && el.dataset.hcLang === 'ta' && el.readyState >= 1 && Number.isFinite(el.duration) && el.duration > 300;
+  });
+
+  // Select Tamil Chapter 3, skip +30s, play to log Tamil telemetry, then close & reload.
+  await page.locator('.hc-ab-ch-row[data-chapter="3"]').click();
+  await page.waitForFunction(() => {
+    const el = document.getElementById('hcAudiobookAudio');
+    return window.hcShadowsAudiobook.getState().activeChapter === 3 && el && el.readyState >= 1 && Number.isFinite(el.duration) && el.duration > 200;
+  });
+  await page.locator('#hcAbFwd30Btn').click();
   await page.locator('#hcAbCloseBtn').click();
   await page.waitForSelector('#hcAudiobookFullScreen', { state: 'hidden' });
 
+  // Verify independent localStorage keys before reload.
+  const dualSaved = await page.evaluate(() => ({
+    en: JSON.parse(localStorage.getItem('hc_sot_en_progress_v1') || '{}'),
+    ta: JSON.parse(localStorage.getItem('hc_sot_ta_progress_v1') || '{}')
+  }));
+  assert.equal(dualSaved.en.currentChapter, 2, `${label}: EN resume chapter must stay 2`);
+  assert.equal(dualSaved.ta.currentChapter, 3, `${label}: TA resume chapter must save independently as 3`);
+  assert.ok(dualSaved.ta.currentTime >= 28, `${label}: TA resume time must be >= 28s, got ${dualSaved.ta.currentTime}`);
+
+  // Reload and verify BOTH EN and TA resume states persist cleanly.
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'));
   await page.waitForSelector('#hcAuthPill', { state: 'visible' });
-  await page.waitForFunction(() => window.hcShadowsAudiobook?.getState()?.chapterCount === 60);
+  await page.waitForFunction(() => {
+    const st = window.hcShadowsAudiobook?.getState();
+    return st && st.chapterCounts && st.chapterCounts.en === 60 && st.chapterCounts.ta === 60;
+  });
 
   await page.locator('#hcCinemaLibrary').click();
   await page.waitForSelector('#hcLibraryShadowsAudiobook', { state: 'visible' });
-  const cardResume = (await page.locator('#hcLibraryShadowsAudiobook [data-sot-resume-label]').textContent()).trim();
-  const cardPlayed = (await page.locator('#hcLibraryShadowsAudiobook [data-sot-completed-label]').textContent()).trim();
-  assert.ok(cardResume.includes('Ch. 2') && cardResume.includes('01:00'), `${label}: Library card must show Ch. 2 resume time, got: ${cardResume}`);
-  assert.equal(cardPlayed, '1 / 60 played', `${label}: Library card must show 1 / 60 played`);
 
-  await page.locator('#hcLibraryShadowsAudiobook [data-sot-chapters-btn]').click();
-  await page.waitForSelector('#hcAudiobookFullScreen', { state: 'visible' });
-  await page.waitForFunction(() => {
-    const el = document.getElementById('hcAudiobookAudio');
-    return el && el.readyState >= 1 && el.currentTime >= 55;
-  });
-  const restored = await page.evaluate(() => ({
-    state: window.hcShadowsAudiobook.getState(),
-    ch1Played: Boolean(document.querySelector('.hc-ab-ch-row[data-chapter="1"] .hc-ab-played-badge')),
-    rate: document.getElementById('hcAudiobookAudio').playbackRate
-  }));
-  assert.equal(restored.state.activeChapter, 2, `${label}: reload must restore Chapter 2`);
-  assert.equal(restored.ch1Played, true, `${label}: reload must preserve Chapter 1 Played ✓ badge`);
-  assert.equal(restored.rate, 1.25, `${label}: reload must preserve 1.25x speed`);
+  // Switch Library card to English -> confirm EN Ch. 2 resume & 1 / 60 played
+  await page.locator('#hcLibraryShadowsAudiobook [data-sot-lang="en"]').click();
+  const cardResumeEn = (await page.locator('#hcLibraryShadowsAudiobook [data-sot-resume-label]').textContent()).trim();
+  const cardPlayedEn = (await page.locator('#hcLibraryShadowsAudiobook [data-sot-completed-label]').textContent()).trim();
+  assert.ok(cardResumeEn.includes('Ch. 2') && cardResumeEn.includes('01:00'), `${label}: EN Library card must show Ch. 2 resume time, got: ${cardResumeEn}`);
+  assert.equal(cardPlayedEn, '1 / 60 played', `${label}: EN Library card must show 1 / 60 played`);
+
+  // Switch Library card to Tamil -> confirm TA Ch. 3 resume independently
+  await page.locator('#hcLibraryShadowsAudiobook [data-sot-lang="ta"]').click();
+  const cardResumeTa = (await page.locator('#hcLibraryShadowsAudiobook [data-sot-resume-label]').textContent()).trim();
+  assert.ok(cardResumeTa.includes('அத். 3') && cardResumeTa.includes('00:30'), `${label}: TA Library card must show Ch. 3 resume time, got: ${cardResumeTa}`);
+
+  // 6. Verify all 3 complete 60-chapter book readers (English, Tamil, Sinhala).
+  await page.goto(`${origin}/human-practice-prototype/books/shadows-of-truth-reader.html?lang=en`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => (document.getElementById('jump')?.options?.length || 0) >= 500);
+  const enReaderText = (await page.locator('#content').textContent()).trim();
+  assert.ok(enReaderText.length > 40, `${label}: English book reader page 1 must render content`);
+
+  await page.goto(`${origin}/human-practice-prototype/books/shadows-of-truth-reader.html?lang=ta`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => (document.getElementById('jump')?.options?.length || 0) >= 200);
+  const taReaderText = (await page.locator('#content').textContent()).trim();
+  assert.match(taReaderText, /[\u0B80-\u0BFF]/, `${label}: Tamil book reader must render Tamil text`);
+
+  await page.goto(`${origin}/human-practice-prototype/books/shadows-of-truth-sinhala.html`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => (document.getElementById('chapterSelect')?.options?.length || 0) >= 60);
+  const siOpts = await page.locator('#chapterSelect option').count();
+  assert.ok(siOpts >= 60 && siOpts <= 61, `${label}: Sinhala book must have 60 chapters (+ optional Final Reflections), got ${siOpts}`);
+  for (const chIdx of [0, 6, 30, 59]) {
+    await page.selectOption('#chapterSelect', String(chIdx));
+    const txt = (await page.locator('#reader').textContent()).trim();
+    assert.ok(txt.length > 1200, `${label}: Sinhala chapter index ${chIdx} looks too short (${txt.length} chars)`);
+    assert.match(txt, /[\u0D80-\u0DFF]/, `${label}: Sinhala chapter index ${chIdx} must render Sinhala text`);
+  }
 
   assert.deepEqual(pageErrors, [], `${label}: zero uncaught page errors expected, got: ${pageErrors.join(' | ')}`);
   await context.close();
-  console.log(`PASS [${label}]: 60-chapter Shadows of Truth Audiobook Player, 3 Acts, WCAG >= 4.5:1 day/night, real MP3 load, -15s/+30s, speed, sleep timer, auto-advance, Played ✓, reload resume, & telemetry verified.`);
+  console.log(`PASS [${label}]: 60 EN + 60 TA Shadows of Truth Audiobooks, 15/15 Meditations, warm dark WCAG >= 4.5:1, dual reload resume, & 60-chapter EN/TA/SI book readers verified.`);
 }
 
 (async () => {

@@ -35,20 +35,20 @@ assert(inlineScriptCount>=3,'Expected inline scripts in index.html');
 
 // 2. Version & SW source contract checks.
 const appCacheMatch=swJs.match(/const APP_CACHE='(heartclear-v3[12]\d[^']*)';/);
-assert(appCacheMatch,'sw.js must set APP_CACHE to a fresh heartclear-v321* key');
+assert(appCacheMatch,'sw.js must set APP_CACHE to a fresh heartclear-v322* key');
 const activeAppCache=appCacheMatch[1];
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"),'sw.js must preserve MEDIA_CACHE heartclear-media-v1');
 assert(swJs.includes("if(request.destination==='video')return;"),'sw.js must keep video destination passthrough');
 assert(swJs.includes("event.data.type==='SKIP_WAITING'"),'sw.js must handle explicit SKIP_WAITING messages');
 assert(swJs.includes('isCoreAppShellRequest'),'sw.js must define isCoreAppShellRequest');
-assert(swJs.includes('./hc-home-visible-v268.js?v=310'),'sw.js precache must track hc-home-visible-v268.js?v=310');
+assert(swJs.includes('./hc-home-visible-v268.js?v=322'),'sw.js precache must track hc-home-visible-v268.js?v=322');
 const installBlock=swJs.slice(swJs.indexOf("self.addEventListener('install'"),swJs.indexOf("self.addEventListener('message'"));
 assert(installBlock.includes('self.skipWaiting('),'sw.js install must call self.skipWaiting() immediately to clear stale caches');
 
-assert(indexHtml.includes('HeartClear · HC v321'),'index.html must display HC v321 stamp');
-assert(indexHtml.includes("register('./sw.js?v=321')"),'index.html must register ./sw.js?v=321');
-assert(indexHtml.includes('./hc-home-visible-v268.js?v=310'),'index.html must load ./hc-home-visible-v268.js?v=310');
-assert(homeVisibleJs.includes('HeartClear · HC v321'),'hc-home-visible-v268.js must stamp HC v321');
+assert(indexHtml.includes('HeartClear · HC v322'),'index.html must display HC v322 stamp');
+assert(indexHtml.includes("register('./sw.js?v=322')"),'index.html must register ./sw.js?v=322');
+assert(indexHtml.includes('./hc-home-visible-v268.js?v=322'),'index.html must load ./hc-home-visible-v268.js?v=322');
+assert(homeVisibleJs.includes('HeartClear · HC v322'),'hc-home-visible-v268.js must stamp HC v322');
 
 // 3. Update banner markers in index.html.
 for(const marker of [
@@ -231,7 +231,7 @@ assert.deepEqual(trackedVideos,[],'Git must contain zero tracked video binaries'
   assert.equal(lastFetchOptions?.cache,'no-store','navigate must request cache: no-store');
 
   // Network-first for core app-shell JS updates APP_CACHE online and serves updated JS offline.
-  const liveJs=await runAsset('./hc-home-visible-v268.js?v=310','script');
+  const liveJs=await runAsset('./hc-home-visible-v268.js?v=322','script');
   assert.equal(await liveJs.text(),'/* shell rev 2 */','core app-shell JS must prefer network response');
   assert.equal(lastFetchOptions?.cache,'no-store','core app-shell asset must use cache: no-store');
 
@@ -249,7 +249,7 @@ assert.deepEqual(trackedVideos,[],'Git must contain zero tracked video binaries'
   online=false;
   const offlineNav=await runNavigate('./index.html');
   assert.equal(await offlineNav.text(),'<!doctype html><title>HeartClear rev 2</title>','offline navigate must serve latest cached index.html');
-  const offlineJs=await runAsset('./hc-home-visible-v268.js?v=310','script');
+  const offlineJs=await runAsset('./hc-home-visible-v268.js?v=322','script');
   assert.equal(await offlineJs.text(),'/* shell rev 2 */','offline core asset must serve latest cached shell script');
 
   console.log('PASS: HC v310 contract & SW VM checks verified (network-first shell, SKIP_WAITING, breathwork ring, Daily Reflection, 0 video binaries)');

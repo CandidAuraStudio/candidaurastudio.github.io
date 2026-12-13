@@ -60,36 +60,36 @@ const symbols={
  explore:svg('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.4 4.6-4.6 2.4 2.4-4.6z"/>'),
  library:svg('<path d="M3 5.5Q8 3.5 12 6v14Q8 17.5 3 19z"/><path d="M12 6q4-2.5 9-.5V19q-5-1.5-9 1z"/>'),
  reels:svg('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 4l3 5M14 4l3 5"/><path d="m10 11 5 3-5 3z"/>'),
- settings:svg('<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#111013"/><circle cx="16" cy="12" r="2" fill="#111013"/><circle cx="8" cy="18" r="2" fill="#111013"/>')
+ settings:svg('<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#140f0b"/><circle cx="16" cy="12" r="2" fill="#140f0b"/><circle cx="8" cy="18" r="2" fill="#140f0b"/>')
 };
-function skin(button,icon,label){
+function skin(button,icon,label,visibleText){
  if(!button)return;
- button.innerHTML=icon==='infinity'?'<img src="./icon.svg" alt="" aria-hidden="true" draggable="false">':symbols[icon];
+ const glyph=icon==='infinity'?'<img src="./icon.svg" alt="" aria-hidden="true" draggable="false">':symbols[icon];
+ button.innerHTML=visibleText?(glyph+'<span class="hc-dock-label">'+visibleText+'</span>'):glyph;
  button.setAttribute('aria-label',label);button.title=label;
  button.setAttribute('type','button');
 }
 skin(byId('hcFlowBack'),'back','Back to previous screen');
 skin(byId('hcFlowHome'),'home','Return to Home');
-skin(byId('hcFlowDockHome'),'infinity','Home');
-skin(byId('hcFlowDockListen'),'listen','Listen or return to player');
-// Reels replaces Search in the six-icon bottom dock; global search stays on Home.
-function newAction(id,label,icon,handler){
+skin(byId('hcFlowTopExplore'),'explore','Explore all experiences');
+skin(byId('hcFlowDockHome'),'infinity','Home','Home');
+skin(byId('hcFlowDockListen'),'listen','Listening','Listening');
+// Streamlined 5-tab bottom dock: Home, Listening, Reels, Books, Settings.
+function newAction(id,label,icon,handler,visibleText){
  let b=byId(id);
  if(!b){b=document.createElement('button');b.id=id;b.type='button';b.addEventListener('click',handler)}
- skin(b,icon,label);
+ skin(b,icon,label,visibleText);
  return b;
 }
-const explore=newAction('hcCinemaExplore','Explore', 'explore',()=>{
- if(window.hcFlow&&typeof window.hcFlow.openExplore==='function')window.hcFlow.openExplore();
-});
-const library=newAction('hcCinemaLibrary','Library','library',()=>window.show?.('library'));
-const settings=newAction('hcCinemaSettings','Settings','settings',()=>window.show?.('settings'));
+const library=newAction('hcCinemaLibrary','Books','library',()=>window.show?.('library'),'Books');
+const settings=newAction('hcCinemaSettings','Settings','settings',()=>window.show?.('settings'),'Settings');
 const reels=newAction('hcCinemaReels','Reels','reels',()=>{
  if(typeof window.hcOpenReels==='function')window.hcOpenReels();
  else window.show?.('hcReels');
-});
+},'Reels');
 byId('hcFlowDockSearch')?.remove();
-dock.append(byId('hcFlowDockHome'),byId('hcFlowDockListen'),reels,explore,library,settings);
+byId('hcCinemaExplore')?.remove();
+dock.append(byId('hcFlowDockHome'),byId('hcFlowDockListen'),reels,library,settings);
 function chooseScene(id){
  if(id==='home'&&home.classList.contains('hc-bubble-detail')){
   const type=home.dataset.hcbDetail;
@@ -121,8 +121,8 @@ function sync(){
   ['library','collection','bookReader','downloads'].includes(id)?'hcCinemaLibrary':
   ['settings','history'].includes(id)?'hcCinemaSettings':
   id==='hcReels'?'hcCinemaReels':
-  id==='home'&&detail?'hcCinemaExplore':
-  ['practices','human','humanCategory','sacred','sacredDetail','hcQuranStudy','hcFatiha','hcLivingQuran','chakraGuide','hcHeritageReader','hcExplorer','hcInfinityJourney','starterPath','quietTimer','returnJourney','fearPractice'].includes(id)?'hcCinemaExplore':null;
+  id==='home'&&detail?'hcFlowDockHome':
+  ['practices','human','humanCategory','sacred','sacredDetail','hcQuranStudy','hcFatiha','hcLivingQuran','chakraGuide','hcHeritageReader','hcExplorer','hcInfinityJourney','starterPath','quietTimer','returnJourney','fearPractice'].includes(id)?'hcFlowDockHome':null;
  dock.querySelectorAll('button').forEach(b=>{if(b.id===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 const showBefore=window.show;

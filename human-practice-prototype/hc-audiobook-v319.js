@@ -1,26 +1,47 @@
-/* HeartClear v319 — Shadows of Truth · English Audiobook Cards (#library, #hcListening)
-   and Full-Screen Audiobook Player (#hcAudiobookFullScreen).
-   Loads ./hc-shadows-audiobook-en.json, groups chapters into Acts One–Three,
-   supports auto-advance, -15s/+30s skip, 0.85x/1x/1.25x/1.5x speed, sleep timer,
-   saved resume position (hc_sot_en_progress_v1), and audio_play / audio_complete telemetry. */
+/* HeartClear v322 — Shadows of Truth · Bilingual Audiobook Cards (#library, #hcListening)
+   and Full-Screen Audiobook Player (#hcAudiobookFullScreen) with English | தமிழ் switcher.
+   Loads ./hc-shadows-audiobook-en.json (60 chapters) & ./hc-shadows-audiobook-ta.json (60 chapters),
+   groups chapters into Acts One–Three, supports auto-advance, -15s/+30s skip, 0.85x/1x/1.25x/1.5x
+   speed, sleep timer, independent resume positions (hc_sot_en_progress_v1 & hc_sot_ta_progress_v1),
+   dynamic active-chapter status (Playing · Chapter X of 60), and audio_play / audio_complete telemetry. */
 (function () {
   'use strict';
   if (window.__hcAudiobookV319Loaded) return;
   window.__hcAudiobookV319Loaded = true;
 
-  const MANIFEST_URL = './hc-shadows-audiobook-en.json?v=319';
-  const PROGRESS_KEY = 'hc_sot_en_progress_v1';
+  const MANIFEST_URLS = {
+    en: './hc-shadows-audiobook-en.json?v=322',
+    ta: './hc-shadows-audiobook-ta.json?v=322'
+  };
+  const PROGRESS_KEYS = {
+    en: 'hc_sot_en_progress_v1',
+    ta: 'hc_sot_ta_progress_v1'
+  };
+  const LANG_PREF_KEY = 'hc_sot_audiobook_lang_v1';
   const SPEEDS = [0.85, 1, 1.25, 1.5];
-  const ACTS = [
-    { actNumber: 1, shortLabel: 'Act One', name: 'Act One — The Messenger', range: 'Ch. 1–20' },
-    { actNumber: 2, shortLabel: 'Act Two', name: 'Act Two — The Cage', range: 'Ch. 21–32' },
-    { actNumber: 3, shortLabel: 'Act Three', name: 'Act Three — The Rooftop', range: 'Ch. 33–60' }
-  ];
 
-  let manifest = null;
-  let manifestPromise = null;
-  let progress = loadProgress();
-  let activeChapterNum = progress.currentChapter || 1;
+  const ACTS_BY_LANG = {
+    en: [
+      { actNumber: 1, shortLabel: 'Act One', name: 'Act One — The Messenger', range: 'Ch. 1–20' },
+      { actNumber: 2, shortLabel: 'Act Two', name: 'Act Two — The Cage', range: 'Ch. 21–32' },
+      { actNumber: 3, shortLabel: 'Act Three', name: 'Act Three — The Rooftop', range: 'Ch. 33–60' }
+    ],
+    ta: [
+      { actNumber: 1, shortLabel: 'பகுதி 1', name: 'பகுதி ஒன்று — தூதன்', range: 'அத். 1–20' },
+      { actNumber: 2, shortLabel: 'பகுதி 2', name: 'பகுதி இரண்டு — கூண்டு', range: 'அத். 21–32' },
+      { actNumber: 3, shortLabel: 'பகுதி 3', name: 'பகுதி மூன்று — மாடி', range: 'அத். 33–60' }
+    ]
+  };
+
+  const manifests = { en: null, ta: null };
+  const manifestPromises = { en: null, ta: null };
+  const progressByLang = {
+    en: loadProgress('en'),
+    ta: loadProgress('ta')
+  };
+
+  let activeLang = loadSavedLang();
+  let activeChapterNum = progressByLang[activeLang].currentChapter || 1;
   let activeActFilter = 'all';
   let searchQuery = '';
   let isOpen = false;
@@ -28,21 +49,36 @@
   let pendingSeekSec = null;
   let lastSavedAt = 0;
   let playSessionStartAt = 0;
-  let lastLoggedPlayChapter = 0;
+  let lastLoggedPlayKey = '';
   let lastLoggedPlayAt = 0;
-  let lastLoggedCompleteChapter = 0;
+  let lastLoggedCompleteKey = '';
   let lastLoggedCompleteAt = 0;
 
-  let sleepMode = 'off'; // 'off' | 'chapter' | number (minutes)
+  let sleepMode = 'off';
   let sleepEndsAt = 0;
   let sleepIntervalId = null;
 
   let overlayEl = null;
   let audioEl = null;
 
-  function loadProgress() {
+  function loadSavedLang() {
+    try {
+      const v = window.localStorage.getItem(LANG_PREF_KEY);
+      if (v === 'ta' || v === 'en') return v;
+    } catch (_) {}
+    return 'en';
+  }
+
+  function saveLangPref(lang) {
+    try {
+      window.localStorage.setItem(LANG_PREF_KEY, lang);
+    } catch (_) {}
+  }
+
+  function loadProgress(lang) {
     const fallback = {
       version: 1,
+      language: lang,
       currentChapter: 1,
       currentTime: 0,
       speed: 1,
@@ -51,7 +87,7 @@
       updatedAt: 0
     };
     try {
-      const raw = window.localStorage.getItem(PROGRESS_KEY);
+      const raw = window.localStorage.getItem(PROGRESS_KEYS[lang]);
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') return fallback;
@@ -68,6 +104,7 @@
       const chapters = parsed.chapters && typeof parsed.chapters === 'object' ? parsed.chapters : {};
       return {
         version: 1,
+        language: lang,
         currentChapter: curCh,
         currentTime: curTime,
         speed,
@@ -80,22 +117,29 @@
     }
   }
 
-  function saveProgress(force) {
+  function getProgress(lang) {
+    const l = lang === 'ta' ? 'ta' : 'en';
+    return progressByLang[l];
+  }
+
+  function saveProgress(lang, force) {
+    const l = lang === 'ta' ? 'ta' : 'en';
     const now = Date.now();
     if (!force && now - lastSavedAt < 900) return;
     lastSavedAt = now;
-    progress.updatedAt = now;
+    const prog = progressByLang[l];
+    prog.updatedAt = now;
     try {
-      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
-      const ch = getChapter(progress.currentChapter);
+      window.localStorage.setItem(PROGRESS_KEYS[l], JSON.stringify(prog));
+      const ch = getChapter(prog.currentChapter, l);
       if (ch) {
         window.localStorage.setItem('heartclearLastBook', JSON.stringify({
-          lang: 'en',
+          lang: l,
           chapter: ch.chapterNumber,
           title: ch.title,
-          time: progress.currentTime || 0,
+          time: prog.currentTime || 0,
           duration: ch.durationSec || 0,
-          completed: progress.completedChapters.includes(ch.chapterNumber),
+          completed: prog.completedChapters.includes(ch.chapterNumber),
           updatedAt: now
         }));
       }
@@ -107,9 +151,7 @@
     const h = Math.floor(s / 3600);
     const m = Math.floor((s % 3600) / 60);
     const rem = s % 60;
-    if (h > 0) {
-      return h + ':' + String(m).padStart(2, '0') + ':' + String(rem).padStart(2, '0');
-    }
+    if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(rem).padStart(2, '0');
     return String(m).padStart(2, '0') + ':' + String(rem).padStart(2, '0');
   }
 
@@ -124,46 +166,52 @@
     return (Number(rate) === 1 ? '1' : String(rate)) + '×';
   }
 
-  function getChapters() {
-    return manifest && Array.isArray(manifest.chapters) ? manifest.chapters : [];
+  function getChapters(lang) {
+    const l = lang === 'ta' ? 'ta' : (lang === 'en' ? 'en' : activeLang);
+    const m = manifests[l];
+    return m && Array.isArray(m.chapters) ? m.chapters : [];
   }
 
-  function getChapter(chNum) {
-    const list = getChapters();
+  function getChapter(chNum, lang) {
+    const list = getChapters(lang);
     const num = Number(chNum);
     return list.find(c => Number(c.chapterNumber) === num) || list[0] || null;
   }
 
-  function telemetryTitle(ch) {
-    if (!ch) return 'Shadows of Truth · English Audiobook';
-    return 'Shadows of Truth · Ch ' + ch.chapterNumber + ': ' + ch.title;
+  function telemetryTitle(ch, lang) {
+    const l = lang === 'ta' ? 'ta' : activeLang;
+    const prefix = l === 'ta' ? 'Shadows of Truth (Tamil)' : 'Shadows of Truth';
+    if (!ch) return prefix + ' · Audiobook';
+    return prefix + ' · Ch ' + ch.chapterNumber + ': ' + ch.title;
   }
 
-  function logAudiobookEvent(eventType, ch, durationSec) {
+  function logAudiobookEvent(eventType, ch, durationSec, lang) {
+    const l = lang === 'ta' ? 'ta' : activeLang;
     const now = Date.now();
-    const chNum = ch ? Number(ch.chapterNumber) : 0;
+    const key = l + ':' + (ch ? ch.chapterNumber : 0);
     if (eventType === 'audio_play') {
-      if (chNum === lastLoggedPlayChapter && now - lastLoggedPlayAt < 3000) return;
-      lastLoggedPlayChapter = chNum;
+      if (key === lastLoggedPlayKey && now - lastLoggedPlayAt < 3000) return;
+      lastLoggedPlayKey = key;
       lastLoggedPlayAt = now;
     } else if (eventType === 'audio_complete') {
-      if (chNum === lastLoggedCompleteChapter && now - lastLoggedCompleteAt < 3000) return;
-      lastLoggedCompleteChapter = chNum;
+      if (key === lastLoggedCompleteKey && now - lastLoggedCompleteAt < 3000) return;
+      lastLoggedCompleteKey = key;
       lastLoggedCompleteAt = now;
     }
     try {
       if (window.hcAuth && typeof window.hcAuth.logEvent === 'function') {
-        window.hcAuth.logEvent(eventType, telemetryTitle(ch), Math.max(0, Math.round(Number(durationSec) || 0)));
+        window.hcAuth.logEvent(eventType, telemetryTitle(ch, l), Math.max(0, Math.round(Number(durationSec) || 0)));
       }
     } catch (_) {}
   }
 
-  function syncLegacyBookChapters() {
-    const list = getChapters();
+  function syncLegacyBookChapters(lang) {
+    const l = lang === 'ta' ? 'ta' : 'en';
+    const list = getChapters(l);
     if (!list.length) return;
     try {
       if (typeof bookChapters !== 'undefined' && bookChapters) {
-        bookChapters.en = list.map(ch => ({
+        bookChapters[l] = list.map(ch => ({
           chapter: ch.chapterNumber,
           title: ch.title,
           act: ch.act,
@@ -174,33 +222,34 @@
     } catch (_) {}
   }
 
-  async function loadManifest() {
-    if (manifest) return manifest;
-    if (!manifestPromise) {
-      manifestPromise = fetch(MANIFEST_URL, { cache: 'no-cache' })
+  async function loadManifest(lang) {
+    const l = lang === 'ta' ? 'ta' : (lang === 'en' ? 'en' : activeLang);
+    if (manifests[l]) return manifests[l];
+    if (!manifestPromises[l]) {
+      manifestPromises[l] = fetch(MANIFEST_URLS[l], { cache: 'no-cache' })
         .then(res => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
         .then(data => {
-          manifest = data;
-          syncLegacyBookChapters();
-          if (!getChapter(activeChapterNum) && getChapters().length) {
-            activeChapterNum = getChapters()[0].chapterNumber;
+          manifests[l] = data;
+          syncLegacyBookChapters(l);
+          if (l === activeLang && !getChapter(activeChapterNum, l) && getChapters(l).length) {
+            activeChapterNum = getChapters(l)[0].chapterNumber;
           }
           renderFeatureCards();
-          if (overlayEl) {
+          if (overlayEl && l === activeLang) {
             renderChapterList();
             syncPlayerUI();
           }
-          return manifest;
+          return data;
         })
         .catch(() => {
-          manifestPromise = null;
+          manifestPromises[l] = null;
           return null;
         });
     }
-    return manifestPromise;
+    return manifestPromises[l];
   }
 
   function pauseOtherMedia() {
@@ -223,17 +272,18 @@
     try {
       const mini = document.getElementById('globalMini');
       if (!mini || !audioEl || !audioEl.getAttribute('src')) return;
-      const ch = getChapter(activeChapterNum);
+      const ch = getChapter(activeChapterNum, activeLang);
       if (!ch) return;
       const titleEl = document.getElementById('globalMiniTitle');
       const metaEl = document.getElementById('globalMiniMeta');
       const playBtn = document.getElementById('globalMiniPlay');
       const progEl = mini.querySelector('.hc-global-mini-progress span');
+      const langBadge = activeLang === 'ta' ? 'தமிழ்' : 'EN';
       if (!isOpen && !audioEl.paused) {
         mini.classList.add('show');
         mini.dataset.hcAudiobookActive = '1';
         document.body.classList.add('hc-mini-visible');
-        if (titleEl) titleEl.textContent = 'Shadows of Truth · Ch. ' + ch.chapterNumber;
+        if (titleEl) titleEl.textContent = 'Shadows of Truth (' + langBadge + ') · Ch. ' + ch.chapterNumber;
         if (metaEl) metaEl.textContent = ch.title + ' · ' + fmtTime(audioEl.currentTime || 0);
         if (playBtn) playBtn.textContent = audioEl.paused ? '▶' : 'Ⅱ';
         const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (ch.durationSec || 1);
@@ -268,18 +318,19 @@
       if (ev.target.closest('.global-mini-copy, #globalMiniTitle, #globalMiniMeta')) {
         ev.preventDefault();
         ev.stopImmediatePropagation();
-        openPlayer({ chapterNumber: activeChapterNum, autoplay: false });
+        openPlayer({ lang: activeLang, chapterNumber: activeChapterNum, autoplay: false });
       }
     }, true);
   }
 
   function updateMediaSession(ch) {
     if (!('mediaSession' in navigator) || !ch) return;
+    const m = manifests[activeLang];
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: 'Chapter ' + ch.chapterNumber + ' · ' + ch.title,
-        artist: (manifest && manifest.author) || 'Mathihul Akmal Mohamed Jabir',
-        album: (manifest && manifest.album) || 'Shadows of Truth (English Audiobook)',
+        title: (activeLang === 'ta' ? 'அத்தியாயம் ' : 'Chapter ') + ch.chapterNumber + ' · ' + ch.title,
+        artist: (m && m.author) || 'Mathihul Akmal Mohamed Jabir',
+        album: (m && m.album) || (activeLang === 'ta' ? 'உண்மையின் நிழல்கள் (Tamil Audiobook)' : 'Shadows of Truth (English Audiobook)'),
         artwork: [{ src: './books/shadows-of-truth-cover.jpg', sizes: '512x512', type: 'image/jpeg' }]
       });
       navigator.mediaSession.setActionHandler('play', () => playCurrent());
@@ -291,51 +342,56 @@
     } catch (_) {}
   }
 
-  function getSavedPositionForChapter(chNum) {
-    const entry = progress.chapters && progress.chapters[String(chNum)];
+  function getSavedPositionForChapter(chNum, lang) {
+    const l = lang === 'ta' ? 'ta' : (lang === 'en' ? 'en' : activeLang);
+    const prog = getProgress(l);
+    const entry = prog.chapters && prog.chapters[String(chNum)];
     if (entry && Number.isFinite(Number(entry.positionSec)) && Number(entry.positionSec) > 0 && !entry.completed) {
       return Number(entry.positionSec);
     }
-    if (progress.currentChapter === Number(chNum) && Number(progress.currentTime) > 0) {
-      return Number(progress.currentTime);
+    if (prog.currentChapter === Number(chNum) && Number(prog.currentTime) > 0) {
+      return Number(prog.currentTime);
     }
     return 0;
   }
 
   function recordCurrentChapterPosition(force) {
     if (!audioEl) return;
-    const ch = getChapter(activeChapterNum);
+    const ch = getChapter(activeChapterNum, activeLang);
     if (!ch) return;
+    const prog = getProgress(activeLang);
     const t = Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : 0;
     const d = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (ch.durationSec || 0);
-    progress.currentChapter = ch.chapterNumber;
-    progress.currentTime = Math.round(t * 100) / 100;
+    prog.currentChapter = ch.chapterNumber;
+    prog.currentTime = Math.round(t * 100) / 100;
     const key = String(ch.chapterNumber);
-    const prev = progress.chapters[key] || {};
-    progress.chapters[key] = {
-      positionSec: progress.currentTime,
+    const prev = prog.chapters[key] || {};
+    prog.chapters[key] = {
+      positionSec: prog.currentTime,
       durationSec: Math.round(d * 100) / 100,
       completed: Boolean(prev.completed),
       updatedAt: Date.now()
     };
-    saveProgress(Boolean(force));
+    saveProgress(activeLang, Boolean(force));
   }
 
-  function markChapterCompleted(chNum) {
-    const ch = getChapter(chNum);
+  function markChapterCompleted(chNum, lang) {
+    const l = lang === 'ta' ? 'ta' : activeLang;
+    const ch = getChapter(chNum, l);
     if (!ch) return;
+    const prog = getProgress(l);
     const num = ch.chapterNumber;
-    if (!progress.completedChapters.includes(num)) {
-      progress.completedChapters.push(num);
-      progress.completedChapters.sort((a, b) => a - b);
+    if (!prog.completedChapters.includes(num)) {
+      prog.completedChapters.push(num);
+      prog.completedChapters.sort((a, b) => a - b);
     }
-    progress.chapters[String(num)] = {
+    prog.chapters[String(num)] = {
       positionSec: 0,
       durationSec: ch.durationSec || 0,
       completed: true,
       updatedAt: Date.now()
     };
-    saveProgress(true);
+    saveProgress(l, true);
   }
 
   function setStatusText(text) {
@@ -411,19 +467,72 @@
     setStatusText('Sleep timer active for ' + mins + ' minutes.');
   }
 
+  /* === Language Switcher (English | தமிழ்) === */
+  async function setLanguage(nextLang, opts) {
+    const options = opts || {};
+    const targetLang = nextLang === 'ta' ? 'ta' : 'en';
+    const wasPlaying = Boolean(audioEl && !audioEl.paused && audioEl.getAttribute('src'));
+
+    if (audioEl && audioEl.getAttribute('src') && targetLang !== activeLang) {
+      recordCurrentChapterPosition(true);
+      audioEl.pause();
+      if (playSessionStartAt > 0) {
+        const listened = Math.round((Date.now() - playSessionStartAt) / 1000);
+        if (listened >= 15) {
+          logAudiobookEvent('audio_complete', getChapter(activeChapterNum, activeLang), listened, activeLang);
+        }
+        playSessionStartAt = 0;
+      }
+    }
+
+    activeLang = targetLang;
+    saveLangPref(activeLang);
+    await loadManifest(activeLang);
+
+    const prog = getProgress(activeLang);
+    const targetCh = Number(options.chapterNumber) || prog.currentChapter || 1;
+    activeChapterNum = targetCh;
+
+    updateActTabLabels();
+    renderFeatureCards();
+    if (overlayEl) {
+      for (const b of overlayEl.querySelectorAll('.hc-ab-lang-btn')) {
+        b.setAttribute('aria-pressed', String(b.dataset.abLang === activeLang));
+      }
+      if (isOpen || options.loadAudio) {
+        loadChapter(targetCh, { autoplay: options.autoplay !== undefined ? Boolean(options.autoplay) : wasPlaying });
+      } else {
+        renderChapterList();
+        syncPlayerUI();
+      }
+    }
+    return activeLang;
+  }
+
+  function updateActTabLabels() {
+    if (!overlayEl) return;
+    const acts = ACTS_BY_LANG[activeLang];
+    const allBtn = overlayEl.querySelector('#hcAbActTabs button[data-act="all"]');
+    if (allBtn) allBtn.textContent = activeLang === 'ta' ? 'அனைத்தும் (60)' : 'All (60)';
+    for (const act of acts) {
+      const btn = overlayEl.querySelector('#hcAbActTabs button[data-act="' + act.actNumber + '"]');
+      if (btn) btn.textContent = act.shortLabel + ' (' + act.range.replace(/^[^0-9]+/, '') + ')';
+    }
+  }
+
   /* === Playback Controls === */
   function loadChapter(chNum, opts) {
     const options = opts || {};
-    const ch = getChapter(chNum);
+    const ch = getChapter(chNum, activeLang);
     if (!ch || !audioEl) return null;
+    const prog = getProgress(activeLang);
 
-    // Save outgoing chapter position & flush partial completion telemetry if listened >= 15s
-    if (audioEl.getAttribute('src') && activeChapterNum !== ch.chapterNumber) {
+    if (audioEl.getAttribute('src') && (activeChapterNum !== ch.chapterNumber || audioEl.dataset.hcLang !== activeLang)) {
       recordCurrentChapterPosition(true);
       if (playSessionStartAt > 0) {
         const listened = Math.round((Date.now() - playSessionStartAt) / 1000);
         if (listened >= 15) {
-          logAudiobookEvent('audio_complete', getChapter(activeChapterNum), listened);
+          logAudiobookEvent('audio_complete', getChapter(activeChapterNum, audioEl.dataset.hcLang || activeLang), listened, audioEl.dataset.hcLang || activeLang);
         }
         playSessionStartAt = 0;
       }
@@ -432,12 +541,14 @@
     activeChapterNum = ch.chapterNumber;
     const resumeSec = options.startAt !== undefined
       ? Math.max(0, Number(options.startAt) || 0)
-      : (options.restart ? 0 : getSavedPositionForChapter(ch.chapterNumber));
+      : (options.restart ? 0 : getSavedPositionForChapter(ch.chapterNumber, activeLang));
 
     pendingSeekSec = resumeSec;
     audioEl.pause();
-    audioEl.dataset.hcChapterTitle = telemetryTitle(ch);
-    audioEl.setAttribute('aria-label', telemetryTitle(ch));
+    audioEl.dataset.hcLang = activeLang;
+    audioEl.dataset.hcChapterTitle = telemetryTitle(ch, activeLang);
+    audioEl.setAttribute('aria-label', telemetryTitle(ch, activeLang));
+
     const targetSrc = ch.audioUrl;
     if (audioEl.getAttribute('src') !== targetSrc) {
       audioEl.src = targetSrc;
@@ -446,11 +557,11 @@
       audioEl.currentTime = Math.min(resumeSec, Math.max(0, audioEl.duration - 0.5));
       pendingSeekSec = null;
     }
-    audioEl.playbackRate = progress.speed || 1;
+    audioEl.playbackRate = prog.speed || 1;
 
-    progress.currentChapter = ch.chapterNumber;
-    progress.currentTime = Math.round(resumeSec * 100) / 100;
-    saveProgress(true);
+    prog.currentChapter = ch.chapterNumber;
+    prog.currentTime = Math.round(resumeSec * 100) / 100;
+    saveProgress(activeLang, true);
 
     updateMediaSession(ch);
     syncPlayerUI();
@@ -460,10 +571,11 @@
     if (options.autoplay) {
       playCurrent();
     } else {
+      const totalCount = getChapters(activeLang).length || 60;
       setStatusText(
         resumeSec > 1
-          ? 'Ready to resume Chapter ' + ch.chapterNumber + ' at ' + fmtTime(resumeSec) + '.'
-          : 'Ready · Chapter ' + ch.chapterNumber + ' of ' + getChapters().length + '.'
+          ? 'Ready to resume Chapter ' + ch.chapterNumber + ' of ' + totalCount + ' at ' + fmtTime(resumeSec) + '.'
+          : 'Ready · Chapter ' + ch.chapterNumber + ' of ' + totalCount + '.'
       );
     }
     return ch;
@@ -471,15 +583,18 @@
 
   function playCurrent() {
     if (!audioEl) return Promise.resolve();
-    const ch = getChapter(activeChapterNum);
+    const ch = getChapter(activeChapterNum, activeLang);
     if (!ch) return Promise.resolve();
-    if (!audioEl.getAttribute('src')) {
+    const prog = getProgress(activeLang);
+    if (!audioEl.getAttribute('src') || audioEl.dataset.hcLang !== activeLang) {
       loadChapter(ch.chapterNumber, { autoplay: false });
     }
     pauseOtherMedia();
-    audioEl.playbackRate = progress.speed || 1;
+    audioEl.playbackRate = prog.speed || 1;
     playSessionStartAt = Date.now();
-    logAudiobookEvent('audio_play', ch, 0);
+    logAudiobookEvent('audio_play', ch, 0, activeLang);
+    const totalCount = getChapters(activeLang).length || 60;
+    setStatusText('Playing · Chapter ' + ch.chapterNumber + ' of ' + totalCount + ' — ' + ch.title);
     const p = audioEl.play();
     if (p && typeof p.then === 'function') {
       return p
@@ -489,7 +604,7 @@
         })
         .catch(() => {
           syncPlayerUI();
-          setStatusText('Tap Play to begin Chapter ' + ch.chapterNumber + '.');
+          setStatusText('Tap Play to begin Chapter ' + ch.chapterNumber + ' of ' + totalCount + '.');
         });
     }
     syncPlayerUI();
@@ -506,7 +621,7 @@
     if (playSessionStartAt > 0) {
       const listened = Math.round((Date.now() - playSessionStartAt) / 1000);
       if (listened >= 15) {
-        logAudiobookEvent('audio_complete', getChapter(activeChapterNum), listened);
+        logAudiobookEvent('audio_complete', getChapter(activeChapterNum, activeLang), listened, activeLang);
       }
       playSessionStartAt = 0;
     }
@@ -517,25 +632,21 @@
 
   function togglePlay() {
     if (!audioEl) return;
-    if (audioEl.paused) {
-      playCurrent();
-    } else {
-      pauseCurrent();
-    }
+    if (audioEl.paused) playCurrent();
+    else pauseCurrent();
   }
 
   function skipSeconds(delta) {
     if (!audioEl) return;
-    const ch = getChapter(activeChapterNum);
+    const ch = getChapter(activeChapterNum, activeLang);
+    const prog = getProgress(activeLang);
     const maxDur = Number.isFinite(audioEl.duration) && audioEl.duration > 0
       ? audioEl.duration
       : (ch ? ch.durationSec : 0);
-    const base = Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : (progress.currentTime || 0);
+    const base = Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : (prog.currentTime || 0);
     const next = Math.max(0, maxDur > 0 ? Math.min(maxDur, base + delta) : base + delta);
-    try {
-      audioEl.currentTime = next;
-    } catch (_) {}
-    progress.currentTime = Math.round(next * 100) / 100;
+    try { audioEl.currentTime = next; } catch (_) {}
+    prog.currentTime = Math.round(next * 100) / 100;
     recordCurrentChapterPosition(true);
     syncPlayerUI();
     renderFeatureCards();
@@ -543,15 +654,16 @@
 
   function setSpeed(rate) {
     const clean = SPEEDS.includes(Number(rate)) ? Number(rate) : 1;
-    progress.speed = clean;
+    const prog = getProgress(activeLang);
+    prog.speed = clean;
     if (audioEl) audioEl.playbackRate = clean;
-    saveProgress(true);
+    saveProgress(activeLang, true);
     syncPlayerUI();
     setStatusText('Playback speed set to ' + formatSpeed(clean) + '.');
   }
 
   function prevChapter() {
-    const list = getChapters();
+    const list = getChapters(activeLang);
     const idx = list.findIndex(c => c.chapterNumber === activeChapterNum);
     if (idx > 0) {
       const wasPlaying = audioEl && !audioEl.paused;
@@ -560,7 +672,7 @@
   }
 
   function nextChapter() {
-    const list = getChapters();
+    const list = getChapters(activeLang);
     const idx = list.findIndex(c => c.chapterNumber === activeChapterNum);
     if (idx >= 0 && idx < list.length - 1) {
       const wasPlaying = audioEl && !audioEl.paused;
@@ -569,16 +681,16 @@
   }
 
   function handleChapterEnded() {
-    const list = getChapters();
-    const finished = getChapter(activeChapterNum);
+    const list = getChapters(activeLang);
+    const finished = getChapter(activeChapterNum, activeLang);
     const listenedSec = playSessionStartAt > 0
       ? Math.max(1, Math.round((Date.now() - playSessionStartAt) / 1000))
       : Math.max(1, Math.round((finished && finished.durationSec) || 1));
     playSessionStartAt = 0;
 
     if (finished) {
-      markChapterCompleted(finished.chapterNumber);
-      logAudiobookEvent('audio_complete', finished, listenedSec);
+      markChapterCompleted(finished.chapterNumber, activeLang);
+      logAudiobookEvent('audio_complete', finished, listenedSec, activeLang);
     }
 
     const idx = list.findIndex(c => c.chapterNumber === activeChapterNum);
@@ -600,12 +712,12 @@
     if (hasNext) {
       const nextCh = list[idx + 1];
       loadChapter(nextCh.chapterNumber, { restart: true, autoplay: true });
-      setStatusText('Auto-advanced to Chapter ' + nextCh.chapterNumber + ' · ' + nextCh.title);
+      setStatusText('Playing · Chapter ' + nextCh.chapterNumber + ' of ' + list.length + ' — ' + nextCh.title);
     } else {
       syncPlayerUI();
       renderChapterList();
       renderFeatureCards();
-      setStatusText('Finished all 60 chapters of Shadows of Truth.');
+      setStatusText('Finished all ' + list.length + ' chapters of Shadows of Truth.');
     }
   }
 
@@ -616,17 +728,20 @@
     overlayEl.id = 'hcAudiobookFullScreen';
     overlayEl.setAttribute('role', 'dialog');
     overlayEl.setAttribute('aria-modal', 'true');
-    overlayEl.setAttribute('aria-label', 'Shadows of Truth English Audiobook Player');
+    overlayEl.setAttribute('aria-label', 'Shadows of Truth Audiobook Player');
     overlayEl.hidden = true;
 
     overlayEl.innerHTML =
       '<header class="hc-ab-topbar">' +
         '<button type="button" id="hcAbCloseBtn" class="hc-ab-topbar-btn" aria-label="Minimize audiobook player">‹ Back</button>' +
         '<div class="hc-ab-topbar-title">' +
-          '<strong>Shadows of Truth</strong>' +
-          '<small id="hcAbTopMeta">English Audiobook · 60 Chapters</small>' +
+          '<strong id="hcAbTopTitle">Shadows of Truth</strong>' +
+          '<small id="hcAbTopMeta">English &amp; தமிழ் · 60 Chapters</small>' +
         '</div>' +
-        '<button type="button" id="hcAbToggleChaptersBtn" class="hc-ab-topbar-btn" aria-expanded="false">Chapters</button>' +
+        '<div id="hcAbLangSwitch" class="hc-ab-lang-switch" role="group" aria-label="Audiobook language">' +
+          '<button type="button" class="hc-ab-lang-btn" data-ab-lang="en" aria-pressed="true">English</button>' +
+          '<button type="button" class="hc-ab-lang-btn" data-ab-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>' +
+        '</div>' +
       '</header>' +
       '<div class="hc-ab-body" id="hcAbScrollBody">' +
         '<div class="hc-ab-grid">' +
@@ -635,6 +750,7 @@
               '<div class="hc-ab-cover-frame">' +
                 '<img src="./books/shadows-of-truth-cover.jpg" alt="Shadows of Truth cover">' +
               '</div>' +
+              '<span id="hcAbLiveStatus" class="hc-ab-live-pill">Ready · Chapter 1 of 60</span>' +
               '<span id="hcAbActLabel" class="hc-ab-act-pill">Act One — The Messenger</span>' +
               '<span id="hcAbChapterNum" class="hc-ab-ch-num">Chapter 1 of 60</span>' +
               '<h2 id="hcAbChapterTitle" class="hc-ab-ch-title">The Boy Who Was Already Watching</h2>' +
@@ -685,7 +801,7 @@
           '</div>' +
           '<aside class="hc-ab-chapters-panel" id="hcAbChaptersPanel" aria-label="All 60 Chapters">' +
             '<div class="hc-ab-chapters-head">' +
-              '<h3>All 60 Chapters</h3>' +
+              '<h3 id="hcAbChaptersTitle">All 60 Chapters</h3>' +
               '<span id="hcAbCompletedSummary" class="hc-ab-chapters-summary">0 / 60 played</span>' +
             '</div>' +
             '<div id="hcAbActTabs" class="hc-ab-act-tabs" role="tablist" aria-label="Filter chapters by Act">' +
@@ -703,11 +819,11 @@
     document.body.appendChild(overlayEl);
     audioEl = document.getElementById('hcAudiobookAudio');
 
-    // Wire overlay controls
     document.getElementById('hcAbCloseBtn').addEventListener('click', closePlayer);
-    document.getElementById('hcAbToggleChaptersBtn').addEventListener('click', () => {
-      const panel = document.getElementById('hcAbChaptersPanel');
-      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('hcAbLangSwitch').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-ab-lang]');
+      if (!btn) return;
+      setLanguage(btn.dataset.abLang, { loadAudio: true });
     });
     document.getElementById('hcAbPrevChBtn').addEventListener('click', prevChapter);
     document.getElementById('hcAbNextChBtn').addEventListener('click', nextChapter);
@@ -719,7 +835,7 @@
     seekEl.addEventListener('input', () => {
       isSeeking = true;
       const val = Number(seekEl.value) || 0;
-      const ch = getChapter(activeChapterNum);
+      const ch = getChapter(activeChapterNum, activeLang);
       const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (ch ? ch.durationSec : 0);
       document.getElementById('hcAbElapsed').textContent = fmtTime(val);
       document.getElementById('hcAbRemaining').textContent = '-' + fmtTime(Math.max(0, dur - val));
@@ -727,10 +843,8 @@
     seekEl.addEventListener('change', () => {
       const val = Number(seekEl.value) || 0;
       isSeeking = false;
-      try {
-        audioEl.currentTime = val;
-      } catch (_) {}
-      progress.currentTime = Math.round(val * 100) / 100;
+      try { audioEl.currentTime = val; } catch (_) {}
+      getProgress(activeLang).currentTime = Math.round(val * 100) / 100;
       recordCurrentChapterPosition(true);
       syncPlayerUI();
     });
@@ -760,9 +874,8 @@
       renderChapterList();
     });
 
-    // Wire <audio> events
     audioEl.addEventListener('loadedmetadata', () => {
-      audioEl.playbackRate = progress.speed || 1;
+      audioEl.playbackRate = getProgress(activeLang).speed || 1;
       if (pendingSeekSec !== null && pendingSeekSec > 0 && Number.isFinite(audioEl.duration) && audioEl.duration > 1) {
         const clamped = Math.min(pendingSeekSec, Math.max(0, audioEl.duration - 1));
         try { audioEl.currentTime = clamped; } catch (_) {}
@@ -780,7 +893,7 @@
     });
 
     audioEl.addEventListener('play', () => {
-      audioEl.playbackRate = progress.speed || 1;
+      audioEl.playbackRate = getProgress(activeLang).speed || 1;
       if (!playSessionStartAt) playSessionStartAt = Date.now();
       syncPlayerUI();
       syncGlobalMini();
@@ -789,9 +902,7 @@
     });
 
     audioEl.addEventListener('pause', () => {
-      if (!audioEl.ended) {
-        recordCurrentChapterPosition(true);
-      }
+      if (!audioEl.ended) recordCurrentChapterPosition(true);
       syncPlayerUI();
       syncGlobalMini();
       renderChapterList();
@@ -835,24 +946,46 @@
 
   function syncPlayerUI() {
     if (!overlayEl) return;
-    const list = getChapters();
-    const ch = getChapter(activeChapterNum);
+    const list = getChapters(activeLang);
+    const ch = getChapter(activeChapterNum, activeLang);
     if (!ch) return;
+    const m = manifests[activeLang];
+    const prog = getProgress(activeLang);
 
     const idx = list.findIndex(c => c.chapterNumber === ch.chapterNumber);
     const dur = audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0
       ? audioEl.duration
       : (ch.durationSec || 0);
-    const cur = audioEl && Number.isFinite(audioEl.currentTime) && audioEl.getAttribute('src')
+    const cur = audioEl && Number.isFinite(audioEl.currentTime) && audioEl.getAttribute('src') && audioEl.dataset.hcLang === activeLang
       ? audioEl.currentTime
-      : (progress.currentChapter === ch.chapterNumber ? (progress.currentTime || 0) : 0);
+      : (prog.currentChapter === ch.chapterNumber ? (prog.currentTime || 0) : 0);
+
+    const playing = Boolean(audioEl && !audioEl.paused && audioEl.getAttribute('src') && audioEl.dataset.hcLang === activeLang);
+    const totalCount = list.length || 60;
+
+    for (const b of overlayEl.querySelectorAll('.hc-ab-lang-btn')) {
+      b.setAttribute('aria-pressed', String(b.dataset.abLang === activeLang));
+    }
+
+    const topTitle = document.getElementById('hcAbTopTitle');
+    if (topTitle) topTitle.textContent = activeLang === 'ta' ? 'உண்மையின் நிழல்கள்' : 'Shadows of Truth';
+
+    const liveEl = document.getElementById('hcAbLiveStatus');
+    if (liveEl) {
+      liveEl.classList.toggle('is-playing', playing);
+      const stateWord = playing ? 'Playing' : (cur > 1 ? 'Paused' : 'Ready');
+      liveEl.textContent = stateWord + ' · Chapter ' + ch.chapterNumber + ' of ' + totalCount;
+    }
 
     document.getElementById('hcAbActLabel').textContent = ch.act;
-    document.getElementById('hcAbChapterNum').textContent = 'Chapter ' + ch.chapterNumber + ' of ' + list.length;
+    document.getElementById('hcAbChapterNum').textContent = activeLang === 'ta'
+      ? ('அத்தியாயம் ' + ch.chapterNumber + ' / ' + totalCount + ' · Chapter ' + ch.chapterNumber)
+      : ('Chapter ' + ch.chapterNumber + ' of ' + totalCount);
     document.getElementById('hcAbChapterTitle').textContent = ch.title;
     const lufsText = typeof ch.lufsMeasured === 'number' ? ' · ' + ch.lufsMeasured.toFixed(1) + ' LUFS' : '';
+    const subExtra = activeLang === 'ta' && ch.englishTitle ? ch.englishTitle + ' · ' : '';
     document.getElementById('hcAbAuthor').textContent =
-      ((manifest && manifest.author) || 'Mathihul Akmal Mohamed Jabir') + ' · Studio Mastered' + lufsText;
+      subExtra + ((m && m.author) || 'Mathihul Akmal Mohamed Jabir') + ' · Studio Mastered' + lufsText;
 
     const seekEl = document.getElementById('hcAbSeek');
     if (seekEl && !isSeeking) {
@@ -864,7 +997,6 @@
     document.getElementById('hcAbTotal').textContent = fmtTime(dur);
 
     const playBtn = document.getElementById('hcAbPlayBtn');
-    const playing = Boolean(audioEl && !audioEl.paused && audioEl.getAttribute('src'));
     playBtn.textContent = playing ? 'Ⅱ' : '▶';
     playBtn.setAttribute('aria-label', playing ? 'Pause chapter' : 'Play chapter');
 
@@ -872,38 +1004,42 @@
     document.getElementById('hcAbNextChBtn').disabled = idx < 0 || idx >= list.length - 1;
 
     for (const btn of document.querySelectorAll('#hcAbSpeedGroup .hc-ab-speed-btn')) {
-      const match = Number(btn.dataset.speed) === Number(progress.speed || 1);
+      const match = Number(btn.dataset.speed) === Number(prog.speed || 1);
       btn.setAttribute('aria-pressed', String(match));
     }
 
-    const doneCount = progress.completedChapters.length;
+    const doneCount = prog.completedChapters.length;
     const sumEl = document.getElementById('hcAbCompletedSummary');
-    if (sumEl) sumEl.textContent = doneCount + ' / ' + list.length + ' played';
+    if (sumEl) sumEl.textContent = doneCount + ' / ' + totalCount + ' played';
+    const chTitle = document.getElementById('hcAbChaptersTitle');
+    if (chTitle) chTitle.textContent = activeLang === 'ta' ? 'அனைத்து 60 அத்தியாயங்கள்' : 'All 60 Chapters';
     const topMeta = document.getElementById('hcAbTopMeta');
-    if (topMeta && manifest) {
-      topMeta.textContent = 'English · ' + list.length + ' Chapters · ' + fmtTotalHours(manifest.totalDurationSec);
+    if (topMeta && m) {
+      topMeta.textContent = (activeLang === 'ta' ? 'தமிழ் · ' : 'English · ') + totalCount + ' Chapters · ' + fmtTotalHours(m.totalDurationSec);
     }
   }
 
   function renderChapterList() {
     const container = document.getElementById('hcAbChapterList');
     if (!container) return;
-    const list = getChapters();
+    const list = getChapters(activeLang);
     if (!list.length) {
       container.innerHTML = '<p class="hc-ab-status-line">Loading 60 chapters…</p>';
       return;
     }
 
-    const playingNow = Boolean(audioEl && !audioEl.paused && audioEl.getAttribute('src'));
+    const prog = getProgress(activeLang);
+    const acts = ACTS_BY_LANG[activeLang];
+    const playingNow = Boolean(audioEl && !audioEl.paused && audioEl.getAttribute('src') && audioEl.dataset.hcLang === activeLang);
     const frag = document.createDocumentFragment();
     let totalShown = 0;
 
-    for (const act of ACTS) {
+    for (const act of acts) {
       if (activeActFilter !== 'all' && Number(activeActFilter) !== act.actNumber) continue;
       const actChapters = list.filter(ch => {
         if (Number(ch.actNumber) !== act.actNumber) return false;
         if (!searchQuery) return true;
-        const hay = ('chapter ' + ch.chapterNumber + ' ' + ch.title + ' ' + ch.act).toLowerCase();
+        const hay = ('chapter ' + ch.chapterNumber + ' ' + ch.title + ' ' + (ch.englishTitle || '') + ' ' + ch.act).toLowerCase();
         return hay.includes(searchQuery);
       });
       if (!actChapters.length) continue;
@@ -926,13 +1062,14 @@
 
       for (const ch of actChapters) {
         const isCurrent = ch.chapterNumber === activeChapterNum;
-        const isPlayed = progress.completedChapters.includes(ch.chapterNumber);
-        const savedPos = getSavedPositionForChapter(ch.chapterNumber);
+        const isPlayed = prog.completedChapters.includes(ch.chapterNumber);
+        const savedPos = getSavedPositionForChapter(ch.chapterNumber, activeLang);
 
         const row = document.createElement('button');
         row.type = 'button';
         row.className = 'hc-ab-ch-row' + (isCurrent ? ' is-current' : '') + (isPlayed ? ' is-played' : '');
         row.dataset.chapter = String(ch.chapterNumber);
+        row.dataset.lang = activeLang;
         row.setAttribute('aria-current', isCurrent ? 'true' : 'false');
 
         const badge = document.createElement('span');
@@ -943,15 +1080,20 @@
         copy.className = 'hc-ab-ch-copy';
         const strong = document.createElement('strong');
         strong.textContent = ch.title;
+        if (activeLang === 'ta') strong.setAttribute('lang', 'ta');
+        copy.appendChild(strong);
+
         const small = document.createElement('small');
         if (isCurrent && playingNow) {
-          small.textContent = 'Now playing · Chapter ' + ch.chapterNumber;
+          small.textContent = 'Playing · Chapter ' + ch.chapterNumber + ' of ' + list.length;
         } else if (savedPos > 1 && !isPlayed) {
-          small.textContent = 'Resume at ' + fmtTime(savedPos) + ' · Chapter ' + ch.chapterNumber;
+          small.textContent = 'Resume at ' + fmtTime(savedPos) + ' · Ch. ' + ch.chapterNumber;
+        } else if (activeLang === 'ta' && ch.englishTitle) {
+          small.textContent = 'Ch. ' + ch.chapterNumber + ' · ' + ch.englishTitle;
         } else {
           small.textContent = 'Chapter ' + ch.chapterNumber;
         }
-        copy.append(strong, small);
+        copy.appendChild(small);
 
         const right = document.createElement('span');
         right.className = 'hc-ab-ch-right';
@@ -991,7 +1133,13 @@
   async function openPlayer(opts) {
     const options = opts || {};
     ensureFullScreenMarkup();
-    await loadManifest();
+
+    if (options.lang === 'en' || options.lang === 'ta') {
+      activeLang = options.lang;
+      saveLangPref(activeLang);
+    }
+    await loadManifest(activeLang);
+    updateActTabLabels();
 
     if (options.actFilter) {
       activeActFilter = String(options.actFilter);
@@ -1000,8 +1148,9 @@
       }
     }
 
-    const targetCh = Number(options.chapterNumber) || progress.currentChapter || 1;
-    const alreadyLoadedSame = audioEl && audioEl.getAttribute('src') && activeChapterNum === targetCh;
+    const prog = getProgress(activeLang);
+    const targetCh = Number(options.chapterNumber) || prog.currentChapter || 1;
+    const alreadyLoadedSame = audioEl && audioEl.getAttribute('src') && audioEl.dataset.hcLang === activeLang && activeChapterNum === targetCh;
 
     isOpen = true;
     overlayEl.hidden = false;
@@ -1019,9 +1168,7 @@
 
     if (options.focusChapters) {
       const panel = document.getElementById('hcAbChaptersPanel');
-      if (panel) {
-        requestAnimationFrame(() => panel.scrollIntoView({ behavior: 'auto', block: 'start' }));
-      }
+      if (panel) requestAnimationFrame(() => panel.scrollIntoView({ behavior: 'auto', block: 'start' }));
     } else {
       const body = document.getElementById('hcAbScrollBody');
       if (body) body.scrollTop = 0;
@@ -1046,7 +1193,7 @@
     const section = document.createElement('section');
     section.id = cardId;
     section.className = 'hc-sot-card';
-    section.setAttribute('aria-label', 'Shadows of Truth · English Audiobook');
+    section.setAttribute('aria-label', 'Shadows of Truth Audiobook (English & Tamil)');
 
     section.innerHTML =
       '<div class="hc-sot-card-top">' +
@@ -1054,8 +1201,14 @@
           '<img src="./books/shadows-of-truth-cover.jpg" alt="Shadows of Truth cover">' +
         '</div>' +
         '<div class="hc-sot-head">' +
-          '<span class="hc-sot-kicker">AUDIOBOOK · 60 CHAPTERS · ENGLISH</span>' +
-          '<h2 class="hc-sot-title">Shadows of Truth · English Audiobook</h2>' +
+          '<div class="hc-sot-lang-row">' +
+            '<span class="hc-sot-kicker" data-sot-kicker>AUDIOBOOK · 60 CHAPTERS · ENGLISH</span>' +
+            '<div class="hc-sot-lang-switch" role="group" aria-label="Select audiobook language">' +
+              '<button type="button" class="hc-sot-lang-btn" data-sot-lang="en" aria-pressed="true">English</button>' +
+              '<button type="button" class="hc-sot-lang-btn" data-sot-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>' +
+            '</div>' +
+          '</div>' +
+          '<h2 class="hc-sot-title" data-sot-title>Shadows of Truth · English Audiobook</h2>' +
           '<p class="hc-sot-subtitle" data-sot-subtitle>Mathihul Akmal Mohamed Jabir · 3 Acts · Studio Mastered</p>' +
         '</div>' +
       '</div>' +
@@ -1069,7 +1222,7 @@
         '</div>' +
       '</div>' +
       '<div class="hc-sot-acts">' +
-        ACTS.map(a =>
+        ACTS_BY_LANG.en.map(a =>
           '<button type="button" class="hc-sot-act-chip" data-sot-open-act="' + a.actNumber + '">' +
             a.shortLabel + ' · ' + a.range +
           '</button>'
@@ -1080,36 +1233,64 @@
         '<button type="button" class="hc-sot-btn-secondary" data-sot-chapters-btn>All 60 Chapters</button>' +
       '</div>';
 
+    section.addEventListener('click', (ev) => {
+      const langBtn = ev.target.closest('button[data-sot-lang]');
+      if (langBtn) {
+        setLanguage(langBtn.dataset.sotLang, { loadAudio: false });
+        return;
+      }
+      const chip = ev.target.closest('button[data-sot-open-act]');
+      if (chip) {
+        openPlayer({
+          lang: activeLang,
+          chapterNumber: getProgress(activeLang).currentChapter || 1,
+          autoplay: false,
+          actFilter: chip.dataset.sotOpenAct,
+          focusChapters: true
+        });
+      }
+    });
+
     section.querySelector('[data-sot-listen-btn]').addEventListener('click', () => {
-      openPlayer({ chapterNumber: progress.currentChapter || 1, autoplay: true });
+      openPlayer({ lang: activeLang, chapterNumber: getProgress(activeLang).currentChapter || 1, autoplay: true });
     });
     section.querySelector('[data-sot-chapters-btn]').addEventListener('click', () => {
-      openPlayer({ chapterNumber: progress.currentChapter || 1, autoplay: false, actFilter: 'all', focusChapters: true });
-    });
-    section.addEventListener('click', (ev) => {
-      const chip = ev.target.closest('button[data-sot-open-act]');
-      if (!chip) return;
-      openPlayer({
-        chapterNumber: progress.currentChapter || 1,
-        autoplay: false,
-        actFilter: chip.dataset.sotOpenAct,
-        focusChapters: true
-      });
+      openPlayer({ lang: activeLang, chapterNumber: getProgress(activeLang).currentChapter || 1, autoplay: false, actFilter: 'all', focusChapters: true });
     });
 
     return section;
   }
 
   function renderFeatureCards() {
-    const list = getChapters();
+    const l = activeLang;
+    const m = manifests[l];
+    const list = getChapters(l);
     const total = list.length || 60;
-    const done = progress.completedChapters.length;
-    const ch = getChapter(progress.currentChapter || 1);
-    const savedPos = ch ? getSavedPositionForChapter(ch.chapterNumber) : 0;
+    const prog = getProgress(l);
+    const done = prog.completedChapters.length;
+    const ch = getChapter(prog.currentChapter || 1, l);
+    const savedPos = ch ? getSavedPositionForChapter(ch.chapterNumber, l) : 0;
     const pct = Math.min(100, Math.round((done / total) * 100));
-    const totalHours = manifest ? fmtTotalHours(manifest.totalDurationSec) : '6h 23m';
+    const totalHours = m ? fmtTotalHours(m.totalDurationSec) : (l === 'ta' ? '7h 06m' : '6h 23m');
+    const playingNow = Boolean(audioEl && !audioEl.paused && audioEl.getAttribute('src') && audioEl.dataset.hcLang === l);
+    const acts = ACTS_BY_LANG[l];
 
     for (const card of document.querySelectorAll('.hc-sot-card')) {
+      for (const b of card.querySelectorAll('button[data-sot-lang]')) {
+        b.setAttribute('aria-pressed', String(b.dataset.sotLang === l));
+      }
+      const kicker = card.querySelector('[data-sot-kicker]');
+      if (kicker) {
+        kicker.textContent = l === 'ta'
+          ? 'AUDIOBOOK · 60 CHAPTERS · தமிழ்'
+          : 'AUDIOBOOK · 60 CHAPTERS · ENGLISH';
+      }
+      const titleEl = card.querySelector('[data-sot-title]');
+      if (titleEl) {
+        titleEl.textContent = l === 'ta'
+          ? 'உண்மையின் நிழல்கள் · Tamil Audiobook'
+          : 'Shadows of Truth · English Audiobook';
+      }
       const sub = card.querySelector('[data-sot-subtitle]');
       if (sub) {
         sub.textContent = 'Mathihul Akmal Mohamed Jabir · 3 Acts · ' + totalHours + ' · Studio Mastered';
@@ -1117,49 +1298,57 @@
       const resumeEl = card.querySelector('[data-sot-resume-label]');
       if (resumeEl) {
         if (ch) {
-          resumeEl.textContent = savedPos > 1
-            ? 'Resume Ch. ' + ch.chapterNumber + ' (' + fmtTime(savedPos) + ') · ' + ch.title
-            : 'Ch. ' + ch.chapterNumber + ' · ' + ch.title;
+          if (playingNow) {
+            resumeEl.textContent = 'Playing · Chapter ' + ch.chapterNumber + ' of ' + total + ' · ' + ch.title;
+          } else if (savedPos > 1) {
+            resumeEl.textContent = 'Resume Ch. ' + ch.chapterNumber + ' (' + fmtTime(savedPos) + ') · ' + ch.title;
+          } else {
+            resumeEl.textContent = 'Ch. ' + ch.chapterNumber + ' · ' + ch.title;
+          }
         } else {
-          resumeEl.textContent = 'Chapter 1 · The Boy Who Was Already Watching';
+          resumeEl.textContent = l === 'ta'
+            ? 'அத்தியாயம் 1 · ஏற்கனவே கவனித்துக்கொண்டிருந்த சிறுவன்'
+            : 'Chapter 1 · The Boy Who Was Already Watching';
         }
       }
       const compEl = card.querySelector('[data-sot-completed-label]');
       if (compEl) compEl.textContent = done + ' / ' + total + ' played';
       const fill = card.querySelector('[data-sot-progress-fill]');
       if (fill) fill.style.width = pct + '%';
+
+      const chips = card.querySelectorAll('button[data-sot-open-act]');
+      chips.forEach((chip, i) => {
+        if (acts[i]) chip.textContent = acts[i].shortLabel + ' · ' + acts[i].range;
+      });
+
       const btn = card.querySelector('[data-sot-listen-btn]');
       if (btn) {
-        btn.textContent = savedPos > 1 || done > 0
-          ? 'Resume Ch. ' + (ch ? ch.chapterNumber : 1)
-          : 'Listen Full-Screen';
+        if (playingNow) btn.textContent = 'Playing Ch. ' + (ch ? ch.chapterNumber : 1);
+        else if (savedPos > 1 || done > 0) btn.textContent = 'Resume Ch. ' + (ch ? ch.chapterNumber : 1);
+        else btn.textContent = 'Listen Full-Screen';
       }
     }
   }
 
   function mountCards() {
-    // 1. Mount in Library (#library)
     const library = document.getElementById('library');
     if (library && !document.getElementById('hcLibraryShadowsAudiobook')) {
       const card = buildFeatureCard('hcLibraryShadowsAudiobook');
       const guided = document.getElementById('hcLibraryGuided15');
-      if (guided) {
-        guided.insertAdjacentElement('afterend', card);
-      } else {
+      if (guided) guided.insertAdjacentElement('afterend', card);
+      else {
         const offlineLink = library.querySelector('.hc-library-offline-link');
         if (offlineLink) offlineLink.insertAdjacentElement('afterend', card);
         else library.prepend(card);
       }
     }
 
-    // 2. Mount in All Listening (#hcListening)
     const listeningPage = document.querySelector('#hcListening .hcl-page');
     if (listeningPage && !document.getElementById('hcListeningShadowsAudiobook')) {
       const card = buildFeatureCard('hcListeningShadowsAudiobook');
       const guided = document.getElementById('hcListeningGuided15');
-      if (guided) {
-        guided.insertAdjacentElement('afterend', card);
-      } else {
+      if (guided) guided.insertAdjacentElement('afterend', card);
+      else {
         const heading = listeningPage.querySelector('.hcl-heading');
         if (heading) heading.insertAdjacentElement('afterend', card);
         else listeningPage.prepend(card);
@@ -1171,13 +1360,13 @@
 
   function hookLegacyOpenBookAudio() {
     if (typeof window.openBookAudio === 'function' && !window.openBookAudio.__hcV319Wrapped) {
-      const origOpenBookAudio = window.openBookAudio;
       const wrapped = function (lang, chapter) {
-        if (lang !== 'ta') {
-          openPlayer({ chapterNumber: Number(chapter) || progress.currentChapter || 1, autoplay: false });
-          return;
-        }
-        return origOpenBookAudio.apply(this, arguments);
+        const targetLang = lang === 'ta' ? 'ta' : 'en';
+        openPlayer({
+          lang: targetLang,
+          chapterNumber: Number(chapter) || getProgress(targetLang).currentChapter || 1,
+          autoplay: false
+        });
       };
       wrapped.__hcV319Wrapped = true;
       window.openBookAudio = wrapped;
@@ -1188,20 +1377,22 @@
     ensureFullScreenMarkup();
     mountCards();
     hookLegacyOpenBookAudio();
-    loadManifest();
-
-    // Ensure cards stay mounted even if sibling modules update DOM after load.
+    loadManifest('en');
+    loadManifest('ta');
     window.setTimeout(mountCards, 250);
   }
 
   window.hcShadowsAudiobook = {
-    MANIFEST_URL,
-    PROGRESS_KEY,
+    MANIFEST_URL: MANIFEST_URLS.en,
+    MANIFEST_URLS,
+    PROGRESS_KEY: PROGRESS_KEYS.en,
+    PROGRESS_KEYS,
     open: openPlayer,
     close: closePlayer,
     play: playCurrent,
     pause: pauseCurrent,
     togglePlay,
+    setLanguage,
     selectChapter: (n, opts) => loadChapter(n, opts),
     prevChapter,
     nextChapter,
@@ -1210,16 +1401,21 @@
     setSleepTimer,
     clearSleepTimer,
     loadManifest,
-    getManifest: () => manifest,
+    getManifest: (lang) => manifests[lang === 'ta' ? 'ta' : (lang === 'en' ? 'en' : activeLang)],
     getState: () => ({
       isOpen,
+      language: activeLang,
       activeChapter: activeChapterNum,
-      speed: progress.speed,
+      speed: getProgress(activeLang).speed,
       sleepMode,
-      completedChapters: [...progress.completedChapters],
-      currentTime: audioEl && Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : progress.currentTime,
+      completedChapters: [...getProgress(activeLang).completedChapters],
+      currentTime: audioEl && Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : getProgress(activeLang).currentTime,
       paused: audioEl ? audioEl.paused : true,
-      chapterCount: getChapters().length
+      chapterCount: getChapters(activeLang).length,
+      chapterCounts: {
+        en: getChapters('en').length,
+        ta: getChapters('ta').length
+      }
     })
   };
 

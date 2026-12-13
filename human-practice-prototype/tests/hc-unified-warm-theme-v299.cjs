@@ -72,10 +72,10 @@ const html=read('index.html');
 const sw=read('sw.js');
 const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'321','App shell v321 delivers warm dark espresso & gold theme everywhere, all 15 playable meditation MP3s, Direct Entry, and 60-chapter English Audiobook');
-assert.match(html,/HeartClear · HC v321/);
+assert.equal(shell[1],'322','App shell v322 delivers warm dark espresso & gold theme everywhere, all 15 playable meditation MP3s, 60 EN + 60 TA Shadows of Truth audiobooks, and verified 60-chapter EN/TA/SI books');
+assert.match(html,/HeartClear · HC v322/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v321-dark-all15'/);
+assert.match(sw,/const APP_CACHE='heartclear-v322-cafe-emerald-trilingual'/);
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-english\.js'/,'SW precaches in-app Letter 31 English translation');
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-tamil\.js'/,'SW precaches in-app Letter 31 Tamil translation');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
@@ -86,7 +86,7 @@ assert.match(sw,/'\.\/icon\.svg\?v=297'/,'SW precache icon.svg query string matc
 
 for(const name of themedFiles.filter(name=>name!=='index.html'&&name!=='human-knowledge/ali-letter-31.html')){
   const escaped=name.replace(/\./g,'\\.');
-  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306|307|308|309|310|311[a-z]?|312[a-z]?|317[a-z]?|318[a-z]?|319[a-z]?|320[a-z]?|321[a-z]?)');
+  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306|307|308|309|310|311[a-z]?|312[a-z]?|317[a-z]?|318[a-z]?|319[a-z]?|320[a-z]?|321[a-z]?|322[a-z]?)');
   assert.ok(versioned.test(html)||versioned.test(sw),
     name+' must be versioned (v299..v311) in the app shell or offline precache');
 }

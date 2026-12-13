@@ -1,13 +1,16 @@
-/* HeartClear v321 — Authentic Warm Dark Espresso & Gold Theme (#100e0b / #1c1712 / #ffd99a),
-   One-Step Direct Entry gate, WCAG >= 4.5:1 dark-mode contrast, 240px dock clearance,
-   all 15 playable Guided Meditations, and Settings Member Directory dashboards. */
+/* HeartClear v322 — Unified Café Coffee, Warm Gold & Emerald-Sapphire Theme
+   (#140f0b backdrop / #1e1610 & #261c15 crema cards / #f6efe6 ivory / #cbbba6 latte /
+    #ffe4b0 -> #f1bd74 warm gold / #1d5c4e & #2b7a68 emerald-sapphire accents),
+   consistent typography & 18px card rhythm, unclipped Listening action pills,
+   streamlined 5-tab bottom dock, reordered Home (Calendar top, Three Traditions bottom),
+   and 240px global dock clearance. Zero legacy cool blue/cyan literals. */
 
 /* === 1. Signed-out lock state === */
 html.hc-auth-locked:not(.hc-booting),
 html.hc-auth-locked:not(.hc-booting) body {
   overflow: hidden !important;
   height: 100% !important;
-  background-color: #100e0b !important;
+  background-color: #140f0b !important;
 }
 
 html.hc-auth-locked .app,
@@ -26,7 +29,7 @@ html.hc-booting #hcAuthBar {
   visibility: hidden !important;
 }
 
-/* === 2. Warm Dark Espresso & Gold Welcome Gate (#100e0b / #1c1712 / #ffd99a) === */
+/* === 2. Café Coffee, Warm Gold & Emerald-Sapphire Welcome Gate === */
 #hcAuthGate {
   position: fixed;
   inset: 0;
@@ -38,11 +41,12 @@ html.hc-booting #hcAuthBar {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  background-color: #100e0b;
-  background-image: radial-gradient(circle at 50% 0%, rgba(255, 217, 154, 0.14) 0%, rgba(28, 23, 18, 0.65) 42%, #100e0b 100%);
-  color: #f5efe6;
+  background-color: #140f0b;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(241, 189, 116, 0.16) 0%, rgba(29, 92, 78, 0.14) 36%, rgba(30, 22, 16, 0.72) 68%, #140f0b 100%);
+  color: #f6efe6;
   color-scheme: dark;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
   box-sizing: border-box;
 }
 
@@ -59,12 +63,12 @@ html.hc-booting #hcAuthBar {
 .hc-auth-card {
   width: min(440px, 100%);
   margin: auto;
-  background-color: #1c1712;
+  background-color: #1e1610;
   border: 1px solid rgba(255, 217, 154, 0.2);
-  border-radius: 24px;
+  border-radius: 22px;
   padding: clamp(22px, 5vw, 32px);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
-  color: #f5efe6;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
+  color: #f6efe6;
 }
 
 .hc-auth-brand {
@@ -80,11 +84,11 @@ html.hc-booting #hcAuthBar {
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background-color: #251e18;
-  border: 1px solid rgba(255, 217, 154, 0.28);
+  background-color: #19322b;
+  border: 1px solid rgba(43, 122, 104, 0.65);
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
 }
 
 .hc-auth-emblem img {
@@ -109,7 +113,7 @@ html.hc-booting #hcAuthBar {
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.15;
-  color: #f5efe6;
+  color: #f6efe6;
 }
 
 .hc-auth-subtitle {
@@ -136,7 +140,7 @@ html.hc-booting #hcAuthBar {
 .hc-auth-field label {
   font-size: 13px;
   font-weight: 600;
-  color: #f5efe6;
+  color: #f6efe6;
 }
 
 .hc-auth-field label span {
@@ -150,8 +154,8 @@ html.hc-booting #hcAuthBar {
   padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid rgba(255, 217, 154, 0.22);
-  background-color: #251e18;
-  color: #f5efe6;
+  background-color: #261c15;
+  color: #f6efe6;
   font-family: inherit;
   font-size: 16px;
   line-height: 1.35;
@@ -160,13 +164,13 @@ html.hc-booting #hcAuthBar {
 }
 
 .hc-auth-input::placeholder {
-  color: #a89882;
+  color: #b4a38d;
 }
 
 .hc-auth-input:focus {
   border-color: #ffd99a;
-  background-color: #2b231b;
-  box-shadow: 0 0 0 3px rgba(255, 217, 154, 0.22);
+  background-color: #2e221a;
+  box-shadow: 0 0 0 3px rgba(43, 122, 104, 0.35);
 }
 
 .hc-auth-btn {
@@ -180,7 +184,7 @@ html.hc-booting #hcAuthBar {
   font-weight: 700;
   line-height: 1.25;
   cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.1s ease;
+  transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
 }
 
 .hc-auth-btn:focus-visible {
@@ -205,13 +209,13 @@ html.hc-booting #hcAuthBar {
 }
 
 .hc-auth-btn-secondary {
-  background-color: #2a221a;
-  color: #f5efe6;
-  border-color: rgba(255, 217, 154, 0.28);
+  background-color: #1d5c4e;
+  color: #f6efe6;
+  border-color: #2b7a68;
 }
 
 .hc-auth-btn-secondary:hover:not(:disabled) {
-  background-color: #342a20;
+  background-color: #256e5e;
 }
 
 .hc-auth-owner-details {
@@ -255,7 +259,7 @@ html.hc-booting #hcAuthBar {
   margin-top: 12px;
   padding: 12px;
   border-radius: 14px;
-  background-color: #15110d;
+  background-color: #17110d;
   border: 1px solid rgba(255, 217, 154, 0.16);
   text-align: left;
 }
@@ -273,9 +277,9 @@ html.hc-booting #hcAuthBar {
   border-radius: 12px;
   font-size: 13px;
   line-height: 1.48;
-  background-color: #251e18;
+  background-color: #261c15;
   border: 1px solid rgba(255, 217, 154, 0.22);
-  color: #f5efe6;
+  color: #f6efe6;
 }
 
 .hc-auth-status[hidden] {
@@ -283,15 +287,15 @@ html.hc-booting #hcAuthBar {
 }
 
 .hc-auth-status[data-tone="success"] {
-  background-color: #1f3328;
-  border-color: #3f6650;
-  color: #d9f0e1;
+  background-color: #1d5c4e;
+  border-color: #2b7a68;
+  color: #f6efe6;
 }
 
 .hc-auth-status[data-tone="error"] {
-  background-color: #381e1a;
-  border-color: #6b3b33;
-  color: #f9d8d2;
+  background-color: #3c1e19;
+  border-color: #773e34;
+  color: #fce2dd;
 }
 
 .hc-auth-footnote {
@@ -302,7 +306,7 @@ html.hc-booting #hcAuthBar {
   color: #cbbba6;
 }
 
-/* === 3. Subtle Signed-In Header Pill (Warm Dark Espresso & Gold) === */
+/* === 3. Subtle Signed-In Header Pill (Café Coffee & Emerald-Gold) === */
 #hcAuthBar {
   display: flex;
   justify-content: flex-end;
@@ -343,10 +347,10 @@ body.hc-reels-active #globalMini.show {
   max-width: 100%;
   padding: 4px 5px 4px 11px;
   border-radius: 999px;
-  background-color: #1c1712;
+  background-color: #1e1610;
   border: 1px solid rgba(255, 217, 154, 0.24);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  color: #f5efe6;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+  color: #f6efe6;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 12px;
   line-height: 1.2;
@@ -354,15 +358,16 @@ body.hc-reels-active #globalMini.show {
 }
 
 .hc-auth-pill-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background-color: #ffd99a;
+  background-color: #2b7a68;
+  box-shadow: 0 0 8px rgba(43, 122, 104, 0.7);
   flex: 0 0 auto;
 }
 
 .hc-auth-pill-text {
-  color: #f5efe6;
+  color: #f6efe6;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -375,9 +380,9 @@ body.hc-reels-active #globalMini.show {
   min-height: 30px;
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 217, 154, 0.26);
-  background-color: #2a221a;
-  color: #f5efe6;
+  border: 1px solid #2b7a68;
+  background-color: #1d5c4e;
+  color: #f6efe6;
   font-family: inherit;
   font-size: 12px;
   font-weight: 650;
@@ -387,7 +392,7 @@ body.hc-reels-active #globalMini.show {
 }
 
 .hc-auth-signout:hover {
-  background-color: #362c22;
+  background-color: #266f5f;
 }
 
 .hc-auth-signout:focus-visible {
@@ -409,53 +414,80 @@ body.hc-reels-active #globalMini.show {
 #hcReflectionExportBtn,
 #hcReflectionImportBtn,
 html body.hc-cinema #hcFlowExplore #hcFlowExploreGrid button[aria-label="Open Meditation"],
-#hcFlowExplore #hcFlowExploreGrid button[aria-label="Open Meditation"] {
+#hcFlowExplore #hcFlowExploreGrid button[aria-label="Open Meditation"],
+#home.hc-bubble-detail #hcHomeTraditionsSection {
   display: none !important;
 }
 
-/* === 5. Authentic HeartClear Warm Dark Espresso & Gold Surfaces Everywhere === */
+/* === 5. Unified Café Coffee, Warm Gold & Emerald-Sapphire Surfaces & Typography === */
 html.hc-auth-unlocked:not(.hc-booting):not(:has(#hcReels.active)),
 html.hc-auth-unlocked:not(.hc-booting) body:not(.hc-reels-active),
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active),
 html.hc-auth-unlocked:not(.hc-booting) body.hc-flow-enabled:not(.hc-reels-active),
 html.hc-auth-unlocked:not(.hc-booting) body.night:not(.hc-reels-active),
 html.hc-auth-unlocked:not(.hc-booting) body[data-time="night"]:not(.hc-reels-active) {
-  --hc-ui-bg: #100e0b;
-  --hc-ui-surface: #1c1712;
-  --hc-ui-raised: #251e18;
+  --hc-ui-bg: #140f0b;
+  --hc-ui-surface: #1e1610;
+  --hc-ui-raised: #261c15;
   --hc-ui-border: rgba(255, 217, 154, 0.16);
-  --hc-ui-type: #f5efe6;
+  --hc-ui-type: #f6efe6;
   --hc-ui-secondary: #cbbba6;
   --hc-ui-gold: #ffd99a;
   --hc-ui-gold-soft: #f1bd74;
+  --hc-ui-emerald: #1d5c4e;
+  --hc-ui-emerald-bright: #2b7a68;
   --hc-ui-active: #f6cd8c;
   --hc-ui-contrast: #17130e;
-  background-color: #100e0b !important;
-  color: #f5efe6 !important;
+  background-color: #140f0b !important;
+  color: #f6efe6 !important;
   color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcCinemaBackdrop,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not([data-hc-cinema-scene="reels"]) #hcCinemaBackdrop {
-  background-color: #100e0b !important;
-  background-image: radial-gradient(circle at 50% 0%, rgba(255, 217, 154, 0.12) 0%, rgba(28, 23, 18, 0.45) 38%, #100e0b 100%) !important;
+  background-color: #140f0b !important;
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(241, 189, 116, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 86% 12%, rgba(43, 122, 104, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 50% 0%, rgba(38, 28, 21, 0.72) 0%, #140f0b 74%) !important;
   opacity: 1 !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) .app,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema.hc-mini-visible:not(.hc-reels-active) .app {
   background: transparent !important;
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
   min-height: 100dvh !important;
   overflow-x: clip;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
 }
 
-/* Crisp warm ivory text & warm sand captions across all dark cards & controls. */
+/* Consistent typography & visual rhythm across all inside pages. */
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", "Noto Sans Sinhala", sans-serif;
+}
+
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(h1, h2, h3, h4, b, strong, label, summary),
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcCinemaTitle,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHinduHome .hc-hindu-info b,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHomeCalendarMonth :is(.hc-home-calendar-value, .hc-home-calendar-next-name) {
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) h1,
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcCinemaTitle {
+  font-size: clamp(22px, 4.5vw, 28px) !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.2 !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) h2 {
+  font-size: clamp(18px, 3.4vw, 22px) !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.015em;
+  line-height: 1.25 !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(
@@ -467,7 +499,7 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHinduHome 
   color: #cbbba6 !important;
 }
 
-/* Warm dark espresso surfaces (#1c1712) with subtle gold hairline borders. */
+/* Unified Café Crema card surfaces (#1e1610) with 18px radius & gold hairline border. */
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(
   .glass, .choice, .hub-card, .human-card, .sacred-card, .fear-card, .practice-card,
   .hc-mix-card, .hc-personal, .hc-settings-clean, .hc-settings-section, .hcqs-verse,
@@ -477,16 +509,233 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReel
   .hc-sound-card, .hc-quick-tile, .hc-home-calendar-month, #hcHomeCalendarMonth,
   #hcQuranFirst, #hcGenesisCard, #hcHinduHome, #hcEverydayCareV182,
   #hcDailyReflectionCard, #hcHomeKitchenQuickV155, #hcGitaOriginalPanel,
-  #hcMonthlyKitchen, #hcHumanDailyPathV192, #hcKitchenDrawer
+  #hcMonthlyKitchen, #hcHumanDailyPathV192, #hcKitchenDrawer,
+  #hcHomeUniversalListening, #hcHomeTraditionsSection
 ),
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcCorePathsClassic > .hc-path-hero,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening button.hcl-record {
-  background-color: #1c1712 !important;
-  border-color: rgba(255, 217, 154, 0.16) !important;
-  color: #f5efe6 !important;
+  background-color: #1e1610 !important;
+  border: 1px solid rgba(255, 217, 154, 0.16) !important;
+  border-radius: 18px !important;
+  color: #f6efe6 !important;
 }
 
-/* Inputs, textareas, and EVERY <select> dropdown: crisp ivory on warm charcoal-espresso. */
+/* Calendar lantern highlight with subtle emerald-gold accent border & locked top-of-Home order. */
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail) #hcHomeBrandBar {
+  order: 0 !important;
+}
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail) > .hc-home-greeting-row {
+  order: 1 !important;
+}
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcHomeCalendarMonth {
+  order: 2 !important;
+}
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcCorePathsClassic {
+  order: 3 !important;
+}
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail) > .hc-simple-start {
+  order: 4 !important;
+}
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active:not(.hc-bubble-mode):not(.hc-bubble-detail) > #hcHomeTraditionsSection {
+  order: 50 !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHomeCalendarMonth {
+  background-color: #1e1610 !important;
+  background-image: linear-gradient(135deg, rgba(29, 92, 78, 0.28) 0%, rgba(30, 22, 16, 0.92) 58%, rgba(241, 189, 116, 0.1) 100%) !important;
+  border: 1px solid rgba(43, 122, 104, 0.5) !important;
+  padding: 16px !important;
+  margin: 10px 0 14px !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHomeCalendarMonth .hc-home-calendar-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: #1d5c4e !important;
+  border: 1px solid #2b7a68;
+  color: #f6efe6 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHomeCalendarMonth .hc-home-calendar-cell,
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHomeCalendarMonth .hc-home-calendar-next {
+  background-color: #261c15 !important;
+  border: 1px solid rgba(255, 217, 154, 0.14) !important;
+  border-radius: 14px !important;
+}
+
+/* Home Middle: Universal Calm Listening & Home Bottom: Three Traditions. */
+#hcHomeUniversalListening,
+#hcHomeTraditionsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px !important;
+  margin: 12px 0 14px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+}
+
+#hcHomeTraditionsSection {
+  margin-top: 18px !important;
+  border-color: rgba(255, 217, 154, 0.18) !important;
+}
+
+#hcHomeTraditionsSection > #hcQuranFirst,
+#hcHomeTraditionsSection > #hcGenesisCard,
+#hcHomeTraditionsSection > #hcHinduHome {
+  margin: 4px 0 !important;
+  background-color: #261c15 !important;
+}
+
+.hc-home-sec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hc-home-sec-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #ffd99a !important;
+  margin-bottom: 3px;
+}
+
+.hc-home-sec-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #cbbba6 !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-home-explore-pill {
+  flex: 0 0 auto;
+  min-height: 36px !important;
+  padding: 6px 13px !important;
+  border-radius: 999px !important;
+  border: 1px solid #2b7a68 !important;
+  background-color: #1d5c4e !important;
+  color: #f6efe6 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-home-explore-pill:hover {
+  background-color: #256f5f !important;
+}
+
+.hc-home-universal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .hc-home-universal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-universal-tile {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 62px;
+  padding: 12px 13px !important;
+  border-radius: 15px !important;
+  border: 1px solid rgba(255, 217, 154, 0.18) !important;
+  background-color: #261c15 !important;
+  color: #f6efe6 !important;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-universal-tile:hover {
+  border-color: #ffd99a !important;
+  background-color: #31241b !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-universal-tile.is-featured {
+  border-color: rgba(43, 122, 104, 0.72) !important;
+  background-color: #1d2b24 !important;
+}
+
+.hc-universal-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background-color: #1d5c4e !important;
+  border: 1px solid #2b7a68;
+  color: #f6efe6 !important;
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.hc-universal-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.hc-universal-copy strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f6efe6 !important;
+}
+
+.hc-universal-copy small {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #cbbba6 !important;
+}
+
+.hc-universal-action {
+  min-width: 64px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #f6cd8c !important;
+  background-image: linear-gradient(180deg, #ffe4b0, #f1bd74) !important;
+  color: #17130e !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Top bar Explore button on inner screens. */
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcFlowTop #hcFlowTopExplore {
+  min-height: 38px !important;
+  padding: 6px 11px !important;
+  border-radius: 999px !important;
+  border: 1px solid #2b7a68 !important;
+  background-color: #1d5c4e !important;
+  color: #f6efe6 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Inputs, textareas, and EVERY <select> dropdown: crisp ivory on café crema. */
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(
   input:not([type="checkbox"]):not([type="range"]), textarea, select
 ),
@@ -495,16 +744,17 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHinduHome 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHinduHome select.hc-gita-home-chapter,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcQuranFirst #hcqSelect,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcGenesisCard #hcGenSelect {
-  background-color: #251e18 !important;
-  color: #f5efe6 !important;
+  background-color: #261c15 !important;
+  color: #f6efe6 !important;
   border: 1px solid rgba(255, 217, 154, 0.24) !important;
+  border-radius: 12px !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) :is(input, textarea)::placeholder {
   color: #b7a690 !important;
 }
 
-/* Neutral / secondary buttons & chips on dark surfaces. */
+/* Neutral / secondary buttons & chips on café crema surfaces. */
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHinduHome button,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcHinduHome .hc-gita-language-chips button,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcQuranFirst button,
@@ -512,8 +762,8 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active #hcGenesisCar
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening #hclTabs button,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcReflectionMoods button,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #quietTimer button {
-  background-color: #251e18 !important;
-  color: #f5efe6 !important;
+  background-color: #261c15 !important;
+  color: #f6efe6 !important;
   border: 1px solid rgba(255, 217, 154, 0.22) !important;
 }
 
@@ -545,17 +795,57 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #home.active .hc-simple-pl
   border-radius: 999px !important;
 }
 
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) .practice-card .duration,
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening .hcl-record-action {
-  padding: 6px 12px !important;
+/* Fix right-edge pill clipping in #hcListening ("Ope" -> full unclipped "Open" / "Play") & clean audio badges. */
+html.hc-auth-unlocked:not(.hc-booting) body.hc-flow-enabled #hcListening button.hcl-record,
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening button.hcl-record,
+#hcListening button.hcl-record {
+  display: grid !important;
+  grid-template-columns: 44px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  width: 100% !important;
+  min-height: 66px !important;
+  padding: 12px 14px !important;
+  border-radius: 18px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening .hcl-record-icon,
+#hcListening .hcl-record-icon {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 13px !important;
+  background-color: #1d5c4e !important;
+  border: 1px solid #2b7a68 !important;
+  color: #f6efe6 !important;
+  display: grid !important;
+  place-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening .hcl-record-icon[data-hcl-badge="audiobook"] {
+  background-color: #2b2117 !important;
+  border-color: rgba(255, 217, 154, 0.34) !important;
+  color: #ffd99a !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #hcListening .hcl-record-action,
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) .practice-card .duration {
+  min-width: 68px !important;
+  padding: 7px 14px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   line-height: 1.15 !important;
+  overflow: visible !important;
 }
 
-/* Settings switches in warm dark espresso & gold. */
+/* Settings switches in café coffee, emerald & warm gold. */
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .switch {
-  background-color: #2f261d !important;
+  background-color: #2f231a !important;
   background-image: none !important;
   border: 1px solid rgba(255, 217, 154, 0.25) !important;
   min-height: 27px !important;
@@ -566,57 +856,92 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .switch {
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .switch::after {
-  background-color: #f5efe6 !important;
+  background-color: #f6efe6 !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .switch.on,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .switch[aria-checked="true"] {
-  background-color: #f1bd74 !important;
-  border-color: #ffe4b0 !important;
+  background-color: #1d5c4e !important;
+  border-color: #2b7a68 !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .switch.on::after,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .switch[aria-checked="true"]::after {
-  background-color: #17130e !important;
+  background-color: #ffe4b0 !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-settings-toggle input {
-  accent-color: #ffd99a !important;
+  accent-color: #2b7a68 !important;
 }
 
-/* Frosted Dark Bottom Dock (#hcFlowDock) & Mini-Player (#globalMini). */
+/* Frosted Café Coffee 5-Tab Bottom Dock (#hcFlowDock) & Mini-Player (#globalMini). */
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock {
-  background-color: rgba(22, 18, 14, 0.94) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(255, 217, 154, 0.16) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock button {
-  color: #cbbba6 !important;
-  background: transparent !important;
-  border-color: transparent !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock button[aria-current="page"] {
-  background-color: #f6cd8c !important;
-  background-image: linear-gradient(180deg, #ffe4b0, #f1bd74) !important;
-  color: #17130e !important;
-}
-
-html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini {
-  background-color: rgba(22, 18, 14, 0.94) !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+  background-color: rgba(24, 18, 13, 0.95) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
   border: 1px solid rgba(255, 217, 154, 0.18) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52) !important;
-  color: #f5efe6 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.54) !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-height: 48px !important;
+  padding: 5px 4px !important;
+  border-radius: 14px !important;
+  color: #cbbba6 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock button svg,
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock button img {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock .hc-dock-label {
+  display: block !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock button[aria-current="page"] {
+  background-color: #1d5c4e !important;
+  background-image: linear-gradient(180deg, rgba(43, 122, 104, 0.95), rgba(29, 92, 78, 0.98)) !important;
+  border-color: #ffd99a !important;
+  color: #f6efe6 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 228, 176, 0.32) !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #hcFlowDock button[aria-current="page"] .hc-dock-label {
+  color: #ffe4b0 !important;
+}
+
+html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini {
+  background-color: rgba(24, 18, 13, 0.96) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 217, 154, 0.2) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.54) !important;
+  color: #f6efe6 !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .global-mini-copy b,
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini #globalMiniTitle {
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .global-mini-copy small,
@@ -625,9 +950,9 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #glo
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .global-mini-btn {
-  background-color: #251e18 !important;
+  background-color: #261c15 !important;
   border: 1px solid rgba(255, 217, 154, 0.22) !important;
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .global-mini-btn.primary {
@@ -642,22 +967,22 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #glo
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #globalMini .hc-global-mini-progress span {
-  background-color: #ffd99a !important;
+  background-color: #2b7a68 !important;
 }
 
-/* === 6. Unified Guided Meditations & Breathwork (All 15 Editions) — Warm Dark Espresso & Gold === */
+/* === 6. Unified Guided Meditations & Breathwork (All 15 Editions) — Café Coffee & Emerald-Gold === */
 .hc-med15-card {
   display: flex;
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  margin: 0 0 14px;
-  padding: 16px;
-  border-radius: 20px;
-  background-color: #1c1712;
+  margin: 0 0 16px;
+  padding: 18px;
+  border-radius: 18px;
+  background-color: #1e1610;
   border: 1px solid rgba(255, 217, 154, 0.18);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  color: #f5efe6;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  color: #f6efe6;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   box-sizing: border-box;
 }
@@ -681,11 +1006,11 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema:not(.hc-reels-active) #glo
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) .hc-med15-card .hc-med15-title,
 .hc-med15-title {
   margin: 0;
-  font-size: clamp(19px, 3.2vw, 23px);
+  font-size: clamp(19px, 3.2vw, 22px);
   font-weight: 750;
   letter-spacing: -0.02em;
   line-height: 1.22;
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
 }
 
 .hc-med15-list {
@@ -704,16 +1029,16 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReel
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReels) .hc-med15-item,
 .hc-med15-item {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) auto;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 58px;
+  min-height: 60px;
   padding: 11px 13px;
   border-radius: 15px !important;
   border: 1px solid rgba(255, 217, 154, 0.16) !important;
-  background-color: #251e18 !important;
-  color: #f5efe6 !important;
+  background-color: #261c15 !important;
+  color: #f6efe6 !important;
   text-align: left;
   font-family: inherit;
   cursor: pointer;
@@ -722,12 +1047,12 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReel
 
 .hc-med15-item:hover:not(.is-pending) {
   border-color: rgba(255, 217, 154, 0.45) !important;
-  background-color: #2f261e !important;
+  background-color: #31241b !important;
 }
 
 .hc-med15-item.is-playing {
-  border-color: #ffd99a !important;
-  background-color: #33281d !important;
+  border-color: #2b7a68 !important;
+  background-color: #19322b !important;
 }
 
 .hc-med15-item:focus-visible {
@@ -736,13 +1061,14 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReel
 }
 
 .hc-med15-num {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background-color: #32281f;
-  color: #ffd99a !important;
+  background-color: #1d5c4e;
+  border: 1px solid #2b7a68;
+  color: #f6efe6 !important;
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -751,6 +1077,7 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReel
 .hc-med15-item.is-playing .hc-med15-num {
   background-color: #f6cd8c;
   background-image: linear-gradient(180deg, #ffe4b0, #f1bd74);
+  border-color: #ffe4b0;
   color: #17130e !important;
 }
 
@@ -765,7 +1092,7 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReel
   font-size: 14px;
   font-weight: 650;
   line-height: 1.25;
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -781,7 +1108,8 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReel
 }
 
 .hc-med15-action {
-  padding: 6px 13px;
+  min-width: 68px;
+  padding: 6px 14px;
   border-radius: 999px;
   background-color: #f6cd8c;
   background-image: linear-gradient(180deg, #ffe4b0, #f1bd74);
@@ -789,7 +1117,9 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema .screen.active:not(#hcReel
   font-size: 12px;
   font-weight: 700;
   line-height: 1.15;
+  text-align: center;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Suppress duplicate meditation rows inside #hclResults so each of the 15 editions appears once. */
@@ -805,12 +1135,12 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-card,
   flex-direction: column;
   gap: 14px;
   width: 100%;
-  padding: 16px;
+  padding: 18px;
   border-radius: 18px !important;
-  background-color: #1c1712 !important;
+  background-color: #1e1610 !important;
   border: 1px solid rgba(255, 217, 154, 0.18) !important;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32) !important;
-  color: #f5efe6 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34) !important;
+  color: #f6efe6 !important;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   box-sizing: border-box;
 }
@@ -856,14 +1186,14 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-card h3
   font-size: 18px !important;
   font-weight: 750 !important;
   line-height: 1.25 !important;
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
 }
 
 html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-copy-btn,
 .hc-dash-copy-btn {
   flex: 0 0 auto;
   min-height: 36px !important;
-  padding: 6px 12px !important;
+  padding: 6px 13px !important;
   border-radius: 999px !important;
   border: 1px solid #ffe4b0 !important;
   background-color: #f6cd8c !important;
@@ -878,18 +1208,18 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-refresh
 .hc-dash-refresh {
   flex: 0 0 auto;
   min-height: 36px !important;
-  padding: 6px 12px !important;
+  padding: 6px 13px !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(255, 217, 154, 0.24) !important;
-  background-color: #251e18 !important;
-  color: #f5efe6 !important;
+  border: 1px solid #2b7a68 !important;
+  background-color: #1d5c4e !important;
+  color: #f6efe6 !important;
   font-size: 12px !important;
   font-weight: 650 !important;
   cursor: pointer;
 }
 
 .hc-dash-refresh:hover:not(:disabled) {
-  background-color: #30271f !important;
+  background-color: #256f5f !important;
 }
 
 .hc-dash-meta {
@@ -906,7 +1236,7 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-refresh
   align-items: center;
   padding: 3px 9px;
   border-radius: 999px;
-  background-color: #2b231b;
+  background-color: #261c15;
   border: 1px solid rgba(255, 217, 154, 0.24);
   color: #ffd99a !important;
   font-size: 12px;
@@ -915,9 +1245,9 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-refresh
 }
 
 .hc-dash-badge.is-active {
-  background-color: #1f3328;
-  border-color: #3f6650;
-  color: #d9f0e1 !important;
+  background-color: #1d5c4e;
+  border-color: #2b7a68;
+  color: #f6efe6 !important;
 }
 
 .hc-dash-stats {
@@ -933,7 +1263,7 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-refresh
   gap: 2px;
   padding: 10px 11px;
   border-radius: 13px;
-  background-color: #251e18;
+  background-color: #261c15;
   border: 1px solid rgba(255, 217, 154, 0.14);
 }
 
@@ -981,14 +1311,14 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-sub h4,
   gap: 8px;
   padding: 8px 11px;
   border-radius: 11px;
-  background-color: #251e18;
+  background-color: #261c15;
   border: 1px solid rgba(255, 217, 154, 0.12);
   font-size: 13px !important;
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
 }
 
 .hc-dash-list li strong {
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
   font-weight: 600;
   min-width: 0;
   overflow: hidden;
@@ -1009,7 +1339,7 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-sub h4,
   -webkit-overflow-scrolling: touch;
   border-radius: 12px;
   border: 1px solid rgba(255, 217, 154, 0.16);
-  background-color: #251e18;
+  background-color: #261c15;
 }
 
 .hc-admin-table {
@@ -1017,7 +1347,7 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-sub h4,
   min-width: 500px;
   border-collapse: collapse;
   font-size: 12px;
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
 }
 
 .hc-admin-table th,
@@ -1025,12 +1355,12 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-sub h4,
   padding: 8px 10px;
   text-align: left;
   border-bottom: 1px solid rgba(255, 217, 154, 0.12);
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
   white-space: nowrap;
 }
 
 .hc-admin-table th {
-  background-color: #17130e;
+  background-color: #19120d;
   font-weight: 700;
   color: #ffd99a !important;
   font-size: 11px;
@@ -1047,9 +1377,9 @@ html.hc-auth-unlocked:not(.hc-booting) body.hc-cinema #settings .hc-dash-sub h4,
   padding: 8px 11px;
   border-radius: 10px;
   font-size: 12px !important;
-  background-color: #251e18;
+  background-color: #261c15;
   border: 1px solid rgba(255, 217, 154, 0.18);
-  color: #f5efe6 !important;
+  color: #f6efe6 !important;
 }
 
 .hc-dash-status[hidden] {
@@ -1114,7 +1444,7 @@ body.hc-cinema.hc-mini-visible:has(#home.active) #globalMini.show,
   }
   .hc-auth-card {
     padding: 20px 18px;
-    border-radius: 20px;
+    border-radius: 18px;
   }
   .hc-auth-pill-text {
     max-width: 52vw;

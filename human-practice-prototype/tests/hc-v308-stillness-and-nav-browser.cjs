@@ -96,11 +96,11 @@ async function runViewportChecks(browser,origin,label,viewport){
   await page.waitForFunction(()=>!document.documentElement.classList.contains('hc-booting'),{timeout:12000});
   await page.locator('#home.active').waitFor({timeout:12000});
 
-  // 1. Version stamp & locked 6-tab bottom dock order + geometry.
-  assert.equal((await page.locator('#settings .app-version').textContent()).trim(),'HeartClear · HC v321',label+' version stamp');
-  const expectedOrder=['hcFlowDockHome','hcFlowDockListen','hcCinemaReels','hcCinemaExplore','hcCinemaLibrary','hcCinemaSettings'];
+  // 1. Version stamp & streamlined 5-tab bottom dock order + geometry.
+  assert.equal((await page.locator('#settings .app-version').textContent()).trim(),'HeartClear · HC v322',label+' version stamp');
+  const expectedOrder=['hcFlowDockHome','hcFlowDockListen','hcCinemaReels','hcCinemaLibrary','hcCinemaSettings'];
   const actualOrder=await page.locator('#hcFlowDock > button').evaluateAll(nodes=>nodes.map(n=>n.id));
-  assert.deepEqual(actualOrder,expectedOrder,label+' locked 6-tab dock order');
+  assert.deepEqual(actualOrder,expectedOrder,label+' streamlined 5-tab dock order');
   const dockBox=await page.locator('#hcFlowDock').boundingBox();
   assert.ok(dockBox&&dockBox.x>=-1&&dockBox.x+dockBox.width<=viewport.width+2,label+' dock fits viewport');
 
@@ -151,9 +151,9 @@ async function runViewportChecks(browser,origin,label,viewport){
   assert.equal(await page.evaluate(()=>document.body.classList.contains('hc-reels-active')),false);
 
   // 4. Explore overlay from Settings -> Recipes / Bible / Traditional Kitchen activates Home detail cleanly, Back returns to Settings.
-  await page.locator('#hcCinemaExplore').click();
+  await page.locator('#hcFlowTopExplore').click();
   assert.equal(await page.locator('#hcFlowExplore').isVisible(),true,label+' Explore visible');
-  assert.equal(await page.locator('#hcCinemaExplore').getAttribute('aria-expanded'),'true');
+  assert.equal(await page.locator('#hcFlowTopExplore').getAttribute('aria-expanded'),'true');
   await page.locator('#hcFlowExploreGrid button').filter({hasText:'Recipes'}).first().click();
   assert.equal(await isActive('home'),true,label+' Recipes activates #home');
   assert.equal(await page.locator('#home').evaluate(el=>el.classList.contains('hc-bubble-detail')&&el.dataset.hcbDetail==='recipes'),true);
@@ -164,11 +164,11 @@ async function runViewportChecks(browser,origin,label,viewport){
   assert.equal(await page.evaluate(()=>document.body.classList.contains('hc-bubble-detail-on')),false);
 
   // Explore -> Escape closes overlay cleanly.
-  await page.locator('#hcCinemaExplore').click();
+  await page.locator('#hcFlowTopExplore').click();
   assert.equal(await page.locator('#hcFlowExplore').isVisible(),true);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#hcFlowExplore').evaluate(el=>el.hidden),true,label+' Escape closes Explore');
-  assert.equal(await page.locator('#hcCinemaExplore').getAttribute('aria-expanded'),'false');
+  assert.equal(await page.locator('#hcFlowTopExplore').getAttribute('aria-expanded'),'false');
   assert.equal(await page.evaluate(()=>document.body.classList.contains('hc-flow-modal-open')),false);
 
   // 5. Real Closing Stillness MP3 + stop-on-exit verification (opt-in off, opt-in on, Skip/Finish,
@@ -246,7 +246,7 @@ async function runViewportChecks(browser,origin,label,viewport){
    try{await el.play()}catch(_){}
    try{el.currentTime=6}catch(_){}
    hcClosingActive=true;
-   document.getElementById('hcCinemaExplore').click();
+   document.getElementById('hcFlowTopExplore').click();
    result.afterExploreOverlay={exploreOpen:!document.getElementById('hcFlowExplore').hidden,paused:el.paused,time:el.currentTime,active:hcClosingActive};
    document.getElementById('hcFlowExploreClose').click();
 

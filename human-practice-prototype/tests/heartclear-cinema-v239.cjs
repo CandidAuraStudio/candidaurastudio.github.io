@@ -20,9 +20,9 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
    await page.goto(BASE,{waitUntil:'domcontentloaded'});
    await page.locator('#home.active').waitFor();
    assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('hc-cinema')),true,'Shared theme did not initialize');
-   assert.equal(await page.locator('#hcFlowDock button').count(),6,'Exactly six universal navigation controls');
+   assert.equal(await page.locator('#hcFlowDock button').count(),5,'Exactly five streamlined navigation controls');
    assert.equal(await page.locator('#hcFlowDockHome img').getAttribute('src'),'./icon.svg');
-   const nav=['hcFlowDockHome','hcFlowDockListen','hcCinemaExplore','hcCinemaLibrary','hcCinemaReels','hcCinemaSettings'];
+   const nav=['hcFlowDockHome','hcFlowDockListen','hcCinemaReels','hcCinemaLibrary','hcCinemaSettings'];
    for(const id of nav)assert.equal(await page.locator('#'+id).isVisible(),true,id+' hidden');
    const geometry=await page.locator('#hcFlowDock').evaluate(el=>{
     const r=el.getBoundingClientRect();
@@ -39,7 +39,7 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
    await page.locator('#hcCinemaLibrary').click();
    await page.locator('#library.active').waitFor();
    assert.equal(await page.locator('#hcCinemaTitle').innerText(),'Library');
-   await page.locator('#hcCinemaExplore').click();
+   await page.locator('#hcFlowTopExplore').click();
    assert.equal(await page.locator('#hcFlowExplore').evaluate(el=>el.hidden),false);
    await page.locator('#hcFlowExploreClose').click();
    // Reels now occupies the bottom destination; preserve Search engine separately.
@@ -82,7 +82,7 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
     const posterOk=compact
       ?got.display==='none'&&got.ownContentHeight>=20
       :dedicated?got.ownHeaderHeight>=40:(got.display!=='none'&&got.height>=80);
-    if(got.screen!==id||got.heroParent!==id||got.hidden||!got.title||got.dockCount!==6||!posterOk){
+    if(got.screen!==id||got.heroParent!==id||got.hidden||!got.title||got.dockCount!==5||!posterOk){
      defects.push({id,got});
     }
    }
@@ -97,7 +97,7 @@ const BASE='http://127.0.0.1:8765/human-practice-prototype/';
    await page.locator('#hcGuidedSettings').click();
    assert.equal(await page.locator('#optionsPanel').evaluate(el=>el.classList.contains('open')),true);
    assert.deepEqual(errors,[],'Unexpected JavaScript errors');
-   console.log('PASS: cinematic '+width+'px — 6-icon dock, Settings, Explore, Reels, Search engine, '+(ids.length-1)+' screens, playback controls');
+   console.log('PASS: cinematic '+width+'px — 5-tab dock, Settings, Explore, Reels, Search engine, '+(ids.length-1)+' screens, playback controls');
    await context.close();
   }
  }finally{await browser.close()}

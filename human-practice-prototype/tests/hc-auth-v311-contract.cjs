@@ -74,18 +74,21 @@ for (const [name, src] of [['hc-auth-v311.css', authCss], ['hc-auth-v311.js', au
     );
   }
 }
-assert(authCss.includes('#100e0b'), 'hc-auth-v311.css must use warm dark #100e0b background');
-assert(authCss.includes('#1c1712'), 'hc-auth-v311.css must use warm dark #1c1712 card surface');
+assert(authCss.includes('#140f0b'), 'hc-auth-v311.css must use café coffee #140f0b background');
+assert(authCss.includes('#1e1610'), 'hc-auth-v311.css must use café crema #1e1610 card surface');
+assert(authCss.includes('#261c15'), 'hc-auth-v311.css must use café crema #261c15 elevated surface');
 assert(authCss.includes('#ffd99a'), 'hc-auth-v311.css must use warm #ffd99a gold accent');
-assert(authCss.includes('#f5efe6'), 'hc-auth-v311.css must use crisp warm #f5efe6 ivory ink');
+assert(authCss.includes('#f6efe6'), 'hc-auth-v311.css must use crisp warm #f6efe6 ivory ink');
+assert(authCss.includes('#1d5c4e'), 'hc-auth-v311.css must use emerald-sapphire #1d5c4e accent');
+assert(authCss.includes('#2b7a68'), 'hc-auth-v311.css must use emerald-sapphire #2b7a68 highlight');
 
 // 3. index.html & sw.js registration checks.
-assert(indexHtml.includes('./hc-auth-v311.css?v=321'), 'index.html must load ./hc-auth-v311.css?v=321');
+assert(indexHtml.includes('./hc-auth-v311.css?v=322'), 'index.html must load ./hc-auth-v311.css?v=322');
 assert(indexHtml.includes('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'), 'index.html must load Supabase JS v2 CDN');
-assert(indexHtml.includes('./hc-auth-v311.js?v=321'), 'index.html must load ./hc-auth-v311.js?v=321');
-assert(swJs.includes('./hc-auth-v311.css?v=321'), 'sw.js must precache ./hc-auth-v311.css?v=321');
-assert(swJs.includes('./hc-auth-v311.js?v=321'), 'sw.js must precache ./hc-auth-v311.js?v=321');
-assert(swJs.includes("const APP_CACHE='heartclear-v321-dark-all15';"), 'sw.js must bump APP_CACHE to heartclear-v321-dark-all15');
+assert(indexHtml.includes('./hc-auth-v311.js?v=322'), 'index.html must load ./hc-auth-v311.js?v=322');
+assert(swJs.includes('./hc-auth-v311.css?v=322'), 'sw.js must precache ./hc-auth-v311.css?v=322');
+assert(swJs.includes('./hc-auth-v311.js?v=322'), 'sw.js must precache ./hc-auth-v311.js?v=322');
+assert(swJs.includes("const APP_CACHE='heartclear-v322-cafe-emerald-trilingual';"), 'sw.js must bump APP_CACHE to heartclear-v322-cafe-emerald-trilingual');
 assert(swJs.includes("if(request.url.includes('.supabase.co/'))return;"), 'sw.js must pass Supabase Auth requests straight to network');
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"), 'sw.js must preserve MEDIA_CACHE');
 

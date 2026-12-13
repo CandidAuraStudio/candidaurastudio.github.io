@@ -507,8 +507,8 @@ async function auditScreenContrast(page, screenSelector, label, modeLabel) {
 
   assert.equal(
     result.bodyBg,
-    'rgb(16, 14, 11)',
-    `${label} [${modeLabel}] ${screenSelector}: body background must be warm dark #100e0b (got ${result.bodyBg})`
+    'rgb(20, 15, 11)',
+    `${label} [${modeLabel}] ${screenSelector}: body background must be café coffee #140f0b (got ${result.bodyBg})`
   );
   assert.ok(result.checked > 0, `${label} [${modeLabel}] ${screenSelector}: expected visible elements to audit`);
   assert.deepEqual(
@@ -579,8 +579,8 @@ async function runViewportSuite(browser, origin, label, viewport) {
       overflow: gate.scrollWidth > window.innerWidth + 1
     };
   });
-  assert.equal(gateSnap.bg, 'rgb(16, 14, 11)', `${label}: gate background must be warm dark #100e0b`);
-  assert.equal(gateSnap.color, 'rgb(245, 239, 230)', `${label}: gate ink must be warm ivory #f5efe6`);
+  assert.equal(gateSnap.bg, 'rgb(20, 15, 11)', `${label}: gate background must be café coffee #140f0b`);
+  assert.equal(gateSnap.color, 'rgb(246, 239, 230)', `${label}: gate ink must be warm ivory #f6efe6`);
   assert.equal(gateSnap.lockedClass, true, `${label}: html must have hc-auth-locked while signed out`);
   assert.equal(gateSnap.appAriaHidden, 'true', `${label}: .app must be aria-hidden while signed out`);
   assert.equal(gateSnap.appInert, true, `${label}: .app must be inert while signed out`);
@@ -699,24 +699,95 @@ async function runViewportSuite(browser, origin, label, viewport) {
     const gitaCheck = await page.evaluate(() => {
       const title = document.querySelector('#hcHinduHome .hc-hindu-info b');
       const select = document.querySelector('#hcHinduHome select.hc-gita-home-chapter');
+      const rectTop = sel => {
+        const el = document.querySelector(sel);
+        return el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : -1;
+      };
+      const dockButtons = [...document.querySelectorAll('#hcFlowDock > button')].map(b => ({
+        id: b.id,
+        label: (b.querySelector('.hc-dock-label')?.textContent || b.textContent || '').trim()
+      }));
       return {
         hasOldHome7: Boolean(document.getElementById('hcHomeGuided7')),
         hasQuickGrid: Boolean(document.getElementById('hcHomeQuickGrid')),
         titleColor: title ? getComputedStyle(title).color : '',
         selectColor: select ? getComputedStyle(select).color : '',
-        selectBg: select ? getComputedStyle(select).backgroundColor : ''
+        selectBg: select ? getComputedStyle(select).backgroundColor : '',
+        greetingSub: (document.querySelector('#home .hc-daily-family')?.textContent || '').trim(),
+        dockButtons,
+        tops: {
+          greeting: rectTop('#home .hc-home-greeting-row'),
+          calendar: rectTop('#hcHomeCalendarMonth'),
+          universal: rectTop('#hcHomeUniversalListening'),
+          traditions: rectTop('#hcHomeTraditionsSection'),
+          quran: rectTop('#hcQuranFirst'),
+          bible: rectTop('#hcGenesisCard'),
+          hindu: rectTop('#hcHinduHome')
+        }
       };
     });
     assert.equal(gitaCheck.hasOldHome7, false, `${label}: #hcHomeGuided7 must not appear on #home`);
     assert.equal(gitaCheck.hasQuickGrid, false, `${label}: #hcHomeQuickGrid must not appear on #home`);
-    assert.equal(gitaCheck.titleColor, 'rgb(245, 239, 230)', `${label} [${mode}]: Bhagavad Gita heading must be warm ivory #f5efe6`);
-    assert.equal(gitaCheck.selectColor, 'rgb(245, 239, 230)', `${label} [${mode}]: Bhagavad Gita chapter <select> text must be warm ivory #f5efe6`);
-    assert.equal(gitaCheck.selectBg, 'rgb(37, 30, 24)', `${label} [${mode}]: Bhagavad Gita chapter <select> bg must be warm dark #251e18`);
+    assert.equal(gitaCheck.titleColor, 'rgb(246, 239, 230)', `${label} [${mode}]: Bhagavad Gita heading must be warm ivory #f6efe6`);
+    assert.equal(gitaCheck.selectColor, 'rgb(246, 239, 230)', `${label} [${mode}]: Bhagavad Gita chapter <select> text must be warm ivory #f6efe6`);
+    assert.equal(gitaCheck.selectBg, 'rgb(38, 28, 21)', `${label} [${mode}]: Bhagavad Gita chapter <select> bg must be café crema #261c15`);
+    assert(gitaCheck.greetingSub.includes('Akmal'), `${label} [${mode}]: Home greeting must include member first name (got "${gitaCheck.greetingSub}")`);
+    assert.deepEqual(
+      gitaCheck.dockButtons,
+      [
+        { id: 'hcFlowDockHome', label: 'Home' },
+        { id: 'hcFlowDockListen', label: 'Listening' },
+        { id: 'hcCinemaReels', label: 'Reels' },
+        { id: 'hcCinemaLibrary', label: 'Books' },
+        { id: 'hcCinemaSettings', label: 'Settings' }
+      ],
+      `${label} [${mode}]: Bottom dock must have 5 streamlined tabs`
+    );
+    assert.ok(
+      gitaCheck.tops.greeting >= 0 &&
+      gitaCheck.tops.calendar > gitaCheck.tops.greeting &&
+      gitaCheck.tops.universal > gitaCheck.tops.calendar &&
+      gitaCheck.tops.traditions > gitaCheck.tops.universal &&
+      gitaCheck.tops.quran >= gitaCheck.tops.traditions &&
+      gitaCheck.tops.bible >= gitaCheck.tops.traditions &&
+      gitaCheck.tops.hindu >= gitaCheck.tops.traditions,
+      `${label} [${mode}]: Home order must be Greeting < Calendar < Universal Listening < Three Traditions (got ${JSON.stringify(gitaCheck.tops)})`
+    );
 
     await page.locator('#hcFlowDockListen').click();
     await page.waitForSelector('#hcListening.active', { state: 'visible' });
     await page.waitForSelector('#hcListeningGuided15', { state: 'visible' });
     await auditScreenContrast(page, '#hcListening.active', label, mode);
+
+    const listeningRowsCheck = await page.evaluate(() => {
+      const rows = [...document.querySelectorAll('#hcListening #hclResults .hcl-record')]
+        .filter(el => getComputedStyle(el).display !== 'none');
+      const clipped = [];
+      let rawVideoTriangleCount = 0;
+      for (const row of rows) {
+        const icon = row.querySelector('.hcl-record-icon');
+        if (icon && (!icon.querySelector('svg') || icon.textContent.trim() === '▶')) {
+          rawVideoTriangleCount++;
+        }
+        const action = row.querySelector('.hcl-record-action');
+        if (action) {
+          const r = action.getBoundingClientRect();
+          if (r.width < 66 || action.scrollWidth > action.clientWidth + 1) {
+            clipped.push({
+              id: row.dataset.record,
+              text: action.textContent.trim(),
+              width: Math.round(r.width),
+              scrollW: action.scrollWidth,
+              clientW: action.clientWidth
+            });
+          }
+        }
+      }
+      return { rowCount: rows.length, clipped, rawVideoTriangleCount };
+    });
+    assert.ok(listeningRowsCheck.rowCount > 0, `${label} [${mode}]: expected visible #hcListening rows`);
+    assert.deepEqual(listeningRowsCheck.clipped, [], `${label} [${mode}]: Listening action pills must never clip (got ${JSON.stringify(listeningRowsCheck.clipped)})`);
+    assert.equal(listeningRowsCheck.rawVideoTriangleCount, 0, `${label} [${mode}]: Audio rows must use audio/headphones SVG badges, never video ▶ icons`);
 
     await page.locator('#hcCinemaLibrary').click();
     await page.waitForSelector('#library.active', { state: 'visible' });

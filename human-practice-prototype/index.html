@@ -3969,7 +3969,7 @@ window.setTimeout(function(){
         </div>
       </details>
     </div>
-    <div class="app-version">HeartClear · HC v321</div>
+    <div class="app-version">HeartClear · HC v322</div>
   </div>
 </section>
 
@@ -7126,7 +7126,7 @@ function hcReadingBookShelf(language){
   const back='<button class="collection-back" type="button" onclick="openCollection(\'readingLanguages\')">‹ Reading languages</button>';
   const items={
     en:[
-      {label:'BOOK ONE · ENGLISH',title:'Shadows of Truth — A Memoir of Mind vs Body',details:'Complete memoir text · English edition',cover:'./books/shadows-of-truth-cover.jpg',href:'./books/shadows-of-truth-reader.html?lang=en'},
+      {label:'BOOK ONE · ENGLISH',title:'Shadows of Truth — A Memoir of Mind vs Body',details:'Complete memoir text · 60 chapters · English edition',cover:'./books/shadows-of-truth-cover.jpg',href:'./books/shadows-of-truth-reader.html?lang=en'},
       {label:'BOOK TWO · ENGLISH',title:'HUMAN — WHEN YOU ARE ALONE',details:'27 chapters · English Reader 1.5',cover:'./books/human-cover.svg',href:'./books/human-when-you-are-alone.html',review:true}
     ],
     ta:[
@@ -7134,7 +7134,7 @@ function hcReadingBookShelf(language){
       {label:'BOOK TWO · புதிய தமிழ் பதிப்பு',title:'மனிதன் — நீ தனியாக இருக்கும்போது',details:'27 அத்தியாயங்கள் · தமிழ் வாசிப்பு',cover:'./books/human-cover.svg',href:'./books/human-when-you-are-alone-tamil.html',review:true}
     ],
     si:[
-      {label:'BOOK ONE · සිංහල',title:'Shadows of Truth · සිංහල',details:'Complete Sinhala reader · 61 chapters',cover:'./books/shadows-of-truth-cover.jpg',href:'./books/shadows-of-truth-sinhala.html'}
+      {label:'BOOK ONE · සිංහල',title:'සත්‍යයේ සෙවණැලි · Shadows of Truth',details:'සම්පූර්ණ සිංහල සංස්කරණය · 60 අධ්‍යාය · Complete 60-chapter reader',cover:'./books/shadows-of-truth-cover.jpg',href:'./books/shadows-of-truth-sinhala.html'}
     ]
   };
   // Letter 31 is a historic source under Reading Books, not a third
@@ -10712,7 +10712,7 @@ if('serviceWorker' in navigator){
 
   window.addEventListener('load',async()=>{
     try{
-      const reg=await navigator.serviceWorker.register('./sw.js?v=321');
+      const reg=await navigator.serviceWorker.register('./sw.js?v=322');
       hcSwRegistration=reg;
       hcLastSwUpdateCheck=Date.now();
       // Check for a newer worker when the app is opened or resumed.
@@ -10794,12 +10794,12 @@ const heartclearAutoInstallPrompt=false;
 <script src="./hc-bubble-v207.js?v=308"></script>
 <script src="./hc-mantra-one-place-v216.js?v=299"></script>
 <link rel="stylesheet" href="./hc-flow-v220.css?v=299">
-<script src="./hc-flow-v220.js?v=308"></script>
+<script src="./hc-flow-v220.js?v=322"></script>
 <script src="./hc-meditation-navigation-v237.js?v=237"></script>
 <script src="./hc-kitchen-language-v234.js?v=304"></script>
 <script src="./hc-kitchen-akmal-guides-v300.js?v=304"></script>
 <link rel="stylesheet" href="./hc-cinema-v239.css?v=299">
-<script src="./hc-cinema-v239.js?v=308"></script>
+<script src="./hc-cinema-v239.js?v=322"></script>
 <link rel="stylesheet" href="./hc-content-stability-v243.css?v=299">
 <link rel="stylesheet" href="./hc-global-language-v245.css?v=299">
 <script src="./hc-global-language-v245.js?v=263"></script>
@@ -10812,26 +10812,26 @@ const heartclearAutoInstallPrompt=false;
 <!-- HeartClear v303: compact Home mini-player and simplified All Listening presentation. -->
 <script src="./hc-listening-local-audio-v290.js?v=293"></script>
 <script src="./hc-private-audio-v306.js?v=306"></script>
-<script src="./hc-listening-hub-v254.js?v=308"></script>
+<script src="./hc-listening-hub-v254.js?v=322"></script>
 <script src="./hc-home-layout-v256.js?v=257"></script>
 <script src="./hc-home-core-paths-v259.js?v=299"></script>
 <link rel="stylesheet" href="./hc-unified-visual-v259.css?v=299">
 <link rel="stylesheet" href="./hc-home-visible-v268.css?v=295">
 <link rel="stylesheet" href="./hc-home-tamil-calendar-v297.css?v=304">
-<script src="./hc-home-visible-v268.js?v=310"></script>
+<script src="./hc-home-visible-v268.js?v=322"></script>
 <script src="./hc-home-tamil-calendar-v297.js?v=297"></script>
 
 <!-- HeartClear v299: one shared warm palette across static and dynamically opened modules. -->
 <link rel="stylesheet" href="./hc-design-unified-v279.css?v=299" onload="document.documentElement.classList.remove('hc-booting')" onerror="document.documentElement.classList.remove('hc-booting')">
 
 <!-- HeartClear v311: invite-only Supabase Email Auth gate & friend-ready UI simplification. -->
-<link rel="stylesheet" href="./hc-auth-v311.css?v=321">
+<link rel="stylesheet" href="./hc-auth-v311.css?v=322">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer onload="window.__hcSupabaseSdkState='loaded'" onerror="window.__hcSupabaseSdkState='error'"></script>
-<script src="./hc-auth-v311.js?v=321" defer></script>
+<script src="./hc-auth-v311.js?v=322" defer></script>
 
-<!-- HeartClear v319: Shadows of Truth · Full-Screen English Audiobook Player (60 Studio-Mastered Chapters). -->
-<link rel="stylesheet" href="./hc-audiobook-v319.css?v=321">
-<script src="./hc-audiobook-v319.js?v=321" defer></script>
+<!-- HeartClear v322: Shadows of Truth · Full-Screen English & Tamil Audiobook Player (120 Studio-Mastered Chapters). -->
+<link rel="stylesheet" href="./hc-audiobook-v319.css?v=322">
+<script src="./hc-audiobook-v319.js?v=322" defer></script>
 </body>
 </html>
 

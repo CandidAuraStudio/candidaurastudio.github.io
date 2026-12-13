@@ -9,17 +9,16 @@ document.body.classList.add('hc-flow-enabled');
 try{if(typeof readerFontSize!=='undefined')readerFontSize=Math.max(22,Number(readerFontSize)||22)}catch(_){}
 const names={home:'Home',hcListening:'All Listening',hcExplorer:'Interactive Journeys',hcInfinityJourney:'Infinity Journey',practices:'Meditation',human:'Human Practice',humanCategory:'Human Practice',humanSession:'Human Practice',fearPractice:'Sound Familiarity',fearPlayer:'Listening',returnJourney:'Reflection',starterPath:'Starter Practice',quietTimer:'Quiet Timer',library:'Books & Reading',collection:'Audiobooks',bookReader:'Read Book',bookAudio:'Listen to Book',hcQuranStudy:'Qur’an',hcFatiha:'Al-Fatiha',hcLivingQuran:'The Living Qur’an',sacred:'Sacred Sound',sacredDetail:'Sacred Tradition',sacredSession:'Sacred Listening',soundHub:'Sounds',soundLab:'Sounds',soundLabPlayer:'Now Playing',player:'Now Playing',intro:'Introduction',prep:'Preparation',instructions:'Guidance',completion:'Completed',aftercare:'After Listening',hcDriveMedia:'Video Listening',omVideo:'Video',hcReels:'Reels',hcHeritageReader:'Human Knowledge',history:'History',downloads:'Offline',settings:'Settings',chakraGuide:'Practice Guide'};
 const top=document.createElement('div');top.id='hcFlowTop';
-top.innerHTML='<button id="hcFlowBack" type="button">‹ Back</button><span class="hc-flow-name" id="hcFlowName">HeartClear</span><button id="hcFlowHome" type="button">Home ⌂</button>';
+top.innerHTML='<button id="hcFlowBack" type="button">‹ Back</button><span class="hc-flow-name" id="hcFlowName">HeartClear</span><button id="hcFlowTopExplore" type="button" aria-label="Explore all experiences" aria-expanded="false">Explore</button><button id="hcFlowHome" type="button">Home ⌂</button>';
 // Header controls must be connected before getElementById binds their listeners.
 document.body.append(top);
 const dock=document.createElement('nav');dock.id='hcFlowDock';dock.setAttribute('aria-label','HeartClear main navigation');
-// All six final bottom destinations exist from the start. Search stays in Home.
-dock.innerHTML='<button id="hcFlowDockHome" type="button"><span aria-hidden="true">∞</span>Home</button>'+
- '<button id="hcFlowDockListen" type="button"><span aria-hidden="true">♫</span>Listen</button>'+
- '<button id="hcCinemaReels" type="button" aria-label="Reels"><span aria-hidden="true">▣</span>Reels</button>'+
- '<button id="hcCinemaExplore" type="button"><span aria-hidden="true">◇</span>Explore</button>'+
- '<button id="hcCinemaLibrary" type="button"><span aria-hidden="true">▤</span>Library</button>'+
- '<button id="hcCinemaSettings" type="button"><span aria-hidden="true">☷</span>Settings</button>';
+// Streamlined 5-tab bottom dock: Home, Listening, Reels, Books, Settings.
+dock.innerHTML='<button id="hcFlowDockHome" type="button"><span aria-hidden="true">∞</span><span class="hc-dock-label">Home</span></button>'+
+ '<button id="hcFlowDockListen" type="button"><span aria-hidden="true">♫</span><span class="hc-dock-label">Listening</span></button>'+
+ '<button id="hcCinemaReels" type="button" aria-label="Reels"><span aria-hidden="true">▣</span><span class="hc-dock-label">Reels</span></button>'+
+ '<button id="hcCinemaLibrary" type="button"><span aria-hidden="true">▤</span><span class="hc-dock-label">Books</span></button>'+
+ '<button id="hcCinemaSettings" type="button"><span aria-hidden="true">☷</span><span class="hc-dock-label">Settings</span></button>';
 document.body.append(dock);
 const experiences=[
  ['Meditation','Easy listening, morning to night',()=>window.show?.('practices')],
@@ -134,12 +133,14 @@ function openExplore(){
  exIndex=0;exDraw();
  explore.hidden=false;document.body.classList.add('hc-flow-modal-open');
  $('hcCinemaExplore')?.setAttribute('aria-expanded','true');
+ $('hcFlowTopExplore')?.setAttribute('aria-expanded','true');
  $('hcFlowExploreClose').focus({preventScroll:true});
 }
 function closeExplore(restoreFocus=true){
  const wasOpen=!explore.hidden;
  explore.hidden=true;document.body.classList.remove('hc-flow-modal-open');
  $('hcCinemaExplore')?.setAttribute('aria-expanded','false');
+ $('hcFlowTopExplore')?.setAttribute('aria-expanded','false');
  const prev=exFocus;exFocus=null;
  if(wasOpen&&restoreFocus&&prev?.isConnected&&typeof prev.focus==='function'&&prev.getClientRects?.().length){
   prev.focus({preventScroll:true});
@@ -196,8 +197,9 @@ function goBack(){
 $('hcFlowBack').addEventListener('click',goBack);
 $('hcFlowHome').addEventListener('click',bigHome);
 $('hcFlowDockHome').addEventListener('click',bigHome);
-$('hcCinemaExplore').setAttribute('aria-expanded','false');
-$('hcCinemaExplore').addEventListener('click',()=>{if(!explore.hidden)closeExplore(true);else openExplore()});
+$('hcFlowTopExplore')?.addEventListener('click',()=>{if(!explore.hidden)closeExplore(true);else openExplore()});
+$('hcCinemaExplore')?.setAttribute('aria-expanded','false');
+$('hcCinemaExplore')?.addEventListener('click',()=>{if(!explore.hidden)closeExplore(true);else openExplore()});
 $('hcCinemaLibrary').addEventListener('click',()=>window.show?.('library'));
 $('hcCinemaSettings').addEventListener('click',()=>window.show?.('settings'));
 $('hcCinemaReels').addEventListener('click',()=>{
@@ -283,7 +285,7 @@ function sync(){
    ['hcListening','soundHub','soundLab','soundLabPlayer','player','bookAudio','humanSession','sacredSession','fearPlayer'].includes(route)?'hcFlowDockListen':
    ['library','collection','bookReader','downloads'].includes(route)?'hcCinemaLibrary':
    ['settings','history'].includes(route)?'hcCinemaSettings':
-   detail||['practices','human','humanCategory','sacred','sacredDetail','hcQuranStudy','hcFatiha','hcLivingQuran','chakraGuide','hcHeritageReader','hcExplorer','hcInfinityJourney','starterPath','quietTimer','returnJourney','fearPractice'].includes(route)?'hcCinemaExplore':null;
+   detail||['practices','human','humanCategory','sacred','sacredDetail','hcQuranStudy','hcFatiha','hcLivingQuran','chakraGuide','hcHeritageReader','hcExplorer','hcInfinityJourney','starterPath','quietTimer','returnJourney','fearPractice'].includes(route)?'hcFlowDockHome':null;
  if(navId)$(navId)?.setAttribute('aria-current','page');
 }
 /* v237: retain original meditation catalogue and advanced Sounds controls. */

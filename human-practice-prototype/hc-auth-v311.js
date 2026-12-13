@@ -1186,6 +1186,13 @@
 
       const display = getDisplayIdentity(currentSession && currentSession.user, currentMember) || 'Friend';
       const email = getMemberEmail(currentSession && currentSession.user, currentMember);
+      const firstName = String(display || '').trim().split(/\s+/)[0] || '';
+      const greetingSub = document.querySelector('#home .hc-daily-family');
+      if (greetingSub) {
+        greetingSub.textContent = firstName && !firstName.includes('@')
+          ? 'Welcome, ' + firstName
+          : 'Welcome to HeartClear';
+      }
       if (identityEl) {
         identityEl.textContent = 'Signed in as ' + display;
         identityEl.title = email || display;
