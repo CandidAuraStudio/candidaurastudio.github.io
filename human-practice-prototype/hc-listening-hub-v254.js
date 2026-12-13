@@ -13,10 +13,10 @@ const tabs=$('hclTabs'),results=$('hclResults'),search=$('hclSearch'),status=$('
 const groups=[['all','All'],['private','On This Device'],['meditation','Meditation'],['breathing','Breathing'],['islamic','Islamic'],['hindu','Hindu'],['bible','Bible'],['buddhist','Buddhist'],['quran','Qur’an'],['nature','Nature & Sounds'],['books','Audiobooks']];
 let current='all';
 const guided=[
- ['wake','Deep Wake Up','10 min · guided audio','https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/f4d262f6-56fe-40e3-84ea-930c11fe7c54.mp3',600],
- ['noon','Noon Reset','40 min · guided audio','https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/b7f691a0-16a1-4449-b143-38e7b3be74df.mp3',2400],
- ['evening','Evening Release','60 min · guided audio','https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/93c0e1fe-0e8b-4e7e-9277-47edf8dd0b63.mp3',3600],
- ['sleep','Deep Sleep','60 min · guided audio','https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/74f43c24-d734-4ace-b1d0-f1c3263cb299.mp3',3600]
+ ['wake','Deep Wake Up','10 min · guided audio','./media/HeartClear_Organic_Bansuri_10min_96k.m4a',600],
+ ['noon','Noon Reset','40 min · guided audio','./media/meditations/edition-15-rewire-subconscious-journey.mp3',2400],
+ ['evening','Evening Release','60 min · guided audio','./media/meditations/edition-14-gentle-breathwork-journey.mp3',3600],
+ ['sleep','Deep Sleep','60 min · guided audio','./media/meditations/om-ambient-432hz-18min.mp3',3600]
 ];
 const breath=[
  ['Energy Breathwork','10 min · original video','17te3Zv0HblXhmSBWuBknyf4Lp8DsjfKl'],
