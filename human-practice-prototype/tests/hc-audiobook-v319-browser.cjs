@@ -144,7 +144,7 @@ async function auditContainerContrast(page, selector, label) {
         if (c && c.a > 0) layers.push(c);
         cur = cur.parentElement;
       }
-      let bg = { r: 247, g: 243, b: 235, a: 1 };
+      let bg = { r: 16, g: 14, b: 11, a: 1 };
       for (let i = layers.length - 1; i >= 0; i--) bg = composite(layers[i], bg);
       return bg;
     };
@@ -217,6 +217,12 @@ async function runViewport(browser, origin, label, viewport) {
   // 2. Open Full-Screen Audiobook Player & inspect 60 chapters grouped by 3 Acts.
   await page.locator('#hcListeningShadowsAudiobook [data-sot-chapters-btn]').click();
   await page.waitForSelector('#hcAudiobookFullScreen', { state: 'visible' });
+  const darkPalette = await page.evaluate(() => ({
+    cardBg: getComputedStyle(document.getElementById('hcListeningShadowsAudiobook')).backgroundColor,
+    fsBg: getComputedStyle(document.getElementById('hcAudiobookFullScreen')).backgroundColor
+  }));
+  assert.equal(darkPalette.cardBg, 'rgb(28, 23, 18)', `${label}: Audiobook card must use warm dark #1c1712 surface`);
+  assert.equal(darkPalette.fsBg, 'rgb(16, 14, 11)', `${label}: Fullscreen Audiobook player must use warm dark #100e0b background`);
   await auditContainerContrast(page, '#hcAudiobookFullScreen', label + ' fullscreen');
 
   const structure = await page.evaluate(() => {

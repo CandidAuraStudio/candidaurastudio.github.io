@@ -444,7 +444,7 @@ async function auditScreenContrast(page, screenSelector, label, modeLabel) {
         if (bg && bg.a >= 0.99) break;
         cur = cur.parentElement;
       }
-      let base = { r: 247, g: 243, b: 235, a: 1 };
+      let base = { r: 16, g: 14, b: 11, a: 1 };
       for (let i = chain.length - 1; i >= 0; i--) {
         base = composite(chain[i], base);
       }
@@ -507,8 +507,8 @@ async function auditScreenContrast(page, screenSelector, label, modeLabel) {
 
   assert.equal(
     result.bodyBg,
-    'rgb(247, 243, 235)',
-    `${label} [${modeLabel}] ${screenSelector}: body background must be warm #f7f3eb (got ${result.bodyBg})`
+    'rgb(16, 14, 11)',
+    `${label} [${modeLabel}] ${screenSelector}: body background must be warm dark #100e0b (got ${result.bodyBg})`
   );
   assert.ok(result.checked > 0, `${label} [${modeLabel}] ${screenSelector}: expected visible elements to audit`);
   assert.deepEqual(
@@ -579,8 +579,8 @@ async function runViewportSuite(browser, origin, label, viewport) {
       overflow: gate.scrollWidth > window.innerWidth + 1
     };
   });
-  assert.equal(gateSnap.bg, 'rgb(247, 243, 235)', `${label}: gate background must be #f7f3eb`);
-  assert.equal(gateSnap.color, 'rgb(31, 36, 33)', `${label}: gate ink must be #1f2421`);
+  assert.equal(gateSnap.bg, 'rgb(16, 14, 11)', `${label}: gate background must be warm dark #100e0b`);
+  assert.equal(gateSnap.color, 'rgb(245, 239, 230)', `${label}: gate ink must be warm ivory #f5efe6`);
   assert.equal(gateSnap.lockedClass, true, `${label}: html must have hc-auth-locked while signed out`);
   assert.equal(gateSnap.appAriaHidden, 'true', `${label}: .app must be aria-hidden while signed out`);
   assert.equal(gateSnap.appInert, true, `${label}: .app must be inert while signed out`);
@@ -709,9 +709,9 @@ async function runViewportSuite(browser, origin, label, viewport) {
     });
     assert.equal(gitaCheck.hasOldHome7, false, `${label}: #hcHomeGuided7 must not appear on #home`);
     assert.equal(gitaCheck.hasQuickGrid, false, `${label}: #hcHomeQuickGrid must not appear on #home`);
-    assert.equal(gitaCheck.titleColor, 'rgb(31, 27, 22)', `${label} [${mode}]: Bhagavad Gita heading must be #1f1b16`);
-    assert.equal(gitaCheck.selectColor, 'rgb(31, 27, 22)', `${label} [${mode}]: Bhagavad Gita chapter <select> text must be #1f1b16`);
-    assert.equal(gitaCheck.selectBg, 'rgb(255, 255, 255)', `${label} [${mode}]: Bhagavad Gita chapter <select> bg must be #ffffff`);
+    assert.equal(gitaCheck.titleColor, 'rgb(245, 239, 230)', `${label} [${mode}]: Bhagavad Gita heading must be warm ivory #f5efe6`);
+    assert.equal(gitaCheck.selectColor, 'rgb(245, 239, 230)', `${label} [${mode}]: Bhagavad Gita chapter <select> text must be warm ivory #f5efe6`);
+    assert.equal(gitaCheck.selectBg, 'rgb(37, 30, 24)', `${label} [${mode}]: Bhagavad Gita chapter <select> bg must be warm dark #251e18`);
 
     await page.locator('#hcFlowDockListen').click();
     await page.waitForSelector('#hcListening.active', { state: 'visible' });
@@ -747,11 +747,11 @@ async function runViewportSuite(browser, origin, label, viewport) {
   });
   assert.equal(listening15.count, 15, `${label}: expected all 15 editions in All Listening`);
   assert.equal(listening15.libraryCount, 15, `${label}: expected all 15 editions in Library`);
-  assert.equal(listening15.ready, 11, `${label}: expected 11 playable MP3 editions`);
-  assert.equal(listening15.pending, 4, `${label}: expected 4 clean Audio pending editions`);
+  assert.equal(listening15.ready, 15, `${label}: expected all 15/15 playable MP3 editions`);
+  assert.equal(listening15.pending, 0, `${label}: expected ZERO Audio pending editions`);
   assert.equal(listening15.visibleDupRows, 0, `${label}: duplicate meditation rows in #hclResults must stay hidden`);
 
-  await page.locator('#hcListeningGuided15 .hc-med15-item[data-med15-key="ed-dmt-15"]').click();
+  await page.locator('#hcListeningGuided15 .hc-med15-item[data-med15-key="ed-energy-10"]').click();
   await page.evaluate(() => {
     const mini = document.getElementById('globalMini');
     if (mini) mini.classList.add('show');

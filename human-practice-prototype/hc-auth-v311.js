@@ -197,14 +197,14 @@
     { key: 'allahuAkmal', title: 'Allahu Hu - Breath Reflection', meta: 'Akmal · 24:32 · Guided devotional meditation', url: './media/voice/Allahu_Hu_Breath_Reflection_Akmal.m4a', duration: 1472 },
     { key: 'deep', title: 'Deep Stillness', meta: '17 min · Long quiet meditation', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/e13e7587-23c0-408a-9f0c-b75177ce8fbe.mp3', duration: 1020 },
     { key: 'mantra', title: 'Mantra Bed', meta: '8 min · Steady contemplative chant', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/24c10e62-fbde-483b-bb36-5646c5715d2d.mp3', duration: 480 },
-    { key: 'ed-energy-10', title: '10 Minute Energy Breathwork Routine', meta: '10 min · Breath of Fire & Funnel breathing', url: '', duration: 600 },
-    { key: 'ed-ego-432', title: '15 Min Quiet the Ego Mind — 432Hz', meta: '15 min · 3 rounds + 432Hz music', url: '', duration: 900 },
-    { key: 'ed-retention-15', title: '15 Min Long Retention Breathwork', meta: '15 min · 3 rounds with extended breath holds', url: './media/meditations/edition-10-long-retention-breathwork.mp3', duration: 1590 },
-    { key: 'ed-dmt-15', title: '15 Min Psychedelic Breathwork for DMT Release', meta: '15 min · 3 rounds + retentions', url: './media/meditations/edition-11-psychedelic-dmt-breathwork.mp3', duration: 1134 },
-    { key: 'ed-ancient-15', title: '15 Min Ancient Technique Breathwork', meta: '15 min · 5 rounds shamanic breathing', url: './media/meditations/edition-12-ancient-technique-breathwork.mp3', duration: 1464 },
-    { key: 'ed-manifest-15', title: '15 Min Manifest Elevated Emotions', meta: '15 min · Heart-centered gratitude breathwork', url: '', duration: 900 },
-    { key: 'ed-gentle-20', title: '20 Min Gentle Breathwork Journey', meta: '20 min · Slow rhythmic nasal/mouth journey', url: '', duration: 1200 },
-    { key: 'ed-rewire-40', title: '40 Min Rewire Subconscious Mind Journey', meta: '40 min · Connected breath + affirmations', url: './media/meditations/edition-15-rewire-subconscious-journey.mp3', duration: 3600 }
+    { key: 'ed-energy-10', title: '10 Minute Energy Breathwork Routine', meta: '15:47 · Breath of Fire & Funnel breathing', url: './media/meditations/edition-08-energy-breathwork-routine.mp3', duration: 947 },
+    { key: 'ed-ego-432', title: '15 Min Quiet the Ego Mind — 432Hz', meta: '20:02 · 3 rounds + 432Hz music', url: './media/meditations/edition-09-quiet-ego-mind-432hz.mp3', duration: 1202 },
+    { key: 'ed-retention-15', title: '15 Min Long Retention Breathwork', meta: '26:30 · 3 rounds with extended breath holds', url: './media/meditations/edition-10-long-retention-breathwork.mp3', duration: 1590 },
+    { key: 'ed-dmt-15', title: '15 Min Psychedelic Breathwork for DMT Release', meta: '18:54 · 3 rounds + retentions', url: './media/meditations/edition-11-psychedelic-dmt-breathwork.mp3', duration: 1134 },
+    { key: 'ed-ancient-15', title: '15 Min Ancient Technique Breathwork', meta: '24:24 · 5 rounds shamanic breathing', url: './media/meditations/edition-12-ancient-technique-breathwork.mp3', duration: 1464 },
+    { key: 'ed-manifest-15', title: '15 Min Manifest Elevated Emotions', meta: '16:10 · Heart-centered gratitude breathwork', url: './media/meditations/edition-13-manifest-elevated-emotions.mp3', duration: 970 },
+    { key: 'ed-gentle-20', title: '20 Min Gentle Breathwork Journey', meta: '25:08 · Slow rhythmic nasal/mouth journey', url: './media/meditations/edition-14-gentle-breathwork-journey.mp3', duration: 1508 },
+    { key: 'ed-rewire-40', title: '40 Min Rewire Subconscious Mind Journey', meta: '60:00 · Connected breath + affirmations', url: './media/meditations/edition-15-rewire-subconscious-journey.mp3', duration: 3600 }
   ];
 
   const DEDUP_LISTENING_RECORD_IDS = new Set([

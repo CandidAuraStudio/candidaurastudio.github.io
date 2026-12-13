@@ -124,7 +124,7 @@ async function runViewportSuite(browser,origin,label,viewport){
 
   // --- 1. Version stamp & SW Update Banner ("Update Available — Tap to Refresh" + SKIP_WAITING reload) ---
   const versionText=await page.locator('.app-version').first().textContent();
-  assert(versionText && versionText.includes('HC v320'),`${label}: expected HC v320 version stamp, got ${versionText}`);
+  assert(versionText && versionText.includes('HC v321'),`${label}: expected HC v321 version stamp, got ${versionText}`);
 
   const initialSwState=await page.evaluate(()=>window.hcSwUpdate.getState());
   assert.equal(initialSwState.shown,false,`${label}: update banner must stay hidden on initial clean load`);

@@ -126,12 +126,12 @@ for (const marker of [
   assert(abJs.includes(marker), `hc-audiobook-v319.js missing expected marker: ${marker}`);
 }
 
-assert(indexHtml.includes('./hc-audiobook-v319.css?v=319'), 'index.html must load ./hc-audiobook-v319.css?v=319');
-assert(indexHtml.includes('./hc-audiobook-v319.js?v=319'), 'index.html must load ./hc-audiobook-v319.js?v=319');
-assert(/const APP_CACHE='heartclear-v3(19-audiobook|20-direct-[a-z]+)';/.test(swJs), 'sw.js must set APP_CACHE to heartclear-v319+');
+assert(/\.\/hc-audiobook-v319\.css\?v=3(19|21)/.test(indexHtml), 'index.html must load ./hc-audiobook-v319.css');
+assert(/\.\/hc-audiobook-v319\.js\?v=3(19|21)/.test(indexHtml), 'index.html must load ./hc-audiobook-v319.js');
+assert(/const APP_CACHE='heartclear-v3(19|20|21)[^']*';/.test(swJs), 'sw.js must set APP_CACHE to heartclear-v319+');
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"), 'sw.js must preserve MEDIA_CACHE');
-assert(swJs.includes('./hc-audiobook-v319.css?v=319'), 'sw.js must precache ./hc-audiobook-v319.css?v=319');
-assert(swJs.includes('./hc-audiobook-v319.js?v=319'), 'sw.js must precache ./hc-audiobook-v319.js?v=319');
+assert(/\.\/hc-audiobook-v319\.css\?v=3(19|21)/.test(swJs), 'sw.js must precache ./hc-audiobook-v319.css');
+assert(/\.\/hc-audiobook-v319\.js\?v=3(19|21)/.test(swJs), 'sw.js must precache ./hc-audiobook-v319.js');
 assert(swJs.includes('./hc-shadows-audiobook-en.json?v=319'), 'sw.js must precache ./hc-shadows-audiobook-en.json?v=319');
 assert(!swJs.includes('media/audiobook/'), 'sw.js must NEVER precache heavy MP3 binaries');
 

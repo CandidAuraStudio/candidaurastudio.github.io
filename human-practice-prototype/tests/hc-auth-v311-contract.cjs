@@ -74,16 +74,18 @@ for (const [name, src] of [['hc-auth-v311.css', authCss], ['hc-auth-v311.js', au
     );
   }
 }
-assert(authCss.includes('#f7f3eb'), 'hc-auth-v311.css must use warm #f7f3eb gate palette');
-assert(authCss.includes('#1f2421'), 'hc-auth-v311.css must use warm #1f2421 ink palette');
+assert(authCss.includes('#100e0b'), 'hc-auth-v311.css must use warm dark #100e0b background');
+assert(authCss.includes('#1c1712'), 'hc-auth-v311.css must use warm dark #1c1712 card surface');
+assert(authCss.includes('#ffd99a'), 'hc-auth-v311.css must use warm #ffd99a gold accent');
+assert(authCss.includes('#f5efe6'), 'hc-auth-v311.css must use crisp warm #f5efe6 ivory ink');
 
 // 3. index.html & sw.js registration checks.
-assert(indexHtml.includes('./hc-auth-v311.css?v=320'), 'index.html must load ./hc-auth-v311.css?v=320');
+assert(indexHtml.includes('./hc-auth-v311.css?v=321'), 'index.html must load ./hc-auth-v311.css?v=321');
 assert(indexHtml.includes('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'), 'index.html must load Supabase JS v2 CDN');
-assert(indexHtml.includes('./hc-auth-v311.js?v=320'), 'index.html must load ./hc-auth-v311.js?v=320');
-assert(swJs.includes('./hc-auth-v311.css?v=320'), 'sw.js must precache ./hc-auth-v311.css?v=320');
-assert(swJs.includes('./hc-auth-v311.js?v=320'), 'sw.js must precache ./hc-auth-v311.js?v=320');
-assert(swJs.includes("const APP_CACHE='heartclear-v320-direct-audiobook';"), 'sw.js must bump APP_CACHE to heartclear-v320-direct-audiobook');
+assert(indexHtml.includes('./hc-auth-v311.js?v=321'), 'index.html must load ./hc-auth-v311.js?v=321');
+assert(swJs.includes('./hc-auth-v311.css?v=321'), 'sw.js must precache ./hc-auth-v311.css?v=321');
+assert(swJs.includes('./hc-auth-v311.js?v=321'), 'sw.js must precache ./hc-auth-v311.js?v=321');
+assert(swJs.includes("const APP_CACHE='heartclear-v321-dark-all15';"), 'sw.js must bump APP_CACHE to heartclear-v321-dark-all15');
 assert(swJs.includes("if(request.url.includes('.supabase.co/'))return;"), 'sw.js must pass Supabase Auth requests straight to network');
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"), 'sw.js must preserve MEDIA_CACHE');
 
@@ -126,9 +128,25 @@ for (const forbidden of [
   '6-Digit Email Code',
   'Verify 6-Digit Code',
   'not on the invitation list yet',
-  'invite-only'
+  'invite-only',
+  "url: ''"
 ]) {
-  assert.equal(authJs.includes(forbidden), false, 'hc-auth-v311.js must NOT contain removed friction copy: ' + forbidden);
+  assert.equal(authJs.includes(forbidden), false, 'hc-auth-v311.js must NOT contain removed friction copy or pending empty MP3 url: ' + forbidden);
+}
+
+for (const mp3File of [
+  'media/meditations/edition-08-energy-breathwork-routine.mp3',
+  'media/meditations/edition-09-quiet-ego-mind-432hz.mp3',
+  'media/meditations/edition-10-long-retention-breathwork.mp3',
+  'media/meditations/edition-11-psychedelic-dmt-breathwork.mp3',
+  'media/meditations/edition-12-ancient-technique-breathwork.mp3',
+  'media/meditations/edition-13-manifest-elevated-emotions.mp3',
+  'media/meditations/edition-14-gentle-breathwork-journey.mp3',
+  'media/meditations/edition-15-rewire-subconscious-journey.mp3'
+]) {
+  const fullMp3 = path.join(appRoot, mp3File);
+  assert(fs.existsSync(fullMp3) && fs.statSync(fullMp3).size > 100000, 'Expected mastered MP3 file on disk: ' + mp3File);
+  assert(authJs.includes('./' + mp3File), 'hc-auth-v311.js must wire ./' + mp3File);
 }
 
 for (const cssMarker of [
