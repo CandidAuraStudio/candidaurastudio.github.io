@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');const path=require('node:path');
     return url.startsWith('http://127.0.0.1:8765/')?r.continue():r.abort();
   });
   await page.addInitScript(()=>{window.__voices=[];window.SpeechRecognition=class{constructor(){window.__voices.push(this)}start(){this.saved=this.onresult}abort(){this.aborted=true}};});
-  await page.goto('http://127.0.0.1:8765/human-practice-prototype/',{waitUntil:'domcontentloaded'});
+  await page.addInitScript(()=>{localStorage.setItem('hc_member_session_v1',JSON.stringify({name:'CI Tester',email:'ci@heartclear.app',joinedAt:Date.now()}));});await page.goto('http://127.0.0.1:8765/human-practice-prototype/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.evaluate(()=>HCExploreCore.gameVersion),'evidence-1');
   const stats=await page.evaluate(()=>HCExploreCore.gameStats);assert.ok(stats.publicFigures>=100);
   const dialog=page.locator('#hcExploreDialog');
