@@ -48,10 +48,10 @@ hub.setAttribute('aria-label','Mantra and chanting recordings');
 hub.innerHTML=
  '<div class="hc-mantra-head"><h3>Mantra &amp; Chanting</h3><button type="button" class="hc-mantra-back" id="hcMantraBackV216">← Sounds</button></div>'+
  '<div class="hc-mantra-item hc-mantra-original"><h4>OM Chanting &amp; Singing Bowls · 3:33:33</h4><p>Full original recording · play inside HeartClear.</p><button type="button" data-mantra-drive="hinduOm">▶ Listen · 3h 33m</button></div>'+
- '<div class="hc-mantra-item"><h4>Mantra Bed · 8 min</h4><p>Separate short audio.</p><button type="button" data-mantra-play="mantra">▶ Play audio</button></div>'+
+ '<div class="hc-mantra-item"><h4>OM Chanting 432Hz · 18 min</h4><p>Separate short audio.</p><button type="button" data-mantra-play="mantra">▶ Play audio</button></div>'+
  '<div class="hc-mantra-item"><h4>Acoustic Bansuri · flute</h4><p>Instrumental audio.</p><button type="button" data-mantra-play="organicBansuri">▶ Play audio</button></div>'+
  '<div class="hc-mantra-item hc-mantra-original"><h4>Krishna Flute · 66 min</h4><p>Original video · play inside HeartClear.</p><button type="button" data-mantra-drive="hinduKrishnaFlute">▶ Listen here</button></div>'+
- '<p class="hc-mantra-note" role="status" id="hcMantraStatusV216">The full OM file is an MP4 with audio. A separate WAV or MP3 has not been published.</p>';
+ '<p class="hc-mantra-note" role="status" id="hcMantraStatusV216">432Hz OM Chanting & Singing Bowls audio is active and plays directly inside HeartClear.</p>';
 header.insertAdjacentElement('afterend',entrance);
 entrance.insertAdjacentElement('afterend',hub);
 function setOpen(on){

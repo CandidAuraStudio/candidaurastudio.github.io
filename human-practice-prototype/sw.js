@@ -1,4 +1,4 @@
-const APP_CACHE='heartclear-v322-cafe-emerald-trilingual';
+const APP_CACHE='heartclear-v323-local-audio';
 const MEDIA_CACHE='heartclear-media-v1';
 
 function isCoreAppShellRequest(requestUrl){

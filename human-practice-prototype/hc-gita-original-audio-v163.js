@@ -26,7 +26,7 @@ function url(lang,n){
  if(lang==='ta')return 'https://bhagavadgitaclass.com/wp-content/audio/Bhagavad-Gita-Recitation/Bhagavad_Gita_Recitation_in_Sanskrit_with_Tamil_Translations/Bhagavad_Gita_Recitation_Chapter-'+pad(n)+'_in_Sanskrit_with_Tamil_Translations.mp3';
  return '';
 }
-const omUrl='https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/24c10e62-fbde-483b-bb36-5646c5715d2d.mp3';
+const omUrl='./media/meditations/om-chanting-432hz-18min.mp3';
 // This is the existing 8-minute HeartClear Mantra Bed, not the user's long OM video.
 // The original 1.3-second OM sample is retained in the expanded source credits.
 const omSource='https://commons.wikimedia.org/wiki/File:Om.ogg';
@@ -146,7 +146,7 @@ function restoreSavedPosition(wanted){
 }
 function stop(){savePosition(true);++playToken;audio.pause();audio.removeAttribute('src');audio.load();src='';omCompleted=0;playing=false;el('hcgPlay').textContent='▶';syncSeek();informHome();if(typeof renderGlobalMini==='function')renderGlobalMini()}
 function update(){
- el('hcgHeader').textContent=mode==='om'?'Mantra Bed · 8-minute audio':'Bhagavad Gita · Original voice';
+ el('hcgHeader').textContent=mode==='om'?'OM Chanting & Singing Bowls · 18-min audio':'Bhagavad Gita · Original voice';
  el('hcgLangRow').hidden=mode==='om';el('hcgChapterRow').hidden=mode==='om';
  el('hcgDurationRow').hidden=true; // Never advertise a 1h/3h original from an 8-minute loop.
  el('hcgDuration').value=String(omTarget);
@@ -257,7 +257,7 @@ audio.addEventListener('error',()=>{playing=false;el('hcgPlay').textContent='▶
 document.addEventListener('play',event=>{if(event.target instanceof HTMLMediaElement&&event.target!==audio&&!audio.paused)audio.pause()},true);
 window.hcGitaPlayerState=()=>{
  if(!audio.getAttribute('src'))return null;
- return {key:'gita',el:audio,title:mode==='om'?'Mantra Bed · 8 min':'Bhagavad Gita · '+labels[lang]+' · Chapter '+chapter,
+ return {key:'gita',el:audio,title:mode==='om'?'OM Chanting · 18 min':'Bhagavad Gita · '+labels[lang]+' · Chapter '+chapter,
  meta:mode==='om'?'Mantra · '+timeLabel(omCompleted+Number(audio.currentTime||0))+' / '+timeLabel(omTarget):'Gita · '+chapter+' / 18 · '+(typeof fmt==='function'?fmt(audio.currentTime||0):''),
  screen:'sacredDetail'};
 };

@@ -190,13 +190,13 @@
 
   /* === Unified 15 Guided Meditations & Breathwork Editions === */
   const GUIDED_MEDITATIONS_15 = [
-    { key: 'hcl-wake', title: 'Deep Wake Up', meta: '10 min · Morning guided breath', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/f4d262f6-56fe-40e3-84ea-930c11fe7c54.mp3', duration: 600 },
-    { key: 'hcl-noon', title: 'Noon Reset', meta: '40 min · Midday guided breath', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/b7f691a0-16a1-4449-b143-38e7b3be74df.mp3', duration: 2400 },
-    { key: 'hcl-evening', title: 'Evening Release', meta: '60 min · Evening guided breath', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/93c0e1fe-0e8b-4e7e-9277-47edf8dd0b63.mp3', duration: 3600 },
-    { key: 'hcl-sleep', title: 'Deep Sleep', meta: '60 min · Night restful meditation', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/74f43c24-d734-4ace-b1d0-f1c3263cb299.mp3', duration: 3600 },
+    { key: 'hcl-wake', title: 'Deep Wake Up', meta: '10 min · Morning guided breath', url: './media/HeartClear_Organic_Bansuri_10min_96k.m4a', duration: 600 },
+    { key: 'hcl-noon', title: 'Noon Reset', meta: '40 min · Midday guided breath', url: './media/meditations/edition-15-rewire-subconscious-journey.mp3', duration: 2400 },
+    { key: 'hcl-evening', title: 'Evening Release', meta: '60 min · Evening guided breath', url: './media/meditations/edition-14-gentle-breathwork-journey.mp3', duration: 3600 },
+    { key: 'hcl-sleep', title: 'Deep Sleep', meta: '60 min · Night restful meditation', url: './media/meditations/om-ambient-432hz-18min.mp3', duration: 3600 },
     { key: 'allahuAkmal', title: 'Allahu Hu - Breath Reflection', meta: 'Akmal · 24:32 · Guided devotional meditation', url: './media/voice/Allahu_Hu_Breath_Reflection_Akmal.m4a', duration: 1472 },
-    { key: 'deep', title: 'Deep Stillness', meta: '17 min · Long quiet meditation', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/e13e7587-23c0-408a-9f0c-b75177ce8fbe.mp3', duration: 1020 },
-    { key: 'mantra', title: 'Mantra Bed', meta: '8 min · Steady contemplative chant', url: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/24c10e62-fbde-483b-bb36-5646c5715d2d.mp3', duration: 480 },
+    { key: 'deep', title: 'Deep Stillness', meta: '17 min · Long quiet meditation', url: './media/HeartClear_Organic_Bansuri_15min_96k.m4a', duration: 1020 },
+    { key: 'mantra', title: 'Mantra Bed', meta: '8 min · Steady contemplative chant', url: './media/meditations/om-chanting-432hz-18min.mp3', duration: 480 },
     { key: 'ed-energy-10', title: '10 Minute Energy Breathwork Routine', meta: '15:47 · Breath of Fire & Funnel breathing', url: './media/meditations/edition-08-energy-breathwork-routine.mp3', duration: 947 },
     { key: 'ed-ego-432', title: '15 Min Quiet the Ego Mind — 432Hz', meta: '20:02 · 3 rounds + 432Hz music', url: './media/meditations/edition-09-quiet-ego-mind-432hz.mp3', duration: 1202 },
     { key: 'ed-retention-15', title: '15 Min Long Retention Breathwork', meta: '26:30 · 3 rounds with extended breath holds', url: './media/meditations/edition-10-long-retention-breathwork.mp3', duration: 1590 },
