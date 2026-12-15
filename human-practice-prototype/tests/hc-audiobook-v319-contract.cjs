@@ -220,7 +220,7 @@ for (const marker of [
 
 assert(indexHtml.includes('./hc-audiobook-v319.css?v=322'), 'index.html must load ./hc-audiobook-v319.css?v=322');
 assert(indexHtml.includes('./hc-audiobook-v319.js?v=322'), 'index.html must load ./hc-audiobook-v319.js?v=322');
-assert(swJs.includes("const APP_CACHE='heartclear-v322-cafe-emerald-trilingual';"), 'sw.js must set APP_CACHE to heartclear-v322-cafe-emerald-trilingual');
+assert(swJs.includes("const APP_CACHE='heartclear-v324-layout-fix';"), 'sw.js must set APP_CACHE to heartclear-v324-layout-fix');
 assert(swJs.includes("const MEDIA_CACHE='heartclear-media-v1';"), 'sw.js must preserve MEDIA_CACHE');
 assert(swJs.includes('./hc-audiobook-v319.css?v=322'), 'sw.js must precache ./hc-audiobook-v319.css?v=322');
 assert(swJs.includes('./hc-audiobook-v319.js?v=322'), 'sw.js must precache ./hc-audiobook-v319.js?v=322');
@@ -235,5 +235,5 @@ assert.equal(/service_role/i.test(abJs + abCss + JSON.stringify(manifestEn) + JS
 
 console.log(
   `PASS: HC v322 contract verified — 60 EN (${(enBytes / 1048576).toFixed(1)} MB) + 60 TA (${(taBytes / 1048576).toFixed(1)} MB) ID3v2.3 MP3 chapters, ` +
-  `total site ${(totalSiteBytes / 1048576).toFixed(1)} MB (< 960 MB), 60-chapter EN/TA/SI books synced & clean, café coffee + gold + emerald theme, APP_CACHE='heartclear-v322-cafe-emerald-trilingual'.`
+  `total site ${(totalSiteBytes / 1048576).toFixed(1)} MB (< 960 MB), 60-chapter EN/TA/SI books synced & clean, café coffee + gold + emerald theme, APP_CACHE='heartclear-v324-layout-fix'.`
 );
