@@ -1,4 +1,4 @@
-const APP_CACHE='heartclear-v324-layout-fix';
+const APP_CACHE='heartclear-v322-layout-fix';
 const MEDIA_CACHE='heartclear-media-v1';
 
 function isCoreAppShellRequest(requestUrl){
