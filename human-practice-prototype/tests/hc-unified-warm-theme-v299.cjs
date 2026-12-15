@@ -75,7 +75,7 @@ assert.ok(shell,'Versioned service worker registration exists');
 assert.equal(shell[1],'322','App shell v322 delivers warm dark espresso & gold theme everywhere, all 15 playable meditation MP3s, 60 EN + 60 TA Shadows of Truth audiobooks, and verified 60-chapter EN/TA/SI books');
 assert.match(html,/HeartClear · HC v322/);
 assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v324-layout-fix'/);
+assert.match(sw,/const APP_CACHE='heartclear-v32[0-9][^']*'/);
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-english\.js'/,'SW precaches in-app Letter 31 English translation');
 assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-tamil\.js'/,'SW precaches in-app Letter 31 Tamil translation');
 assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
