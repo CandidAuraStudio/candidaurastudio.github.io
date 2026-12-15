@@ -39,7 +39,7 @@ h2#chapterTitle{font:normal 28px/1.24 Georgia,serif;letter-spacing:-.016em;margi
 #endlink{text-align:center;font-size:12px;margin-top:32px}
 @media(max-width:425px){.brand{font-size:10px;letter-spacing:.05em}#coverPanel{margin:10px auto 10px;padding:12px 16px 12px}#coverPanel img{width:70px;height:100px}#coverPanel h1{font-size:19px}.bookpage{min-height:350px}h2#chapterTitle{font-size:24px}.headinner{padding:7px 8px}.tools{gap:4px}.tools button{padding:7px 8px;min-width:38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress-fill{transition:none}}
-</style></head>
+.preview-bar{max-width:var(--readWidth,670px);margin:10px auto 0;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.preview-meta{font-size:12px;color:var(--dim)}.preview-bar button{min-height:38px;padding:7px 12px;font-size:13px}</style></head>
 <body data-theme="night">
 <header><div class="headinner">
  <a href="../" aria-label="Return to HeartClear Books" style="font-size:20px;line-height:1.1" id="homeLink">‹</a>
@@ -48,7 +48,7 @@ h2#chapterTitle{font:normal 28px/1.24 Georgia,serif;letter-spacing:-.016em;margi
 </div><div id="settings"><label>Theme <select id="themeSelect"><option value="night">Night</option><option value="sepia">Warm paper</option><option value="light">White</option></select></label>
 <label>Text size <select id="fontSelect"><option value="17">Small</option><option value="19">Comfort</option><option value="21">Large</option><option value="23">Extra large</option></select></label><button id="resetBtn">Restart chapter</button></div></header>
 <section id="coverPanel"><img src="./human-cover.svg" alt="HUMAN WHEN YOU ARE ALONE, illustrated book cover"><div><h1>HUMAN<br>WHEN YOU ARE ALONE</h1><p>Come Outside the Paradox. Return to Love.</p><p>Akmal Mohamed Jabir</p><p>English Reader Review 1.6 · 27 chapters</p></div></section>
-<main>
+<main><div class="preview-bar" aria-label="Pre-Part-One audio preview"><span class="preview-meta">Before Part One · Audio Preview</span><button type="button" id="previewAudioBtn" aria-pressed="false">▶ Play Preview</button><audio id="beforePartOneAudio" preload="none" src="../media/audiobook/human-when-you-are-alone/before-part-one-preview.mp3"></audio></div>
 <div class="chapterhead"><select id="chapterSelect" aria-label="Choose chapter"></select><span id="progressLabel" class="prose-progress">Page 1</span></div>
 <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
 <article class="bookpage" aria-live="polite"><h2 id="chapterTitle"></h2><div id="pageText"></div><div class="pagefooter"><span id="pageCount"></span><span>Akmal Mohamed Jabir</span></div></article>
@@ -106,4 +106,4 @@ $('listenBtn').onclick=startListen;
 window.addEventListener('pagehide',()=>{persist();stop()});
 render();
 </script>
-</body></html>
+<script>(function(){const a=document.getElementById("beforePartOneAudio"),b=document.getElementById("previewAudioBtn");if(!a||!b)return;function sync(){const p=!a.paused;b.textContent=p?"⏸ Pause Preview":"▶ Play Preview";b.setAttribute("aria-pressed",p?"true":"false")}b.addEventListener("click",function(){if(a.paused){if(typeof speechSynthesis!=="undefined")try{speechSynthesis.cancel()}catch(_){}a.play().catch(function(){});}else{a.pause()}sync()});a.addEventListener("play",sync);a.addEventListener("pause",sync);a.addEventListener("ended",sync);})();</script></body></html>
