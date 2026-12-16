@@ -3,7 +3,7 @@
   window.__hcFixV324Loaded = true;
 
   function fixCalmHeader() {
-    const els = document.querySelectorAll('[class*="universal-calm"], [class*="UniversalCalm"], [data-hc-calm-eyebrow], .hc-calm-eyebrow');
+    const els = document.querySelectorAll('.hc-home-sec-kicker, [class*="universal-calm"], [class*="UniversalCalm"], [data-hc-calm-eyebrow], .hc-calm-eyebrow');
     els.forEach((el) => {
       el.classList.add('hc-calm-eyebrow');
       el.style.writingMode = 'horizontal-tb';

@@ -1,4 +1,6 @@
-/* HeartClear v324 layout & dock fix */
+/* HeartClear v324 home alignment & dock fix */
+.hc-home-sec-head,
+.hc-home-sec-kicker,
 [class*="universal-calm"],
 [class*="UniversalCalm"],
 [data-hc-calm-eyebrow],
@@ -14,6 +16,14 @@
   flex: 0 0 100% !important;
 }
 
+.hc-home-sec-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
 .hc-calm-hero-heading,
 .hc-calm-title {
   display: block !important;
@@ -22,7 +32,8 @@
   writing-mode: horizontal-tb !important;
 }
 
-/* Prevent mid-word awkward breaks on feature cards */
+/* Align home universal tiles and prevent mid-word breaks */
+.hc-home-universal-grid,
 .hc-calm-cards,
 .hc-feature-cards,
 .hc-listening-cards {
@@ -32,6 +43,8 @@
   width: 100% !important;
 }
 
+.hc-universal-tile,
+.hc-home-universal-grid *,
 .hc-calm-cards *,
 .hc-feature-cards *,
 .hc-listening-cards *,
@@ -40,6 +53,22 @@
   word-break: normal !important;
   overflow-wrap: break-word !important;
   hyphens: none !important;
+  min-width: 0 !important;
+}
+
+.hc-universal-tile {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  text-align: left !important;
+}
+
+.hc-universal-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  flex: 1 1 auto !important;
   min-width: 0 !important;
 }
 
