@@ -1,5 +1,4 @@
 /* HeartClear v324 home alignment & dock fix */
-.hc-home-sec-head,
 .hc-home-sec-kicker,
 [class*="universal-calm"],
 [class*="UniversalCalm"],
@@ -13,7 +12,6 @@
   word-break: normal !important;
   overflow-wrap: normal !important;
   letter-spacing: 0.14em !important;
-  flex: 0 0 100% !important;
 }
 
 .hc-home-sec-head {
@@ -21,7 +19,30 @@
   align-items: center !important;
   justify-content: space-between !important;
   gap: 10px !important;
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  writing-mode: horizontal-tb !important;
+}
+
+.hc-home-sec-head > div {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+.hc-home-sec-head h2 {
+  margin: 0 !important;
+  writing-mode: horizontal-tb !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+#home .hc-core-paths .hc-home-explore-pill,
+.hc-home-sec-head .hc-home-explore-pill {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
 }
 
 .hc-calm-hero-heading,
@@ -32,8 +53,34 @@
   writing-mode: horizontal-tb !important;
 }
 
-/* Align home universal tiles and prevent mid-word breaks */
-.hc-home-universal-grid,
+/* Align home universal tiles and prevent mid-word breaks or horizontal overflow */
+.hc-home-universal-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .hc-home-universal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .hc-universal-tile {
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+    align-items: start !important;
+  }
+  .hc-universal-action {
+    grid-column: 2 !important;
+    justify-self: start !important;
+    margin-top: 6px !important;
+  }
+  .hc-universal-copy,
+  .hc-universal-copy * {
+    overflow-wrap: normal !important;
+  }
+}
+
 .hc-calm-cards,
 .hc-feature-cards,
 .hc-listening-cards {
@@ -57,19 +104,23 @@
 }
 
 .hc-universal-tile {
-  display: flex !important;
+  display: grid !important;
+  grid-template-columns: 38px minmax(0, 1fr) auto !important;
   align-items: center !important;
-  justify-content: space-between !important;
   gap: 10px !important;
   text-align: left !important;
+  width: 100% !important;
 }
 
 .hc-universal-copy {
   display: flex !important;
   flex-direction: column !important;
   gap: 2px !important;
-  flex: 1 1 auto !important;
   min-width: 0 !important;
+}
+
+.hc-universal-action {
+  white-space: nowrap !important;
 }
 
 /* Fix duplicate "Reels Reels" and active pill tint in bottom dock */

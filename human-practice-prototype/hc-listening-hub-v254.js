@@ -14,9 +14,9 @@ const groups=[['all','All'],['private','On This Device'],['meditation','Meditati
 let current='all';
 const guided=[
  ['wake','Deep Wake Up','10 min · guided audio','./media/HeartClear_Organic_Bansuri_10min_96k.m4a',600],
- ['noon','Noon Reset','40 min · guided audio','./media/meditations/edition-15-rewire-subconscious-journey.mp3',2400],
- ['evening','Evening Release','60 min · guided audio','./media/meditations/edition-14-gentle-breathwork-journey.mp3',3600],
- ['sleep','Deep Sleep','60 min · guided audio','./media/meditations/om-ambient-432hz-18min.mp3',3600]
+ ['noon','Noon Reset','60 min · guided audio','./media/meditations/edition-15-rewire-subconscious-journey.mp3',3600],
+ ['evening','Evening Release','25 min · guided audio','./media/meditations/edition-14-gentle-breathwork-journey.mp3',1508],
+ ['sleep','Deep Sleep','18 min · guided audio','./media/meditations/om-ambient-432hz-18min.mp3',1080]
 ];
 const breath=[
  ['Energy Breathwork','10 min · original video','17te3Zv0HblXhmSBWuBknyf4Lp8DsjfKl'],
