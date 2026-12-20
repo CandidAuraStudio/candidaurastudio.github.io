@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0A0C0E" />
   <meta name="description" content="HeartClear — Private offline-first library for Breathwork, Scriptures, Audiobooks, Videos, Books &amp; Reels." />
   <title>HeartClear · VaultPlay Library</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=328" />
+  <link rel="manifest" href="./manifest.webmanifest?v=329" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=297" />
   <link rel="apple-touch-icon" href="./icon-192.png?v=295" />
   <style id="hc-refresh-first-paint">
@@ -51,12 +51,12 @@
   <!-- Consolidated VaultPlay List-First Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=328"
+    href="./hc-app.css?v=329"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v328">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v329">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
@@ -111,7 +111,7 @@
           <span aria-hidden="true">&larr;</span>
           <span>Back to Portal</span>
         </a>
-        <div class="vp-sidebar-ver">HeartClear · HC v328</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v329</div>
       </div>
     </aside>
 
@@ -185,6 +185,28 @@
             <a id="vpTheaterFallbackLink" class="vp-play-all-btn" target="_blank" rel="noopener noreferrer">Open Video &nearr;</a>
           </div>
         </div>
+      </section>
+
+      <!-- VaultPlay Inline Scripture Reader (Quran, Bible, Bhagavad Gita) -->
+      <section id="vpScriptureReader" class="vp-reader" aria-label="Scripture reader" hidden>
+        <div class="vp-reader-head">
+          <div class="vp-reader-meta">
+            <span id="vpReaderKicker" class="vp-reader-kicker"></span>
+            <h2 id="vpReaderTitle"></h2>
+            <small id="vpReaderSub"></small>
+          </div>
+          <div class="vp-reader-actions">
+            <button type="button" id="vpReaderPlayBtn" class="vp-play-all-btn vp-reader-play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>
+              <span>Listen</span>
+            </button>
+            <button type="button" id="vpReaderPrevBtn" class="vp-action-btn" aria-label="Previous chapter">&lsaquo; Prev</button>
+            <button type="button" id="vpReaderNextBtn" class="vp-action-btn" aria-label="Next chapter">Next &rsaquo;</button>
+            <button type="button" id="vpReaderCloseBtn" class="vp-action-btn" aria-label="Close scripture reader">Close</button>
+          </div>
+        </div>
+        <div id="vpReaderControls" class="vp-reader-controls"></div>
+        <div id="vpReaderBody" class="vp-reader-body" aria-live="polite"></div>
       </section>
 
       <!-- Dynamic List Container -->
@@ -262,11 +284,11 @@
   </nav>
 
   <!-- Consolidated VaultPlay Runtime -->
-  <script src="./hc-app.js?v=328" defer></script>
+  <script src="./hc-app.js?v=329" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=328').catch(function () {});
+        navigator.serviceWorker.register('./sw.js?v=329').catch(function () {});
       });
     }
   </script>

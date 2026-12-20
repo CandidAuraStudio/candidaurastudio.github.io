@@ -39,8 +39,9 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => {
         const el = document.querySelector('.vp-sidebar [data-count-for="all"]');
+        const scrEl = document.querySelector('.vp-sidebar [data-count-for="scriptures"]');
         const reelsEl = document.querySelector('.vp-sidebar [data-count-for="reels"]');
-        return el && Number(el.textContent.trim()) >= 160 && reelsEl && Number(reelsEl.textContent.trim()) === 32 && document.querySelectorAll('.vp-tr').length >= 15;
+        return el && Number(el.textContent.trim()) >= 330 && scrEl && Number(scrEl.textContent.trim()) === 182 && reelsEl && Number(reelsEl.textContent.trim()) === 32 && document.querySelectorAll('.vp-tr').length >= 15;
       });
 
       // Default landing section must be Breathwork
@@ -59,9 +60,9 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
         });
         return out;
       });
-      assert.ok(counts.all >= 160, 'Expected >= 160 All Library items (excluding Reels), got ' + counts.all);
+      assert.ok(counts.all >= 330, 'Expected >= 330 All Library items (excluding Reels), got ' + counts.all);
       assert.ok(counts.breathwork >= 15, 'Expected >= 15 breathwork items');
-      assert.ok(counts.scriptures >= 3, 'Expected >= 3 scripture items');
+      assert.equal(counts.scriptures, 182, 'Expected 182 scripture chapters (114 Quran + 50 Bible + 18 Gita)');
       assert.ok(counts.audiobooks >= 130, 'Expected >= 130 audiobook items');
       assert.equal(counts.videos, 4, 'Expected 4 Awakening R2 videos');
       assert.equal(counts.read, 5, 'Expected 5 readable books/letters');
@@ -118,13 +119,40 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       assert.ok((await page.locator('.vp-tr').count()) >= 2, '60m+ filter should show deep sessions');
       await page.locator('[data-filter-type="med"][data-filter-val="all"]').click();
 
-      // Scriptures filter pills
+      // Scriptures filter pills & VaultPlay inline reader (Quran 114, Bible 50, Gita 18)
       await page.locator('.vp-sidebar [data-nav="scriptures"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), counts.scriptures);
+      assert.equal(await page.locator('.vp-tr').count(), 182);
+
+      // Quran (114 surahs) + offline Al-Fatihah reader
       await page.locator('[data-filter-type="scripture"][data-filter-val="quran"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 1);
+      assert.equal(await page.locator('.vp-tr').count(), 114);
+      await page.locator('[data-read-scripture="quran:1"]').click();
+      await page.locator('#vpScriptureReader').waitFor({ state: 'visible' });
+      assert.match(await page.locator('#vpReaderTitle').innerText(), /Faatiha|Fatiha/i);
+      assert.equal(await page.locator('#vpReaderBody .vp-verse').count(), 7, 'Offline Al-Fatihah must show all 7 verses');
+
+      // Bible (50 Genesis chapters) + offline EN & Tamil story reader
+      await page.locator('[data-filter-type="scripture"][data-filter-val="bible"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 50);
+      await page.locator('[data-read-scripture="bible:1"]').click();
+      assert.match(await page.locator('#vpReaderTitle').innerText(), /Genesis 1/i);
+      assert.match(await page.locator('#vpReaderBody').innerText(), /God creates light/);
+
+      // Gita (18 chapters, NO Om Chanting/Ambient) + Key Lessons reader
       await page.locator('[data-filter-type="scripture"][data-filter-val="gita"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 2);
+      assert.equal(await page.locator('.vp-tr').count(), 18);
+      const gitaHasOm = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('.vp-row-title')).some((el) => /Om (Chanting|Ambient)/i.test(el.textContent || ''))
+      );
+      assert.equal(gitaHasOm, false, 'Gita tab must not contain Om Chanting/Ambient');
+      await page.locator('[data-read-scripture="gita:2"]').click();
+      assert.match(await page.locator('#vpReaderTitle').innerText(), /Sankhya Yoga/i);
+      await page.locator('[data-reader-mode="lessons"]').click();
+      assert.ok((await page.locator('#vpReaderBody .vp-verse').count()) >= 4, 'Gita lessons must display offline Sanskrit/EN/Tamil lessons');
+
+      // Navigating to Breathwork auto-closes scripture reader
+      await page.locator('.vp-sidebar [data-nav="breathwork"]').click();
+      assert.equal(await page.locator('#vpScriptureReader').isVisible(), false, 'Navigating away must close scripture reader');
 
       // Audio playback, active row highlight, transport controls, speed & volume
       await page.locator('.vp-sidebar [data-nav="breathwork"]').click();

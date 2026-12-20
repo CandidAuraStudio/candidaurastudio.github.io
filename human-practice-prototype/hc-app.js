@@ -4,7 +4,8 @@
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=328';
+  const CATALOG_URL = './hc-content-catalog.json?v=329';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=329';
   const HISTORY_KEY = 'hc:vaultplay:history:v1';
   const LAST_MEDIA_KEY = 'hc:lastMedia';
   const VOLUME_KEY = 'hc:vaultplay:volume:v1';
@@ -44,6 +45,7 @@
 
   const state = {
     catalog: null,
+    scripturesData: null,
     reels: null,
     shadowsEn: null,
     shadowsTa: null,
@@ -52,6 +54,11 @@
     view: 'breathwork',
     medFilter: 'all',
     scriptureFilter: 'all',
+    quranAudioLang: 'ar',
+    bibleAudioLang: 'en',
+    gitaAudioLang: 'en',
+    readerState: null,
+    readerCache: {},
     audiobookFilter: 'all',
     reelFilter: 'all',
     searchQuery: '',
@@ -208,7 +215,8 @@
       title: item.title,
       url: item.url,
       badge: item.categoryLabel || 'Audio',
-      duration: item.duration || 0
+      duration: item.duration || 0,
+      quranVerse: item.quranVerse || null
     };
   }
 
@@ -391,6 +399,18 @@
     highlightActiveRows();
   });
   audioEl.addEventListener('ended', () => {
+    const tr = state.currentTrack;
+    if (tr && tr.quranVerse && tr.quranVerse.verse < tr.quranVerse.totalVerses) {
+      const nextVerse = tr.quranVerse.verse + 1;
+      const nextTrack = {
+        ...tr,
+        title: tr.quranVerse.baseTitle + ' · Verse ' + nextVerse + '/' + tr.quranVerse.totalVerses,
+        url: quranAudioUrl(tr.quranVerse.surah, tr.quranVerse.lang, nextVerse),
+        quranVerse: { ...tr.quranVerse, verse: nextVerse }
+      };
+      playAudioTrack(nextTrack, state.queue);
+      return;
+    }
     if (state.queue.length && state.queueIndex >= 0 && state.queueIndex + 1 < state.queue.length) {
       const next = state.queue[state.queueIndex + 1];
       playAudioTrack(next, state.queue);
@@ -537,6 +557,339 @@
   }
 
   /* =========================
+     SCRIPTURE AUDIO & READER ENGINE
+     ========================= */
+  const QURAN_ENC_KEYS = { en: 'english_rwwad', ta: 'tamil_omar_brief' };
+  const QURAN_LANG_LABELS = { ar: 'العربية', en: 'English', ta: 'தமிழ்' };
+  const BIBLE_LANG_LABELS = { en: 'English', ta: 'தமிழ்' };
+  const GITA_LANG_LABELS = { en: 'English', ta: 'தமிழ்', hi: 'हिन्दी', sa: 'संस्कृत' };
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function pad3(n) { return String(n).padStart(3, '0'); }
+
+  function quranAudioUrl(surahNum, lang, verseNum) {
+    if (lang === 'en' || lang === 'ta') {
+      return 'https://d.quranenc.com/data/audio/' + QURAN_ENC_KEYS[lang] + '/' + pad3(surahNum) + pad3(verseNum || 1) + '.mp3';
+    }
+    return 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/' + surahNum + '.mp3';
+  }
+
+  function bibleAudioUrl(chapterNum, lang) {
+    if (lang === 'ta') {
+      return 'https://info2.sermon-online.com/tamil/Bible/Tamil-Audio_Bible_Complete_OT_NT_MP3/01' + pad3(chapterNum) + '-The_Book_Of_Genesis_Chapter-' + pad3(chapterNum) + '.mp3';
+    }
+    return 'https://ebible.org/engwebu/mp3/02_GEN_' + pad2(chapterNum) + '.mp3';
+  }
+
+  function gitaAudioUrl(chapterNum, lang) {
+    if (lang === 'sa') {
+      return 'https://ramakrishnamath.in/Gita/BhagvadGitaChantingSwamiDevrupananda/' + pad2(chapterNum) + '%20GITA%20CHAPTER%20%20' + chapterNum + '.mp3';
+    }
+    if (lang === 'hi') {
+      return 'https://bhagavadgitaclass.com/wp-content/audio/Bhagavad-Gita-Narration/Bhagavad_Gita_Narration_in_Hindi_by_HG_Savyasachi_Prabhu/Bhagavad_Gita_Narration_Chapter-' + pad2(chapterNum) + '_in_Hindi_by_HG_Savyasachi_Prabhu.mp3';
+    }
+    if (lang === 'ta') {
+      return 'https://bhagavadgitaclass.com/wp-content/audio/Bhagavad-Gita-Recitation/Bhagavad_Gita_Recitation_in_Sanskrit_with_Tamil_Translations/Bhagavad_Gita_Recitation_Chapter-' + pad2(chapterNum) + '_in_Sanskrit_with_Tamil_Translations.mp3';
+    }
+    return 'https://bhagavadgitaclass.com/wp-content/audio/Bhagavad-Gita-Narration/Bhagavad_Gita_Narration_in_English_by_HH_Purnachandra_Goswami/Bhagavad_Gita_Narration_Chapter-' + pad2(chapterNum) + '_in_English_by_HH_Purnachandra_Goswami.mp3';
+  }
+
+  function closeScriptureReader() {
+    const box = document.getElementById('vpScriptureReader');
+    if (box) box.hidden = true;
+    state.readerState = null;
+  }
+
+  function playScriptureItem(tradition, num) {
+    const item = state.allItems.find((it) => it.scriptureRef && it.scriptureRef.tradition === tradition && it.scriptureRef.num === num);
+    if (!item) return;
+    const queue = getPlayableAudioQueue(
+      state.allItems.filter((it) => it.section === 'scriptures' && it.subGroup === tradition)
+    );
+    const track = toAudioTrack(item);
+    playAudioTrack(track, queue.length ? queue : [track]);
+  }
+
+  async function openScriptureReader(tradition, num, mode) {
+    if (!state.scripturesData) await ensureScripturesLoaded();
+    const sd = state.scripturesData;
+    const box = document.getElementById('vpScriptureReader');
+    const kickerEl = document.getElementById('vpReaderKicker');
+    const titleEl = document.getElementById('vpReaderTitle');
+    const subEl = document.getElementById('vpReaderSub');
+    const ctrlEl = document.getElementById('vpReaderControls');
+    const bodyEl = document.getElementById('vpReaderBody');
+    const playBtn = document.getElementById('vpReaderPlayBtn');
+    const prevBtn = document.getElementById('vpReaderPrevBtn');
+    const nextBtn = document.getElementById('vpReaderNextBtn');
+    if (!sd || !box || !bodyEl) return;
+
+    closeVideoTheater();
+    const maxNum = tradition === 'quran' ? 114 : tradition === 'bible' ? 50 : 18;
+    const chNum = Math.max(1, Math.min(maxNum, Number(num) || 1));
+    const activeMode = mode || (state.readerState?.tradition === tradition ? state.readerState.mode : (tradition === 'quran' ? 'all' : tradition === 'bible' ? 'story' : 'overview'));
+    state.readerState = { tradition, num: chNum, mode: activeMode };
+
+    box.hidden = false;
+    if (prevBtn) {
+      prevBtn.disabled = chNum <= 1;
+      prevBtn.onclick = () => openScriptureReader(tradition, chNum - 1, activeMode);
+    }
+    if (nextBtn) {
+      nextBtn.disabled = chNum >= maxNum;
+      nextBtn.onclick = () => openScriptureReader(tradition, chNum + 1, activeMode);
+    }
+    if (playBtn) {
+      playBtn.onclick = () => playScriptureItem(tradition, chNum);
+    }
+
+    if (tradition === 'quran') {
+      const s = sd.quran.surahs[chNum - 1];
+      if (!s) return;
+      kickerEl.textContent = "Qur'an · Surah " + s.n + ' / 114';
+      titleEl.textContent = s.en + ' · ' + s.ar;
+      subEl.textContent = s.meaning + ' · ' + s.verses + ' verses · ' + s.revelation;
+
+      const viewTabs = [
+        ['all', 'AR · EN · தமிழ்'],
+        ['ar', 'العربية'],
+        ['en', 'English'],
+        ['ta', 'தமிழ்']
+      ];
+      ctrlEl.innerHTML =
+        '<div class="vp-reader-pills">' +
+          viewTabs.map(([k, lbl]) =>
+            '<button type="button" class="vp-pill' + (activeMode === k ? ' is-active' : '') + '" data-reader-mode="' + k + '">' + lbl + '</button>'
+          ).join('') +
+        '</div>' +
+        '<div class="vp-reader-pills">' +
+          '<span class="vp-reader-label">Audio:</span>' +
+          Object.entries(QURAN_LANG_LABELS).map(([k, lbl]) =>
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.quranAudioLang === k ? ' is-active' : '') + '" data-scripture-audio="quran:' + k + '">' + lbl + '</button>'
+          ).join('') +
+        '</div>';
+
+      wireReaderControls(ctrlEl);
+      bodyEl.innerHTML = '<div class="vp-reader-loading">Loading Surah ' + esc(s.en) + ' (Arabic, English &amp; Tamil)…</div>';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      const cacheKey = 'quran:' + chNum;
+      let verses = state.readerCache[cacheKey];
+      if (!verses) {
+        try {
+          const r = await fetch('https://api.alquran.cloud/v1/surah/' + chNum + '/editions/quran-uthmani,en.sahih,ta.tamil', { headers: { Accept: 'application/json' } });
+          if (r.ok) {
+            const json = await r.json();
+            if (Array.isArray(json?.data) && json.data.length >= 3) {
+              const [arEd, enEd, taEd] = json.data;
+              verses = arEd.ayahs.map((a, idx) => ({
+                n: a.numberInSurah,
+                ar: a.text,
+                en: enEd.ayahs[idx]?.text || '',
+                ta: taEd.ayahs[idx]?.text || ''
+              }));
+              state.readerCache[cacheKey] = verses;
+            }
+          }
+        } catch (_) {}
+      }
+      if (!verses && chNum === 1 && Array.isArray(sd.quran.offlineFatiha)) {
+        verses = sd.quran.offlineFatiha;
+      }
+      if (!state.readerState || state.readerState.tradition !== 'quran' || state.readerState.num !== chNum) return;
+
+      if (!verses || !verses.length) {
+        bodyEl.innerHTML =
+          '<div class="vp-reader-card">' +
+            '<p>Connect to the internet once to load the full Arabic, English, and Tamil verses of Surah ' + esc(s.en) + '.</p>' +
+            '<a class="vp-action-btn" href="https://quran.com/' + chNum + '" target="_blank" rel="noopener noreferrer">Open on Quran.com &nearr;</a>' +
+          '</div>';
+        return;
+      }
+
+      const showAr = activeMode === 'all' || activeMode === 'ar';
+      const showEn = activeMode === 'all' || activeMode === 'en';
+      const showTa = activeMode === 'all' || activeMode === 'ta';
+      bodyEl.innerHTML =
+        '<div class="vp-verses">' +
+          verses.map((v) =>
+            '<article class="vp-verse">' +
+              '<div class="vp-verse-num">' + chNum + ':' + v.n + '</div>' +
+              (showAr ? '<p class="vp-verse-ar" lang="ar" dir="rtl">' + esc(v.ar) + '</p>' : '') +
+              (showEn && v.en ? '<p class="vp-verse-en" lang="en">' + esc(v.en) + '</p>' : '') +
+              (showTa && v.ta ? '<p class="vp-verse-ta" lang="ta">' + esc(v.ta) + '</p>' : '') +
+            '</article>'
+          ).join('') +
+        '</div>' +
+        '<div class="vp-reader-foot">Arabic (Tanzil Uthmani) · English (Sahih International) · Tamil · Recitation: Mishary Alafasy &amp; QuranEnc</div>';
+    } else if (tradition === 'bible') {
+      const ch = sd.bible.chapters[chNum - 1];
+      if (!ch) return;
+      kickerEl.textContent = 'Bible · Genesis · Chapter ' + ch.n + ' / 50';
+      titleEl.textContent = 'Genesis ' + ch.n + ' — ' + ch.title;
+      subEl.textContent = 'ஆதியாகமம் ' + ch.n + ' · English (WEB) & தமிழ் Audio Bible';
+
+      ctrlEl.innerHTML =
+        '<div class="vp-reader-pills">' +
+          '<button type="button" class="vp-pill' + (activeMode === 'story' ? ' is-active' : '') + '" data-reader-mode="story">Story (EN &amp; தமிழ்)</button>' +
+          '<button type="button" class="vp-pill' + (activeMode === 'verses' ? ' is-active' : '') + '" data-reader-mode="verses">Full English Verses (WEB)</button>' +
+        '</div>' +
+        '<div class="vp-reader-pills">' +
+          '<span class="vp-reader-label">Audio:</span>' +
+          Object.entries(BIBLE_LANG_LABELS).map(([k, lbl]) =>
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.bibleAudioLang === k ? ' is-active' : '') + '" data-scripture-audio="bible:' + k + '">' + lbl + '</button>'
+          ).join('') +
+        '</div>';
+
+      wireReaderControls(ctrlEl);
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      if (activeMode === 'story') {
+        bodyEl.innerHTML =
+          '<div class="vp-reader-card">' +
+            '<div class="vp-reader-lang-tag">English Story Summary · Offline</div>' +
+            '<p class="vp-verse-en">' + esc(ch.en) + '</p>' +
+          '</div>' +
+          '<div class="vp-reader-card">' +
+            '<div class="vp-reader-lang-tag" lang="ta">தமிழ் கதைச் சுருக்கம் · Offline</div>' +
+            '<p class="vp-verse-ta" lang="ta">' + esc(ch.ta) + '</p>' +
+          '</div>' +
+          '<div class="vp-reader-foot">English audio: World English Bible Updated (Basil Sands, public domain) · Tamil audio: Sermon-Online Tamil Audio Bible</div>';
+      } else {
+        bodyEl.innerHTML = '<div class="vp-reader-loading">Loading World English Bible · Genesis ' + chNum + '…</div>';
+        const cacheKey = 'bible:' + chNum;
+        let verses = state.readerCache[cacheKey];
+        if (!verses) {
+          try {
+            const r = await fetch('https://bible-api.com/genesis+' + chNum + '?translation=web', { headers: { Accept: 'application/json' } });
+            if (r.ok) {
+              const json = await r.json();
+              if (Array.isArray(json?.verses) && json.verses.length) {
+                verses = json.verses.map((v) => ({ n: v.verse, text: String(v.text || '').trim() }));
+                state.readerCache[cacheKey] = verses;
+              }
+            }
+          } catch (_) {}
+        }
+        if (!state.readerState || state.readerState.tradition !== 'bible' || state.readerState.num !== chNum || state.readerState.mode !== 'verses') return;
+
+        if (!verses || !verses.length) {
+          bodyEl.innerHTML = '<div class="vp-reader-card"><p>Full English verses require an internet connection. Switch to <strong>Story (EN &amp; தமிழ்)</strong> for instant offline reading.</p></div>';
+          return;
+        }
+        bodyEl.innerHTML =
+          '<div class="vp-verses">' +
+            verses.map((v) =>
+              '<article class="vp-verse">' +
+                '<div class="vp-verse-num">Gen ' + chNum + ':' + v.n + '</div>' +
+                '<p class="vp-verse-en">' + esc(v.text) + '</p>' +
+              '</article>'
+            ).join('') +
+          '</div>' +
+          '<div class="vp-reader-foot">Text: World English Bible Classic (public domain via bible-api.com)</div>';
+      }
+    } else if (tradition === 'gita') {
+      const ch = sd.gita.chapters[chNum - 1];
+      if (!ch) return;
+      kickerEl.textContent = 'Bhagavad Gita · Chapter ' + ch.n + ' / 18';
+      titleEl.textContent = ch.sa + ' · ' + ch.ta;
+      subEl.textContent = ch.en + ' · ' + ch.verses + ' verses';
+
+      ctrlEl.innerHTML =
+        '<div class="vp-reader-pills">' +
+          '<button type="button" class="vp-pill' + (activeMode === 'overview' ? ' is-active' : '') + '" data-reader-mode="overview">Chapter Study</button>' +
+          '<button type="button" class="vp-pill' + (activeMode === 'lessons' ? ' is-active' : '') + '" data-reader-mode="lessons">Key Sanskrit &amp; Tamil Verses</button>' +
+        '</div>' +
+        '<div class="vp-reader-pills">' +
+          '<span class="vp-reader-label">Audio:</span>' +
+          Object.entries(GITA_LANG_LABELS).map(([k, lbl]) =>
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.gitaAudioLang === k ? ' is-active' : '') + '" data-scripture-audio="gita:' + k + '">' + lbl + '</button>'
+          ).join('') +
+        '</div>';
+
+      wireReaderControls(ctrlEl);
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      const lessons = sd.gita.lessons || [];
+      if (activeMode === 'lessons') {
+        bodyEl.innerHTML =
+          '<div class="vp-verses">' +
+            lessons.map((l) =>
+              '<article class="vp-verse">' +
+                '<div class="vp-verse-num">' + esc(l.work + ' · ' + l.ref) + ' — ' + esc(l.enTitle) + '</div>' +
+                '<p class="vp-verse-sa" lang="sa">' + esc(l.sanskrit) + '</p>' +
+                '<p class="vp-verse-en">' + esc(l.en) + '</p>' +
+                '<p class="vp-verse-ta" lang="ta">' + esc(l.ta) + '</p>' +
+                (l.url ? '<a class="vp-reader-ext" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">Primary text source &nearr;</a>' : '') +
+              '</article>'
+            ).join('') +
+          '</div>';
+      } else {
+        const chapterLessons = lessons.filter((l) => l.chapter === chNum);
+        bodyEl.innerHTML = '<div class="vp-reader-loading">Loading Bhagavad Gita Chapter ' + chNum + ' summary…</div>';
+        const cacheKey = 'gita:' + chNum;
+        let info = state.readerCache[cacheKey];
+        if (!info) {
+          try {
+            const r = await fetch('https://vedicscriptures.github.io/chapter/' + chNum + '/', { headers: { Accept: 'application/json' } });
+            if (r.ok) {
+              info = await r.json();
+              state.readerCache[cacheKey] = info;
+            }
+          } catch (_) {}
+        }
+        if (!state.readerState || state.readerState.tradition !== 'gita' || state.readerState.num !== chNum || state.readerState.mode !== 'overview') return;
+
+        const iitkUrl = 'https://www.gitasupersite.iitk.ac.in/srimad?language=dv&field_chapter_value=' + chNum + '&field_nsutra_value=1&etgb=1&setgb=1';
+        bodyEl.innerHTML =
+          '<div class="vp-reader-card">' +
+            '<div class="vp-reader-lang-tag">' + esc(info?.name || ch.sa) + ' · ' + esc(ch.ta) + '</div>' +
+            '<p class="vp-verse-en">' + esc(info?.summary?.en || ('Chapter ' + ch.n + ': ' + ch.en + ' (' + ch.verses + ' verses). Tap Listen above to play verified human-voiced narration in English, Tamil, Hindi, or Sanskrit.')) + '</p>' +
+            (info?.summary?.hi ? '<p class="vp-verse-sa" lang="hi">' + esc(info.summary.hi) + '</p>' : '') +
+            '<a class="vp-reader-ext" href="' + iitkUrl + '" target="_blank" rel="noopener noreferrer">Read verse-by-verse on IIT Kanpur Gita Supersite &nearr;</a>' +
+          '</div>' +
+          (chapterLessons.length
+            ? '<div class="vp-verses">' + chapterLessons.map((l) =>
+                '<article class="vp-verse">' +
+                  '<div class="vp-verse-num">Featured Verse · ' + esc(l.ref) + ' — ' + esc(l.enTitle) + '</div>' +
+                  '<p class="vp-verse-sa" lang="sa">' + esc(l.sanskrit) + '</p>' +
+                  '<p class="vp-verse-en">' + esc(l.en) + '</p>' +
+                  '<p class="vp-verse-ta" lang="ta">' + esc(l.ta) + '</p>' +
+                '</article>'
+              ).join('') + '</div>'
+            : '') +
+          '<div class="vp-reader-foot">Human-voiced audio: Purnachandra Goswami (EN) · Sanskrit+Tamil Recitation · Savyasachi Prabhu (HI) · Swami Devrupananda / Ramakrishna Math (SA)</div>';
+      }
+    }
+  }
+
+  function wireReaderControls(ctrlEl) {
+    ctrlEl.querySelectorAll('[data-reader-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!state.readerState) return;
+        openScriptureReader(state.readerState.tradition, state.readerState.num, btn.dataset.readerMode);
+      });
+    });
+    ctrlEl.querySelectorAll('[data-scripture-audio]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [trad, lang] = btn.dataset.scriptureAudio.split(':');
+        setScriptureAudioLang(trad, lang);
+        if (state.readerState && state.readerState.tradition === trad) {
+          openScriptureReader(trad, state.readerState.num, state.readerState.mode);
+        }
+      });
+    });
+  }
+
+  function setScriptureAudioLang(tradition, lang) {
+    if (tradition === 'quran') state.quranAudioLang = lang;
+    else if (tradition === 'bible') state.bibleAudioLang = lang;
+    else if (tradition === 'gita') state.gitaAudioLang = lang;
+    rebuildLibraryIndex();
+    renderCurrentView();
+  }
+
+  /* =========================
      DATA LOADERS & NORMALIZED INDEX
      ========================= */
   async function loadCatalog() {
@@ -545,6 +898,15 @@
     state.catalog = await res.json();
     window.HC_CATALOG = state.catalog;
     return state.catalog;
+  }
+
+  async function ensureScripturesLoaded() {
+    if (state.scripturesData) return state.scripturesData;
+    try {
+      const res = await fetch(SCRIPTURES_URL);
+      if (res.ok) state.scripturesData = await res.json();
+    } catch (_) {}
+    return state.scripturesData;
   }
 
   async function ensureReelsLoaded() {
@@ -627,45 +989,69 @@
       });
     }
 
-    // 3. Scriptures (Quran, Bible, Bhagavad Gita)
-    for (const s of (cat.scriptures || [])) {
-      const tracks = Array.isArray(s.tracks) ? s.tracks : [];
-      if (tracks.length) {
-        for (const t of tracks) {
-          const sub = cleanMetaSubtitle(t.meta, t.durationLabel);
-          items.push({
-            id: t.id,
-            section: 'scriptures',
-            kind: 'audio',
-            subGroup: s.tradition,
-            title: t.title,
-            subtitle: sub || s.subtitle,
-            categoryLabel: s.title,
-            icon: 'scripture',
-            duration: t.duration || 0,
-            durationLabel: t.durationLabel || fmtTime(t.duration),
-            url: t.url,
-            readUrl: s.companionUrl || '',
-            readLabel: s.companionUrl ? 'Read' : '',
-            searchText: [t.title, t.meta, s.title, s.subtitle, s.description, s.tradition, t.lang, 'scripture surah chant'].join(' ').toLowerCase()
-          });
-        }
-      } else {
+    // 3. Scriptures (Quran 114 Surahs, Bible Genesis 50 Chapters, Bhagavad Gita 18 Chapters)
+    const sd = state.scripturesData;
+    if (sd) {
+      const qLang = state.quranAudioLang;
+      const qAudioLabel = qLang === 'ar' ? 'Arabic recitation · Alafasy' : qLang === 'ta' ? 'தமிழ் spoken meaning · QuranEnc' : 'English spoken meaning · QuranEnc';
+      for (const s of (sd.quran?.surahs || [])) {
         items.push({
-          id: s.id,
+          id: 'scr-quran-' + s.n,
           section: 'scriptures',
-          kind: 'info',
-          subGroup: s.tradition,
-          title: s.title + ' — ' + s.subtitle,
-          subtitle: s.description || 'R2 spoken scripture shelf ready',
-          categoryLabel: s.title,
+          kind: 'audio',
+          subGroup: 'quran',
+          title: 'Surah ' + s.n + ' · ' + s.en + ' (' + s.ar + ')',
+          subtitle: s.meaning + ' · ' + qAudioLabel,
+          categoryLabel: 'Quran',
           icon: 'scripture',
           duration: 0,
-          durationLabel: 'R2 Ready',
-          url: '',
-          readUrl: s.companionUrl || '',
-          readLabel: s.companionUrl ? 'Read' : '',
-          searchText: [s.title, s.subtitle, s.description, s.tradition, s.lang, 'scripture bible genesis'].join(' ').toLowerCase()
+          durationLabel: s.verses + ' v',
+          url: quranAudioUrl(s.n, qLang, 1),
+          quranVerse: (qLang === 'en' || qLang === 'ta')
+            ? { surah: s.n, verse: 1, totalVerses: s.verses, lang: qLang, baseTitle: 'Surah ' + s.en }
+            : null,
+          scriptureRef: { tradition: 'quran', num: s.n },
+          searchText: ['quran', 'surah ' + s.n, s.en, s.meaning, s.ar, s.revelation, 'arabic english tamil scripture'].join(' ').toLowerCase()
+        });
+      }
+
+      const bLang = state.bibleAudioLang;
+      const bAudioLabel = bLang === 'ta' ? 'ஆதியாகமம் · தமிழ் Audio Bible' : 'Genesis · World English Bible (Basil Sands)';
+      for (const ch of (sd.bible?.chapters || [])) {
+        items.push({
+          id: 'scr-bible-gen-' + ch.n,
+          section: 'scriptures',
+          kind: 'audio',
+          subGroup: 'bible',
+          title: 'Genesis ' + ch.n + ' — ' + ch.title,
+          subtitle: bAudioLabel,
+          categoryLabel: 'Bible',
+          icon: 'scripture',
+          duration: 0,
+          durationLabel: 'Ch ' + ch.n,
+          url: bibleAudioUrl(ch.n, bLang),
+          scriptureRef: { tradition: 'bible', num: ch.n },
+          searchText: ['bible', 'genesis', 'chapter ' + ch.n, ch.title, ch.en, ch.ta, 'old testament scripture'].join(' ').toLowerCase()
+        });
+      }
+
+      const gLang = state.gitaAudioLang;
+      const gAudioLabel = GITA_LANG_LABELS[gLang] + ' human voice';
+      for (const ch of (sd.gita?.chapters || [])) {
+        items.push({
+          id: 'scr-gita-' + ch.n,
+          section: 'scriptures',
+          kind: 'audio',
+          subGroup: 'gita',
+          title: 'Gita Ch ' + ch.n + ' · ' + ch.sa,
+          subtitle: ch.en + ' · ' + ch.ta + ' · ' + gAudioLabel,
+          categoryLabel: 'Bhagavad Gita',
+          icon: 'scripture',
+          duration: 0,
+          durationLabel: ch.verses + ' v',
+          url: gitaAudioUrl(ch.n, gLang),
+          scriptureRef: { tradition: 'gita', num: ch.n },
+          searchText: ['bhagavad gita', 'gita', 'chapter ' + ch.n, ch.sa, ch.en, ch.ta, 'sanskrit tamil hindi english scripture'].join(' ').toLowerCase()
         });
       }
     }
@@ -788,10 +1174,11 @@
     const breathCount = (cat.meditations || []).length;
     const videoCount = (cat.videos || []).length;
     const readCount = (cat.books || []).length;
-    const scriptureCount = (cat.scriptures || []).reduce((sum, s) => {
-      const n = Array.isArray(s.tracks) && s.tracks.length ? s.tracks.length : 1;
-      return sum + n;
-    }, 0);
+    const scriptureCount = state.scripturesData
+      ? (state.scripturesData.quran?.surahs?.length || 0) +
+        (state.scripturesData.bible?.chapters?.length || 0) +
+        (state.scripturesData.gita?.chapters?.length || 0)
+      : (cat.scriptures || []).reduce((sum, s) => sum + (s.chaptersCount || 0), 0);
     const humanPartsCount = (cat.audiobooks || []).find((a) => a.id === 'ab-human')?.parts?.length || 0;
     const shadowsAb = (cat.audiobooks || []).find((a) => a.id === 'ab-shadows-of-truth');
     const shadowsEnCount = state.shadowsEn?.chapters?.length || shadowsAb?.chaptersCountEn || 0;
@@ -872,17 +1259,49 @@
     }
 
     if (state.view === 'scriptures') {
+      const qCount = state.scripturesData?.quran?.surahs?.length || 114;
+      const bCount = state.scripturesData?.bible?.chapters?.length || 50;
+      const gCount = state.scripturesData?.gita?.chapters?.length || 18;
       const pills = [
-        ['all', 'All'],
-        ['quran', 'Quran'],
-        ['bible', 'Bible'],
-        ['gita', 'Gita']
+        ['all', 'All (' + (qCount + bCount + gCount) + ')'],
+        ['quran', 'Quran (' + qCount + ')'],
+        ['bible', 'Bible (' + bCount + ')'],
+        ['gita', 'Gita (' + gCount + ')']
       ];
+      let langBar = '';
+      if (state.scriptureFilter === 'quran') {
+        langBar =
+          '<div class="vp-lang-bar" role="group" aria-label="Quran audio language">' +
+            '<span class="vp-lang-label">Audio:</span>' +
+            Object.entries(QURAN_LANG_LABELS).map(([k, lbl]) =>
+              '<button type="button" class="vp-pill vp-pill--sm' + (state.quranAudioLang === k ? ' is-active' : '') + '" data-scripture-audio="quran:' + k + '">' + lbl + '</button>'
+            ).join('') +
+          '</div>';
+      } else if (state.scriptureFilter === 'bible') {
+        langBar =
+          '<div class="vp-lang-bar" role="group" aria-label="Bible audio language">' +
+            '<span class="vp-lang-label">Audio:</span>' +
+            Object.entries(BIBLE_LANG_LABELS).map(([k, lbl]) =>
+              '<button type="button" class="vp-pill vp-pill--sm' + (state.bibleAudioLang === k ? ' is-active' : '') + '" data-scripture-audio="bible:' + k + '">' + lbl + '</button>'
+            ).join('') +
+          '</div>';
+      } else if (state.scriptureFilter === 'gita') {
+        langBar =
+          '<div class="vp-lang-bar" role="group" aria-label="Gita audio language">' +
+            '<span class="vp-lang-label">Audio:</span>' +
+            Object.entries(GITA_LANG_LABELS).map(([k, lbl]) =>
+              '<button type="button" class="vp-pill vp-pill--sm' + (state.gitaAudioLang === k ? ' is-active' : '') + '" data-scripture-audio="gita:' + k + '">' + lbl + '</button>'
+            ).join('') +
+          '</div>';
+      }
       return (
-        '<div class="vp-filters" role="group" aria-label="Filter scripture tradition">' +
-          pills.map(([k, lbl]) =>
-            '<button type="button" class="vp-pill' + (state.scriptureFilter === k ? ' is-active' : '') + '" data-filter-type="scripture" data-filter-val="' + k + '">' + lbl + '</button>'
-          ).join('') +
+        '<div class="vp-filters-row">' +
+          '<div class="vp-filters" role="group" aria-label="Filter scripture tradition">' +
+            pills.map(([k, lbl]) =>
+              '<button type="button" class="vp-pill' + (state.scriptureFilter === k ? ' is-active' : '') + '" data-filter-type="scripture" data-filter-val="' + k + '">' + lbl + '</button>'
+            ).join('') +
+          '</div>' +
+          langBar +
         '</div>'
       );
     }
@@ -963,6 +1382,11 @@
     if (item.audioUrl) {
       parts.push(
         '<button type="button" class="vp-action-btn" data-audio-only="' + esc(item.id) + '" title="Play audio only">Audio Only</button>'
+      );
+    }
+    if (item.scriptureRef) {
+      parts.push(
+        '<button type="button" class="vp-action-btn" data-read-scripture="' + esc(item.scriptureRef.tradition + ':' + item.scriptureRef.num) + '">Read</button>'
       );
     }
     if (item.readUrl) {
@@ -1093,6 +1517,21 @@
       });
     });
 
+    root.querySelectorAll('[data-scripture-audio]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [trad, lang] = btn.dataset.scriptureAudio.split(':');
+        setScriptureAudioLang(trad, lang);
+      });
+    });
+
+    root.querySelectorAll('[data-read-scripture]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const [trad, num] = btn.dataset.readScripture.split(':');
+        openScriptureReader(trad, Number(num));
+      });
+    });
+
     root.querySelectorAll('[data-row-link]').forEach((link) => {
       link.addEventListener('click', (ev) => {
         ev.stopPropagation();
@@ -1134,6 +1573,7 @@
     const normalized = nextView === 'home' ? 'breathwork' : nextView;
     if (!SECTION_META[normalized]) return;
     closeVideoTheater();
+    closeScriptureReader();
     state.view = normalized;
     if (state.searchQuery) {
       state.searchQuery = '';
@@ -1189,6 +1629,7 @@
 
     document.getElementById('vpPlayAllBtn')?.addEventListener('click', playAllCurrentView);
     document.getElementById('vpTheaterCloseBtn')?.addEventListener('click', closeVideoTheater);
+    document.getElementById('vpReaderCloseBtn')?.addEventListener('click', closeScriptureReader);
 
     document.getElementById('vpBtnPlay')?.addEventListener('click', togglePlayPause);
     document.getElementById('vpBtnPrev')?.addEventListener('click', playPrev);
@@ -1251,8 +1692,8 @@
       renderCurrentView();
       updatePlayerUI();
 
-      // Immediately hydrate precached Shadows EN/TA & Reels JSON in background for full offline search
-      Promise.all([ensureShadowsLoaded(), ensureReelsLoaded()]).then(() => {
+      // Immediately hydrate precached Scriptures, Shadows EN/TA & Reels JSON in background for full offline search
+      Promise.all([ensureScripturesLoaded(), ensureShadowsLoaded(), ensureReelsLoaded()]).then(() => {
         rebuildLibraryIndex();
         updateSidebarCounts();
         renderCurrentView();
@@ -1278,6 +1719,8 @@
     playNext,
     openVideoTheater,
     closeVideoTheater,
+    openScriptureReader,
+    closeScriptureReader,
     pauseAllExcept,
     getState: () => state,
     audioEl

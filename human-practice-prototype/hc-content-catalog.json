@@ -275,34 +275,27 @@
       "id": "scripture-quran",
       "tradition": "quran",
       "title": "Quran",
-      "subtitle": "Recitation, Dhikr & Devotion",
-      "description": "Clean vocal reflection and R2-ready Quran recitation shelf.",
+      "subtitle": "All 114 Surahs · Arabic, English & தமிழ்",
+      "description": "Complete 114 surahs with Arabic recitation (Alafasy), English & Tamil spoken meanings (QuranEnc), and full Uthmani/English/Tamil reader.",
       "lang": "ar,en,ta",
       "category": "scriptures",
+      "chaptersCount": 114,
+      "dataSource": "./hc-scriptures-data.json",
       "r2Prefix": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/scriptures/quran/",
       "companionUrl": "./human-knowledge/ali-letter-31.html",
       "companionLabel": "Read Imam Ali's Letter 31",
-      "tracks": [
-        {
-          "id": "scr-quran-allahu-hu",
-          "title": "Allahu Hu — Breath Reflection",
-          "meta": "24:32 · Akmal · Unadorned vocal",
-          "url": "./media/voice/Allahu_Hu_Breath_Reflection_Akmal.m4a",
-          "duration": 1472,
-          "durationLabel": "24:32",
-          "lang": "ar,en",
-          "source": "local"
-        }
-      ]
+      "tracks": []
     },
     {
       "id": "scripture-bible",
       "tradition": "bible",
       "title": "Bible",
-      "subtitle": "Genesis & Spoken Scripture",
-      "description": "Ready for R2 spoken Bible audio chapters (English & Tamil).",
+      "subtitle": "Genesis (50 Chapters) · English & தமிழ்",
+      "description": "All 50 chapters of Genesis with English audio (WEB · Basil Sands), Tamil Audio Bible (Sermon-Online), offline EN/Tamil stories, and full WEB verses.",
       "lang": "en,ta",
       "category": "scriptures",
+      "chaptersCount": 50,
+      "dataSource": "./hc-scriptures-data.json",
       "r2Prefix": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/scriptures/bible/",
       "tracks": []
     },
@@ -310,33 +303,14 @@
       "id": "scripture-gita",
       "tradition": "gita",
       "title": "Bhagavad Gita",
-      "subtitle": "Sanskrit Chants & Contemplation",
-      "description": "Contemplative Om chants & R2-ready Bhagavad Gita chapter audio.",
-      "lang": "sa,en,ta",
+      "subtitle": "All 18 Chapters · English, தமிழ், हिन्दी & संस्कृत",
+      "description": "Complete 18 chapters of the Bhagavad Gita with verified human-voiced audio in English, Tamil, Hindi & Sanskrit, plus Sanskrit/EN/Tamil verse study.",
+      "lang": "sa,en,ta,hi",
       "category": "scriptures",
+      "chaptersCount": 18,
+      "dataSource": "./hc-scriptures-data.json",
       "r2Prefix": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/scriptures/bhagavad-gita/",
-      "tracks": [
-        {
-          "id": "scr-gita-om-chant",
-          "title": "Om Chanting 432Hz · Mantra Bed",
-          "meta": "18:00 · Steady Sanskrit chant",
-          "url": "./media/meditations/om-chanting-432hz-18min.mp3",
-          "duration": 1080,
-          "durationLabel": "18:00",
-          "lang": "sa",
-          "source": "local"
-        },
-        {
-          "id": "scr-gita-om-ambient",
-          "title": "Om Ambient 432Hz · Stillness",
-          "meta": "18:00 · Contemplative drone",
-          "url": "./media/meditations/om-ambient-432hz-18min.mp3",
-          "duration": 1080,
-          "durationLabel": "18:00",
-          "lang": "sa",
-          "source": "local"
-        }
-      ]
+      "tracks": []
     }
   ],
   "audiobooks": [

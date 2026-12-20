@@ -1,4 +1,4 @@
-/* HeartClear v328 — VaultPlay list-first dark + green theme, consolidated bundle, live R2 reels, reader alignment, catalog & SW contract.
+/* HeartClear v329 — VaultPlay list-first dark + green theme, full Quran/Bible/Gita scriptures, live R2 reels, reader alignment, catalog & SW contract.
  * Run: node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
  */
 'use strict';
@@ -42,8 +42,8 @@ assert.match(manifest, /"background_color":\s*"#0A0C0E"/i);
 assert.match(manifest, /"theme_color":\s*"#0A0C0E"/i);
 
 // 4. Consolidated runtime bundle & removal of superseded hc-*-v*.js/.css references
-assert.match(html, /href="\.\/hc-app\.css\?v=328"/, 'index.html must load hc-app.css?v=328');
-assert.match(html, /src="\.\/hc-app\.js\?v=328"/, 'index.html must load hc-app.js?v=328');
+assert.match(html, /href="\.\/hc-app\.css\?v=329"/, 'index.html must load hc-app.css?v=329');
+assert.match(html, /src="\.\/hc-app\.js\?v=329"/, 'index.html must load hc-app.js?v=329');
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'index.html must not load superseded hc-*-v* modules');
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'sw.js must not precache superseded hc-*-v* modules');
 assert.match(html, /href="\.\.\/launcher\.html"/, 'index.html must include Back to Portal link to ../launcher.html');
@@ -51,14 +51,15 @@ assert.match(html, /href="\.\.\/launcher\.html"/, 'index.html must include Back 
 // 5. Service Worker cache alignment
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell, 'Versioned service worker registration exists');
-assert.equal(shell[1], '328', 'App shell version must be 328 (Reels & navigation polish)');
-assert.match(html, /HeartClear · HC v328/);
-assert.match(sw, /const APP_CACHE='heartclear-v328-vaultplay'/);
+assert.equal(shell[1], '329', 'App shell version must be 329 (Full Scriptures restoration)');
+assert.match(html, /HeartClear · HC v329/);
+assert.match(sw, /const APP_CACHE='heartclear-v329-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved media cache must remain unchanged');
-assert.match(sw, /'\.\/hc-app\.css\?v=328'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=328'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=328'/);
-assert.match(sw, /'\.\/watch-catalog\.json\?v=328'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=329'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=329'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=329'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=329'/);
+assert.match(sw, /'\.\/watch-catalog\.json\?v=329'/);
 assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-english\.js'/);
 assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-tamil\.js'/);
 assert.match(html, /href="\.\/icon\.svg\?v=297"/);
@@ -114,4 +115,14 @@ for (const rp of readerPages) {
   }
 }
 
-console.log('PASS: VaultPlay list-first dark + green palette, standalone readers, live R2 reels, consolidated hc-app.js/hc-app.css bundle, single-source catalog, watch-catalog mirror, and v328 SW cache alignment.');
+// 9. Full Scriptures data integrity (114 Quran surahs, 50 Genesis chapters, 18 Gita chapters; Om tracks kept in Breathwork only)
+const scripturesData = JSON.parse(read('hc-scriptures-data.json'));
+assert.equal(scripturesData.quran.surahs.length, 114, 'hc-scriptures-data.json must include all 114 Quran surahs');
+assert.equal(scripturesData.bible.chapters.length, 50, 'hc-scriptures-data.json must include all 50 Genesis chapters');
+assert.equal(scripturesData.gita.chapters.length, 18, 'hc-scriptures-data.json must include all 18 Bhagavad Gita chapters');
+assert.ok(scripturesData.gita.lessons.length >= 4, 'hc-scriptures-data.json must include source-backed Hindu scripture lessons');
+const gitaCatalog = catalog.scriptures.find((s) => s.tradition === 'gita');
+assert.equal((gitaCatalog?.tracks || []).some((t) => /om-(chanting|ambient)/i.test(t.url || t.id || '')), false, 'Om Chanting/Ambient must not be under Gita');
+assert.ok(catalog.meditations.some((m) => m.id === 'med-om-chanting') && catalog.meditations.some((m) => m.id === 'med-om-ambient'), 'Om Chanting & Ambient must remain in Breathwork');
+
+console.log('PASS: VaultPlay list-first dark + green palette, full Quran/Bible/Gita scriptures, standalone readers, live R2 reels, consolidated hc-app.js/hc-app.css bundle, single-source catalog, watch-catalog mirror, and v329 SW cache alignment.');

@@ -1,0 +1,1458 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-20",
+  "quran": {
+    "surahs": [
+      {
+        "n": 1,
+        "en": "Al-Faatiha",
+        "meaning": "The Opening",
+        "ar": "سُورَةُ ٱلْفَاتِحَةِ",
+        "verses": 7,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 2,
+        "en": "Al-Baqara",
+        "meaning": "The Cow",
+        "ar": "سُورَةُ البَقَرَةِ",
+        "verses": 286,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 3,
+        "en": "Aal-i-Imraan",
+        "meaning": "The Family of Imraan",
+        "ar": "سُورَةُ آلِ عِمۡرَانَ",
+        "verses": 200,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 4,
+        "en": "An-Nisaa",
+        "meaning": "The Women",
+        "ar": "سُورَةُ النِّسَاءِ",
+        "verses": 176,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 5,
+        "en": "Al-Maaida",
+        "meaning": "The Table",
+        "ar": "سُورَةُ المَائـِدَةِ",
+        "verses": 120,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 6,
+        "en": "Al-An'aam",
+        "meaning": "The Cattle",
+        "ar": "سُورَةُ الأَنۡعَامِ",
+        "verses": 165,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 7,
+        "en": "Al-A'raaf",
+        "meaning": "The Heights",
+        "ar": "سُورَةُ الأَعۡرَافِ",
+        "verses": 206,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 8,
+        "en": "Al-Anfaal",
+        "meaning": "The Spoils of War",
+        "ar": "سُورَةُ الأَنفَالِ",
+        "verses": 75,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 9,
+        "en": "At-Tawba",
+        "meaning": "The Repentance",
+        "ar": "سُورَةُ التَّوۡبَةِ",
+        "verses": 129,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 10,
+        "en": "Yunus",
+        "meaning": "Jonas",
+        "ar": "سُورَةُ يُونُسَ",
+        "verses": 109,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 11,
+        "en": "Hud",
+        "meaning": "Hud",
+        "ar": "سُورَةُ هُودٍ",
+        "verses": 123,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 12,
+        "en": "Yusuf",
+        "meaning": "Joseph",
+        "ar": "سُورَةُ يُوسُفَ",
+        "verses": 111,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 13,
+        "en": "Ar-Ra'd",
+        "meaning": "The Thunder",
+        "ar": "سُورَةُ الرَّعۡدِ",
+        "verses": 43,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 14,
+        "en": "Ibrahim",
+        "meaning": "Abraham",
+        "ar": "سُورَةُ إِبۡرَاهِيمَ",
+        "verses": 52,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 15,
+        "en": "Al-Hijr",
+        "meaning": "The Rock",
+        "ar": "سُورَةُ الحِجۡرِ",
+        "verses": 99,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 16,
+        "en": "An-Nahl",
+        "meaning": "The Bee",
+        "ar": "سُورَةُ النَّحۡلِ",
+        "verses": 128,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 17,
+        "en": "Al-Israa",
+        "meaning": "The Night Journey",
+        "ar": "سُورَةُ الإِسۡرَاءِ",
+        "verses": 111,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 18,
+        "en": "Al-Kahf",
+        "meaning": "The Cave",
+        "ar": "سُورَةُ الكَهۡفِ",
+        "verses": 110,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 19,
+        "en": "Maryam",
+        "meaning": "Mary",
+        "ar": "سُورَةُ مَرۡيَمَ",
+        "verses": 98,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 20,
+        "en": "Taa-Haa",
+        "meaning": "Taa-Haa",
+        "ar": "سُورَةُ طه",
+        "verses": 135,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 21,
+        "en": "Al-Anbiyaa",
+        "meaning": "The Prophets",
+        "ar": "سُورَةُ الأَنبِيَاءِ",
+        "verses": 112,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 22,
+        "en": "Al-Hajj",
+        "meaning": "The Pilgrimage",
+        "ar": "سُورَةُ الحَجِّ",
+        "verses": 78,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 23,
+        "en": "Al-Muminoon",
+        "meaning": "The Believers",
+        "ar": "سُورَةُ المُؤۡمِنُونَ",
+        "verses": 118,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 24,
+        "en": "An-Noor",
+        "meaning": "The Light",
+        "ar": "سُورَةُ النُّورِ",
+        "verses": 64,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 25,
+        "en": "Al-Furqaan",
+        "meaning": "The Criterion",
+        "ar": "سُورَةُ الفُرۡقَانِ",
+        "verses": 77,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 26,
+        "en": "Ash-Shu'araa",
+        "meaning": "The Poets",
+        "ar": "سُورَةُ الشُّعَرَاءِ",
+        "verses": 227,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 27,
+        "en": "An-Naml",
+        "meaning": "The Ant",
+        "ar": "سُورَةُ النَّمۡلِ",
+        "verses": 93,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 28,
+        "en": "Al-Qasas",
+        "meaning": "The Stories",
+        "ar": "سُورَةُ القَصَصِ",
+        "verses": 88,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 29,
+        "en": "Al-Ankaboot",
+        "meaning": "The Spider",
+        "ar": "سُورَةُ العَنكَبُوتِ",
+        "verses": 69,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 30,
+        "en": "Ar-Room",
+        "meaning": "The Romans",
+        "ar": "سُورَةُ الرُّومِ",
+        "verses": 60,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 31,
+        "en": "Luqman",
+        "meaning": "Luqman",
+        "ar": "سُورَةُ لُقۡمَانَ",
+        "verses": 34,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 32,
+        "en": "As-Sajda",
+        "meaning": "The Prostration",
+        "ar": "سُورَةُ السَّجۡدَةِ",
+        "verses": 30,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 33,
+        "en": "Al-Ahzaab",
+        "meaning": "The Clans",
+        "ar": "سُورَةُ الأَحۡزَابِ",
+        "verses": 73,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 34,
+        "en": "Saba",
+        "meaning": "Sheba",
+        "ar": "سُورَةُ سَبَإٍ",
+        "verses": 54,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 35,
+        "en": "Faatir",
+        "meaning": "The Originator",
+        "ar": "سُورَةُ فَاطِرٍ",
+        "verses": 45,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 36,
+        "en": "Yaseen",
+        "meaning": "Yaseen",
+        "ar": "سُورَةُ يسٓ",
+        "verses": 83,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 37,
+        "en": "As-Saaffaat",
+        "meaning": "Those drawn up in Ranks",
+        "ar": "سُورَةُ الصَّافَّاتِ",
+        "verses": 182,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 38,
+        "en": "Saad",
+        "meaning": "The letter Saad",
+        "ar": "سُورَةُ صٓ",
+        "verses": 88,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 39,
+        "en": "Az-Zumar",
+        "meaning": "The Groups",
+        "ar": "سُورَةُ الزُّمَرِ",
+        "verses": 75,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 40,
+        "en": "Ghafir",
+        "meaning": "The Forgiver",
+        "ar": "سُورَةُ غَافِرٍ",
+        "verses": 85,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 41,
+        "en": "Fussilat",
+        "meaning": "Explained in detail",
+        "ar": "سُورَةُ فُصِّلَتۡ",
+        "verses": 54,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 42,
+        "en": "Ash-Shura",
+        "meaning": "Consultation",
+        "ar": "سُورَةُ الشُّورَىٰ",
+        "verses": 53,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 43,
+        "en": "Az-Zukhruf",
+        "meaning": "Ornaments of gold",
+        "ar": "سُورَةُ الزُّخۡرُفِ",
+        "verses": 89,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 44,
+        "en": "Ad-Dukhaan",
+        "meaning": "The Smoke",
+        "ar": "سُورَةُ الدُّخَانِ",
+        "verses": 59,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 45,
+        "en": "Al-Jaathiya",
+        "meaning": "Crouching",
+        "ar": "سُورَةُ الجَاثِيَةِ",
+        "verses": 37,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 46,
+        "en": "Al-Ahqaf",
+        "meaning": "The Dunes",
+        "ar": "سُورَةُ الأَحۡقَافِ",
+        "verses": 35,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 47,
+        "en": "Muhammad",
+        "meaning": "Muhammad",
+        "ar": "سُورَةُ مُحَمَّدٍ",
+        "verses": 38,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 48,
+        "en": "Al-Fath",
+        "meaning": "The Victory",
+        "ar": "سُورَةُ الفَتۡحِ",
+        "verses": 29,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 49,
+        "en": "Al-Hujuraat",
+        "meaning": "The Inner Apartments",
+        "ar": "سُورَةُ الحُجُرَاتِ",
+        "verses": 18,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 50,
+        "en": "Qaaf",
+        "meaning": "The letter Qaaf",
+        "ar": "سُورَةُ قٓ",
+        "verses": 45,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 51,
+        "en": "Adh-Dhaariyat",
+        "meaning": "The Winnowing Winds",
+        "ar": "سُورَةُ الذَّارِيَاتِ",
+        "verses": 60,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 52,
+        "en": "At-Tur",
+        "meaning": "The Mount",
+        "ar": "سُورَةُ الطُّورِ",
+        "verses": 49,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 53,
+        "en": "An-Najm",
+        "meaning": "The Star",
+        "ar": "سُورَةُ النَّجۡمِ",
+        "verses": 62,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 54,
+        "en": "Al-Qamar",
+        "meaning": "The Moon",
+        "ar": "سُورَةُ القَمَرِ",
+        "verses": 55,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 55,
+        "en": "Ar-Rahmaan",
+        "meaning": "The Beneficent",
+        "ar": "سُورَةُ الرَّحۡمَٰن",
+        "verses": 78,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 56,
+        "en": "Al-Waaqia",
+        "meaning": "The Inevitable",
+        "ar": "سُورَةُ الوَاقِعَةِ",
+        "verses": 96,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 57,
+        "en": "Al-Hadid",
+        "meaning": "The Iron",
+        "ar": "سُورَةُ الحَدِيدِ",
+        "verses": 29,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 58,
+        "en": "Al-Mujaadila",
+        "meaning": "The Pleading Woman",
+        "ar": "سُورَةُ المُجَادلَةِ",
+        "verses": 22,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 59,
+        "en": "Al-Hashr",
+        "meaning": "The Exile",
+        "ar": "سُورَةُ الحَشۡرِ",
+        "verses": 24,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 60,
+        "en": "Al-Mumtahana",
+        "meaning": "She that is to be examined",
+        "ar": "سُورَةُ المُمۡتَحنَةِ",
+        "verses": 13,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 61,
+        "en": "As-Saff",
+        "meaning": "The Ranks",
+        "ar": "سُورَةُ الصَّفِّ",
+        "verses": 14,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 62,
+        "en": "Al-Jumu'a",
+        "meaning": "Friday",
+        "ar": "سُورَةُ الجُمُعَةِ",
+        "verses": 11,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 63,
+        "en": "Al-Munaafiqoon",
+        "meaning": "The Hypocrites",
+        "ar": "سُورَةُ المُنَافِقُونَ",
+        "verses": 11,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 64,
+        "en": "At-Taghaabun",
+        "meaning": "Mutual Disillusion",
+        "ar": "سُورَةُ التَّغَابُنِ",
+        "verses": 18,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 65,
+        "en": "At-Talaaq",
+        "meaning": "Divorce",
+        "ar": "سُورَةُ الطَّلَاقِ",
+        "verses": 12,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 66,
+        "en": "At-Tahrim",
+        "meaning": "The Prohibition",
+        "ar": "سُورَةُ التَّحۡرِيمِ",
+        "verses": 12,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 67,
+        "en": "Al-Mulk",
+        "meaning": "The Sovereignty",
+        "ar": "سُورَةُ المُلۡكِ",
+        "verses": 30,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 68,
+        "en": "Al-Qalam",
+        "meaning": "The Pen",
+        "ar": "سُورَةُ القَلَمِ",
+        "verses": 52,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 69,
+        "en": "Al-Haaqqa",
+        "meaning": "The Reality",
+        "ar": "سُورَةُ الحَاقَّةِ",
+        "verses": 52,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 70,
+        "en": "Al-Ma'aarij",
+        "meaning": "The Ascending Stairways",
+        "ar": "سُورَةُ المَعَارِجِ",
+        "verses": 44,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 71,
+        "en": "Nooh",
+        "meaning": "Noah",
+        "ar": "سُورَةُ نُوحٍ",
+        "verses": 28,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 72,
+        "en": "Al-Jinn",
+        "meaning": "The Jinn",
+        "ar": "سُورَةُ الجِنِّ",
+        "verses": 28,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 73,
+        "en": "Al-Muzzammil",
+        "meaning": "The Enshrouded One",
+        "ar": "سُورَةُ المُزَّمِّلِ",
+        "verses": 20,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 74,
+        "en": "Al-Muddaththir",
+        "meaning": "The Cloaked One",
+        "ar": "سُورَةُ المُدَّثِّرِ",
+        "verses": 56,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 75,
+        "en": "Al-Qiyaama",
+        "meaning": "The Resurrection",
+        "ar": "سُورَةُ القِيَامَةِ",
+        "verses": 40,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 76,
+        "en": "Al-Insaan",
+        "meaning": "Man",
+        "ar": "سُورَةُ الإِنسَانِ",
+        "verses": 31,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 77,
+        "en": "Al-Mursalaat",
+        "meaning": "The Emissaries",
+        "ar": "سُورَةُ المُرۡسَلَاتِ",
+        "verses": 50,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 78,
+        "en": "An-Naba",
+        "meaning": "The Announcement",
+        "ar": "سُورَةُ النَّبَإِ",
+        "verses": 40,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 79,
+        "en": "An-Naazi'aat",
+        "meaning": "Those who drag forth",
+        "ar": "سُورَةُ النَّازِعَاتِ",
+        "verses": 46,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 80,
+        "en": "Abasa",
+        "meaning": "He frowned",
+        "ar": "سُورَةُ عَبَسَ",
+        "verses": 42,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 81,
+        "en": "At-Takwir",
+        "meaning": "The Overthrowing",
+        "ar": "سُورَةُ التَّكۡوِيرِ",
+        "verses": 29,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 82,
+        "en": "Al-Infitaar",
+        "meaning": "The Cleaving",
+        "ar": "سُورَةُ الانفِطَارِ",
+        "verses": 19,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 83,
+        "en": "Al-Mutaffifin",
+        "meaning": "Defrauding",
+        "ar": "سُورَةُ المُطَفِّفِينَ",
+        "verses": 36,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 84,
+        "en": "Al-Inshiqaaq",
+        "meaning": "The Splitting Open",
+        "ar": "سُورَةُ الانشِقَاقِ",
+        "verses": 25,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 85,
+        "en": "Al-Burooj",
+        "meaning": "The Constellations",
+        "ar": "سُورَةُ البُرُوجِ",
+        "verses": 22,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 86,
+        "en": "At-Taariq",
+        "meaning": "The Morning Star",
+        "ar": "سُورَةُ الطَّارِقِ",
+        "verses": 17,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 87,
+        "en": "Al-A'laa",
+        "meaning": "The Most High",
+        "ar": "سُورَةُ الأَعۡلَىٰ",
+        "verses": 19,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 88,
+        "en": "Al-Ghaashiya",
+        "meaning": "The Overwhelming",
+        "ar": "سُورَةُ الغَاشِيَةِ",
+        "verses": 26,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 89,
+        "en": "Al-Fajr",
+        "meaning": "The Dawn",
+        "ar": "سُورَةُ الفَجۡرِ",
+        "verses": 30,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 90,
+        "en": "Al-Balad",
+        "meaning": "The City",
+        "ar": "سُورَةُ البَلَدِ",
+        "verses": 20,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 91,
+        "en": "Ash-Shams",
+        "meaning": "The Sun",
+        "ar": "سُورَةُ الشَّمۡسِ",
+        "verses": 15,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 92,
+        "en": "Al-Lail",
+        "meaning": "The Night",
+        "ar": "سُورَةُ اللَّيۡلِ",
+        "verses": 21,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 93,
+        "en": "Ad-Dhuhaa",
+        "meaning": "The Morning Hours",
+        "ar": "سُورَةُ الضُّحَىٰ",
+        "verses": 11,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 94,
+        "en": "Ash-Sharh",
+        "meaning": "The Consolation",
+        "ar": "سُورَةُ الشَّرۡحِ",
+        "verses": 8,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 95,
+        "en": "At-Tin",
+        "meaning": "The Fig",
+        "ar": "سُورَةُ التِّينِ",
+        "verses": 8,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 96,
+        "en": "Al-Alaq",
+        "meaning": "The Clot",
+        "ar": "سُورَةُ العَلَقِ",
+        "verses": 19,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 97,
+        "en": "Al-Qadr",
+        "meaning": "The Power, Fate",
+        "ar": "سُورَةُ القَدۡرِ",
+        "verses": 5,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 98,
+        "en": "Al-Bayyina",
+        "meaning": "The Evidence",
+        "ar": "سُورَةُ البَيِّنَةِ",
+        "verses": 8,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 99,
+        "en": "Az-Zalzala",
+        "meaning": "The Earthquake",
+        "ar": "سُورَةُ الزَّلۡزَلَةِ",
+        "verses": 8,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 100,
+        "en": "Al-Aadiyaat",
+        "meaning": "The Chargers",
+        "ar": "سُورَةُ العَادِيَاتِ",
+        "verses": 11,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 101,
+        "en": "Al-Qaari'a",
+        "meaning": "The Calamity",
+        "ar": "سُورَةُ القَارِعَةِ",
+        "verses": 11,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 102,
+        "en": "At-Takaathur",
+        "meaning": "Competition",
+        "ar": "سُورَةُ التَّكَاثُرِ",
+        "verses": 8,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 103,
+        "en": "Al-Asr",
+        "meaning": "The Declining Day, Epoch",
+        "ar": "سُورَةُ العَصۡرِ",
+        "verses": 3,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 104,
+        "en": "Al-Humaza",
+        "meaning": "The Traducer",
+        "ar": "سُورَةُ الهُمَزَةِ",
+        "verses": 9,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 105,
+        "en": "Al-Fil",
+        "meaning": "The Elephant",
+        "ar": "سُورَةُ الفِيلِ",
+        "verses": 5,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 106,
+        "en": "Quraish",
+        "meaning": "Quraysh",
+        "ar": "سُورَةُ قُرَيۡشٍ",
+        "verses": 4,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 107,
+        "en": "Al-Maa'un",
+        "meaning": "Almsgiving",
+        "ar": "سُورَةُ المَاعُونِ",
+        "verses": 7,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 108,
+        "en": "Al-Kawthar",
+        "meaning": "Abundance",
+        "ar": "سُورَةُ الكَوۡثَرِ",
+        "verses": 3,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 109,
+        "en": "Al-Kaafiroon",
+        "meaning": "The Disbelievers",
+        "ar": "سُورَةُ الكَافِرُونَ",
+        "verses": 6,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 110,
+        "en": "An-Nasr",
+        "meaning": "Divine Support",
+        "ar": "سُورَةُ النَّصۡرِ",
+        "verses": 3,
+        "revelation": "Medinan"
+      },
+      {
+        "n": 111,
+        "en": "Al-Masad",
+        "meaning": "The Palm Fibre",
+        "ar": "سُورَةُ المَسَدِ",
+        "verses": 5,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 112,
+        "en": "Al-Ikhlaas",
+        "meaning": "Sincerity",
+        "ar": "سُورَةُ الإِخۡلَاصِ",
+        "verses": 4,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 113,
+        "en": "Al-Falaq",
+        "meaning": "The Dawn",
+        "ar": "سُورَةُ الفَلَقِ",
+        "verses": 5,
+        "revelation": "Meccan"
+      },
+      {
+        "n": 114,
+        "en": "An-Naas",
+        "meaning": "Mankind",
+        "ar": "سُورَةُ النَّاسِ",
+        "verses": 6,
+        "revelation": "Meccan"
+      }
+    ],
+    "offlineFatiha": [
+      {
+        "n": 1,
+        "ar": "﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+        "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+        "ta": "அளவற்ற அருளாளன், நிகரற்ற அன்பாளன், அல்லாஹ்வின் பெயரால்! (தொடங்குகிறேன்)."
+      },
+      {
+        "n": 2,
+        "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+        "en": "[All] praise is [due] to Allah, Lord of the worlds -",
+        "ta": "அனைத்துப்புகழும், அகிலங்கள் எல்லாவற்றையும் படைத்து வளர்த்துப் பரிபக்குவப்படுத்தும் (நாயனான) அல்லாஹ்வுக்கே ஆகும்."
+      },
+      {
+        "n": 3,
+        "ar": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+        "en": "The Entirely Merciful, the Especially Merciful,",
+        "ta": "(அவன்) அளவற்ற அருளாளன், நிகரற்ற அன்புடையோன்."
+      },
+      {
+        "n": 4,
+        "ar": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+        "en": "Sovereign of the Day of Recompense.",
+        "ta": "(அவனே நியாயத்) தீர்ப்பு நாளின் அதிபதி(யும் ஆவான்)."
+      },
+      {
+        "n": 5,
+        "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+        "en": "It is You we worship and You we ask for help.",
+        "ta": "(இறைவா!) உன்னையே நாங்கள் வணங்குகிறோம், உன்னிடமே நாங்கள் உதவியும் தேடுகிறோம்."
+      },
+      {
+        "n": 6,
+        "ar": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+        "en": "Guide us to the straight path -",
+        "ta": "நீ எங்களை நேர் வழியில் நடத்துவாயாக!"
+      },
+      {
+        "n": 7,
+        "ar": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+        "en": "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
+        "ta": "(அது) நீ எவர்களுக்கு அருள் புரிந்தாயோ அவ்வழி, (அது) உன் கோபத்துக்கு ஆளானோர் வழியுமல்ல, நெறி தவறியோர் வழியுமல்ல."
+      }
+    ]
+  },
+  "bible": {
+    "book": "Genesis",
+    "bookTa": "ஆதியாகமம்",
+    "chapters": [
+      {
+        "n": 1,
+        "title": "Creation",
+        "en": "God creates light, sky, land, living things and people. The opening describes a world coming into order.",
+        "ta": "கடவுள் ஒளி, வானம், நிலம், உயிரினங்கள், மனிதர்கள் என உலகை உருவாக்குகிறார். எல்லாவற்றுக்கும் ஒரு தொடக்கம் இருக்கிறது என்பதிலிருந்து கதை ஆரம்பிக்கிறது."
+      },
+      {
+        "n": 2,
+        "title": "The Garden",
+        "en": "God places the first human in a garden and gives a clear boundary. Another human joins him.",
+        "ta": "முதல் மனிதனை கடவுள் ஒரு தோட்டத்தில் வாழ வைக்கிறார். ஒரு எல்லையையும் சொல்கிறார். அவருடன் இன்னொரு மனிதரும் வாழத் தொடங்குகிறார்."
+      },
+      {
+        "n": 3,
+        "title": "A Choice and Its Result",
+        "en": "The man and woman cross the boundary set for them. Their choices change their lives, and they leave the garden.",
+        "ta": "அவர்கள் சொல்லப்பட்ட எல்லையை மீறுகிறார்கள். அந்த முடிவு வாழ்க்கையை மாற்றுகிறது. இறுதியில் தோட்டத்தை விட்டு வெளியேறுகிறார்கள்."
+      },
+      {
+        "n": 4,
+        "title": "Cain and Abel",
+        "en": "Jealousy grows between two brothers. Cain harms Abel, and the family faces loss and separation.",
+        "ta": "இரு சகோதரர்களுக்குள் பொறாமை வளர்கிறது. ஆபேலுக்கு கேடு நேர்கிறது. ஒரு குடும்பம் இழப்பையும் பிரிவையும் சந்திக்கிறது."
+      },
+      {
+        "n": 5,
+        "title": "Families and Generations",
+        "en": "The story traces generations from Adam to Noah, connecting people across many years.",
+        "ta": "ஆதாமிலிருந்து நோவா வரை பல தலைமுறைகள் வருகின்றன. காலம் கடந்து குடும்பக் கதை தொடர்கிறது."
+      },
+      {
+        "n": 6,
+        "title": "Noah Builds the Ark",
+        "en": "Human wrongdoing increases. Noah receives a warning and prepares an ark for his family and living creatures.",
+        "ta": "மனிதர்களின் தவறுகள் அதிகரிக்கின்றன. நோவாவுக்கு ஒரு எச்சரிக்கை வருகிறது. குடும்பத்தையும் உயிரினங்களையும் காக்க அவர் ஒரு பெரிய படகைத் தயார் செய்கிறார்."
+      },
+      {
+        "n": 7,
+        "title": "The Flood",
+        "en": "Noah's family enters the ark. A great flood covers the land, and life outside the ark is lost.",
+        "ta": "நோவாவின் குடும்பம் படகுக்குள் செல்கிறது. பெருவெள்ளம் நிலத்தை மூடுகிறது. படகுக்கு வெளியே இருந்த உயிர்கள் அழிகின்றன என்று கதை சொல்கிறது."
+      },
+      {
+        "n": 8,
+        "title": "A New Beginning",
+        "en": "The waters go down. Noah's family leaves the ark and begins again.",
+        "ta": "வெள்ளம் மெதுவாக வற்றுகிறது. நோவாவின் குடும்பம் வெளியே வந்து மீண்டும் வாழ்க்கையைத் தொடங்குகிறது."
+      },
+      {
+        "n": 9,
+        "title": "The Rainbow Promise",
+        "en": "God makes a covenant with Noah and his descendants. The rainbow becomes its sign.",
+        "ta": "நோவாவுக்கும் அவருக்குப் பின் வரும் மக்களுக்கும் கடவுள் ஒரு வாக்குறுதி அளிக்கிறார். வானவில் அதன் அடையாளமாக வருகிறது."
+      },
+      {
+        "n": 10,
+        "title": "Nations and Families",
+        "en": "The descendants of Noah become many families and peoples.",
+        "ta": "நோவாவின் சந்ததியினர் பல குடும்பங்களாகவும் மக்கள் கூட்டங்களாகவும் பரவுகிறார்கள்."
+      },
+      {
+        "n": 11,
+        "title": "Babel and Abram's Family",
+        "en": "People try to build a great city and tower. Their languages are confused; the story then moves toward Abram's family.",
+        "ta": "மக்கள் ஒரு பெரிய நகரத்தையும் கோபுரத்தையும் கட்ட நினைக்கிறார்கள். மொழிகள் மாறி மக்கள் பிரிகிறார்கள். அடுத்து ஆபிராமின் குடும்பம் அறிமுகமாகிறது."
+      },
+      {
+        "n": 12,
+        "title": "Abram's Journey",
+        "en": "Abram leaves his homeland after God's call and travels toward Canaan. A famine later takes him to Egypt.",
+        "ta": "கடவுளின் அழைப்பை ஏற்று ஆபிராம் சொந்த ஊரை விட்டு கானான் நோக்கிப் பயணம் செய்கிறார். பஞ்சம் வந்தபோது எகிப்துக்குச் செல்கிறார்."
+      },
+      {
+        "n": 13,
+        "title": "Abram and Lot Separate",
+        "en": "Abram and Lot choose different places to live when their households become too large to stay together.",
+        "ta": "குடும்பங்களும் கால்நடைகளும் பெருகியதால் ஆபிராமும் லோத்தும் வெவ்வேறு இடங்களில் வாழ முடிவு செய்கிறார்கள்."
+      },
+      {
+        "n": 14,
+        "title": "Lot Is Rescued",
+        "en": "After conflict between kings, Lot is taken away. Abram gathers help and brings him back.",
+        "ta": "அரசர்களுக்கிடையே சண்டை நடக்கும்போது லோத்து பிடித்துச் செல்லப்படுகிறார். ஆபிராம் உதவி திரட்டி அவரை மீட்டு வருகிறார்."
+      },
+      {
+        "n": 15,
+        "title": "A Promise of Descendants",
+        "en": "Abram worries about having no child. God promises a future family and land.",
+        "ta": "தனக்குக் குழந்தை இல்லையே என்று ஆபிராம் கவலைப்படுகிறார். அவருக்கு எதிர்கால சந்ததியும் நிலமும் கிடைக்கும் என்று கடவுள் வாக்குறுதி தருகிறார்."
+      },
+      {
+        "n": 16,
+        "title": "Hagar and Ishmael",
+        "en": "Sarai's servant Hagar has a son, Ishmael. The chapter shows pain and tension within the family.",
+        "ta": "சாராயின் பணிப்பெண் ஆகார் இஸ்மவேலைப் பெற்றெடுக்கிறார். வீட்டுக்குள் மனக்கசப்பும் சிக்கலும் உருவாகின்றன."
+      },
+      {
+        "n": 17,
+        "title": "Abraham and Sarah",
+        "en": "Abram and Sarai receive the names Abraham and Sarah. The promise of a son, Isaac, is renewed.",
+        "ta": "ஆபிராம் ஆபிரகாம் என்றும் சாராய் சாராள் என்றும் அழைக்கப்படுகிறார்கள். ஈசாக்கு என்ற மகன் பிறப்பான் என்ற வாக்குறுதி மீண்டும் சொல்லப்படுகிறது."
+      },
+      {
+        "n": 18,
+        "title": "Visitors and a Promise",
+        "en": "Abraham welcomes visitors. Sarah hears that she will have a son, and Abraham asks for mercy for a city.",
+        "ta": "ஆபிரகாம் வந்த விருந்தினர்களை வரவேற்கிறார். சாராளுக்கு மகன் பிறக்கும் செய்தி வருகிறது. ஒரு நகருக்காக ஆபிரகாம் கருணை கேட்கிறார்."
+      },
+      {
+        "n": 19,
+        "title": "Lot Escapes",
+        "en": "Lot and part of his family escape as Sodom is destroyed. The family faces a difficult aftermath.",
+        "ta": "சோதோம் அழியும் போது லோத்தும் குடும்பத்தில் சிலரும் தப்புகிறார்கள். அதற்குப் பின்பும் குடும்பம் கடினமான நிலையைச் சந்திக்கிறது."
+      },
+      {
+        "n": 20,
+        "title": "Abraham and Abimelech",
+        "en": "Abraham and Sarah meet King Abimelech. A misunderstanding puts Sarah at risk before being resolved.",
+        "ta": "ஆபிரகாமும் சாராளும் அபிமெலேக்கு அரசரைச் சந்திக்கிறார்கள். சாராளைப் பற்றிய தவறான புரிதல் ஒரு பிரச்சினையாகி பின்னர் தீர்கிறது."
+      },
+      {
+        "n": 21,
+        "title": "Isaac Is Born",
+        "en": "Sarah gives birth to Isaac. Hagar and Ishmael leave Abraham's household, and God cares for them in the wilderness.",
+        "ta": "சாராளுக்கு ஈசாக்கு பிறக்கிறார். ஆகாரும் இஸ்மவேலும் வீட்டை விட்டு செல்கிறார்கள். வனாந்தரத்தில் அவர்களுக்கு உதவி கிடைக்கிறது."
+      },
+      {
+        "n": 22,
+        "title": "Abraham Is Tested",
+        "en": "Abraham faces a difficult test involving Isaac. The story ends with Isaac spared and a substitute provided.",
+        "ta": "ஈசாக்கைப் பற்றிய ஒரு கடினமான சோதனையை ஆபிரகாம் சந்திக்கிறார். இறுதியில் ஈசாக்கு காப்பாற்றப்படுகிறார்."
+      },
+      {
+        "n": 23,
+        "title": "Sarah's Farewell",
+        "en": "Sarah dies. Abraham buys land for a burial place, securing a family resting place.",
+        "ta": "சாராள் இறக்கிறார். அவரை அடக்கம் செய்ய ஆபிரகாம் ஒரு நிலத்தை வாங்குகிறார்."
+      },
+      {
+        "n": 24,
+        "title": "Isaac Meets Rebekah",
+        "en": "Abraham's servant travels to find Isaac a wife. Rebekah agrees to join the family.",
+        "ta": "ஈசாக்குக்கு மனைவி தேடி ஆபிரகாமின் பணியாளர் பயணம் செய்கிறார். ரெபெக்காள் அந்தக் குடும்பத்துடன் செல்ல ஒப்புக்கொள்கிறார்."
+      },
+      {
+        "n": 25,
+        "title": "Esau and Jacob",
+        "en": "Abraham dies. Isaac and Rebekah have twin sons, Esau and Jacob, whose choices affect their future.",
+        "ta": "ஆபிரகாம் இறக்கிறார். ஈசாக்குக்கும் ரெபெக்காளுக்கும் ஏசாவும் யாக்கோபும் என்ற இரட்டைப் பிள்ளைகள் பிறக்கிறார்கள். அவர்களின் முடிவுகள் வாழ்க்கையை மாற்றுகின்றன."
+      },
+      {
+        "n": 26,
+        "title": "Isaac's Wells",
+        "en": "Isaac faces tension over land and water wells. He keeps moving until there is room for peace.",
+        "ta": "நிலமும் கிணறுகளும் காரணமாக ஈசாக்கு சிக்கல்களைச் சந்திக்கிறார். சண்டையைத் தவிர்த்து அமைதியாக வாழ இடம் தேடுகிறார்."
+      },
+      {
+        "n": 27,
+        "title": "The Blessing",
+        "en": "Jacob receives the blessing intended for Esau through deception. The brothers are separated by anger.",
+        "ta": "ஏசாவுக்குக் கிடைக்க வேண்டிய ஆசீர்வாதத்தை யாக்கோபு ஏமாற்றி பெறுகிறார். கோபம் காரணமாக சகோதரர்கள் பிரிகிறார்கள்."
+      },
+      {
+        "n": 28,
+        "title": "Jacob's Dream",
+        "en": "While travelling, Jacob dreams of a stairway between earth and heaven and receives a promise.",
+        "ta": "பயணத்தில் யாக்கோபு பூமியையும் வானத்தையும் இணைக்கும் படிக்கட்டைப் போல ஒரு கனவு காண்கிறார். அவருக்கு ஒரு வாக்குறுதி கிடைக்கிறது."
+      },
+      {
+        "n": 29,
+        "title": "Leah and Rachel",
+        "en": "Jacob works for Laban and marries Leah and Rachel after complicated family arrangements.",
+        "ta": "யாக்கோபு லாபானிடம் வேலை செய்கிறார். குடும்ப ஏற்பாடுகளில் ஏற்பட்ட சிக்கல்களுக்குப் பிறகு லேயாளையும் ராகேலையும் மணக்கிறார்."
+      },
+      {
+        "n": 30,
+        "title": "Jacob's Growing Family",
+        "en": "Children are born in Jacob's household. His flocks and wealth increase amid family disagreements.",
+        "ta": "யாக்கோபின் வீட்டில் குழந்தைகள் பிறக்கிறார்கள். கருத்து வேறுபாடுகள் இருந்தாலும் குடும்பமும் கால்நடைகளும் செல்வமும் பெருகுகின்றன."
+      },
+      {
+        "n": 31,
+        "title": "Jacob Leaves Laban",
+        "en": "Jacob takes his family and leaves Laban. They meet again and agree to separate peacefully.",
+        "ta": "யாக்கோபு குடும்பத்துடன் லாபானை விட்டு செல்கிறார். பின்னர் இருவரும் சந்தித்து அமைதியாகப் பிரிய ஒப்புக்கொள்கிறார்கள்."
+      },
+      {
+        "n": 32,
+        "title": "A New Name",
+        "en": "Jacob prepares to meet Esau, struggles through a remarkable night, and receives the name Israel.",
+        "ta": "ஏசாவை மீண்டும் சந்திக்க யாக்கோபு தயாராகிறார். ஒரு விசித்திரமான இரவுப் போராட்டத்துக்குப் பின் அவருக்கு இஸ்ரவேல் என்ற பெயர் கிடைக்கிறது."
+      },
+      {
+        "n": 33,
+        "title": "Brothers Meet Again",
+        "en": "Jacob and Esau reunite after years apart. Fear gives way to a peaceful meeting.",
+        "ta": "பல ஆண்டுகளுக்குப் பிறகு யாக்கோபும் ஏசாவும் சந்திக்கிறார்கள். பயத்துடன் தொடங்கிய சந்திப்பு அமைதியாக முடிகிறது."
+      },
+      {
+        "n": 34,
+        "title": "Dinah and Her Brothers",
+        "en": "Dinah is mistreated, and her brothers respond in a way that brings more harm to the community.",
+        "ta": "தீனாளுக்கு அநீதி நடக்கிறது. அதற்கு சகோதரர்கள் எடுத்த முடிவு மற்றவர்களுக்கும் பெரிய பாதிப்பை ஏற்படுத்துகிறது."
+      },
+      {
+        "n": 35,
+        "title": "Back to Bethel",
+        "en": "Jacob returns to Bethel. Benjamin is born, Rachel dies, and later Isaac dies.",
+        "ta": "யாக்கோபு பெத்தேலுக்குத் திரும்புகிறார். பென்யமீன் பிறக்கிறார். ராகேல் இறக்கிறார். பின்னர் ஈசாக்கும் இறக்கிறார்."
+      },
+      {
+        "n": 36,
+        "title": "Esau's Descendants",
+        "en": "The families descended from Esau are listed, showing another branch of the family tree.",
+        "ta": "ஏசாவின் சந்ததியினரை இந்த அத்தியாயம் அறிமுகப்படுத்துகிறது. குடும்ப மரத்தில் இன்னொரு கிளை வளர்கிறது."
+      },
+      {
+        "n": 37,
+        "title": "Joseph's Dreams",
+        "en": "Joseph shares dreams about his future. His brothers become jealous and sell him away from home.",
+        "ta": "யோசேப்பு தன் கனவுகளைச் சொல்கிறார். சகோதரர்களின் பொறாமை அதிகரித்து, அவரை வீட்டிலிருந்து பிரித்துவிடுகிறார்கள்."
+      },
+      {
+        "n": 38,
+        "title": "Judah and Tamar",
+        "en": "Judah's family story raises questions about fairness, promises and responsibility.",
+        "ta": "யூதாவும் தாமாரும் பற்றிய குடும்பக் கதை வருகிறது. வாக்குறுதி, நியாயம், பொறுப்பு ஆகியவை இதில் முக்கியமானவை."
+      },
+      {
+        "n": 39,
+        "title": "Joseph in Egypt",
+        "en": "Joseph works responsibly in an Egyptian household. After an unjust accusation, he is sent to prison.",
+        "ta": "எகிப்தில் யோசேப்பு பொறுப்புடன் வேலை செய்கிறார். பொய்யான குற்றச்சாட்டால் சிறைக்குச் செல்ல நேர்கிறது."
+      },
+      {
+        "n": 40,
+        "title": "Dreams in Prison",
+        "en": "Joseph interprets two fellow prisoners' dreams. One is restored to his position but initially forgets Joseph.",
+        "ta": "சிறையில் இருவரின் கனவுகளுக்கு யோசேப்பு விளக்கம் தருகிறார். ஒருவர் மீண்டும் பதவிக்கு வருகிறார்; ஆனால் யோசேப்பை முதலில் நினைவில் கொள்ளவில்லை."
+      },
+      {
+        "n": 41,
+        "title": "Joseph Before Pharaoh",
+        "en": "Joseph explains Pharaoh's dreams and prepares Egypt for years of plenty followed by famine.",
+        "ta": "பார்வோனின் கனவுகளை யோசேப்பு விளக்குகிறார். நல்ல விளைச்சலுக்குப் பிறகு வரும் பஞ்சத்துக்கு எகிப்தைத் தயார் செய்கிறார்."
+      },
+      {
+        "n": 42,
+        "title": "The Brothers Arrive",
+        "en": "Joseph's brothers come to Egypt looking for food. Joseph recognises them, but they do not recognise him.",
+        "ta": "உணவு தேடி யோசேப்பின் சகோதரர்கள் எகிப்துக்கு வருகிறார்கள். அவர்களை யோசேப்பு அடையாளம் காண்கிறார்; ஆனால் அவர்கள் அவரை அறியவில்லை."
+      },
+      {
+        "n": 43,
+        "title": "Benjamin Comes to Egypt",
+        "en": "The brothers return with Benjamin. Joseph welcomes them while still keeping his identity hidden.",
+        "ta": "பென்யமீனை அழைத்துக்கொண்டு சகோதரர்கள் மீண்டும் வருகிறார்கள். யோசேப்பு அவர்களை வரவேற்கிறார்; தன் அடையாளத்தை இன்னும் சொல்லவில்லை."
+      },
+      {
+        "n": 44,
+        "title": "Judah Speaks for Benjamin",
+        "en": "A test involving a silver cup leaves Benjamin in danger. Judah offers himself rather than abandoning his brother.",
+        "ta": "ஒரு வெள்ளிக் கிண்ணம் தொடர்பான சோதனையில் பென்யமீனுக்கு ஆபத்து வருகிறது. தம்பியை விட்டுவிடாமல் யூதா தானே பொறுப்பேற்க முன்வருகிறார்."
+      },
+      {
+        "n": 45,
+        "title": "Joseph Reveals Himself",
+        "en": "Joseph tells his brothers who he is. He chooses reconciliation and asks them to bring their father.",
+        "ta": "தான் யோசேப்பு என்பதை அவர் சகோதரர்களிடம் சொல்கிறார். பழிவாங்காமல் உறவை மீண்டும் இணைக்கிறார்; தந்தையையும் அழைத்து வரச் சொல்கிறார்."
+      },
+      {
+        "n": 46,
+        "title": "Father and Son Reunite",
+        "en": "Jacob travels to Egypt with his family and meets Joseph again after many years.",
+        "ta": "யாக்கோபு குடும்பத்துடன் எகிப்துக்குப் பயணம் செய்கிறார். பல ஆண்டுகளுக்குப் பிறகு மகன் யோசேப்பை மீண்டும் சந்திக்கிறார்."
+      },
+      {
+        "n": 47,
+        "title": "Life in Egypt",
+        "en": "Joseph manages Egypt's food during famine. Jacob's family settles there.",
+        "ta": "பஞ்ச காலத்தில் எகிப்தின் உணவு விநியோகத்தை யோசேப்பு கவனிக்கிறார். யாக்கோபின் குடும்பம் அங்கே குடியேறுகிறது."
+      },
+      {
+        "n": 48,
+        "title": "Jacob Blesses Two Grandsons",
+        "en": "Jacob blesses Joseph's sons, Ephraim and Manasseh, and remembers God's guidance.",
+        "ta": "யோசேப்பின் மகன்களான எபிராயீமையும் மனாசேயையும் யாக்கோபு ஆசீர்வதிக்கிறார். தன் வாழ்க்கைப் பயணத்தையும் நினைவுகூர்கிறார்."
+      },
+      {
+        "n": 49,
+        "title": "Words to the Sons",
+        "en": "Jacob gathers his sons and speaks to each about the future. His life comes to an end.",
+        "ta": "யாக்கோபு மகன்களை அழைத்து ஒவ்வொருவரிடமும் எதிர்காலத்தைப் பற்றிப் பேசுகிறார். அவரது வாழ்க்கை முடிவுக்கு வருகிறது."
+      },
+      {
+        "n": 50,
+        "title": "Joseph's Final Words",
+        "en": "Jacob is buried in his family's land. Joseph reassures his brothers and later dies in Egypt.",
+        "ta": "யாக்கோபு குடும்பத்தின் நிலத்தில் அடக்கம் செய்யப்படுகிறார். யோசேப்பு சகோதரர்களுக்கு நம்பிக்கை தருகிறார். பின்னர் எகிப்தில் அவரும் இறக்கிறார்."
+      }
+    ]
+  },
+  "gita": {
+    "chapters": [
+      {
+        "n": 1,
+        "sa": "Arjuna Vishada Yoga",
+        "en": "Observing the Armies on the Battlefield",
+        "ta": "அர்ஜுன விஷாத யோகம்",
+        "verses": 47
+      },
+      {
+        "n": 2,
+        "sa": "Sankhya Yoga",
+        "en": "Contents of the Gita Summarized",
+        "ta": "சாங்கிய யோகம்",
+        "verses": 72
+      },
+      {
+        "n": 3,
+        "sa": "Karma Yoga",
+        "en": "The Yoga of Selfless Action",
+        "ta": "கர்ம யோகம்",
+        "verses": 43
+      },
+      {
+        "n": 4,
+        "sa": "Jnana Karma Sanyasa Yoga",
+        "en": "Transcendental Knowledge",
+        "ta": "ஞான கர்ம சந்நியாச யோகம்",
+        "verses": 42
+      },
+      {
+        "n": 5,
+        "sa": "Karma Sanyasa Yoga",
+        "en": "Action in Conscientious Renunciation",
+        "ta": "கர்ம சந்நியாச யோகம்",
+        "verses": 29
+      },
+      {
+        "n": 6,
+        "sa": "Dhyana Yoga",
+        "en": "The Yoga of Meditation & Self-Mastery",
+        "ta": "தியான யோகம்",
+        "verses": 47
+      },
+      {
+        "n": 7,
+        "sa": "Jnana Vijnana Yoga",
+        "en": "Knowledge of the Absolute",
+        "ta": "ஞான விஞ்ஞான யோகம்",
+        "verses": 30
+      },
+      {
+        "n": 8,
+        "sa": "Aksara Brahma Yoga",
+        "en": "Attaining the Supreme",
+        "ta": "அக்ஷர பிரம்ம யோகம்",
+        "verses": 28
+      },
+      {
+        "n": 9,
+        "sa": "Raja Vidya Raja Guhya Yoga",
+        "en": "The Most Confidential Knowledge",
+        "ta": "ராஜ வித்யா ராஜ குஹ்ய யோகம்",
+        "verses": 34
+      },
+      {
+        "n": 10,
+        "sa": "Vibhuti Yoga",
+        "en": "The Opulence of the Absolute",
+        "ta": "விபூதி யோகம்",
+        "verses": 42
+      },
+      {
+        "n": 11,
+        "sa": "Vishwarupa Darshana Yoga",
+        "en": "The Universal Form",
+        "ta": "விஸ்வரூப தரிசன யோகம்",
+        "verses": 55
+      },
+      {
+        "n": 12,
+        "sa": "Bhakti Yoga",
+        "en": "The Yoga of Devotion",
+        "ta": "பக்தி யோகம்",
+        "verses": 20
+      },
+      {
+        "n": 13,
+        "sa": "Kshetra Kshetrajna Vibhaga Yoga",
+        "en": "Nature, the Enjoyer, and Consciousness",
+        "ta": "க்ஷேத்ர க்ஷேத்ரஜ்ஞ விபாக யோகம்",
+        "verses": 35
+      },
+      {
+        "n": 14,
+        "sa": "Gunatraya Vibhaga Yoga",
+        "en": "The Three Modes of Material Nature",
+        "ta": "குணத்ரய விபாக யோகம்",
+        "verses": 27
+      },
+      {
+        "n": 15,
+        "sa": "Purushottama Yoga",
+        "en": "The Yoga of the Supreme Person",
+        "ta": "புருஷோத்தம யோகம்",
+        "verses": 20
+      },
+      {
+        "n": 16,
+        "sa": "Daivasura Sampad Vibhaga Yoga",
+        "en": "The Divine and Demoniac Natures",
+        "ta": "தைவாசுர சம்பத் விபாக யோகம்",
+        "verses": 24
+      },
+      {
+        "n": 17,
+        "sa": "Shraddhatraya Vibhaga Yoga",
+        "en": "The Divisions of Faith",
+        "ta": "ஸ்ரத்தாத்ரய விபாக யோகம்",
+        "verses": 28
+      },
+      {
+        "n": 18,
+        "sa": "Moksha Sanyasa Yoga",
+        "en": "The Perfection of Renunciation",
+        "ta": "மோக்ஷ சந்நியாச யோகம்",
+        "verses": 78
+      }
+    ],
+    "lessons": [
+      {
+        "id": "gita247",
+        "work": "Bhagavad Gita",
+        "workTa": "பகவத் கீதை",
+        "ref": "2.47",
+        "chapter": 2,
+        "enTitle": "Action without attachment",
+        "taTitle": "பலனில் பற்றற்ற செயல்",
+        "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि।।",
+        "en": "This verse teaches sincere action without claiming control over every result. It also warns against abandoning action. Reflection: choose one useful task, do it carefully, and remember that outcomes depend on more than your effort.",
+        "ta": "இந்தச் சுலோகம் செயலை நேர்மையாகச் செய்யவும், அதன் பலன் முழுவதும் நம் கட்டுப்பாட்டில் இல்லை என்பதை உணரவும் கூறுகிறது. செயலைக் கைவிடச் சொல்லவில்லை. இன்று ஒரு பயனுள்ள செயலை கவனமாகச் செய்து, அதன் பலனைப் பற்றி அளவுக்கு மீறிக் கவலைப்படாமல் இருங்கள்.",
+        "ne": "यो श्लोकले आफ्नो कर्म इमानदारीपूर्वक गर्न र सबै परिणाम हाम्रो नियन्त्रणमा हुँदैनन् भन्ने बुझ्न सिकाउँछ। यसले काम छोड्न भन्दैन। आज एउटा उपयोगी काम ध्यानपूर्वक गर्नुहोस् र परिणाममा मात्र नअड्किनुहोस्।",
+        "url": "https://www.gitasupersite.iitk.ac.in/srimad?choose=1&etgb=1&field_chapter_value=2&field_nsutra_value=47&language=dv&setgb=1"
+      },
+      {
+        "id": "gita65",
+        "work": "Bhagavad Gita",
+        "workTa": "பகவத் கீதை",
+        "ref": "6.5",
+        "chapter": 6,
+        "enTitle": "The mind as a companion",
+        "taTitle": "மனதைத் துணையாக வளர்த்தல்",
+        "sanskrit": "उद्धरेदात्मनाऽऽत्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः।।",
+        "en": "This passage urges us to raise ourselves rather than pull ourselves down. It describes the self as capable of being a friend or an obstacle. Reflection: notice one habit that supports clear thinking, and one habit you can gradually change.",
+        "ta": "இந்தப் பகுதி நம்மை நாமே உயர்த்திக் கொள்ளவும், நம்மை நாமே தாழ்த்திக் கொள்ளாமல் இருக்கவும் நினைவூட்டுகிறது. நம் மனப்போக்கும் பழக்கங்களும் உதவியாகவும் தடையாகவும் அமையலாம். இன்று உங்களுக்கு உதவும் ஒரு பழக்கத்தையும் மாற்ற வேண்டிய ஒரு பழக்கத்தையும் கவனியுங்கள்.",
+        "ne": "यस पदले आफूलाई उकास्न र आफूलाई तल नझार्न सम्झाउँछ। आफ्नै मन र व्यवहार साथी पनि बन्न सक्छन्, बाधा पनि। आज आफूलाई सहयोग गर्ने एउटा बानी र बिस्तारै सुधार्न सकिने अर्को बानी सम्झनुहोस्।",
+        "url": "https://www.gitasupersite.iitk.ac.in/srimad?etsiva=1&field_chapter_value=6&field_nsutra_value=5&language=dv&setgb=1"
+      },
+      {
+        "id": "rig10129",
+        "work": "Rigveda",
+        "workTa": "ரிக் வேதம்",
+        "ref": "10.129 · Nāsadīya Sūkta",
+        "chapter": null,
+        "enTitle": "Questions about creation",
+        "taTitle": "படைப்பைப் பற்றிய கேள்விகள்",
+        "sanskrit": "नासदासीन्नो सदासीत्तदानीं नासीद्रजो नो व्योमा परो यत्।",
+        "en": "The Nāsadīya hymn asks what existed before creation and how anyone can know its beginnings. It allows space for wonder and uncertainty rather than pretending every mystery is settled. Reflection: what can careful inquiry tell us, and what remains unknown?",
+        "ta": "நாசதீய சூக்தம் படைப்புக்கு முன் என்ன இருந்தது, அதன் தொடக்கத்தை எப்படித் தெரிந்துகொள்வது என்று கேட்கிறது. எல்லா கேள்விகளுக்கும் உடனடி உறுதியான பதில் உண்டு என்று கூறாமல், வியப்புக்கும் ஐயத்துக்கும் இடம் தருகிறது. நாம் அறிந்ததும் அறியாததும் என்ன என்பதைச் சிந்தியுங்கள்.",
+        "ne": "नासदीय सूक्तले सृष्टिअघि के थियो र यसको आरम्भ कसरी थाहा पाउने भनेर प्रश्न गर्छ। यसले सबै रहस्यको उत्तर थाहा भएको दाबी गर्दैन; जिज्ञासा र विनम्रतालाई ठाउँ दिन्छ। हामीलाई के थाहा छ र के अझै अज्ञात छ भनेर सोच्नुहोस्।",
+        "url": "https://sanskritdocuments.org/doc_veda/naasadiiya.html?lang=sa"
+      },
+      {
+        "id": "bhag126",
+        "work": "Bhagavata Purana",
+        "workTa": "பாகவத புராணம்",
+        "ref": "1.2.6",
+        "chapter": null,
+        "enTitle": "Devotion without bargaining",
+        "taTitle": "எதிர்பார்ப்பற்ற பக்தி",
+        "sanskrit": "स वै पुंसां परो धर्मो यतो भक्तिरधोक्षजे।\nअहैतुक्यप्रतिहता ययात्मा सुप्रसीदति।।",
+        "en": "In the Bhagavata Purana, this verse praises devotion to the Divine that is not driven by personal gain and is not easily interrupted. It connects sincere devotion with inner contentment. Reflection: can care or devotion be practised without asking for a reward?",
+        "ta": "பாகவத புராணத்தின் இந்தப் பாடல், தனிப்பட்ட பலனை எதிர்பார்க்காத, தடைகளால் எளிதில் கைவிடப்படாத இறைப் பக்தியைப் போற்றுகிறது. அத்தகைய பக்தியை மனநிறைவுடன் இணைக்கிறது. பலனை எதிர்பாராமல் அன்பையும் அக்கறையையும் வெளிப்படுத்த முடியுமா என்று சிந்தியுங்கள்.",
+        "ne": "भागवत पुराणको यस श्लोकले व्यक्तिगत लाभको अपेक्षाबिना गरिने र कठिनाइले सजिलै नरोकिने ईश्वरभक्तिको प्रशंसा गर्छ। यस्तो भक्तिलाई आन्तरिक सन्तोषसँग जोड्छ। कुनै पुरस्कारको आशा नगरी स्नेह र सेवा गर्न सकिन्छ कि भनेर सोच्नुहोस्।",
+        "url": "https://vedabase.io/en/library/sb/1/2/6/"
+      }
+    ]
+  }
+}
