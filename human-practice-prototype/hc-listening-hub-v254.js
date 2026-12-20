@@ -12,11 +12,20 @@ $('soundHub').parentNode.insertBefore(view,$('soundHub'));
 const tabs=$('hclTabs'),results=$('hclResults'),search=$('hclSearch'),status=$('hclStatus');
 const groups=[['all','All'],['private','On This Device'],['meditation','Meditation'],['breathing','Breathing'],['islamic','Islamic'],['hindu','Hindu'],['bible','Bible'],['buddhist','Buddhist'],['quran','Qur’an'],['nature','Nature & Sounds'],['books','Audiobooks']];
 let current='all';
+const R2_AWAKENING_BASE='https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/';
 const guided=[
  ['wake','Deep Wake Up','10 min · guided audio','./media/HeartClear_Organic_Bansuri_10min_96k.m4a',600],
  ['noon','Noon Reset','60 min · guided audio','./media/meditations/edition-15-rewire-subconscious-journey.mp3',3600],
  ['evening','Evening Release','25 min · guided audio','./media/meditations/edition-14-gentle-breathwork-journey.mp3',1508],
- ['sleep','Deep Sleep','18 min · guided audio','./media/meditations/om-ambient-432hz-18min.mp3',1080]
+ ['sleep','Deep Sleep','18 min · guided audio','./media/meditations/om-ambient-432hz-18min.mp3',1080],
+ ['kundalini-500','Kundalini Explained by a 500-Year-Old Yoga Book','13:36 · Awakening audio',R2_AWAKENING_BASE+'kundalini-500-year-yoga-book.mp3',816],
+ ['favorite-med-65','Favorite Deep Meditation (65 min)','64:37 · Guided meditation audio',R2_AWAKENING_BASE+'favorite-meditation-65min.mp3',3877]
+];
+const AWAKENING_VIDEOS=[
+ {id:'kundalini-500',title:'Kundalini Explained by a 500-Year-Old Yoga Book',durationLabel:'13:36',duration:816,url:R2_AWAKENING_BASE+'kundalini-500-year-yoga-book.mp4'},
+ {id:'awakening-part-1',title:'Awakening Mind — Part 1',durationLabel:'67:15',duration:4035,url:R2_AWAKENING_BASE+'awakening-mind-part-1.mp4'},
+ {id:'favorite-med-65',title:'Favorite Deep Meditation (65 min)',durationLabel:'64:37',duration:3877,url:R2_AWAKENING_BASE+'favorite-meditation-65min.mp4'},
+ {id:'awakening-long-98',title:'Awakening Long Session (98 min)',durationLabel:'98:27',duration:5907,url:R2_AWAKENING_BASE+'awakening-long-session-98min.mp4'}
 ];
 const breath=[
  ['Energy Breathwork','10 min · original video','17te3Zv0HblXhmSBWuBknyf4Lp8DsjfKl'],
@@ -245,4 +254,78 @@ window.addEventListener('pageshow',()=>{
  synchronize();
 });
 render();say('');synchronize();
+// Dedicated Video Player section: Awakening & Kundalini Videos
+(function mountAwakeningVideos(){
+ const page=view.querySelector('.hcl-page');
+ if(!page||document.getElementById('hcAwakeningVideosSection'))return;
+ const sec=document.createElement('section');
+ sec.id='hcAwakeningVideosSection';
+ sec.setAttribute('aria-label','Awakening & Kundalini Videos');
+ sec.innerHTML=
+  '<div class="hc-video-head"><div><span class="hc-video-kicker">VIDEO LIBRARY · 4 SESSIONS</span><h2 class="hc-video-title">Awakening &amp; Kundalini Videos</h2></div></div>'+
+  '<div class="hc-video-frame"><video id="hcAwakeningVideo" controls playsinline preload="metadata"></video></div>'+
+  '<div class="hc-video-now"><span id="hcAwakeningVideoTitle"></span><small id="hcAwakeningVideoDur"></small></div>'+
+  '<div class="hc-video-list" id="hcAwakeningVideoList"></div>';
+ results.parentNode.insertBefore(sec,results);
+
+ const videoEl=document.getElementById('hcAwakeningVideo');
+ const titleEl=document.getElementById('hcAwakeningVideoTitle');
+ const durEl=document.getElementById('hcAwakeningVideoDur');
+ const listEl=document.getElementById('hcAwakeningVideoList');
+ let activeIdx=0;
+
+ function pauseAllAudioPlayers(){
+  document.querySelectorAll('audio').forEach(a=>{try{if(!a.paused)a.pause()}catch(_){}});
+  try{if(typeof soundLabAudio!=='undefined'&&soundLabAudio&&!soundLabAudio.paused)soundLabAudio.pause()}catch(_){}
+  try{if(typeof audio!=='undefined'&&audio&&!audio.paused)audio.pause()}catch(_){}
+  try{if(typeof bookAudioEl!=='undefined'&&bookAudioEl&&!bookAudioEl.paused)bookAudioEl.pause()}catch(_){}
+  try{if(typeof adhkarAudio!=='undefined'&&adhkarAudio&&!adhkarAudio.paused)adhkarAudio.pause()}catch(_){}
+  try{if(typeof fearAudio!=='undefined'&&fearAudio&&!fearAudio.paused)fearAudio.pause()}catch(_){}
+  try{if(typeof humanSoundAudio!=='undefined'&&humanSoundAudio&&!humanSoundAudio.paused)humanSoundAudio.pause()}catch(_){}
+  try{window.hcShadowsAudiobook?.pause?.()}catch(_){}
+ }
+
+ function selectVideo(idx,autoplay){
+  activeIdx=Math.max(0,Math.min(AWAKENING_VIDEOS.length-1,idx));
+  const v=AWAKENING_VIDEOS[activeIdx];
+  titleEl.textContent=v.title;
+  durEl.textContent=v.durationLabel;
+  listEl.querySelectorAll('.hc-video-item').forEach((btn,i)=>{
+   const on=i===activeIdx;
+   btn.classList.toggle('is-active',on);
+   btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+  if(videoEl.getAttribute('src')!==v.url){
+   videoEl.pause();
+   videoEl.setAttribute('src',v.url);
+   videoEl.load();
+  }
+  if(autoplay){
+   pauseAllAudioPlayers();
+   videoEl.play().catch(()=>{});
+  }
+ }
+
+ AWAKENING_VIDEOS.forEach((v,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='hc-video-item';
+  b.dataset.videoId=v.id;
+  b.setAttribute('aria-pressed','false');
+  const t=document.createElement('strong');t.textContent=v.title;
+  const d=document.createElement('span');d.textContent=v.durationLabel;
+  b.append(t,d);
+  b.addEventListener('click',()=>selectVideo(i,true));
+  listEl.appendChild(b);
+ });
+
+ videoEl.addEventListener('play',pauseAllAudioPlayers);
+ document.addEventListener('play',ev=>{
+  if(ev.target&&ev.target!==videoEl&&ev.target.tagName==='AUDIO'&&!videoEl.paused){
+   videoEl.pause();
+  }
+ },true);
+
+ selectVideo(0,false);
+})();
 })();
