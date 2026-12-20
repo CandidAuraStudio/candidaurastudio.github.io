@@ -61,7 +61,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     assert.equal(await page.locator('.hc-boot-screen').isVisible(), false, 'Boot screen must hide after CSS loads');
     assert.equal(await page.locator('.vp-shell').evaluate((el) => getComputedStyle(el).opacity), '1');
-    assert.equal(await page.locator('#vpSectionTitle').innerText(), 'All Library');
+    assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Breathwork');
     assert.ok(delayed >= 1, 'hc-app.css request was not intercepted');
 
     await sleep(600);

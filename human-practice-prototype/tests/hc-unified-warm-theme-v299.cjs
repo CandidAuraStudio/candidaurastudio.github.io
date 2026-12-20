@@ -1,4 +1,4 @@
-/* HeartClear v327 — VaultPlay list-first dark + green theme, consolidated bundle, reader alignment, catalog & SW contract.
+/* HeartClear v328 — VaultPlay list-first dark + green theme, consolidated bundle, live R2 reels, reader alignment, catalog & SW contract.
  * Run: node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
  */
 'use strict';
@@ -42,8 +42,8 @@ assert.match(manifest, /"background_color":\s*"#0A0C0E"/i);
 assert.match(manifest, /"theme_color":\s*"#0A0C0E"/i);
 
 // 4. Consolidated runtime bundle & removal of superseded hc-*-v*.js/.css references
-assert.match(html, /href="\.\/hc-app\.css\?v=327"/, 'index.html must load hc-app.css?v=327');
-assert.match(html, /src="\.\/hc-app\.js\?v=327"/, 'index.html must load hc-app.js?v=327');
+assert.match(html, /href="\.\/hc-app\.css\?v=328"/, 'index.html must load hc-app.css?v=328');
+assert.match(html, /src="\.\/hc-app\.js\?v=328"/, 'index.html must load hc-app.js?v=328');
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'index.html must not load superseded hc-*-v* modules');
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'sw.js must not precache superseded hc-*-v* modules');
 assert.match(html, /href="\.\.\/launcher\.html"/, 'index.html must include Back to Portal link to ../launcher.html');
@@ -51,14 +51,14 @@ assert.match(html, /href="\.\.\/launcher\.html"/, 'index.html must include Back 
 // 5. Service Worker cache alignment
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell, 'Versioned service worker registration exists');
-assert.equal(shell[1], '327', 'App shell version must be 327 (VaultPlay readers alignment)');
-assert.match(html, /HeartClear · HC v327/);
-assert.match(sw, /const APP_CACHE='heartclear-v327-vaultplay'/);
+assert.equal(shell[1], '328', 'App shell version must be 328 (Reels & navigation polish)');
+assert.match(html, /HeartClear · HC v328/);
+assert.match(sw, /const APP_CACHE='heartclear-v328-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved media cache must remain unchanged');
-assert.match(sw, /'\.\/hc-app\.css\?v=327'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=327'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=327'/);
-assert.match(sw, /'\.\/watch-catalog\.json\?v=327'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=328'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=328'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=328'/);
+assert.match(sw, /'\.\/watch-catalog\.json\?v=328'/);
 assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-english\.js'/);
 assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-tamil\.js'/);
 assert.match(html, /href="\.\/icon\.svg\?v=297"/);
@@ -71,7 +71,7 @@ assert.ok(catalog.meditations.length >= 15, 'Catalog must contain all local + R2
 assert.equal(catalog.scriptures.length, 3, 'Catalog must contain Quran, Bible, Bhagavad Gita shelves');
 assert.equal(catalog.audiobooks.length, 2, 'Catalog must contain Human & Shadows of Truth audiobooks');
 assert.equal(catalog.books.length, 5, 'Catalog must contain all 5 readable books/letters');
-assert.equal(catalog.reels.count, 101, 'Catalog must wire all 101 reels');
+assert.equal(catalog.reels.count, 32, 'Catalog must wire all 32 verified live R2 reels');
 assert.ok(Array.isArray(watchCatalog.collections) && watchCatalog.collections.length >= 7, 'watch-catalog.json must mirror audio collections');
 
 const r2Base = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/';
@@ -114,4 +114,4 @@ for (const rp of readerPages) {
   }
 }
 
-console.log('PASS: VaultPlay list-first dark + green palette, standalone readers, consolidated hc-app.js/hc-app.css bundle, single-source catalog, watch-catalog mirror, and v327 SW cache alignment.');
+console.log('PASS: VaultPlay list-first dark + green palette, standalone readers, live R2 reels, consolidated hc-app.js/hc-app.css bundle, single-source catalog, watch-catalog mirror, and v328 SW cache alignment.');

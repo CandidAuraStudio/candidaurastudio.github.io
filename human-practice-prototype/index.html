@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0A0C0E" />
   <meta name="description" content="HeartClear — Private offline-first library for Breathwork, Scriptures, Audiobooks, Videos, Books &amp; Reels." />
   <title>HeartClear · VaultPlay Library</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=327" />
+  <link rel="manifest" href="./manifest.webmanifest?v=328" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=297" />
   <link rel="apple-touch-icon" href="./icon-192.png?v=295" />
   <style id="hc-refresh-first-paint">
@@ -51,12 +51,12 @@
   <!-- Consolidated VaultPlay List-First Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=327"
+    href="./hc-app.css?v=328"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v327">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v328">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
@@ -69,12 +69,12 @@
       </div>
 
       <nav class="vp-nav" aria-label="Library sections">
-        <button type="button" class="vp-nav-item is-active" data-nav="all">
+        <button type="button" class="vp-nav-item" data-nav="all">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
           <span class="vp-nav-label">All Library</span>
           <span class="vp-nav-count" data-count-for="all"></span>
         </button>
-        <button type="button" class="vp-nav-item" data-nav="breathwork">
+        <button type="button" class="vp-nav-item is-active" data-nav="breathwork">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
           <span class="vp-nav-label">Breathwork</span>
           <span class="vp-nav-count" data-count-for="breathwork"></span>
@@ -111,7 +111,7 @@
           <span aria-hidden="true">&larr;</span>
           <span>Back to Portal</span>
         </a>
-        <div class="vp-sidebar-ver">HeartClear · HC v327</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v328</div>
       </div>
     </aside>
 
@@ -124,7 +124,7 @@
             <span aria-hidden="true">&larr;</span>
           </a>
           <div class="vp-topbar-heading">
-            <h1 id="vpSectionTitle">All Library</h1>
+            <h1 id="vpSectionTitle">Breathwork</h1>
             <span id="vpSectionSubtitle">Loading your private library…</span>
           </div>
         </div>
@@ -155,13 +155,13 @@
 
       <!-- Mobile Quick Section Strip (only shown <= 820px for instant access to all 7 sections) -->
       <div class="vp-mobile-sections" role="tablist" aria-label="Library sections">
-        <button type="button" class="vp-mob-chip is-active" data-nav="all">All <span data-count-for="all"></span></button>
-        <button type="button" class="vp-mob-chip" data-nav="breathwork">Breathwork <span data-count-for="breathwork"></span></button>
+        <button type="button" class="vp-mob-chip is-active" data-nav="breathwork">Breathwork <span data-count-for="breathwork"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="scriptures">Scriptures <span data-count-for="scriptures"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="audiobooks">Audiobooks <span data-count-for="audiobooks"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="videos">Videos <span data-count-for="videos"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="read">Read <span data-count-for="read"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="reels">Reels <span data-count-for="reels"></span></button>
+        <button type="button" class="vp-mob-chip" data-nav="all">All Library <span data-count-for="all"></span></button>
       </div>
 
       <!-- Native Inline Video Theater -->
@@ -172,12 +172,18 @@
             <small id="vpTheaterSub"></small>
           </div>
           <div class="vp-theater-actions">
+            <a id="vpTheaterExternalBtn" class="vp-action-btn" target="_blank" rel="noopener noreferrer" hidden>Open Video &nearr;</a>
             <button type="button" id="vpTheaterAudioBtn" class="vp-action-btn" hidden>Audio Only</button>
             <button type="button" id="vpTheaterCloseBtn" class="vp-action-btn" aria-label="Close video player">Close</button>
           </div>
         </div>
         <div class="vp-theater-frame">
-          <video id="vpTheaterVideo" controls playsinline preload="metadata"></video>
+          <video id="vpTheaterVideo" controls playsinline webkit-playsinline preload="metadata"></video>
+          <iframe id="vpTheaterIframe" class="vp-theater-iframe" title="Video preview" allow="autoplay; fullscreen" allowfullscreen hidden></iframe>
+          <div id="vpTheaterFallback" class="vp-theater-fallback" hidden>
+            <p id="vpTheaterFallbackMsg">This video could not be played inline.</p>
+            <a id="vpTheaterFallbackLink" class="vp-play-all-btn" target="_blank" rel="noopener noreferrer">Open Video &nearr;</a>
+          </div>
         </div>
       </section>
 
@@ -233,11 +239,7 @@
 
   <!-- Compact Mobile Bottom Nav -->
   <nav class="vp-mobile-nav" aria-label="Mobile navigation">
-    <button type="button" class="vp-mob-tab is-active" data-nav="all">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
-      <span>All</span>
-    </button>
-    <button type="button" class="vp-mob-tab" data-nav="breathwork">
+    <button type="button" class="vp-mob-tab is-active" data-nav="breathwork">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
       <span>Breath</span>
     </button>
@@ -253,14 +255,18 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>
       <span>Read</span>
     </button>
+    <button type="button" class="vp-mob-tab" data-nav="all">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+      <span>All</span>
+    </button>
   </nav>
 
   <!-- Consolidated VaultPlay Runtime -->
-  <script src="./hc-app.js?v=327" defer></script>
+  <script src="./hc-app.js?v=328" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=327').catch(function () {});
+        navigator.serviceWorker.register('./sw.js?v=328').catch(function () {});
       });
     }
   </script>

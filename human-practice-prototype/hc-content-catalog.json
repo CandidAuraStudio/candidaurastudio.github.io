@@ -7,7 +7,7 @@
     "scriptures": 3,
     "audiobooks": 2,
     "books": 5,
-    "reels": 101
+    "reels": 32
   },
   "meditations": [
     {
@@ -504,97 +504,95 @@
   ],
   "reels": {
     "source": "./hc-reels-direct-sources-v1.json",
-    "count": 101,
+    "count": 32,
     "categories": {
-      "my-talks": 25,
-      "awareness": 13,
-      "informative-geopolitics": 4,
-      "drive-reels": 59
+      "my-talks": 8,
+      "drive-reels": 24
     },
     "preview": [
       {
-        "id": "my-talks-01_reel_10_car",
+        "id": "reel-001",
         "category": "my-talks",
-        "title": "01 Reel 10 Car",
+        "title": "Reel 07 — Highlight",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/01_reel_10_car.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-001.mp4"
       },
       {
-        "id": "my-talks-02_akm_let_people_go",
+        "id": "reel-002",
         "category": "my-talks",
-        "title": "02 Akm Let People Go",
+        "title": "Reel 09 — Highlight",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/02_akm_let_people_go.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-002.mp4"
       },
       {
-        "id": "my-talks-03_power_of_listening",
+        "id": "reel-003",
         "category": "my-talks",
-        "title": "03 Power Of Listening",
+        "title": "Reel 10 — Car",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/03_power_of_listening.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-003.mp4"
       },
       {
-        "id": "my-talks-05_stillness",
+        "id": "reel-004",
         "category": "my-talks",
-        "title": "05 Stillness",
+        "title": "Shadows of Truth — Next 05",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/05_stillness.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-004.mp4"
       },
       {
-        "id": "my-talks-06_no_one_gets_out_alive",
+        "id": "reel-005",
         "category": "my-talks",
-        "title": "06 No One Gets Out Alive",
+        "title": "Shadows of Truth — Next 06",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/06_no_one_gets_out_alive.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-005.mp4"
       },
       {
-        "id": "my-talks-07_reel_07_highlight",
+        "id": "reel-006",
         "category": "my-talks",
-        "title": "07 Reel 07 Highlight",
+        "title": "Shadows of Truth — Next 06 (Complete)",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/07_reel_07_highlight.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-006.mp4"
       },
       {
-        "id": "my-talks-09_reel_09_highlight",
+        "id": "reel-007",
         "category": "my-talks",
-        "title": "09 Reel 09 Highlight",
+        "title": "Shadows of Truth — Next",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/09_reel_09_highlight.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-007.mp4"
       },
       {
-        "id": "my-talks-10_stay_positive_in_tough_times",
+        "id": "reel-008",
         "category": "my-talks",
-        "title": "10 Stay Positive In Tough Times",
+        "title": "Shadows of Truth — Reel 03 (2 min)",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/10_stay_positive_in_tough_times.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-008.mp4"
       },
       {
-        "id": "my-talks-11_shadows_of_truth_reel_03",
-        "category": "my-talks",
-        "title": "11 Shadows Of Truth Reel 03",
+        "id": "reel-009",
+        "category": "drive-reels",
+        "title": "Archive Reel 01 · lv 0 20260822111945",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/11_shadows_of_truth_reel_03.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-009.mp4"
       },
       {
-        "id": "my-talks-12_shadows_of_truth_reel_04",
-        "category": "my-talks",
-        "title": "12 Shadows Of Truth Reel 04",
+        "id": "reel-010",
+        "category": "drive-reels",
+        "title": "Archive Reel 02 · VID-20260820-WA0004",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/12_shadows_of_truth_reel_04.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-010.mp4"
       },
       {
-        "id": "my-talks-13_shadows_of_truth_next",
-        "category": "my-talks",
-        "title": "13 Shadows Of Truth Next",
+        "id": "reel-011",
+        "category": "drive-reels",
+        "title": "Archive Reel 03 · VID-20260820-WA0005",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/13_shadows_of_truth_next.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-011.mp4"
       },
       {
-        "id": "my-talks-14_shadows_of_truth_next_05",
-        "category": "my-talks",
-        "title": "14 Shadows Of Truth Next 05",
+        "id": "reel-012",
+        "category": "drive-reels",
+        "title": "Archive Reel 04 · VID-20260820-WA0017",
         "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/my-talks/14_shadows_of_truth_next_05.mp4"
+        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-012.mp4"
       }
     ]
   }

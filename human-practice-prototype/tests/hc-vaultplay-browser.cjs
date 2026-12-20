@@ -39,8 +39,17 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => {
         const el = document.querySelector('.vp-sidebar [data-count-for="all"]');
-        return el && Number(el.textContent.trim()) >= 260 && document.querySelectorAll('.vp-tr').length >= 260;
+        const reelsEl = document.querySelector('.vp-sidebar [data-count-for="reels"]');
+        return el && Number(el.textContent.trim()) >= 160 && reelsEl && Number(reelsEl.textContent.trim()) === 32 && document.querySelectorAll('.vp-tr').length >= 15;
       });
+
+      // Default landing section must be Breathwork
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Breathwork', 'App must open on Breathwork by default');
+      assert.equal(
+        await page.locator('.vp-sidebar [data-nav="breathwork"]').evaluate((el) => el.classList.contains('is-active')),
+        true,
+        'Breathwork nav item must be active on initial load'
+      );
 
       // Sidebar sections, live counts, and Back to Portal link
       const counts = await page.evaluate(() => {
@@ -50,13 +59,26 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
         });
         return out;
       });
-      assert.ok(counts.all >= 260, 'Expected >= 260 total items, got ' + counts.all);
+      assert.ok(counts.all >= 160, 'Expected >= 160 All Library items (excluding Reels), got ' + counts.all);
       assert.ok(counts.breathwork >= 15, 'Expected >= 15 breathwork items');
       assert.ok(counts.scriptures >= 3, 'Expected >= 3 scripture items');
       assert.ok(counts.audiobooks >= 130, 'Expected >= 130 audiobook items');
       assert.equal(counts.videos, 4, 'Expected 4 Awakening R2 videos');
       assert.equal(counts.read, 5, 'Expected 5 readable books/letters');
-      assert.equal(counts.reels, 101, 'Expected 101 reels');
+      assert.equal(counts.reels, 32, 'Expected 32 verified live R2 reels');
+      assert.equal(
+        counts.all,
+        counts.breathwork + counts.scriptures + counts.audiobooks + counts.videos + counts.read,
+        'All Library count must exclude Reels'
+      );
+
+      // Verify All Library renders all non-reel items and zero Reels
+      await page.locator('.vp-sidebar [data-nav="all"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), counts.all, 'All Library row count must match non-reel count');
+      const reelsInAllLibrary = await page.evaluate(() => {
+        return Array.from(document.querySelectorAll('.vp-td--cat')).filter((c) => c.textContent.trim() === 'Reels').length;
+      });
+      assert.equal(reelsInAllLibrary, 0, 'All Library must not contain Reels');
 
       assert.equal(
         await page.locator('.vp-sidebar .vp-portal-btn').getAttribute('href'),
@@ -83,7 +105,7 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Search "bible" should match Bible shelf');
 
       await page.locator('#vpSearchClear').click();
-      assert.ok((await page.locator('.vp-tr').count()) >= 260, 'Clearing search must restore full library');
+      assert.equal(await page.locator('.vp-tr').count(), counts.all, 'Clearing search must restore active All Library list');
 
       // Breathwork filter pills
       await page.locator('.vp-sidebar [data-nav="breathwork"]').click();
@@ -131,7 +153,7 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       const vol = await page.evaluate(() => window.hcApp.audioEl.volume);
       assert.ok(Math.abs(vol - 0.4) < 0.02, 'Volume slider must update audioEl.volume, got ' + vol);
 
-      // Videos: R2 Video Theater, mutual exclusion, Audio Only handoff
+      // Videos: R2 Video Theater, mutual exclusion, auto-close on navigation, and Audio Only handoff
       await page.locator('.vp-sidebar [data-nav="videos"]').click();
       assert.equal(await page.locator('.vp-tr').count(), 4);
       await page.locator('.vp-tr').first().click();
@@ -140,6 +162,24 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       assert.equal(videoSrc, R2_PREFIX + 'kundalini-500-year-yoga-book.mp4');
       assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), true, 'Opening video must pause audio');
 
+      // Navigating to Read must immediately pause, clear src, and hide #vpVideoTheater
+      await page.locator('.vp-sidebar [data-nav="read"]').click();
+      assert.equal(await page.locator('#vpVideoTheater').isVisible(), false, 'Navigating to Read must auto-close video theater');
+      assert.equal(await page.locator('#vpTheaterVideo').getAttribute('src'), null, 'Closing theater must clear video src');
+
+      // Reels tab: verify live R2 reel stream loads and auto-closes when switching to Breathwork
+      await page.locator('.vp-sidebar [data-nav="reels"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 32);
+      await page.locator('.vp-tr').first().click();
+      await page.locator('#vpVideoTheater').waitFor({ state: 'visible' });
+      assert.match(await page.locator('#vpTheaterVideo').getAttribute('src') || '', /r2\.dev\/reel-\d{3}\.mp4$/);
+      await page.locator('.vp-sidebar [data-nav="breathwork"]').click();
+      assert.equal(await page.locator('#vpVideoTheater').isVisible(), false, 'Navigating to Breathwork must auto-close reel theater');
+
+      // Re-open Video to verify Audio Only handoff
+      await page.locator('.vp-sidebar [data-nav="videos"]').click();
+      await page.locator('.vp-tr').first().click();
+      await page.locator('#vpVideoTheater').waitFor({ state: 'visible' });
       await page.locator('#vpTheaterAudioBtn').click();
       assert.equal(await page.locator('#vpVideoTheater').isVisible(), false, 'Audio Only must close video theater');
       const audioSrc = await page.evaluate(() => window.hcApp.audioEl.src);
@@ -198,6 +238,17 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
 
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.vp-tr');
+
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Breathwork', 'Mobile must open on Breathwork by default');
+
+      // Open a reel via mobile category chip, then tap Read chip -> theater must auto-close
+      await page.locator('.vp-mobile-sections [data-nav="reels"]').click();
+      await page.waitForSelector('.vp-tr');
+      await page.locator('.vp-tr').first().click();
+      await page.locator('#vpVideoTheater').waitFor({ state: 'visible' });
+      await page.locator('.vp-mobile-sections [data-nav="read"]').click();
+      assert.equal(await page.locator('#vpVideoTheater').isVisible(), false, 'Mobile chip navigation must auto-close video theater');
+      await page.locator('.vp-mobile-sections [data-nav="breathwork"]').click();
 
       const mobMetrics = await page.evaluate(() => {
         const sidebar = document.querySelector('.vp-sidebar');

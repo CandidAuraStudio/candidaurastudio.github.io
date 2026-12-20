@@ -4,7 +4,7 @@
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=327';
+  const CATALOG_URL = './hc-content-catalog.json?v=328';
   const HISTORY_KEY = 'hc:vaultplay:history:v1';
   const LAST_MEDIA_KEY = 'hc:lastMedia';
   const VOLUME_KEY = 'hc:vaultplay:volume:v1';
@@ -49,7 +49,7 @@
     shadowsTa: null,
     allItems: [],
     visibleItems: [],
-    view: 'all',
+    view: 'breathwork',
     medFilter: 'all',
     scriptureFilter: 'all',
     audiobookFilter: 'all',
@@ -403,11 +403,25 @@
   /* =========================
      VIDEO THEATER ENGINE
      ========================= */
+  function extractDriveFileId(url) {
+    const s = String(url || '');
+    const m1 = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (m1) return m1[1];
+    const m2 = s.match(/drive\.google\.com\/(?:uc|open)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
+    if (m2) return m2[1];
+    return null;
+  }
+
   function openVideoTheater(videoItem, autoplay) {
     if (!videoItem) return;
     state.activeVideo = videoItem;
     const box = document.getElementById('vpVideoTheater');
     const videoEl = document.getElementById('vpTheaterVideo');
+    const iframeEl = document.getElementById('vpTheaterIframe');
+    const fallbackEl = document.getElementById('vpTheaterFallback');
+    const fallbackMsg = document.getElementById('vpTheaterFallbackMsg');
+    const fallbackLink = document.getElementById('vpTheaterFallbackLink');
+    const externalBtn = document.getElementById('vpTheaterExternalBtn');
     const titleEl = document.getElementById('vpTheaterTitle');
     const subEl = document.getElementById('vpTheaterSub');
     const audioBtn = document.getElementById('vpTheaterAudioBtn');
@@ -421,9 +435,7 @@
       if (videoItem.audioUrl) {
         audioBtn.hidden = false;
         audioBtn.onclick = () => {
-          videoEl.pause();
-          box.hidden = true;
-          state.activeVideo = null;
+          closeVideoTheater();
           playAudioTrack({
             id: videoItem.audioId || (videoItem.id + '-audio'),
             title: videoItem.title,
@@ -437,10 +449,54 @@
       }
     }
 
-    if (videoEl.getAttribute('src') !== videoItem.url) {
+    const driveId = extractDriveFileId(videoItem.url);
+    const openUrl = driveId ? ('https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/view') : videoItem.url;
+    if (externalBtn) {
+      externalBtn.href = openUrl;
+      externalBtn.hidden = !driveId;
+    }
+    if (fallbackLink) fallbackLink.href = openUrl;
+
+    if (driveId && iframeEl) {
+      // Google Drive URLs cannot stream reliably inside Safari <video>; render embedded Drive preview
+      pauseAllExcept(null);
       videoEl.pause();
-      videoEl.setAttribute('src', videoItem.url);
+      videoEl.removeAttribute('src');
       videoEl.load();
+      videoEl.hidden = true;
+      if (fallbackEl) fallbackEl.hidden = true;
+      iframeEl.hidden = false;
+      iframeEl.src = 'https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview?autoplay=1';
+    } else {
+      if (iframeEl) {
+        iframeEl.hidden = true;
+        iframeEl.src = 'about:blank';
+      }
+      if (fallbackEl) fallbackEl.hidden = true;
+      videoEl.hidden = false;
+      videoEl.playsInline = true;
+      videoEl.setAttribute('playsinline', '');
+      videoEl.setAttribute('webkit-playsinline', '');
+      videoEl.preload = 'metadata';
+
+      videoEl.onerror = () => {
+        if (!state.activeVideo || state.activeVideo.id !== videoItem.id) return;
+        videoEl.hidden = true;
+        if (fallbackMsg) fallbackMsg.textContent = 'Unable to play this video inline in this browser.';
+        if (fallbackEl) fallbackEl.hidden = false;
+        if (externalBtn) externalBtn.hidden = false;
+      };
+
+      if (videoEl.getAttribute('src') !== videoItem.url) {
+        videoEl.pause();
+        videoEl.setAttribute('src', videoItem.url);
+        videoEl.load();
+      }
+
+      if (autoplay) {
+        pauseAllExcept(videoEl);
+        videoEl.play().catch(() => {});
+      }
     }
 
     recordHistory({
@@ -452,10 +508,6 @@
       url: videoItem.url
     });
 
-    if (autoplay) {
-      pauseAllExcept(videoEl);
-      videoEl.play().catch(() => {});
-    }
     highlightActiveRows();
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
@@ -463,7 +515,22 @@
   function closeVideoTheater() {
     const box = document.getElementById('vpVideoTheater');
     const videoEl = document.getElementById('vpTheaterVideo');
-    if (videoEl) videoEl.pause();
+    const iframeEl = document.getElementById('vpTheaterIframe');
+    const fallbackEl = document.getElementById('vpTheaterFallback');
+    const externalBtn = document.getElementById('vpTheaterExternalBtn');
+    if (videoEl) {
+      videoEl.onerror = null;
+      try { videoEl.pause(); } catch (_) {}
+      videoEl.removeAttribute('src');
+      try { videoEl.load(); } catch (_) {}
+      videoEl.hidden = false;
+    }
+    if (iframeEl) {
+      iframeEl.src = 'about:blank';
+      iframeEl.hidden = true;
+    }
+    if (fallbackEl) fallbackEl.hidden = true;
+    if (externalBtn) externalBtn.hidden = true;
     if (box) box.hidden = true;
     state.activeVideo = null;
     highlightActiveRows();
@@ -731,10 +798,10 @@
     const shadowsTaCount = state.shadowsTa?.chapters?.length || shadowsAb?.chaptersCountTa || 0;
     const audiobookCount = humanPartsCount + shadowsEnCount + shadowsTaCount;
     const reelsCount = state.reels?.length || cat.reels?.count || 0;
-    const total = breathCount + scriptureCount + audiobookCount + videoCount + readCount + reelsCount;
+    const allLibraryTotal = breathCount + scriptureCount + audiobookCount + videoCount + readCount;
 
     return {
-      all: total,
+      all: allLibraryTotal,
       breathwork: breathCount,
       scriptures: scriptureCount,
       audiobooks: audiobookCount,
@@ -763,7 +830,7 @@
     }
 
     let list = state.view === 'all'
-      ? state.allItems
+      ? state.allItems.filter((it) => it.section !== 'reels')
       : state.allItems.filter((it) => it.section === state.view);
 
     if (state.view === 'breathwork' && state.medFilter !== 'all') {
@@ -842,14 +909,12 @@
     }
 
     if (state.view === 'reels') {
-      const c = state.catalog?.reels?.categories || {};
-      const pills = [
-        ['all', 'All (' + (state.reels?.length || state.catalog?.reels?.count || 0) + ')'],
-        ['my-talks', 'My Talks (' + (c['my-talks'] || 0) + ')'],
-        ['awareness', 'Awareness (' + (c.awareness || 0) + ')'],
-        ['informative-geopolitics', 'Geopolitics (' + (c['informative-geopolitics'] || 0) + ')'],
-        ['drive-reels', 'Archive (' + (c['drive-reels'] || 0) + ')']
-      ];
+      const reelItems = state.allItems.filter((it) => it.section === 'reels');
+      const pills = [['all', 'All (' + reelItems.length + ')']];
+      for (const [k, label] of Object.entries(REEL_CATEGORY_LABELS)) {
+        const count = reelItems.filter((r) => r.subGroup === k).length;
+        if (count > 0) pills.push([k, label + ' (' + count + ')']);
+      }
       return (
         '<div class="vp-filters" role="group" aria-label="Filter reels category">' +
           pills.map(([k, lbl]) =>
@@ -1059,11 +1124,16 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
+    const activeChip = document.querySelector('.vp-mobile-sections .vp-mob-chip.is-active');
+    if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+      try { activeChip.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (_) {}
+    }
   }
 
   function navigate(nextView) {
-    const normalized = nextView === 'home' ? 'all' : nextView;
+    const normalized = nextView === 'home' ? 'breathwork' : nextView;
     if (!SECTION_META[normalized]) return;
+    closeVideoTheater();
     state.view = normalized;
     if (state.searchQuery) {
       state.searchQuery = '';
