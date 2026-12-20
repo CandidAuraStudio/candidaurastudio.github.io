@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0C0E" />
+  <title>clear. — heart · music</title>
+  <style>
+    :root {
+      --bg-obsidian: #0A0C0E;
+      --surface-card: rgba(18, 21, 24, 0.88);
+      --surface-card-solid: #121518;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --text-primary: #F2F5F7;
+      --text-muted: #A7B0B8;
+      --text-dim: rgba(167, 176, 184, 0.62);
+      --accent-green: #1DB954;
+      --accent-green-hover: #1ED760;
+      --heart-glow: rgba(216, 180, 119, 0.28);
+      --heart-stroke: #E8C794;
+      --music-glow: rgba(29, 185, 84, 0.30);
+      --music-stroke: #34D96F;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      position: relative;
+      height: 100dvh;
+      min-height: 100vh;
+    }
+
+    /* Ambient obsidian backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(60% 50% at 50% 42%, rgba(255, 255, 255, 0.035) 0%, rgba(10, 12, 14, 0) 70%),
+        radial-gradient(38% 36% at 32% 48%, rgba(216, 180, 119, 0.065) 0%, rgba(10, 12, 14, 0) 72%),
+        radial-gradient(38% 36% at 68% 52%, rgba(29, 185, 84, 0.07) 0%, rgba(10, 12, 14, 0) 72%),
+        var(--bg-obsidian);
+    }
+
+    /* Screen container transitions */
+    .screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100dvh;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.985);
+      transition:
+        opacity 0.55s var(--ease-out-expo),
+        transform 0.55s var(--ease-out-expo),
+        visibility 0.55s linear;
+    }
+
+    .screen.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* Instant state on initial load (no flash) */
+    .no-transition,
+    .no-transition * {
+      transition: none !important;
+    }
+
+    /* =========================
+       SCREEN 1 — LOGIN GATE
+       ========================= */
+    #screen-login {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 392px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 36px 30px 32px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .login-brand {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: var(--text-primary);
+      text-transform: lowercase;
+      padding-left: 0.24em;
+    }
+
+    .login-sub {
+      margin-top: 8px;
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-left: 2px;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input::placeholder {
+      color: rgba(167, 176, 184, 0.42);
+    }
+
+    .field input:hover {
+      border-color: var(--border-hover);
+    }
+
+    .field input:focus {
+      border-color: rgba(29, 185, 84, 0.7);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.16);
+    }
+
+    .btn-enter {
+      margin-top: 8px;
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--accent-green);
+      color: #06130A;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        transform 0.18s var(--ease-out-expo),
+        box-shadow 0.22s ease;
+      box-shadow: 0 8px 24px rgba(29, 185, 84, 0.22);
+    }
+
+    .btn-enter:hover {
+      background-color: var(--accent-green-hover);
+      box-shadow: 0 10px 28px rgba(30, 215, 96, 0.30);
+    }
+
+    .btn-enter:active {
+      transform: scale(0.985);
+    }
+
+    .btn-enter:focus-visible {
+      outline: 2px solid var(--accent-green-hover);
+      outline-offset: 3px;
+    }
+
+    /* =========================
+       SCREEN 2 — BUBBLES HUB
+       ========================= */
+    #screen-hub {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding:
+        max(18px, env(safe-area-inset-top))
+        max(24px, env(safe-area-inset-right))
+        max(24px, env(safe-area-inset-bottom))
+        max(24px, env(safe-area-inset-left));
+    }
+
+    .hub-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      min-height: 44px;
+    }
+
+    .greeting {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 62%;
+    }
+
+    .greeting strong {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .btn-switch {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      padding: 0 12px;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-switch:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-switch:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.35);
+      outline-offset: 2px;
+    }
+
+    /* Center stage */
+    .hub-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 64px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .bubble-float {
+      position: relative;
+      will-change: transform;
+    }
+
+    .bubble-float--heart {
+      animation: floatHeart 7.4s ease-in-out infinite;
+    }
+
+    .bubble-float--music {
+      animation: floatMusic 8.8s ease-in-out -2.6s infinite;
+    }
+
+    .bubble-float:hover,
+    .bubble-float:focus-within {
+      animation-play-state: paused;
+    }
+
+    .bubble {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: rgba(18, 21, 24, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      cursor: pointer;
+      outline: none;
+      transition:
+        transform 0.38s var(--ease-out-expo),
+        border-color 0.3s ease,
+        box-shadow 0.38s var(--ease-out-expo),
+        opacity 0.26s ease;
+    }
+
+    .bubble::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.92;
+      transition: opacity 0.35s ease;
+    }
+
+    .bubble::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(255, 255, 255, 0.02) 34%,
+        rgba(255, 255, 255, 0) 62%
+      );
+    }
+
+    /* Heart bubble styling */
+    .bubble--heart {
+      box-shadow:
+        inset 0 0 38px var(--heart-glow),
+        0 18px 46px rgba(0, 0, 0, 0.45),
+        0 0 32px rgba(216, 180, 119, 0.08);
+    }
+
+    .bubble--heart::before {
+      background: radial-gradient(
+        circle at 50% 42%,
+        var(--heart-glow) 0%,
+        rgba(216, 180, 119, 0.08) 48%,
+        rgba(18, 21, 24, 0) 76%
+      );
+    }
+
+    .bubble--heart:hover,
+    .bubble--heart:focus-visible {
+      transform: scale(1.07);
+      border-color: rgba(232, 199, 148, 0.38);
+      box-shadow:
+        inset 0 0 48px rgba(216, 180, 119, 0.40),
+        0 24px 56px rgba(0, 0, 0, 0.52),
+        0 0 46px rgba(216, 180, 119, 0.18);
+    }
+
+    .bubble--heart .bubble-icon {
+      color: var(--heart-stroke);
+      filter: drop-shadow(0 0 12px rgba(216, 180, 119, 0.35));
+    }
+
+    /* Music bubble styling */
+    .bubble--music {
+      box-shadow:
+        inset 0 0 38px var(--music-glow),
+        0 18px 46px rgba(0, 0, 0, 0.45),
+        0 0 32px rgba(29, 185, 84, 0.09);
+    }
+
+    .bubble--music::before {
+      background: radial-gradient(
+        circle at 50% 42%,
+        var(--music-glow) 0%,
+        rgba(29, 185, 84, 0.08) 48%,
+        rgba(18, 21, 24, 0) 76%
+      );
+    }
+
+    .bubble--music:hover,
+    .bubble--music:focus-visible {
+      transform: scale(1.07);
+      border-color: rgba(52, 217, 111, 0.42);
+      box-shadow:
+        inset 0 0 48px rgba(29, 185, 84, 0.44),
+        0 24px 56px rgba(0, 0, 0, 0.52),
+        0 0 46px rgba(29, 185, 84, 0.22);
+    }
+
+    .bubble--music .bubble-icon {
+      color: var(--music-stroke);
+      filter: drop-shadow(0 0 12px rgba(29, 185, 84, 0.40));
+    }
+
+    .bubble:active {
+      transform: scale(0.96);
+    }
+
+    .bubble.is-launching {
+      transform: scale(1.15);
+      opacity: 0.18;
+    }
+
+    .bubble-icon {
+      position: relative;
+      z-index: 1;
+      width: 44px;
+      height: 44px;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .bubble:hover .bubble-icon,
+    .bubble:focus-visible .bubble-icon {
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .bubble-label {
+      position: relative;
+      z-index: 1;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    .hub-footer {
+      text-align: center;
+      padding-bottom: 6px;
+    }
+
+    .footer-brand {
+      font-size: 1.0625rem;
+      font-weight: 400;
+      letter-spacing: 0.32em;
+      text-transform: lowercase;
+      color: var(--text-muted);
+      padding-left: 0.32em;
+    }
+
+    .footer-sub {
+      margin-top: 6px;
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: lowercase;
+      color: var(--text-dim);
+      padding-left: 0.18em;
+    }
+
+    /* Organic, staggered floating keyframes */
+    @keyframes floatHeart {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      33% {
+        transform: translate3d(3px, -10px, 0) scale(1.015);
+      }
+      66% {
+        transform: translate3d(-3px, 6px, 0) scale(0.992);
+      }
+    }
+
+    @keyframes floatMusic {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      38% {
+        transform: translate3d(-4px, 9px, 0) scale(0.99);
+      }
+      72% {
+        transform: translate3d(3px, -9px, 0) scale(1.016);
+      }
+    }
+
+    /* Responsive mobile layout (e.g., 390x844) */
+    @media (max-width: 640px) {
+      .login-card {
+        padding: 30px 22px 26px;
+      }
+
+      #screen-hub {
+        padding:
+          max(16px, env(safe-area-inset-top))
+          18px
+          max(22px, env(safe-area-inset-bottom))
+          18px;
+      }
+
+      .hub-stage {
+        gap: 28px;
+      }
+
+      .bubble {
+        width: 140px;
+        height: 140px;
+        gap: 10px;
+      }
+
+      .bubble-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .bubble-label {
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Very narrow viewports fallback */
+    @media (max-width: 340px) {
+      .hub-stage {
+        flex-direction: column;
+        gap: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bubble-float--heart,
+      .bubble-float--music {
+        animation: none;
+      }
+      .screen,
+      .bubble,
+      .bubble-icon {
+        transition-duration: 0.15s;
+      }
+    }
+  </style>
+</head>
+<body class="no-transition">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- SCREEN 1: MINIMAL LOGIN GATE -->
+  <main id="screen-login" class="screen" aria-label="Sign in">
+    <section class="login-card">
+      <header class="login-header">
+        <h1 class="login-brand">clear.</h1>
+        <p class="login-sub">Enter to continue</p>
+      </header>
+      <form id="login-form" class="login-form">
+        <div class="field">
+          <label for="user-name">Name</label>
+          <input
+            id="user-name"
+            name="name"
+            type="text"
+            placeholder="Your name"
+            autocomplete="name"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="user-email">Email</label>
+          <input
+            id="user-email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-enter">Enter</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- SCREEN 2: TWO FLOATING BUBBLES HUB -->
+  <section id="screen-hub" class="screen" aria-label="App launcher">
+    <header class="hub-topbar">
+      <p class="greeting">Welcome, <strong id="greeting-name"></strong></p>
+      <button type="button" id="btn-switch-user" class="btn-switch">Switch user</button>
+    </header>
+
+    <div class="hub-stage">
+      <div class="bubble-float bubble-float--heart">
+        <a id="link-heart" class="bubble bubble--heart" href="#" aria-label="Open Heart">
+          <svg
+            class="bubble-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.566Z" />
+          </svg>
+          <span class="bubble-label">Heart</span>
+        </a>
+      </div>
+
+      <div class="bubble-float bubble-float--music">
+        <a id="link-music" class="bubble bubble--music" href="#" aria-label="Open Music">
+          <svg
+            class="bubble-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span class="bubble-label">Music</span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="hub-footer">
+      <div class="footer-brand">clear.</div>
+      <div class="footer-sub">heart &middot; music</div>
+    </footer>
+  </section>
+
+  <script>
+    const APP_LINKS = {
+      heart: "./human-practice-prototype/index.html",
+      music: "http://localhost:5173" // VaultPlay local URL (easy to update later)
+    };
+
+    const STORAGE_KEY = "hc_portal_user";
+
+    const screenLogin = document.getElementById("screen-login");
+    const screenHub = document.getElementById("screen-hub");
+    const loginForm = document.getElementById("login-form");
+    const nameInput = document.getElementById("user-name");
+    const emailInput = document.getElementById("user-email");
+    const greetingName = document.getElementById("greeting-name");
+    const switchUserBtn = document.getElementById("btn-switch-user");
+    const heartLink = document.getElementById("link-heart");
+    const musicLink = document.getElementById("link-music");
+
+    // Wire configured app destinations
+    heartLink.href = APP_LINKS.heart;
+    musicLink.href = APP_LINKS.music;
+
+    function getSavedUser() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.name === "string" && parsed.name.trim() && typeof parsed.email === "string" && parsed.email.trim()) {
+          return { name: parsed.name.trim(), email: parsed.email.trim() };
+        }
+      } catch (_) {
+        // Ignore corrupted storage entries
+      }
+      return null;
+    }
+
+    function showScreen(target) {
+      const showHub = target === "hub";
+      screenLogin.classList.toggle("is-active", !showHub);
+      screenHub.classList.toggle("is-active", showHub);
+      screenLogin.setAttribute("aria-hidden", String(showHub));
+      screenHub.setAttribute("aria-hidden", String(!showHub));
+    }
+
+    function enterHub(user) {
+      greetingName.textContent = user.name;
+      showScreen("hub");
+    }
+
+    // Initialize immediately without transition flash
+    const existingUser = getSavedUser();
+    if (existingUser) {
+      enterHub(existingUser);
+    } else {
+      showScreen("login");
+    }
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.body.classList.remove("no-transition");
+      });
+    });
+
+    // Handle login submission
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!loginForm.reportValidity()) return;
+
+      const user = {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim()
+      };
+      if (!user.name || !user.email) return;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+      } catch (_) {
+        // Proceed even if storage is restricted
+      }
+
+      enterHub(user);
+    });
+
+    // Handle switch user
+    switchUserBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {
+        // Ignore storage errors
+      }
+      loginForm.reset();
+      showScreen("login");
+      setTimeout(() => nameInput.focus(), 260);
+    });
+
+    // Smooth scale launch transition on bubble click/tap
+    function attachLaunchHandler(anchor, url) {
+      anchor.addEventListener("click", (event) => {
+        // Allow modifier clicks (new tab / window) to work natively
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        event.preventDefault();
+        anchor.classList.add("is-launching");
+        setTimeout(() => {
+          window.location.href = url;
+        }, 210);
+      });
+    }
+
+    attachLaunchHandler(heartLink, APP_LINKS.heart);
+    attachLaunchHandler(musicLink, APP_LINKS.music);
+  </script>
+</body>
+</html>
