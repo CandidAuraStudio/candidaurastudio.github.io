@@ -1,4 +1,4 @@
-/* HeartClear v325 — VaultPlay dark + green theme, consolidated bundle, catalog & SW contract.
+/* HeartClear v326 — VaultPlay list-first dark + green theme, consolidated bundle, catalog & SW contract.
  * Run: node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
  */
 'use strict';
@@ -42,8 +42,8 @@ assert.match(manifest, /"background_color":\s*"#0A0C0E"/i);
 assert.match(manifest, /"theme_color":\s*"#0A0C0E"/i);
 
 // 4. Consolidated runtime bundle & removal of superseded hc-*-v*.js/.css references
-assert.match(html, /href="\.\/hc-app\.css\?v=325"/, 'index.html must load hc-app.css?v=325');
-assert.match(html, /src="\.\/hc-app\.js\?v=325"/, 'index.html must load hc-app.js?v=325');
+assert.match(html, /href="\.\/hc-app\.css\?v=326"/, 'index.html must load hc-app.css?v=326');
+assert.match(html, /src="\.\/hc-app\.js\?v=326"/, 'index.html must load hc-app.js?v=326');
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'index.html must not load superseded hc-*-v* modules');
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'sw.js must not precache superseded hc-*-v* modules');
 assert.match(html, /href="\.\.\/launcher\.html"/, 'index.html must include Back to Portal link to ../launcher.html');
@@ -51,14 +51,14 @@ assert.match(html, /href="\.\.\/launcher\.html"/, 'index.html must include Back 
 // 5. Service Worker cache alignment
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
 assert.ok(shell, 'Versioned service worker registration exists');
-assert.equal(shell[1], '325', 'App shell version must be 325 (VaultPlay redesign)');
-assert.match(html, /HeartClear · HC v325/);
-assert.match(sw, /const APP_CACHE='heartclear-v325-vaultplay'/);
+assert.equal(shell[1], '326', 'App shell version must be 326 (VaultPlay list-first redesign)');
+assert.match(html, /HeartClear · HC v326/);
+assert.match(sw, /const APP_CACHE='heartclear-v326-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved media cache must remain unchanged');
-assert.match(sw, /'\.\/hc-app\.css\?v=325'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=325'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=325'/);
-assert.match(sw, /'\.\/watch-catalog\.json\?v=325'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=326'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=326'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=326'/);
+assert.match(sw, /'\.\/watch-catalog\.json\?v=326'/);
 assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-english\.js'/);
 assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-tamil\.js'/);
 assert.match(html, /href="\.\/icon\.svg\?v=297"/);
@@ -87,4 +87,12 @@ for (const mp3 of ['kundalini-500-year-yoga-book.mp3', 'favorite-meditation-65mi
   assert.ok(catalog.meditations.some((m) => m.url === r2Base + mp3), 'Missing verified R2 audio: ' + mp3);
 }
 
-console.log('PASS: VaultPlay dark + green palette, consolidated hc-app.js/hc-app.css bundle, single-source catalog, watch-catalog mirror, and v325 SW cache alignment.');
+// 7. VaultPlay list-first UI contract (borderless list, bottom player with volume + prev/next, Play All)
+assert.match(css, /--vp-row-hover:\s*#161A1E/i, 'Row hover token must be #161A1E');
+assert.match(css, /--vp-player-bg:\s*#0E1114/i, 'Bottom player background must be #0E1114');
+assert.match(html, /id="vpPlayAllBtn"/, 'Topbar must include Play All button');
+assert.match(html, /id="vpVolume"/, 'Bottom player must include volume slider');
+assert.match(html, /id="vpBtnPrev"/, 'Bottom player must include Prev control');
+assert.match(html, /id="vpBtnNext"/, 'Bottom player must include Next control');
+
+console.log('PASS: VaultPlay list-first dark + green palette, consolidated hc-app.js/hc-app.css bundle, single-source catalog, watch-catalog mirror, and v326 SW cache alignment.');
