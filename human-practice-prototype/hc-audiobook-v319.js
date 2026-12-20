@@ -1330,6 +1330,173 @@
     }
   }
 
+  /* === Human — When You Are Alone · Part-by-Part Audiobook Card (#library, #hcListening) === */
+  const HUMAN_PARTS = [
+    { label: 'Part 0 · Preview (0:16)', src: './media/audiobook/human-when-you-are-alone/before-part-one-preview.mp3', dur: 16 },
+    { label: 'Part 1 · 9:57', src: './media/audiobook/human-when-you-are-alone/chapters/part-01.mp3', dur: 597 },
+    { label: 'Part 2 · 12:06', src: './media/audiobook/human-when-you-are-alone/chapters/part-02.mp3', dur: 726 },
+    { label: 'Part 3 · 12:10', src: './media/audiobook/human-when-you-are-alone/chapters/part-03.mp3', dur: 730 },
+    { label: 'Part 4 · 12:34', src: './media/audiobook/human-when-you-are-alone/chapters/part-04.mp3', dur: 754 },
+    { label: 'Part 5 · 11:22', src: './media/audiobook/human-when-you-are-alone/chapters/part-05.mp3', dur: 681 },
+    { label: 'Part 6 · 14:47', src: './media/audiobook/human-when-you-are-alone/chapters/part-06.mp3', dur: 887 },
+    { label: 'Part 7 · 11:56', src: './media/audiobook/human-when-you-are-alone/chapters/part-07.mp3', dur: 716 },
+    { label: 'Part 8 · 12:48', src: './media/audiobook/human-when-you-are-alone/chapters/part-08.mp3', dur: 768 },
+    { label: 'Part 9 · 11:15', src: './media/audiobook/human-when-you-are-alone/chapters/part-09.mp3', dur: 675 },
+    { label: 'Part 10 · 7:15', src: './media/audiobook/human-when-you-are-alone/chapters/part-10.mp3', dur: 435 }
+  ];
+  const HUMAN_AUDIO_KEY = 'hc:human-audiobook-v1';
+  let humanAudioEl = null;
+  let humanPartIdx = 1;
+  let humanSeeking = false;
+  try {
+    const savedHuman = JSON.parse(window.localStorage.getItem(HUMAN_AUDIO_KEY) || '{}');
+    if (Number.isInteger(savedHuman.part) && savedHuman.part >= 0 && savedHuman.part < HUMAN_PARTS.length) {
+      humanPartIdx = savedHuman.part;
+    }
+  } catch (_) {}
+
+  function fmtHumanTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function ensureHumanAudio() {
+    if (humanAudioEl) return humanAudioEl;
+    humanAudioEl = new Audio();
+    humanAudioEl.preload = 'metadata';
+    humanAudioEl.src = HUMAN_PARTS[humanPartIdx].src;
+    const savePos = () => {
+      try {
+        window.localStorage.setItem(HUMAN_AUDIO_KEY, JSON.stringify({
+          part: humanPartIdx,
+          time: Math.floor(humanAudioEl.currentTime || 0)
+        }));
+      } catch (_) {}
+    };
+    humanAudioEl.addEventListener('loadedmetadata', syncHumanCards);
+    humanAudioEl.addEventListener('timeupdate', () => {
+      syncHumanCards();
+      if (Math.floor(humanAudioEl.currentTime) % 5 === 0) savePos();
+    });
+    humanAudioEl.addEventListener('play', syncHumanCards);
+    humanAudioEl.addEventListener('pause', () => { savePos(); syncHumanCards(); });
+    humanAudioEl.addEventListener('ended', () => {
+      if (humanPartIdx < HUMAN_PARTS.length - 1) {
+        loadHumanPart(humanPartIdx + 1, true);
+      } else {
+        syncHumanCards();
+      }
+    });
+    return humanAudioEl;
+  }
+
+  function loadHumanPart(nextIdx, autoplay) {
+    const a = ensureHumanAudio();
+    humanPartIdx = Math.max(0, Math.min(HUMAN_PARTS.length - 1, nextIdx));
+    const targetSrc = HUMAN_PARTS[humanPartIdx].src;
+    if (a.getAttribute('src') !== targetSrc) {
+      a.setAttribute('src', targetSrc);
+      a.load();
+    }
+    try {
+      window.localStorage.setItem(HUMAN_AUDIO_KEY, JSON.stringify({ part: humanPartIdx, time: 0 }));
+    } catch (_) {}
+    syncHumanCards();
+    if (autoplay) a.play().catch(() => {});
+  }
+
+  function syncHumanCards() {
+    const a = humanAudioEl;
+    const playing = !!(a && !a.paused);
+    const dur = a && Number.isFinite(a.duration) && a.duration > 0 ? a.duration : HUMAN_PARTS[humanPartIdx].dur;
+    const cur = a && Number.isFinite(a.currentTime) ? a.currentTime : 0;
+    for (const card of document.querySelectorAll('.hc-human-audiobook-card')) {
+      const sel = card.querySelector('[data-human-part]');
+      const btn = card.querySelector('[data-human-play]');
+      const seek = card.querySelector('[data-human-seek]');
+      const timeEl = card.querySelector('[data-human-time]');
+      if (sel && sel.value !== String(humanPartIdx)) sel.value = String(humanPartIdx);
+      if (btn) {
+        btn.textContent = playing ? '⏸ Pause' : '▶ Play Part';
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      }
+      if (seek && !humanSeeking) {
+        seek.max = String(dur);
+        seek.value = String(Math.min(cur, dur));
+      }
+      if (timeEl) timeEl.textContent = fmtHumanTime(cur) + ' / ' + fmtHumanTime(dur);
+    }
+  }
+
+  function buildHumanAudiobookCard(cardId) {
+    const existing = document.getElementById(cardId);
+    if (existing) return existing;
+    ensureHumanAudio();
+
+    const section = document.createElement('section');
+    section.id = cardId;
+    section.className = 'hc-sot-card hc-human-audiobook-card';
+    section.setAttribute('aria-label', 'Human — When You Are Alone Audiobook');
+    section.innerHTML =
+      '<div class="hc-sot-card-top">' +
+        '<div class="hc-sot-cover">' +
+          '<img src="./books/human-cover.svg" alt="Human — When You Are Alone cover">' +
+        '</div>' +
+        '<div class="hc-sot-head">' +
+          '<div class="hc-sot-lang-row">' +
+            '<span class="hc-sot-kicker">AUDIOBOOK · 10 PARTS + PREVIEW · 1H 56M</span>' +
+          '</div>' +
+          '<h2 class="hc-sot-title">Human — When You Are Alone</h2>' +
+          '<p class="hc-sot-subtitle">Akmal Mohamed Jabir · Part-by-Part Audiobook</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="hc-sot-progress-wrap" style="display:flex;flex-direction:column;gap:8px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+          '<select data-human-part aria-label="Choose Human audiobook part" style="flex:1 1 180px;min-width:0;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,217,154,.22);background:#1b140f;color:#f6efe6;font-size:13px">' +
+            HUMAN_PARTS.map((p, i) => '<option value="' + i + '">' + p.label + '</option>').join('') +
+          '</select>' +
+          '<span data-human-time style="font-size:12px;color:#cbbba6;font-variant-numeric:tabular-nums;white-space:nowrap">0:00 / 9:57</span>' +
+        '</div>' +
+        '<input type="range" data-human-seek min="0" max="597" value="0" step="0.1" aria-label="Seek Human audiobook" style="width:100%;accent-color:#ffd99a;cursor:pointer">' +
+      '</div>' +
+      '<div class="hc-sot-actions">' +
+        '<button type="button" class="hc-sot-btn-primary" data-human-play aria-pressed="false">▶ Play Part</button>' +
+        '<a class="hc-sot-btn-secondary" href="./books/human-when-you-are-alone.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Read EN</a>' +
+        '<a class="hc-sot-btn-secondary" href="./books/human-when-you-are-alone-tamil.html" lang="ta" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">தமிழ்</a>' +
+      '</div>';
+
+    const sel = section.querySelector('[data-human-part]');
+    const btn = section.querySelector('[data-human-play]');
+    const seek = section.querySelector('[data-human-seek]');
+    sel.addEventListener('change', () => {
+      const wasPlaying = !!(humanAudioEl && !humanAudioEl.paused);
+      loadHumanPart(Number(sel.value), wasPlaying);
+    });
+    btn.addEventListener('click', () => {
+      const a = ensureHumanAudio();
+      if (a.paused) a.play().catch(() => {});
+      else a.pause();
+      syncHumanCards();
+    });
+    seek.addEventListener('input', () => {
+      humanSeeking = true;
+      const t = Number(seek.value || 0);
+      const dur = humanAudioEl && Number.isFinite(humanAudioEl.duration) && humanAudioEl.duration > 0 ? humanAudioEl.duration : HUMAN_PARTS[humanPartIdx].dur;
+      const timeEl = section.querySelector('[data-human-time]');
+      if (timeEl) timeEl.textContent = fmtHumanTime(t) + ' / ' + fmtHumanTime(dur);
+    });
+    seek.addEventListener('change', () => {
+      humanSeeking = false;
+      const a = ensureHumanAudio();
+      if (Number.isFinite(a.duration) && a.duration > 0) a.currentTime = Number(seek.value || 0);
+      syncHumanCards();
+    });
+
+    return section;
+  }
+
   function mountCards() {
     const library = document.getElementById('library');
     if (library && !document.getElementById('hcLibraryShadowsAudiobook')) {
@@ -1341,6 +1508,12 @@
         if (offlineLink) offlineLink.insertAdjacentElement('afterend', card);
         else library.prepend(card);
       }
+    }
+    if (library && !document.getElementById('hcLibraryHumanAudiobook')) {
+      const hCard = buildHumanAudiobookCard('hcLibraryHumanAudiobook');
+      const sotCard = document.getElementById('hcLibraryShadowsAudiobook');
+      if (sotCard) sotCard.insertAdjacentElement('afterend', hCard);
+      else library.prepend(hCard);
     }
 
     const listeningPage = document.querySelector('#hcListening .hcl-page');
@@ -1354,8 +1527,15 @@
         else listeningPage.prepend(card);
       }
     }
+    if (listeningPage && !document.getElementById('hcListeningHumanAudiobook')) {
+      const hCard = buildHumanAudiobookCard('hcListeningHumanAudiobook');
+      const sotCard = document.getElementById('hcListeningShadowsAudiobook');
+      if (sotCard) sotCard.insertAdjacentElement('afterend', hCard);
+      else listeningPage.prepend(hCard);
+    }
 
     renderFeatureCards();
+    syncHumanCards();
   }
 
   function hookLegacyOpenBookAudio() {
