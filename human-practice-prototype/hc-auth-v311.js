@@ -176,16 +176,9 @@
     return Boolean(m && m.is_admin);
   }
 
-  function isSessionUnlocked(session, member) {
-    if (session && session.user) {
-      const hasEmail = typeof session.user.email === 'string' && session.user.email.includes('@');
-      if (hasEmail) return true;
-      if (member && member.display_name && member.email) return true;
-    }
-    if (member && member.mode === 'guest' && member.device_id && member.display_name && member.email) {
-      return true;
-    }
-    return false;
+  function isSessionUnlocked() {
+    // Bypass the home page name/email gate so users can enter HeartClear directly.
+    return true;
   }
 
   /* === Unified 15 Guided Meditations & Breathwork Editions === */
@@ -1184,8 +1177,9 @@
       gate.hidden = true;
       setAppInteractivity(false);
 
-      const display = getDisplayIdentity(currentSession && currentSession.user, currentMember) || 'Friend';
-      const email = getMemberEmail(currentSession && currentSession.user, currentMember);
+      const hasIdentity = Boolean((currentSession && currentSession.user) || (currentMember && currentMember.display_name));
+      const display = hasIdentity ? (getDisplayIdentity(currentSession && currentSession.user, currentMember) || 'Friend') : '';
+      const email = hasIdentity ? getMemberEmail(currentSession && currentSession.user, currentMember) : '';
       const firstName = String(display || '').trim().split(/\s+/)[0] || '';
       const greetingSub = document.querySelector('#home .hc-daily-family');
       if (greetingSub) {
@@ -1194,18 +1188,20 @@
           : 'Welcome to HeartClear';
       }
       if (identityEl) {
-        identityEl.textContent = 'Signed in as ' + display;
+        identityEl.textContent = hasIdentity ? 'Signed in as ' + display : '';
         identityEl.title = email || display;
       }
       if (settingsDetail) {
-        settingsDetail.textContent = email && display !== email
-          ? 'Signed in as ' + display + ' (' + email + ')'
-          : 'Signed in as ' + (display || email);
+        settingsDetail.textContent = !hasIdentity
+          ? 'Open access · no sign-in required'
+          : (email && display !== email
+            ? 'Signed in as ' + display + ' (' + email + ')'
+            : 'Signed in as ' + (display || email));
       }
       if (settingsRow) settingsRow.hidden = false;
-      if (myUsageCard) myUsageCard.hidden = false;
+      if (myUsageCard) myUsageCard.hidden = !hasIdentity;
       if (adminCard) adminCard.hidden = !isCurrentMemberAdmin();
-      bar.hidden = false;
+      bar.hidden = !hasIdentity;
       hideLegacyPreviewChrome();
       mountGuidedMeditationsCards();
       wireUsageTracking();
