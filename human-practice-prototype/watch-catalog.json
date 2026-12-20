@@ -1,0 +1,878 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-20",
+  "collections": [
+    {
+      "id": "music-walking",
+      "title": "Walking & Focus",
+      "subtitle": "Organic Bansuri flute & gentle rhythm",
+      "category": "music",
+      "mode": "music",
+      "tracks": [
+        {
+          "id": "med-bansuri-7",
+          "title": "Gentle Focus · Organic Bansuri (7m)",
+          "subtitle": "7:00 · Acoustic bamboo flute",
+          "duration": 420,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/HeartClear_Organic_Bansuri_7min_96k.m4a",
+          "bundleSubfolder": "music",
+          "filename": "HeartClear_Organic_Bansuri_7min_96k.m4a"
+        },
+        {
+          "id": "med-bansuri-10",
+          "title": "Deep Wake Up · Organic Bansuri (10m)",
+          "subtitle": "10:00 · Morning acoustic flute",
+          "duration": 600,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/HeartClear_Organic_Bansuri_10min_96k.m4a",
+          "bundleSubfolder": "music",
+          "filename": "HeartClear_Organic_Bansuri_10min_96k.m4a"
+        },
+        {
+          "id": "med-bansuri-15",
+          "title": "Deep Stillness · Organic Bansuri (15m)",
+          "subtitle": "15:00 · Long quiet flute meditation",
+          "duration": 900,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/HeartClear_Organic_Bansuri_15min_96k.m4a",
+          "bundleSubfolder": "music",
+          "filename": "HeartClear_Organic_Bansuri_15min_96k.m4a"
+        }
+      ]
+    },
+    {
+      "id": "breathwork-guided",
+      "title": "Guided Breathwork",
+      "subtitle": "Morning, midday & evening sessions",
+      "category": "breathwork",
+      "mode": "breathwork",
+      "tracks": [
+        {
+          "id": "med-ed-energy-10",
+          "title": "10 Minute Energy Breathwork Routine",
+          "subtitle": "15:47 · Breath of Fire & Funnel breathing",
+          "duration": 947,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/edition-08-energy-breathwork-routine.mp3",
+          "bundleSubfolder": "breathwork",
+          "filename": "edition-08-energy-breathwork-routine.mp3"
+        },
+        {
+          "id": "med-ed-ego-432",
+          "title": "15 Min Quiet the Ego Mind — 432Hz",
+          "subtitle": "20:02 · 3 rounds + 432Hz music",
+          "duration": 1202,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/edition-09-quiet-ego-mind-432hz.mp3",
+          "bundleSubfolder": "breathwork",
+          "filename": "edition-09-quiet-ego-mind-432hz.mp3"
+        },
+        {
+          "id": "med-ed-retention-15",
+          "title": "15 Min Long Retention Breathwork",
+          "subtitle": "26:29 · 3 rounds with extended breath holds",
+          "duration": 1589,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/edition-10-long-retention-breathwork.mp3",
+          "bundleSubfolder": "breathwork",
+          "filename": "edition-10-long-retention-breathwork.mp3"
+        },
+        {
+          "id": "med-ed-dmt-15",
+          "title": "15 Min Psychedelic Breathwork for DMT Release",
+          "subtitle": "18:55 · 3 rounds + retentions",
+          "duration": 1135,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/edition-11-psychedelic-dmt-breathwork.mp3",
+          "bundleSubfolder": "breathwork",
+          "filename": "edition-11-psychedelic-dmt-breathwork.mp3"
+        },
+        {
+          "id": "med-ed-ancient-15",
+          "title": "15 Min Ancient Technique Breathwork",
+          "subtitle": "24:22 · 5 rounds shamanic breathing",
+          "duration": 1462,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/edition-12-ancient-technique-breathwork.mp3",
+          "bundleSubfolder": "breathwork",
+          "filename": "edition-12-ancient-technique-breathwork.mp3"
+        },
+        {
+          "id": "med-ed-manifest-15",
+          "title": "15 Min Manifest Elevated Emotions",
+          "subtitle": "16:10 · Heart-centered gratitude breathwork",
+          "duration": 970,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/edition-13-manifest-elevated-emotions.mp3",
+          "bundleSubfolder": "breathwork",
+          "filename": "edition-13-manifest-elevated-emotions.mp3"
+        },
+        {
+          "id": "med-ed-gentle-20",
+          "title": "Evening Release · Gentle Breathwork Journey",
+          "subtitle": "25:08 · Slow rhythmic nasal/mouth journey",
+          "duration": 1508,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/edition-14-gentle-breathwork-journey.mp3",
+          "bundleSubfolder": "breathwork",
+          "filename": "edition-14-gentle-breathwork-journey.mp3"
+        },
+        {
+          "id": "med-ed-rewire-40",
+          "title": "Noon Reset · Rewire Subconscious Journey",
+          "subtitle": "60:00 · Connected breath + affirmations",
+          "duration": 3600,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/edition-15-rewire-subconscious-journey.mp3",
+          "bundleSubfolder": "breathwork",
+          "filename": "edition-15-rewire-subconscious-journey.mp3"
+        }
+      ]
+    },
+    {
+      "id": "scriptures-quran",
+      "title": "Quran",
+      "subtitle": "Recitation & devotion",
+      "category": "scriptures",
+      "mode": "spoken",
+      "tracks": [
+        {
+          "id": "scr-quran-allahu-hu",
+          "title": "Allahu Hu — Breath Reflection",
+          "subtitle": "24:32 · Akmal · Unadorned vocal",
+          "duration": 1472,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/voice/Allahu_Hu_Breath_Reflection_Akmal.m4a",
+          "bundleSubfolder": "quran",
+          "filename": "Allahu_Hu_Breath_Reflection_Akmal.m4a"
+        }
+      ]
+    },
+    {
+      "id": "scriptures-bible",
+      "title": "Bible",
+      "subtitle": "Genesis & spoken scripture",
+      "category": "scriptures",
+      "mode": "spoken",
+      "tracks": []
+    },
+    {
+      "id": "scriptures-gita",
+      "title": "Bhagavad Gita",
+      "subtitle": "Chapters & Sanskrit chants",
+      "category": "scriptures",
+      "mode": "spoken",
+      "tracks": [
+        {
+          "id": "scr-gita-om-chant",
+          "title": "Om Chanting 432Hz · Mantra Bed",
+          "subtitle": "18:00 · Steady Sanskrit chant",
+          "duration": 1080,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/om-chanting-432hz-18min.mp3",
+          "bundleSubfolder": "bhagavad-gita",
+          "filename": "om-chanting-432hz-18min.mp3"
+        },
+        {
+          "id": "scr-gita-om-ambient",
+          "title": "Om Ambient 432Hz · Stillness",
+          "subtitle": "18:00 · Contemplative drone",
+          "duration": 1080,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/om-ambient-432hz-18min.mp3",
+          "bundleSubfolder": "bhagavad-gita",
+          "filename": "om-ambient-432hz-18min.mp3"
+        }
+      ]
+    },
+    {
+      "id": "audiobooks-human",
+      "title": "Human — When You Are Alone",
+      "subtitle": "Parts 0–10 · 1h 56m",
+      "category": "audiobooks",
+      "mode": "spoken",
+      "tracks": [
+        {
+          "id": "human-part-00",
+          "title": "Part 0 · Preview",
+          "subtitle": "0:16 · Human Audiobook",
+          "duration": 16,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/before-part-one-preview.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "before-part-one-preview.mp3"
+        },
+        {
+          "id": "human-part-01",
+          "title": "Part 1",
+          "subtitle": "9:57 · Human Audiobook",
+          "duration": 597,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-01.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-01.mp3"
+        },
+        {
+          "id": "human-part-02",
+          "title": "Part 2",
+          "subtitle": "12:06 · Human Audiobook",
+          "duration": 726,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-02.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-02.mp3"
+        },
+        {
+          "id": "human-part-03",
+          "title": "Part 3",
+          "subtitle": "12:10 · Human Audiobook",
+          "duration": 730,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-03.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-03.mp3"
+        },
+        {
+          "id": "human-part-04",
+          "title": "Part 4",
+          "subtitle": "12:34 · Human Audiobook",
+          "duration": 754,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-04.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-04.mp3"
+        },
+        {
+          "id": "human-part-05",
+          "title": "Part 5",
+          "subtitle": "11:21 · Human Audiobook",
+          "duration": 681,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-05.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-05.mp3"
+        },
+        {
+          "id": "human-part-06",
+          "title": "Part 6",
+          "subtitle": "14:47 · Human Audiobook",
+          "duration": 887,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-06.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-06.mp3"
+        },
+        {
+          "id": "human-part-07",
+          "title": "Part 7",
+          "subtitle": "11:56 · Human Audiobook",
+          "duration": 716,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-07.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-07.mp3"
+        },
+        {
+          "id": "human-part-08",
+          "title": "Part 8",
+          "subtitle": "12:48 · Human Audiobook",
+          "duration": 768,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-08.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-08.mp3"
+        },
+        {
+          "id": "human-part-09",
+          "title": "Part 9",
+          "subtitle": "11:15 · Human Audiobook",
+          "duration": 675,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-09.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-09.mp3"
+        },
+        {
+          "id": "human-part-10",
+          "title": "Part 10",
+          "subtitle": "7:15 · Human Audiobook",
+          "duration": 435,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/human-when-you-are-alone/chapters/part-10.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "part-10.mp3"
+        }
+      ]
+    },
+    {
+      "id": "audiobooks-shadows",
+      "title": "Shadows of Truth",
+      "subtitle": "60 EN Chapters · Spoken Audiobook",
+      "category": "audiobooks",
+      "mode": "spoken",
+      "tracks": [
+        {
+          "id": "shadows-en-ch-01",
+          "title": "Ch 1 · The Boy Who Was Already Watching",
+          "subtitle": "5:37 · Act One — The Messenger",
+          "duration": 337,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-01-the-boy-who-was-already-watching.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-01-the-boy-who-was-already-watching.mp3"
+        },
+        {
+          "id": "shadows-en-ch-02",
+          "title": "Ch 2 · The Boat, the Tsunami, and the Boy Who Watched",
+          "subtitle": "7:29 · Act One — The Messenger",
+          "duration": 449,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-02-the-boat-the-tsunami-and-the-boy-who-watched.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-02-the-boat-the-tsunami-and-the-boy-who-watched.mp3"
+        },
+        {
+          "id": "shadows-en-ch-03",
+          "title": "Ch 3 · The Messenger of Ampara",
+          "subtitle": "6:30 · Act One — The Messenger",
+          "duration": 390,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-03-the-messenger-of-ampara.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-03-the-messenger-of-ampara.mp3"
+        },
+        {
+          "id": "shadows-en-ch-04",
+          "title": "Ch 4 · The Man on the Bicycle",
+          "subtitle": "8:23 · Act One — The Messenger",
+          "duration": 503,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-04-the-man-on-the-bicycle.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-04-the-man-on-the-bicycle.mp3"
+        },
+        {
+          "id": "shadows-en-ch-05",
+          "title": "Ch 5 · The Questions I Did Not Know I Was Carrying",
+          "subtitle": "5:52 · Act One — The Messenger",
+          "duration": 352,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-05-the-questions-i-did-not-know-i-was-carrying.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-05-the-questions-i-did-not-know-i-was-carrying.mp3"
+        },
+        {
+          "id": "shadows-en-ch-06",
+          "title": "Ch 6 · The Surah on the Flight",
+          "subtitle": "10:01 · Act One — The Messenger",
+          "duration": 601,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-06-the-surah-on-the-flight.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-06-the-surah-on-the-flight.mp3"
+        },
+        {
+          "id": "shadows-en-ch-07",
+          "title": "Ch 7 · The Fire in the Name",
+          "subtitle": "10:08 · Act One — The Messenger",
+          "duration": 608,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-07-the-fire-in-the-name.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-07-the-fire-in-the-name.mp3"
+        },
+        {
+          "id": "shadows-en-ch-08",
+          "title": "Ch 8 · The Things I Carried in Silence",
+          "subtitle": "4:24 · Act One — The Messenger",
+          "duration": 264,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-08-the-things-i-carried-in-silence.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-08-the-things-i-carried-in-silence.mp3"
+        },
+        {
+          "id": "shadows-en-ch-09",
+          "title": "Ch 9 · The Stillness My Father Never Named",
+          "subtitle": "8:15 · Act One — The Messenger",
+          "duration": 495,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-09-the-stillness-my-father-never-named.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-09-the-stillness-my-father-never-named.mp3"
+        },
+        {
+          "id": "shadows-en-ch-10",
+          "title": "Ch 10 · You Cannot Divide Her Day by Eight",
+          "subtitle": "5:02 · Act One — The Messenger",
+          "duration": 302,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-10-you-cannot-divide-her-day-by-eight.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-10-you-cannot-divide-her-day-by-eight.mp3"
+        },
+        {
+          "id": "shadows-en-ch-11",
+          "title": "Ch 11 · Colombo — The Pentium III and the Mat",
+          "subtitle": "4:18 · Act One — The Messenger",
+          "duration": 258,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-11-colombo-the-pentium-iii-and-the-mat.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-11-colombo-the-pentium-iii-and-the-mat.mp3"
+        },
+        {
+          "id": "shadows-en-ch-12",
+          "title": "Ch 12 · Archie — The Hindu Aachchi",
+          "subtitle": "2:43 · Act One — The Messenger",
+          "duration": 163,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-12-archie-the-hindu-aachchi.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-12-archie-the-hindu-aachchi.mp3"
+        },
+        {
+          "id": "shadows-en-ch-13",
+          "title": "Ch 13 · Beragala — Rosie and Freddie",
+          "subtitle": "6:43 · Act One — The Messenger",
+          "duration": 403,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-13-beragala-rosie-and-freddie.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-13-beragala-rosie-and-freddie.mp3"
+        },
+        {
+          "id": "shadows-en-ch-14",
+          "title": "Ch 14 · Jailani — The Midnight Mountain",
+          "subtitle": "5:31 · Act One — The Messenger",
+          "duration": 331,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-14-jailani-the-midnight-mountain.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-14-jailani-the-midnight-mountain.mp3"
+        },
+        {
+          "id": "shadows-en-ch-15",
+          "title": "Ch 15 · Oluvil — The Forgotten Plate",
+          "subtitle": "4:39 · Act One — The Messenger",
+          "duration": 279,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-15-oluvil-the-forgotten-plate.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-15-oluvil-the-forgotten-plate.mp3"
+        },
+        {
+          "id": "shadows-en-ch-16",
+          "title": "Ch 16 · Akkan",
+          "subtitle": "5:23 · Act One — The Messenger",
+          "duration": 323,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-16-akkan.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-16-akkan.mp3"
+        },
+        {
+          "id": "shadows-en-ch-17",
+          "title": "Ch 17 · Qatar Was the First Leaving",
+          "subtitle": "6:12 · Act One — The Messenger",
+          "duration": 372,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-17-qatar-was-the-first-leaving.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-17-qatar-was-the-first-leaving.mp3"
+        },
+        {
+          "id": "shadows-en-ch-18",
+          "title": "Ch 18 · Dubai Fed My Body",
+          "subtitle": "7:25 · Act One — The Messenger",
+          "duration": 445,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-18-dubai-fed-my-body.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-18-dubai-fed-my-body.mp3"
+        },
+        {
+          "id": "shadows-en-ch-19",
+          "title": "Ch 19 · The Bunk Bed and the Waterfall",
+          "subtitle": "5:34 · Act One — The Messenger",
+          "duration": 334,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-19-the-bunk-bed-and-the-waterfall.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-19-the-bunk-bed-and-the-waterfall.mp3"
+        },
+        {
+          "id": "shadows-en-ch-20",
+          "title": "Ch 20 · The Horse and the Rider",
+          "subtitle": "5:58 · Act One — The Messenger",
+          "duration": 358,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-20-the-horse-and-the-rider.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-20-the-horse-and-the-rider.mp3"
+        },
+        {
+          "id": "shadows-en-ch-21",
+          "title": "Ch 21 · Are You Akmal?",
+          "subtitle": "8:14 · Act Two — The Cage",
+          "duration": 494,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-21-are-you-akmal.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-21-are-you-akmal.mp3"
+        },
+        {
+          "id": "shadows-en-ch-22",
+          "title": "Ch 22 · The First Thing Prison Stripped Away",
+          "subtitle": "6:37 · Act Two — The Cage",
+          "duration": 397,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-22-the-first-thing-prison-stripped-away.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-22-the-first-thing-prison-stripped-away.mp3"
+        },
+        {
+          "id": "shadows-en-ch-23",
+          "title": "Ch 23 · Cell 13",
+          "subtitle": "9:09 · Act Two — The Cage",
+          "duration": 549,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-23-cell-13.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-23-cell-13.mp3"
+        },
+        {
+          "id": "shadows-en-ch-24",
+          "title": "Ch 24 · The Sound of Time",
+          "subtitle": "7:16 · Act Two — The Cage",
+          "duration": 436,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-24-the-sound-of-time.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-24-the-sound-of-time.mp3"
+        },
+        {
+          "id": "shadows-en-ch-25",
+          "title": "Ch 25 · The People Who Kept Me Human",
+          "subtitle": "5:25 · Act Two — The Cage",
+          "duration": 325,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-25-the-people-who-kept-me-human.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-25-the-people-who-kept-me-human.mp3"
+        },
+        {
+          "id": "shadows-en-ch-26",
+          "title": "Ch 26 · The First Book",
+          "subtitle": "7:18 · Act Two — The Cage",
+          "duration": 438,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-26-the-first-book.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-26-the-first-book.mp3"
+        },
+        {
+          "id": "shadows-en-ch-27",
+          "title": "Ch 27 · The Broken Pen and Three Papers",
+          "subtitle": "3:54 · Act Two — The Cage",
+          "duration": 234,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-27-the-broken-pen-and-three-papers.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-27-the-broken-pen-and-three-papers.mp3"
+        },
+        {
+          "id": "shadows-en-ch-28",
+          "title": "Ch 28 · The Awakening Songs",
+          "subtitle": "5:59 · Act Two — The Cage",
+          "duration": 359,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-28-the-awakening-songs.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-28-the-awakening-songs.mp3"
+        },
+        {
+          "id": "shadows-en-ch-29",
+          "title": "Ch 29 · The Eleven Rules",
+          "subtitle": "7:31 · Act Two — The Cage",
+          "duration": 451,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-29-the-eleven-rules.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-29-the-eleven-rules.mp3"
+        },
+        {
+          "id": "shadows-en-ch-30",
+          "title": "Ch 30 · Mike — Physics, English, and the Notebook That Outlived Him",
+          "subtitle": "6:27 · Act Two — The Cage",
+          "duration": 387,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-30-mike-physics-english-and-the-notebook-that-outlived-him.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-30-mike-physics-english-and-the-notebook-that-outlived-him.mp3"
+        },
+        {
+          "id": "shadows-en-ch-31",
+          "title": "Ch 31 · The Sacred Mosque Inside the Head",
+          "subtitle": "17:38 · Act Two — The Cage",
+          "duration": 1058,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-31-the-sacred-mosque-inside-the-head.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-31-the-sacred-mosque-inside-the-head.mp3"
+        },
+        {
+          "id": "shadows-en-ch-32",
+          "title": "Ch 32 · Forty Steps Across the Street",
+          "subtitle": "8:46 · Act Two — The Cage",
+          "duration": 526,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-32-forty-steps-across-the-street.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-32-forty-steps-across-the-street.mp3"
+        },
+        {
+          "id": "shadows-en-ch-33",
+          "title": "Ch 33 · The Door Opens Like a Womb",
+          "subtitle": "5:25 · Act Three — The Rooftop",
+          "duration": 325,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-33-the-door-opens-like-a-womb.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-33-the-door-opens-like-a-womb.mp3"
+        },
+        {
+          "id": "shadows-en-ch-34",
+          "title": "Ch 34 · Patience and the Rebuild",
+          "subtitle": "7:36 · Act Three — The Rooftop",
+          "duration": 456,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-34-patience-and-the-rebuild.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-34-patience-and-the-rebuild.mp3"
+        },
+        {
+          "id": "shadows-en-ch-35",
+          "title": "Ch 35 · The First Room After Prison",
+          "subtitle": "8:30 · Act Three — The Rooftop",
+          "duration": 510,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-35-the-first-room-after-prison.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-35-the-first-room-after-prison.mp3"
+        },
+        {
+          "id": "shadows-en-ch-36",
+          "title": "Ch 36 · The Signal and the Television",
+          "subtitle": "5:48 · Act Three — The Rooftop",
+          "duration": 348,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-36-the-signal-and-the-television.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-36-the-signal-and-the-television.mp3"
+        },
+        {
+          "id": "shadows-en-ch-37",
+          "title": "Ch 37 · Kun — When the Word Becomes Real",
+          "subtitle": "5:44 · Act Three — The Rooftop",
+          "duration": 344,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-37-kun-when-the-word-becomes-real.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-37-kun-when-the-word-becomes-real.mp3"
+        },
+        {
+          "id": "shadows-en-ch-38",
+          "title": "Ch 38 · Breath and the Bluetooth",
+          "subtitle": "4:43 · Act Three — The Rooftop",
+          "duration": 283,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-38-breath-and-the-bluetooth.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-38-breath-and-the-bluetooth.mp3"
+        },
+        {
+          "id": "shadows-en-ch-39",
+          "title": "Ch 39 · What the Mind Sees",
+          "subtitle": "6:04 · Act Three — The Rooftop",
+          "duration": 364,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-39-what-the-mind-sees.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-39-what-the-mind-sees.mp3"
+        },
+        {
+          "id": "shadows-en-ch-40",
+          "title": "Ch 40 · The Three Minds and the Beggar",
+          "subtitle": "6:15 · Act Three — The Rooftop",
+          "duration": 375,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-40-the-three-minds-and-the-beggar.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-40-the-three-minds-and-the-beggar.mp3"
+        },
+        {
+          "id": "shadows-en-ch-41",
+          "title": "Ch 41 · Light Is Dark",
+          "subtitle": "5:32 · Act Three — The Rooftop",
+          "duration": 332,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-41-light-is-dark.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-41-light-is-dark.mp3"
+        },
+        {
+          "id": "shadows-en-ch-42",
+          "title": "Ch 42 · The Fire Is Cooking You Now",
+          "subtitle": "7:02 · Act Three — The Rooftop",
+          "duration": 422,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-42-the-fire-is-cooking-you-now.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-42-the-fire-is-cooking-you-now.mp3"
+        },
+        {
+          "id": "shadows-en-ch-43",
+          "title": "Ch 43 · One Day They Will Call You Human",
+          "subtitle": "3:57 · Act Three — The Rooftop",
+          "duration": 237,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-43-one-day-they-will-call-you-human.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-43-one-day-they-will-call-you-human.mp3"
+        },
+        {
+          "id": "shadows-en-ch-44",
+          "title": "Ch 44 · The Sound of Kun",
+          "subtitle": "6:30 · Act Three — The Rooftop",
+          "duration": 390,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-44-the-sound-of-kun.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-44-the-sound-of-kun.mp3"
+        },
+        {
+          "id": "shadows-en-ch-45",
+          "title": "Ch 45 · Man and Woman — The Form Love Takes",
+          "subtitle": "3:55 · Act Three — The Rooftop",
+          "duration": 235,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-45-man-and-woman-the-form-love-takes.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-45-man-and-woman-the-form-love-takes.mp3"
+        },
+        {
+          "id": "shadows-en-ch-46",
+          "title": "Ch 46 · Destiny Starts with Nothing",
+          "subtitle": "4:17 · Act Three — The Rooftop",
+          "duration": 257,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-46-destiny-starts-with-nothing.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-46-destiny-starts-with-nothing.mp3"
+        },
+        {
+          "id": "shadows-en-ch-47",
+          "title": "Ch 47 · One Side Is Enough",
+          "subtitle": "3:17 · Act Three — The Rooftop",
+          "duration": 197,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-47-one-side-is-enough.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-47-one-side-is-enough.mp3"
+        },
+        {
+          "id": "shadows-en-ch-48",
+          "title": "Ch 48 · Earn the Gratitude",
+          "subtitle": "3:54 · Act Three — The Rooftop",
+          "duration": 234,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-48-earn-the-gratitude.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-48-earn-the-gratitude.mp3"
+        },
+        {
+          "id": "shadows-en-ch-49",
+          "title": "Ch 49 · The Stone on the Road",
+          "subtitle": "6:04 · Act Three — The Rooftop",
+          "duration": 364,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-49-the-stone-on-the-road.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-49-the-stone-on-the-road.mp3"
+        },
+        {
+          "id": "shadows-en-ch-50",
+          "title": "Ch 50 · Before the Bloom",
+          "subtitle": "2:47 · Act Three — The Rooftop",
+          "duration": 167,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-50-before-the-bloom.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-50-before-the-bloom.mp3"
+        },
+        {
+          "id": "shadows-en-ch-51",
+          "title": "Ch 51 · The Teacher in the Small Body",
+          "subtitle": "4:26 · Act Three — The Rooftop",
+          "duration": 266,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-51-the-teacher-in-the-small-body.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-51-the-teacher-in-the-small-body.mp3"
+        },
+        {
+          "id": "shadows-en-ch-52",
+          "title": "Ch 52 · How to Grow a Child",
+          "subtitle": "7:06 · Act Three — The Rooftop",
+          "duration": 426,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-52-how-to-grow-a-child.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-52-how-to-grow-a-child.mp3"
+        },
+        {
+          "id": "shadows-en-ch-53",
+          "title": "Ch 53 · The Practice",
+          "subtitle": "6:22 · Act Three — The Rooftop",
+          "duration": 382,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-53-the-practice.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-53-the-practice.mp3"
+        },
+        {
+          "id": "shadows-en-ch-54",
+          "title": "Ch 54 · The Witnesses",
+          "subtitle": "6:11 · Act Three — The Rooftop",
+          "duration": 371,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-54-the-witnesses.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-54-the-witnesses.mp3"
+        },
+        {
+          "id": "shadows-en-ch-55",
+          "title": "Ch 55 · The Two Books",
+          "subtitle": "3:42 · Act Three — The Rooftop",
+          "duration": 222,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-55-the-two-books.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-55-the-two-books.mp3"
+        },
+        {
+          "id": "shadows-en-ch-56",
+          "title": "Ch 56 · The Speed of Stillness",
+          "subtitle": "4:18 · Act Three — The Rooftop",
+          "duration": 258,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-56-the-speed-of-stillness.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-56-the-speed-of-stillness.mp3"
+        },
+        {
+          "id": "shadows-en-ch-57",
+          "title": "Ch 57 · Why I Have Told You All of This",
+          "subtitle": "6:36 · Act Three — The Rooftop",
+          "duration": 396,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-57-why-i-have-told-you-all-of-this.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-57-why-i-have-told-you-all-of-this.mp3"
+        },
+        {
+          "id": "shadows-en-ch-58",
+          "title": "Ch 58 · A Witness to My Whole Time on Earth",
+          "subtitle": "4:52 · Act Three — The Rooftop",
+          "duration": 292,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-58-a-witness-to-my-whole-time-on-earth.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-58-a-witness-to-my-whole-time-on-earth.mp3"
+        },
+        {
+          "id": "shadows-en-ch-59",
+          "title": "Ch 59 · On the Making of This Book",
+          "subtitle": "6:50 · Act Three — The Rooftop",
+          "duration": 410,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-59-on-the-making-of-this-book.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-59-on-the-making-of-this-book.mp3"
+        },
+        {
+          "id": "shadows-en-ch-60",
+          "title": "Ch 60 · Explained in Detail",
+          "subtitle": "15:37 · Act Three — The Rooftop",
+          "duration": 937,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/audiobook/shadows-of-truth-en/ch-60-explained-in-detail.mp3",
+          "bundleSubfolder": "audiobooks",
+          "filename": "ch-60-explained-in-detail.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sounds-ambient",
+      "title": "Ambient & Awakening Audio",
+      "subtitle": "432Hz, Kundalini & Deep Meditation (R2)",
+      "category": "sounds",
+      "mode": "sounds",
+      "tracks": [
+        {
+          "id": "med-om-ambient",
+          "title": "Deep Sleep · Om Ambient 432Hz",
+          "subtitle": "18:00 · Night restful meditation",
+          "duration": 1080,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/meditations/om-ambient-432hz-18min.mp3",
+          "bundleSubfolder": "sounds",
+          "filename": "om-ambient-432hz-18min.mp3"
+        },
+        {
+          "id": "med-sleep-preview",
+          "title": "Deep Sleep Stillness Preview",
+          "subtitle": "2:00 · Quick calming reset",
+          "duration": 120,
+          "remoteURL": "https://candidaurastudio.github.io/human-practice-prototype/media/HeartClear_DeepSleep_Stillness_2min_PREVIEW.mp3",
+          "bundleSubfolder": "sounds",
+          "filename": "HeartClear_DeepSleep_Stillness_2min_PREVIEW.mp3"
+        },
+        {
+          "id": "med-kundalini-500",
+          "title": "Kundalini Explained by a 500-Year-Old Yoga Book",
+          "subtitle": "13:36 · Awakening audio (R2)",
+          "duration": 816,
+          "remoteURL": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/kundalini-500-year-yoga-book.mp3",
+          "bundleSubfolder": "sounds",
+          "filename": "kundalini-500-year-yoga-book.mp3"
+        },
+        {
+          "id": "med-favorite-med-65",
+          "title": "Favorite Deep Meditation (65 min)",
+          "subtitle": "64:37 · Guided meditation audio (R2)",
+          "duration": 3877,
+          "remoteURL": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/favorite-meditation-65min.mp3",
+          "bundleSubfolder": "sounds",
+          "filename": "favorite-meditation-65min.mp3"
+        }
+      ]
+    }
+  ]
+}

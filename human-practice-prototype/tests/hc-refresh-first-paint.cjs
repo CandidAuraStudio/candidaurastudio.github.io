@@ -1,35 +1,48 @@
 /* Refresh-theme first-paint contract: node human-practice-prototype/tests/hc-refresh-first-paint.cjs */
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-const root=path.resolve(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
-const home=fs.readFileSync(path.join(root,'hc-home-visible-v268.js'),'utf8');
-assert.match(html,/<html[^>]*class="hc-booting"/);
-assert.match(html,/id="hc-refresh-first-paint"/);
-assert.match(html,/html\.hc-booting \.app[,\s]/);
-assert.match(html,/class="hc-boot-screen"/);
-const firstHead=html.indexOf('</head>');
-const splash=html.indexOf('class="hc-boot-screen"');
-const finalStyle=html.indexOf('<link rel="stylesheet" href="./hc-design-unified-v279.css?v=299"');
-const loader=html.indexOf('id="hcBootSafety"');
-assert.ok(firstHead>=0&&splash>firstHead&&loader<splash+1000&&finalStyle>splash,
- 'Splash must precede late styles and older content');
-assert.match(html,/hc-design-unified-v279\.css\?v=299" onload="document\.documentElement\.classList\.remove\('hc-booting'\)"/);
-assert.match(html,/onerror="document\.documentElement\.classList\.remove\('hc-booting'\)"/);
-const SW_REGISTER_PREFIX="navigator.serviceWorker.register('./sw.js?v=";
-const registrationIndex=html.indexOf(SW_REGISTER_PREFIX);
-assert.ok(registrationIndex>=0,'A versioned service worker must be registered');
-const shellVersion=html.slice(registrationIndex+SW_REGISTER_PREFIX.length).split("'")[0];
-assert.ok(/^\d+$/.test(shellVersion),'The service-worker version must be numeric');
-assert.ok(sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"'")||sw.includes("const APP_CACHE='heartclear-v"+shellVersion+"-"));
-assert.match(html,/hc-home-visible-v268\.js\?v=322/);
-assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/);
-assert.match(sw,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/hc-home-visible-v268\.js\?v=322/);
-assert.match(html,/hc-home-player-compact-v303\.css\?v=303/);
-assert.match(sw,/hc-home-player-compact-v303\.css\?v=303/);
-assert.ok(html.includes('HeartClear · HC v'+shellVersion),'Settings shell version must match service worker');
-assert.doesNotMatch(html,/hcReelsBottomTabGuard/,'Old nav owner must not reorder Reels after the third tab');
-console.log('PASS: refresh theme gate and offline shell version alignment');
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'hc-app.css'), 'utf8');
+
+assert.match(html, /<html[^>]*class="hc-booting"/, 'HTML must start with hc-booting class');
+assert.match(html, /id="hc-refresh-first-paint"/, 'Inline first-paint style block must exist');
+assert.match(html, /background:\s*#0A0C0E/i, 'First-paint background must be VaultPlay obsidian #0A0C0E');
+assert.match(html, /html\.hc-booting \.vp-shell/, 'Booting class must hide shell before CSS loads');
+assert.match(html, /class="hc-boot-screen"/, 'Boot splash element must exist');
+
+const firstHead = html.indexOf('</head>');
+const splash = html.indexOf('class="hc-boot-screen"');
+const loader = html.indexOf('id="hcBootSafety"');
+const finalStyle = html.indexOf('href="./hc-app.css?v=325"');
+assert.ok(
+  firstHead >= 0 && splash > firstHead && loader > splash && loader < splash + 1000 && finalStyle > splash,
+  'Splash and boot safety must precede hc-app.css'
+);
+
+assert.match(html, /onload="document\.documentElement\.classList\.remove\('hc-booting'\)"/);
+assert.match(html, /onerror="document\.documentElement\.classList\.remove\('hc-booting'\)"/);
+
+const SW_REGISTER_PREFIX = "navigator.serviceWorker.register('./sw.js?v=";
+const registrationIndex = html.indexOf(SW_REGISTER_PREFIX);
+assert.ok(registrationIndex >= 0, 'A versioned service worker must be registered');
+const shellVersion = html.slice(registrationIndex + SW_REGISTER_PREFIX.length).split("'")[0];
+assert.ok(/^\d+$/.test(shellVersion), 'The service-worker version must be numeric');
+
+assert.ok(
+  sw.includes("const APP_CACHE='heartclear-v" + shellVersion + "'") ||
+    sw.includes("const APP_CACHE='heartclear-v" + shellVersion + "-"),
+  'SW APP_CACHE must match registered shell version'
+);
+assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/);
+assert.ok(sw.includes('./hc-app.css?v=' + shellVersion), 'SW must precache versioned hc-app.css');
+assert.ok(sw.includes('./hc-app.js?v=' + shellVersion), 'SW must precache versioned hc-app.js');
+assert.ok(sw.includes('./hc-content-catalog.json?v=' + shellVersion), 'SW must precache versioned catalog');
+assert.ok(html.includes('HeartClear · HC v' + shellVersion), 'Shell version text must match service worker');
+assert.match(css, /--vp-bg:\s*#0A0C0E/i, 'hc-app.css must match first-paint obsidian background');
+
+console.log('PASS: VaultPlay dark first-paint gate and v' + shellVersion + ' offline shell alignment');

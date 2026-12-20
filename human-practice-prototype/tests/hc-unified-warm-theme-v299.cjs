@@ -1,100 +1,90 @@
-/* HeartClear v299 — unified warm theme regression, including page-shell and PWA manifest styles.
+/* HeartClear v325 — VaultPlay dark + green theme, consolidated bundle, catalog & SW contract.
  * Run: node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
- * Checks source presentation only. Does not access browser storage, media or user content.
  */
 'use strict';
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-const root=path.resolve(__dirname,'..');
-const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
-function hsl(r,g,b){
-  r/=255;g/=255;b/=255;
-  const max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min;
-  let h=0;
-  if(delta){
-    if(max===r)h=60*(((g-b)/delta)%6);
-    else if(max===g)h=60*((b-r)/delta+2);
-    else h=60*((r-g)/delta+4);
-  }
-  if(h<0)h+=360;
-  return {h,s:max===0?0:delta/max};
-}
-function isLegacyCool(r,g,b){
-  const {h,s}=hsl(r,g,b);
-  const chroma=Math.max(r,g,b)-Math.min(r,g,b);
-  return h>=175&&h<=260&&s>=.04&&chroma>=8;
-}
-const themedFiles=[
-  'index.html','manifest.webmanifest',
-  'hc-design-unified-v279.css','quran-study.css','hc-explore.css',
-  'hc-bubble-v207.css','hc-flow-v220.css','hc-listening-hub-v254.css',
-  'hc-content-stability-v243.css','hc-global-language-v245.css',
-  'hc-unified-visual-v259.css','hc-cinema-v239.css',
-  'hc-reels-minimal-v248.css','hc-reels-native-v309.css','hc-reels-native-v309.js','hc-home-tamil-calendar-v297.css',
-  'hc-home-player-compact-v303.css','hc-kitchen-akmal-guides-v300.js',
-  'hc-private-audio-v306.js','human-knowledge/ali-letter-31.html',
-  'hc-kitchen-worldwide-v207.js','hc-kitchen-compact-v163.js',
-  'hc-kitchen-recipes-v181.js','hc-family-kitchen-v144.js',
-  'hc-kitchen-teaching-v149.js','hc-gita-original-audio-v163.js',
-  'hc-hindu-scriptures-v162.js','hc-vedic-library-v215.js',
-  'hc-quran-home-v153.js','hc-genesis-v156.js','hc-inline-audio.js',
-  'hc-home-one-tap-v139.js','hc-sounds-direct-v149.js',
-  'hc-mini-transport-v185.js','hc-human-daily-path-v192.js',
-  'hc-infinity-journey-v211.js','hc-mantra-one-place-v216.js',
-  'hc-kitchen-language-v234.js','hc-om-mini-v252.js',
-  'hc-home-core-paths-v259.js','hc-health-talk-v156.js',
-  'hc-daily-care-v182.js','hc-body-science-v193.js','hc-home-routine-v155.js',
-  'hc-audiobook-v319.css','hc-audiobook-v319.js'
-];
-for(const name of themedFiles){
-  const source=read(name);
-  for(const match of source.matchAll(/#([0-9a-f]{6})\b/ig)){
-    const n=parseInt(match[1],16);
-    assert.equal(isLegacyCool((n>>16)&255,(n>>8)&255,n&255),false,
-      name+' still contains a blue/cyan colour literal #'+match[1]);
-  }
-  for(const match of source.matchAll(/rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/ig)){
-    assert.equal(isLegacyCool(+match[1],+match[2],+match[3]),false,
-      name+' still contains a blue/cyan RGB colour '+match[0]);
+const root = path.resolve(__dirname, '..');
+const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
+
+const css = read('hc-app.css');
+const js = read('hc-app.js');
+const html = read('index.html');
+const sw = read('sw.js');
+const manifest = read('manifest.webmanifest');
+const catalog = JSON.parse(read('hc-content-catalog.json'));
+const watchCatalog = JSON.parse(read('watch-catalog.json'));
+
+// 1. Validate VaultPlay dark + green palette tokens in hc-app.css
+assert.match(css, /--vp-bg:\s*#0A0C0E/i, 'Base background must be #0A0C0E');
+assert.match(css, /--vp-surface:\s*#121518/i, 'Surface must be #121518');
+assert.match(css, /--vp-elevated:\s*#1A1F24/i, 'Elevated surface must be #1A1F24');
+assert.match(css, /--vp-border:\s*rgba\(255,\s*255,\s*255,\s*0\.08\)/i, 'Subtle border must be rgba(255,255,255,0.08)');
+assert.match(css, /--vp-border-solid:\s*#242B32/i, 'Solid border token must be #242B32');
+assert.match(css, /--vp-accent:\s*#1DB954/i, 'Primary accent must be #1DB954');
+assert.match(css, /--vp-accent-hover:\s*#1ED760/i, 'Accent hover must be #1ED760');
+assert.match(css, /--vp-text:\s*#FFFFFF/i, 'Primary text must be #FFFFFF');
+assert.match(css, /--vp-text-secondary:\s*#A7B0B8/i, 'Secondary text must be #A7B0B8');
+assert.match(css, /--vp-text-muted:\s*#6E7882/i, 'Muted text must be #6E7882');
+
+// 2. Ensure legacy warm parchment tokens are completely removed from active shell
+const legacyWarmTokens = ['#100e0b', '#211b15', '#2a241d', '#d8b477', '#f5f1e8', '#cbbba6'];
+for (const [name, content] of [['index.html', html], ['hc-app.css', css], ['hc-app.js', js], ['manifest.webmanifest', manifest]]) {
+  for (const hex of legacyWarmTokens) {
+    assert.equal(content.toLowerCase().includes(hex), false, `${name} still contains legacy warm token ${hex}`);
   }
 }
 
-const theme=read('hc-design-unified-v279.css');
-assert.match(theme,/--hc-ui-bg:\s*#100e0b/);
-assert.match(theme,/--hc-ui-surface:\s*#211b15/);
-assert.match(theme,/--hc-ui-raised:\s*#2a241d/);
-assert.match(theme,/--hc-ui-gold:\s*#d8b477/);
-assert.match(theme,/--hc-ui-type:\s*#f5f1e8/);
+// 3. Manifest dark theme alignment
+assert.match(manifest, /"background_color":\s*"#0A0C0E"/i);
+assert.match(manifest, /"theme_color":\s*"#0A0C0E"/i);
 
-const html=read('index.html');
-const sw=read('sw.js');
-const shell=html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
-assert.ok(shell,'Versioned service worker registration exists');
-assert.equal(shell[1],'322','App shell v322 delivers warm dark espresso & gold theme everywhere, all 15 playable meditation MP3s, 60 EN + 60 TA Shadows of Truth audiobooks, and verified 60-chapter EN/TA/SI books');
-assert.match(html,/HeartClear · HC v322/);
-assert.match(html,/hc-design-unified-v279\.css\?v=299/);
-assert.match(sw,/const APP_CACHE='heartclear-v32[0-9][^']*'/);
-assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-english\.js'/,'SW precaches in-app Letter 31 English translation');
-assert.match(sw,/'\.\/human-knowledge\/ali-letter-31-tamil\.js'/,'SW precaches in-app Letter 31 Tamil translation');
-assert.match(sw,/const MEDIA_CACHE='heartclear-media-v1'/,
-  'The separate saved-media cache must remain unchanged');
-assert.match(html,/href="\.\/icon\.svg\?v=297"/,'Favicon icon.svg query string matches precache');
-assert.match(read('manifest.webmanifest'),/"src": "\.\/icon\.svg\?v=297"/,'Manifest icon.svg query string matches precache');
-assert.match(sw,/'\.\/icon\.svg\?v=297'/,'SW precache icon.svg query string matches index and manifest');
+// 4. Consolidated runtime bundle & removal of superseded hc-*-v*.js/.css references
+assert.match(html, /href="\.\/hc-app\.css\?v=325"/, 'index.html must load hc-app.css?v=325');
+assert.match(html, /src="\.\/hc-app\.js\?v=325"/, 'index.html must load hc-app.js?v=325');
+assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'index.html must not load superseded hc-*-v* modules');
+assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'sw.js must not precache superseded hc-*-v* modules');
+assert.match(html, /href="\.\.\/launcher\.html"/, 'index.html must include Back to Portal link to ../launcher.html');
 
-for(const name of themedFiles.filter(name=>name!=='index.html'&&name!=='human-knowledge/ali-letter-31.html')){
-  const escaped=name.replace(/\./g,'\\.');
-  const versioned=new RegExp('\\./'+escaped+'\\?v=(299|303|304|305|306|307|308|309|310|311[a-z]?|312[a-z]?|317[a-z]?|318[a-z]?|319[a-z]?|320[a-z]?|321[a-z]?|322[a-z]?)');
-  assert.ok(versioned.test(html)||versioned.test(sw),
-    name+' must be versioned (v299..v311) in the app shell or offline precache');
+// 5. Service Worker cache alignment
+const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
+assert.ok(shell, 'Versioned service worker registration exists');
+assert.equal(shell[1], '325', 'App shell version must be 325 (VaultPlay redesign)');
+assert.match(html, /HeartClear · HC v325/);
+assert.match(sw, /const APP_CACHE='heartclear-v325-vaultplay'/);
+assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved media cache must remain unchanged');
+assert.match(sw, /'\.\/hc-app\.css\?v=325'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=325'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=325'/);
+assert.match(sw, /'\.\/watch-catalog\.json\?v=325'/);
+assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-english\.js'/);
+assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-tamil\.js'/);
+assert.match(html, /href="\.\/icon\.svg\?v=297"/);
+assert.match(manifest, /"src": "\.\/icon\.svg\?v=297"/);
+assert.match(sw, /'\.\/icon\.svg\?v=297'/);
+
+// 6. Single-source catalog & Watch mirror integrity
+assert.equal(catalog.videos.length, 4, 'Catalog must contain all 4 Awakening R2 videos');
+assert.ok(catalog.meditations.length >= 15, 'Catalog must contain all local + R2 meditations');
+assert.equal(catalog.scriptures.length, 3, 'Catalog must contain Quran, Bible, Bhagavad Gita shelves');
+assert.equal(catalog.audiobooks.length, 2, 'Catalog must contain Human & Shadows of Truth audiobooks');
+assert.equal(catalog.books.length, 5, 'Catalog must contain all 5 readable books/letters');
+assert.equal(catalog.reels.count, 101, 'Catalog must wire all 101 reels');
+assert.ok(Array.isArray(watchCatalog.collections) && watchCatalog.collections.length >= 7, 'watch-catalog.json must mirror audio collections');
+
+const r2Base = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/';
+for (const file of [
+  'kundalini-500-year-yoga-book.mp4',
+  'awakening-mind-part-1.mp4',
+  'favorite-meditation-65min.mp4',
+  'awakening-long-session-98min.mp4'
+]) {
+  assert.ok(catalog.videos.some((v) => v.url === r2Base + file), 'Missing verified R2 video: ' + file);
+}
+for (const mp3 of ['kundalini-500-year-yoga-book.mp3', 'favorite-meditation-65min.mp3']) {
+  assert.ok(catalog.meditations.some((m) => m.url === r2Base + mp3), 'Missing verified R2 audio: ' + mp3);
 }
 
-// Lazy-loaded modules must request the same cache-busted source as the PWA precache.
-assert.match(read('hc-flow-v220.js'),/hc-daily-care-v182\.js\?v=305/);
-assert.match(read('hc-home-routine-v155.js'),/hc-daily-care-v182\.js\?v=305/);
-assert.match(read('hc-daily-care-v182.js'),/hc-body-science-v193\.js\?v=299/);
-assert.match(read('hc-kitchen-compact-v163.js'),/hc-kitchen-recipes-v181\.js\?v=299/);
-
-console.log('PASS: unified HeartClear warm palette (including v310 PWA Update Banner/Breathwork/Reflection, Option B Native Reels, Closing Stillness, 6-tab Nav, Private Audio, Letter 31 EN/TA/AR, Kitchen guides, Calendar), lazy loaders, icon parity, and v310 shell cache.');
+console.log('PASS: VaultPlay dark + green palette, consolidated hc-app.js/hc-app.css bundle, single-source catalog, watch-catalog mirror, and v325 SW cache alignment.');
