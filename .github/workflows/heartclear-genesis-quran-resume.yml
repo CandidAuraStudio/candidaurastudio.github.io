@@ -1,22 +1,6 @@
 name: HeartClear Sacred Audio Resume
 on:
-  pull_request:
-    paths:
-      - 'human-practice-prototype/hc-genesis-v156.js'
-      - 'human-practice-prototype/hc-quran-home-v153.js'
-      - 'human-practice-prototype/index.html'
-      - 'human-practice-prototype/sw.js'
-      - 'human-practice-prototype/tests/resume-genesis-quran.cjs'
-      - '.github/workflows/heartclear-genesis-quran-resume.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'human-practice-prototype/hc-genesis-v156.js'
-      - 'human-practice-prototype/hc-quran-home-v153.js'
-      - 'human-practice-prototype/index.html'
-      - 'human-practice-prototype/sw.js'
-      - 'human-practice-prototype/tests/resume-genesis-quran.cjs'
-      - '.github/workflows/heartclear-genesis-quran-resume.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

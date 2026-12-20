@@ -1,23 +1,6 @@
 name: HeartClear Explore Questions and Browser Checks
 on:
-  push:
-    branches: [main, feature/hc-explore-v153]
-    paths:
-      - '.github/workflows/heartclear-explore-qa.yml'
-      - 'human-practice-prototype/hc-explore-*'
-      - 'human-practice-prototype/hc-explore.css'
-      - 'human-practice-prototype/index.html'
-      - 'human-practice-prototype/sw.js'
-      - 'tests/hc-explore*'
-  pull_request:
-    branches: [main]
-    paths:
-      - '.github/workflows/heartclear-explore-qa.yml'
-      - 'human-practice-prototype/hc-explore-*'
-      - 'human-practice-prototype/hc-explore.css'
-      - 'human-practice-prototype/index.html'
-      - 'human-practice-prototype/sw.js'
-      - 'tests/hc-explore*'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

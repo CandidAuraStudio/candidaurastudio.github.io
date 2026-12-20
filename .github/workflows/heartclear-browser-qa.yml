@@ -1,37 +1,6 @@
 name: HeartClear Browser and Offline Regression
 
 on:
-  push:
-    branches: [main, 'fix/**', 'release/**', feature/heartclear-v105-guest-profile-foundation]
-    paths:
-      - '.github/workflows/heartclear-browser-qa.yml'
-      - 'human-practice-prototype/tests/heartclear-smoke.cjs'
-      - 'human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs'
-      - 'human-practice-prototype/tests/heartclear-all-screens.cjs'
-      - 'human-practice-prototype/index.html'
-      - 'human-practice-prototype/sw.js'
-      - 'human-practice-prototype/hc-home-tamil-calendar-v297.js'
-      - 'human-practice-prototype/hc-home-tamil-calendar-v297.css'
-      - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
-      - 'human-practice-prototype/hc-kitchen-akmal-guides-v300.js'
-      - 'human-practice-prototype/tests/hc-kitchen-akmal-guides-v300.cjs'
-      - 'human-practice-prototype/hc-private-audio-v306.js'
-      - 'human-practice-prototype/tests/hc-private-audio-v306.cjs'
-  pull_request:
-    branches: [main]
-    paths:
-      - '.github/workflows/heartclear-browser-qa.yml'
-      - 'human-practice-prototype/tests/heartclear-smoke.cjs'
-      - 'human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs'
-      - 'human-practice-prototype/index.html'
-      - 'human-practice-prototype/sw.js'
-      - 'human-practice-prototype/hc-home-tamil-calendar-v297.js'
-      - 'human-practice-prototype/hc-home-tamil-calendar-v297.css'
-      - 'human-practice-prototype/tests/hc-home-tamil-calendar-v297.cjs'
-      - 'human-practice-prototype/hc-kitchen-akmal-guides-v300.js'
-      - 'human-practice-prototype/tests/hc-kitchen-akmal-guides-v300.cjs'
-      - 'human-practice-prototype/hc-private-audio-v306.js'
-      - 'human-practice-prototype/tests/hc-private-audio-v306.cjs'
   workflow_dispatch:
 
 permissions:

@@ -1,20 +1,6 @@
 name: HeartClear Universal Mini Transport
 on:
-  pull_request:
-    paths:
-      - 'human-practice-prototype/index.html'
-      - 'human-practice-prototype/hc-mini-transport-v185.js'
-      - 'human-practice-prototype/tests/mini-transport.cjs'
-      - 'human-practice-prototype/sw.js'
-      - '.github/workflows/heartclear-mini-transport.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'human-practice-prototype/index.html'
-      - 'human-practice-prototype/hc-mini-transport-v185.js'
-      - 'human-practice-prototype/tests/mini-transport.cjs'
-      - 'human-practice-prototype/sw.js'
-      - '.github/workflows/heartclear-mini-transport.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

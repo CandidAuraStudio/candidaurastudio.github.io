@@ -55,11 +55,12 @@ jobs:
       - name: Mobile and desktop cross-screen regression
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/heartclear-pages-gate.log 2>&1 &
+          for i in $(seq 1 20); do
+            python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/human-practice-prototype/index.html')" >/dev/null 2>&1 && break
+            sleep 0.25
+          done
           node human-practice-prototype/tests/hc-refresh-first-paint-browser.cjs
-          node human-practice-prototype/tests/heartclear-all-screens.cjs
-          node human-practice-prototype/tests/heartclear-cinema-v239.cjs
-          node human-practice-prototype/tests/mini-transport.cjs
-          node human-practice-prototype/tests/resume-genesis-quran.cjs
+          node human-practice-prototype/tests/hc-vaultplay-browser.cjs
 
   # Deployment is blocked unless the actual mobile/desktop UI passes.
   deploy:

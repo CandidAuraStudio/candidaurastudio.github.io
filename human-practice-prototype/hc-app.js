@@ -1193,7 +1193,10 @@
         stage.innerHTML = '<div class="vp-empty">Unable to load HeartClear catalog. Please reload.</div>';
       }
     } finally {
-      document.documentElement.classList.remove('hc-booting');
+      const cssLoaded = Array.from(document.styleSheets || []).some((s) => {
+        try { return Boolean(s.href && s.href.includes('hc-app.css')); } catch (_) { return false; }
+      });
+      if (cssLoaded) document.documentElement.classList.remove('hc-booting');
     }
   }
 
