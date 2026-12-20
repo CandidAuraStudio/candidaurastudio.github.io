@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100e0b">
+<meta name="theme-color" content="#0A0C0E">
+<meta name="color-scheme" content="dark">
 <title>සත්‍යයේ සෙවණැලි · HeartClear</title>
 <style>
-:root{--bg:#100e0b;--panel:#1c1712;--panel2:#251e18;--text:#f5efe6;--muted:#cbbba6;--gold:#ffd99a;--gold2:#f1bd74;--ink-dark:#17130e;--line:rgba(255,217,154,.18)}
-*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Sinhala",sans-serif;line-height:1.9}
-header{position:sticky;top:0;z-index:5;background:rgba(16,14,11,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:9px 12px;display:flex;gap:9px;align-items:center}
-header a,header button,select{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;min-height:42px;padding:8px 11px;font:inherit;text-decoration:none;cursor:pointer}
+:root{color-scheme:dark;--bg:#0A0C0E;--panel:#121518;--panel2:#1A1F24;--text:#FFFFFF;--muted:#A7B0B8;--dim:#6E7882;--accent:#1DB954;--accent2:#1ED760;--ink-dark:#0A0C0E;--line:rgba(255,255,255,0.08)}
+*{box-sizing:border-box}html{color-scheme:dark;background:var(--bg);scrollbar-color:#242B32 #0A0C0E;scrollbar-width:thin}body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",system-ui,"Noto Sans Sinhala",sans-serif;line-height:1.9;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0A0C0E}::-webkit-scrollbar-thumb{background:#242B32;border-radius:999px}::-webkit-scrollbar-thumb:hover{background:#333D47}
+header{position:sticky;top:0;z-index:5;background:rgba(10,12,14,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:9px 12px;display:flex;gap:9px;align-items:center}
+header a,header button,select{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;min-height:42px;padding:8px 11px;font:inherit;text-decoration:none;cursor:pointer;transition:border-color .15s ease,color .15s ease}
+header a:hover,header button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
 header .spacer{flex:1}main{max-width:760px;margin:auto;padding:18px 15px 110px}
-.cover{min-height:245px;border:1px solid rgba(255,217,154,.24);border-radius:18px;padding:22px;margin:3px 0 22px;background:radial-gradient(circle at 78% 35%,rgba(241,189,116,.24),transparent 26%),linear-gradient(150deg,#231a11,#100e0b 62%,#1c1712);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 44px rgba(0,0,0,.55)}
-.cover .edition{color:var(--gold);font-size:11px;letter-spacing:.15em}.cover h1{font-size:34px;line-height:1.25;margin:8px 0 3px;color:var(--text)}.cover h1 span{color:var(--gold2)}.cover p{margin:3px 0;color:var(--muted);font-size:13px}
-.note{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);color:var(--text);font-size:13px;margin-bottom:16px}.note summary{color:var(--gold);font-weight:700;cursor:pointer}.note p{margin:8px 0 0;color:var(--muted)}
-.toolbar{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:12px 0 18px}.toolbar select{width:100%;min-width:0}.toolbar button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;min-width:44px;font-size:16px;cursor:pointer}
-.reader{font-size:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 20px}.reader .kicker{color:var(--gold);font-size:12px;letter-spacing:.08em;font-weight:700}.reader h2{font-size:27px;line-height:1.38;margin:6px 0 20px;color:var(--text)}.reader p{margin:0 0 1.05em;white-space:pre-wrap;color:var(--text)}.reader p.sep{text-align:center;color:var(--gold2);letter-spacing:.28em}
-.status{font-size:12px;color:var(--muted);margin:7px 0 12px}.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.nav button{min-height:48px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;font:inherit;font-weight:700;cursor:pointer}.nav button:disabled{opacity:.38;cursor:not-allowed}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cover{min-height:245px;border:1px solid var(--line);border-radius:18px;padding:22px;margin:3px 0 22px;background:radial-gradient(circle at 78% 35%,rgba(29,185,84,.18),transparent 34%),linear-gradient(150deg,#1A1F24,#0A0C0E 62%,#121518);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.cover .edition{color:var(--accent);font-size:11px;letter-spacing:.15em;font-weight:700}.cover h1{font-size:34px;line-height:1.25;margin:8px 0 3px;color:var(--text)}.cover h1 span{color:var(--accent2)}.cover p{margin:3px 0;color:var(--muted);font-size:13px}
+.note{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);color:var(--text);font-size:13px;margin-bottom:16px}.note summary{color:var(--accent);font-weight:700;cursor:pointer}.note p{margin:8px 0 0;color:var(--muted)}
+.toolbar{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:12px 0 18px}.toolbar select{width:100%;min-width:0}.toolbar button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;min-width:44px;font-size:16px;cursor:pointer}.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+.reader{font-size:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 20px}.reader .kicker{color:var(--accent);font-size:12px;letter-spacing:.08em;font-weight:700}.reader h2{font-size:27px;line-height:1.38;margin:6px 0 20px;color:var(--text)}.reader p{margin:0 0 1.05em;white-space:pre-wrap;color:var(--text)}.reader p.sep{text-align:center;color:var(--accent);letter-spacing:.28em}
+.status{font-size:12px;color:var(--dim);margin:7px 0 12px}.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.nav button{min-height:48px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;font:inherit;font-weight:700;cursor:pointer;transition:border-color .15s ease,color .15s ease}.nav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.nav button:disabled{opacity:.38;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:420px){main{padding-left:13px;padding-right:13px}.cover h1{font-size:28px}.reader{font-size:17px;padding:18px 15px}}
 </style>
 </head>

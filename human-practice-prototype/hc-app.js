@@ -4,7 +4,7 @@
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=326';
+  const CATALOG_URL = './hc-content-catalog.json?v=327';
   const HISTORY_KEY = 'hc:vaultplay:history:v1';
   const LAST_MEDIA_KEY = 'hc:lastMedia';
   const VOLUME_KEY = 'hc:vaultplay:volume:v1';

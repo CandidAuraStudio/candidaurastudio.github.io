@@ -151,14 +151,23 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), true, 'Reload must never autoplay');
       assert.match(await page.locator('#vpPlayerTitle').innerText(), /Kundalini/i);
 
-      // Read section & reader navigation
+      // Read section & verify all 5 standalone reader pages load HTTP 200 with VaultPlay #0A0C0E theme & 0 errors
       await page.locator('.vp-sidebar [data-nav="read"]').click();
       assert.equal(await page.locator('.vp-tr').count(), 5);
-      const [resp] = await Promise.all([
-        page.waitForResponse((r) => r.url().includes('ali-letter-31.html')),
-        page.locator('a[href*="ali-letter-31.html"]').first().click()
-      ]);
-      assert.equal(resp.status(), 200, 'Imam Ali Letter 31 reader must load with HTTP 200');
+      const readerUrls = [
+        'human-knowledge/ali-letter-31.html',
+        'books/human-when-you-are-alone.html',
+        'books/human-when-you-are-alone-tamil.html',
+        'books/shadows-of-truth-reader.html?lang=en',
+        'books/shadows-of-truth-reader.html?lang=ta',
+        'books/shadows-of-truth-sinhala.html'
+      ];
+      for (const rel of readerUrls) {
+        const res = await page.goto(BASE + rel, { waitUntil: 'domcontentloaded' });
+        assert.equal(res.status(), 200, rel + ' must load with HTTP 200');
+        const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+        assert.equal(bg, 'rgb(10, 12, 14)', rel + ' body background must be #0A0C0E (rgb(10, 12, 14)), got ' + bg);
+      }
 
       assert.deepEqual(errors, [], 'Desktop must have zero console/page errors: ' + errors.join('; '));
       await context.close();
