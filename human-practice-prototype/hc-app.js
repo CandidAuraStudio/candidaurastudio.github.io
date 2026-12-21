@@ -1,12 +1,15 @@
-/* HeartClear · VaultPlay — Unified Audio-Only Runtime (hc-app.js v331) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v335) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=334';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=334';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=334';
+  const CATALOG_URL = './hc-content-catalog.json?v=335';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=335';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=335';
+  const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=335';
+  const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
   const IDB_NAME = 'heartclear-offline-music-v1';
@@ -34,7 +37,9 @@
     volLow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
     volMute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
     open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.566Z"/></svg>'
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.566Z"/></svg>',
+    reels: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'
   };
 
   const SECTION_META = {
@@ -42,6 +47,7 @@
     all: { title: 'All Library', desc: 'songs, breathwork, scriptures & books' },
     breathwork: { title: 'Breathwork', desc: 'clean vocal sessions 1–10, Sound Lab & nature' },
     music: { title: 'VaultPlay', desc: 'songs · Language & Playlist Library' },
+    reels: { title: 'Conscious Reels', desc: 'vertical awareness shorts' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible & Bhagavad Gita' },
     audiobooks: { title: 'Audiobooks', desc: 'Human (28 ch) & Shadows of Truth (120 ch)' },
     read: { title: 'Read', desc: 'interactive books & letters' },
@@ -101,7 +107,14 @@
     savingIds: new Set(),
     offlineIdbMap: new Map(),
     userSongs: [],
-    myPlaylist: []
+    myPlaylist: [],
+    reelsCatalog: [],
+    reelsQueue: [],
+    reelsActiveIdx: 0,
+    reelsMuted: false,
+    reelsLoaded: false,
+    reelsObserver: null,
+    reelsWatchTimer: null
   };
 
   const audioEl = new Audio();
@@ -251,6 +264,7 @@
   function openPortalOverlay() {
     const portal = document.getElementById('vpPortalOverlay');
     if (!portal) return;
+    pauseAllReelsVideos();
     state.portalOpen = true;
     portal.hidden = false;
     document.body.classList.add('is-portal-open');
@@ -267,6 +281,7 @@
   function performLogout() {
     closeProfileModal();
     closePortalOverlay();
+    closeReelsScreen();
     closeScriptureReader();
     try {
       saveTrackProgress(true);
@@ -1876,6 +1891,7 @@
       all: allLibraryTotal,
       breathwork: breathCount,
       music: musicCount,
+      reels: state.reelsCatalog.length || 32,
       scriptures: scriptureCount,
       audiobooks: audiobookCount,
       read: readCount
@@ -2819,6 +2835,386 @@
   }
 
   /* =========================
+     CONSCIOUS REELS VERTICAL SWIPE PLAYER
+     ========================= */
+  function readWatchedReels() {
+    try {
+      const raw = window.localStorage.getItem(WATCHED_REELS_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter((x) => typeof x === 'string' && x) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveWatchedReels(ids) {
+    try {
+      window.localStorage.setItem(WATCHED_REELS_KEY, JSON.stringify(Array.from(new Set(ids))));
+    } catch (_) {}
+  }
+
+  function markReelWatched(reelId) {
+    if (!reelId) return;
+    const current = readWatchedReels();
+    if (!current.includes(reelId)) {
+      current.push(reelId);
+      saveWatchedReels(current);
+    }
+  }
+
+  function clearWatchedReels() {
+    try {
+      window.localStorage.removeItem(WATCHED_REELS_KEY);
+    } catch (_) {}
+  }
+
+  function shuffleArray(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function normalizeReelsList(raw) {
+    const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.items) ? raw.items : (Array.isArray(raw?.reels) ? raw.reels : []));
+    return list
+      .filter((item) => item && item.url && /^https?:\/\//i.test(String(item.url)))
+      .map((item, idx) => ({
+        id: String(item.id || ('reel-' + String(idx + 1).padStart(3, '0'))),
+        title: String(item.title || ('Conscious Reel ' + (idx + 1))).replace(/_/g, ' ').trim(),
+        category: String(item.category || 'Consciousness').replace(/-/g, ' ').trim(),
+        url: String(item.url),
+        type: String(item.type || 'video/mp4')
+      }));
+  }
+
+  async function ensureReelsLoaded() {
+    if (state.reelsLoaded && state.reelsCatalog.length) return state.reelsCatalog;
+    let items = [];
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
+      const res = await fetch(REELS_MANIFEST_URL, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined });
+      if (timer) clearTimeout(timer);
+      if (res.ok) {
+        const json = await res.json();
+        items = normalizeReelsList(json);
+      }
+    } catch (_) {}
+
+    if (!items.length) {
+      try {
+        const fbRes = await fetch(REELS_FALLBACK_URL, { cache: 'no-cache' });
+        if (fbRes.ok) {
+          const fbJson = await fbRes.json();
+          items = normalizeReelsList(fbJson);
+        }
+      } catch (_) {}
+    }
+
+    state.reelsCatalog = items;
+    state.reelsLoaded = true;
+    updateSidebarCounts();
+    return items;
+  }
+
+  function clearReelsWatchTimer() {
+    if (state.reelsWatchTimer) {
+      clearTimeout(state.reelsWatchTimer);
+      state.reelsWatchTimer = null;
+    }
+  }
+
+  function pauseAllReelsVideos() {
+    clearReelsWatchTimer();
+    if (state.reelsObserver) {
+      try { state.reelsObserver.disconnect(); } catch (_) {}
+      state.reelsObserver = null;
+    }
+    const feed = document.getElementById('vpReelsFeed');
+    if (feed) {
+      feed.querySelectorAll('video').forEach((v) => {
+        try { v.pause(); } catch (_) {}
+      });
+    }
+  }
+
+  function closeReelsScreen() {
+    pauseAllReelsVideos();
+    const screen = document.getElementById('vpReelsScreen');
+    if (screen) screen.hidden = true;
+    document.body.classList.remove('is-reels-open');
+  }
+
+  function syncReelMuteButtons() {
+    const feed = document.getElementById('vpReelsFeed');
+    if (!feed) return;
+    feed.querySelectorAll('.vp-reel-video').forEach((v) => {
+      v.muted = state.reelsMuted;
+    });
+    feed.querySelectorAll('.vp-reel-mute-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', !state.reelsMuted);
+      btn.setAttribute('aria-label', state.reelsMuted ? 'Unmute reel' : 'Mute reel');
+      const iconWrap = btn.querySelector('.vp-reel-rail-icon');
+      const labelEl = btn.querySelector('.vp-reel-rail-label');
+      if (iconWrap) iconWrap.innerHTML = state.reelsMuted ? ICONS.volMute : ICONS.volHigh;
+      if (labelEl) labelEl.textContent = state.reelsMuted ? 'Muted' : 'Sound';
+    });
+  }
+
+  function updateReelsCounter(index, total) {
+    const el = document.getElementById('vpReelsCounter');
+    if (!el) return;
+    if (!total) {
+      el.textContent = 'All caught up';
+    } else if (index >= total) {
+      el.textContent = 'All caught up · ' + total;
+    } else {
+      el.textContent = (index + 1) + ' / ' + total;
+    }
+  }
+
+  function attachReelSrc(videoEl, preloadMode) {
+    if (!videoEl) return;
+    const src = videoEl.dataset.src;
+    if (src && !videoEl.getAttribute('src')) {
+      videoEl.setAttribute('src', src);
+    }
+    if (preloadMode) videoEl.preload = preloadMode;
+  }
+
+  function activateReelSlide(slideEl) {
+    const feed = document.getElementById('vpReelsFeed');
+    if (!feed || !slideEl) return;
+    clearReelsWatchTimer();
+
+    const idx = Number(slideEl.dataset.reelIdx);
+    const total = state.reelsQueue.length;
+    state.reelsActiveIdx = Number.isFinite(idx) ? idx : total;
+    updateReelsCounter(state.reelsActiveIdx, total);
+
+    // Pause all other slides
+    feed.querySelectorAll('.vp-reel-slide').forEach((other) => {
+      if (other === slideEl) return;
+      const ov = other.querySelector('video');
+      if (ov && !ov.paused) {
+        try { ov.pause(); } catch (_) {}
+      }
+      other.classList.remove('is-paused');
+    });
+
+    if (slideEl.dataset.caughtUp === '1') return;
+
+    const video = slideEl.querySelector('video');
+    const reelId = slideEl.dataset.reelId || '';
+    if (!video) return;
+
+    // Attach source to active slide and preload next slide
+    attachReelSrc(video, 'auto');
+    const nextSlide = feed.querySelector('.vp-reel-slide[data-reel-idx="' + (idx + 1) + '"]');
+    if (nextSlide) {
+      attachReelSrc(nextSlide.querySelector('video'), 'auto');
+    }
+
+    video.muted = state.reelsMuted;
+    slideEl.classList.remove('is-paused');
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Autoplay with sound blocked by browser: retry muted so video plays seamlessly
+        state.reelsMuted = true;
+        video.muted = true;
+        syncReelMuteButtons();
+        video.play().catch(() => {
+          slideEl.classList.add('is-paused');
+        });
+      });
+    }
+
+    // Mark watched after 3 seconds of active viewing
+    state.reelsWatchTimer = setTimeout(() => {
+      if (state.view === 'reels' && !video.paused) {
+        markReelWatched(reelId);
+      }
+    }, 3000);
+  }
+
+  function renderReelsFeed() {
+    const feed = document.getElementById('vpReelsFeed');
+    if (!feed) return;
+    pauseAllReelsVideos();
+
+    const catalog = state.reelsCatalog || [];
+    const watchedSet = new Set(readWatchedReels());
+    const unwatched = catalog.filter((r) => !watchedSet.has(r.id));
+    state.reelsQueue = shuffleArray(unwatched);
+    state.reelsActiveIdx = 0;
+
+    if (!catalog.length) {
+      updateReelsCounter(0, 0);
+      feed.innerHTML =
+        '<div class="vp-reel-slide" data-caught-up="1">' +
+          '<div class="vp-reel-caught-up">' +
+            '<div class="vp-reel-caught-icon">' + ICONS.reels + '</div>' +
+            '<h2>Loading Conscious Reels</h2>' +
+            '<p>Unable to reach the R2 reels manifest right now. Check your connection and try again.</p>' +
+            '<div class="vp-reel-caught-actions">' +
+              '<button type="button" class="vp-play-all-btn" id="vpReelsRetryBtn">Retry</button>' +
+              '<button type="button" class="vp-action-btn" id="vpReelsEmptyPortalBtn">Back to Portal</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.getElementById('vpReelsRetryBtn')?.addEventListener('click', async () => {
+        state.reelsLoaded = false;
+        await ensureReelsLoaded();
+        renderReelsFeed();
+      });
+      document.getElementById('vpReelsEmptyPortalBtn')?.addEventListener('click', openPortalOverlay);
+      return;
+    }
+
+    const slidesHtml = state.reelsQueue.map((reel, idx) => {
+      const eagerSrc = idx <= 1 ? ' src="' + esc(reel.url) + '" preload="' + (idx === 0 ? 'auto' : 'metadata') + '"' : ' preload="none"';
+      return (
+        '<article class="vp-reel-slide" data-reel-idx="' + idx + '" data-reel-id="' + esc(reel.id) + '">' +
+          '<div class="vp-reel-stage">' +
+            '<video class="vp-reel-video" data-src="' + esc(reel.url) + '"' + eagerSrc + ' playsinline webkit-playsinline loop></video>' +
+            '<div class="vp-reel-scrim" aria-hidden="true"></div>' +
+            '<div class="vp-reel-pause-badge" aria-hidden="true">' + ICONS.play + '</div>' +
+            '<div class="vp-reel-rail">' +
+              '<button type="button" class="vp-reel-rail-btn vp-reel-mute-btn' + (state.reelsMuted ? '' : ' is-active') + '" aria-label="' + (state.reelsMuted ? 'Unmute reel' : 'Mute reel') + '">' +
+                '<span class="vp-reel-rail-icon">' + (state.reelsMuted ? ICONS.volMute : ICONS.volHigh) + '</span>' +
+                '<span class="vp-reel-rail-label">' + (state.reelsMuted ? 'Muted' : 'Sound') + '</span>' +
+              '</button>' +
+              '<button type="button" class="vp-reel-rail-btn vp-reel-replay-btn" aria-label="Replay reel">' +
+                '<span class="vp-reel-rail-icon">' + ICONS.replay + '</span>' +
+                '<span class="vp-reel-rail-label">Replay</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="vp-reel-bottom">' +
+              '<span class="vp-reel-tag">' + esc(reel.category || 'Consciousness') + '</span>' +
+              '<h2 class="vp-reel-title">' + esc(reel.title) + '</h2>' +
+              '<p class="vp-reel-sub">Swipe up for next &middot; Tap video to pause</p>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    const caughtUpCard =
+      '<article class="vp-reel-slide" data-reel-idx="' + state.reelsQueue.length + '" data-caught-up="1">' +
+        '<div class="vp-reel-caught-up">' +
+          '<div class="vp-reel-caught-icon">' + ICONS.reels + '</div>' +
+          '<h2>All caught up</h2>' +
+          '<p>' + (state.reelsQueue.length
+            ? 'You reached the end of your unwatched conscious reels (' + catalog.length + ' total).'
+            : 'You have watched all ' + catalog.length + ' conscious reels in this library.') + '</p>' +
+          '<div class="vp-reel-caught-actions">' +
+            '<button type="button" class="vp-play-all-btn" id="vpReelsReplayAllBtn">All caught up &mdash; Replay all</button>' +
+            '<button type="button" class="vp-action-btn" id="vpReelsCaughtPortalBtn">Back to Portal</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+
+    feed.innerHTML = slidesHtml + caughtUpCard;
+    feed.scrollTop = 0;
+    updateReelsCounter(0, state.reelsQueue.length);
+
+    // Wire video tap, mute, replay, timeupdate/ended watched tracking
+    feed.querySelectorAll('.vp-reel-slide').forEach((slideEl) => {
+      const video = slideEl.querySelector('.vp-reel-video');
+      const reelId = slideEl.dataset.reelId || '';
+      if (video) {
+        video.muted = state.reelsMuted;
+        video.addEventListener('click', () => {
+          if (video.paused) {
+            attachReelSrc(video, 'auto');
+            video.play().then(() => slideEl.classList.remove('is-paused')).catch(() => {});
+          } else {
+            video.pause();
+            slideEl.classList.add('is-paused');
+          }
+        });
+        video.addEventListener('timeupdate', () => {
+          if (video.currentTime >= 3) markReelWatched(reelId);
+        });
+        video.addEventListener('ended', () => {
+          markReelWatched(reelId);
+        });
+      }
+
+      slideEl.querySelector('.vp-reel-mute-btn')?.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        state.reelsMuted = !state.reelsMuted;
+        syncReelMuteButtons();
+      });
+
+      slideEl.querySelector('.vp-reel-replay-btn')?.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (!video) return;
+        attachReelSrc(video, 'auto');
+        video.currentTime = 0;
+        video.play().then(() => slideEl.classList.remove('is-paused')).catch(() => {});
+      });
+    });
+
+    document.getElementById('vpReelsReplayAllBtn')?.addEventListener('click', () => {
+      clearWatchedReels();
+      renderReelsFeed();
+    });
+    document.getElementById('vpReelsCaughtPortalBtn')?.addEventListener('click', openPortalOverlay);
+
+    // IntersectionObserver for smooth snap autoplay + offscreen pause + next preload
+    if (typeof IntersectionObserver !== 'undefined') {
+      state.reelsObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            activateReelSlide(entry.target);
+          } else if (!entry.isIntersecting) {
+            const v = entry.target.querySelector('video');
+            if (v && !v.paused) {
+              try { v.pause(); } catch (_) {}
+            }
+          }
+        });
+      }, { root: feed, threshold: [0.25, 0.65] });
+
+      feed.querySelectorAll('.vp-reel-slide').forEach((s) => state.reelsObserver.observe(s));
+    }
+
+    const firstSlide = feed.querySelector('.vp-reel-slide');
+    if (firstSlide) activateReelSlide(firstSlide);
+  }
+
+  async function openReelsScreen() {
+    // Audio Handoff: pause global HeartClear / Music mini-player immediately so audio never clashes!
+    pauseAllExcept(null);
+    updatePlayerUI();
+    highlightActiveRows();
+
+    const screen = document.getElementById('vpReelsScreen');
+    if (screen) screen.hidden = false;
+    document.body.classList.add('is-reels-open');
+
+    if (!state.reelsLoaded) {
+      const feed = document.getElementById('vpReelsFeed');
+      if (feed) {
+        feed.innerHTML = '<div class="vp-reel-slide"><div class="vp-reel-caught-up"><h2>Loading Conscious Reels…</h2><p>Preparing your shuffled awareness stream.</p></div></div>';
+      }
+      await ensureReelsLoaded();
+    }
+    if (state.view === 'reels') {
+      renderReelsFeed();
+    }
+  }
+
+  /* =========================
      NAVIGATION & PORTAL MODE SWITCHING
      ========================= */
   function updateActiveNav() {
@@ -2829,9 +3225,9 @@
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
 
-    const isVaultPlay = state.view === 'music';
+    const activeMode = state.view === 'music' ? 'vaultplay' : (state.view === 'reels' ? 'reels' : 'heartclear');
     document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
-      const isActive = (btn.dataset.modeSwitch === 'vaultplay') === isVaultPlay;
+      const isActive = btn.dataset.modeSwitch === activeMode;
       btn.classList.toggle('is-active', isActive);
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
@@ -2841,7 +3237,7 @@
     const quickLbl = document.getElementById('vpQuickSwitchLabel');
     const quickIcon = document.getElementById('vpQuickSwitchIcon');
     if (quickBtn && quickLbl) {
-      if (isVaultPlay) {
+      if (state.view === 'music') {
         quickLbl.textContent = 'HeartClear';
         quickBtn.setAttribute('aria-label', 'Switch to HeartClear');
         if (quickIcon) quickIcon.innerHTML = ICONS.heart;
@@ -2870,7 +3266,7 @@
     if (!SECTION_META[normalized]) return;
     closePortalOverlay();
     closeScriptureReader();
-    if (normalized !== 'music' && normalized !== 'settings') {
+    if (normalized !== 'music' && normalized !== 'reels' && normalized !== 'settings') {
       state.lastHeartClearView = normalized;
     }
     state.view = normalized;
@@ -2887,8 +3283,13 @@
       } catch (_) {}
     }
     updateActiveNav();
-    renderCurrentView();
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (normalized === 'reels') {
+      openReelsScreen();
+    } else {
+      closeReelsScreen();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }
 
   /* =========================
@@ -2901,7 +3302,10 @@
 
     document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        navigate(btn.dataset.modeSwitch === 'vaultplay' ? 'music' : (state.lastHeartClearView || 'home'));
+        const mode = btn.dataset.modeSwitch;
+        if (mode === 'vaultplay') navigate('music');
+        else if (mode === 'reels') navigate('reels');
+        else navigate(state.lastHeartClearView || 'home');
       });
     });
 
@@ -2914,13 +3318,22 @@
       }
     });
 
-    // Persistent 2-Bubble Portal triggers (audio keeps playing seamlessly!)
+    // Persistent 3-Bubble Portal triggers (audio keeps playing seamlessly!)
     document.querySelectorAll('[data-open-portal]').forEach((btn) => {
       btn.addEventListener('click', openPortalOverlay);
     });
     document.getElementById('vpPortalCloseBtn')?.addEventListener('click', closePortalOverlay);
     document.getElementById('vpBubbleHeart')?.addEventListener('click', () => navigate(state.lastHeartClearView || 'home'));
     document.getElementById('vpBubbleMusic')?.addEventListener('click', () => navigate('music'));
+    document.getElementById('vpBubbleReels')?.addEventListener('click', () => navigate('reels'));
+
+    // Conscious Reels topbar controls
+    document.getElementById('vpReelsPortalBtn')?.addEventListener('click', () => {
+      pauseAllReelsVideos();
+      openPortalOverlay();
+    });
+    document.getElementById('vpReelsToHeartBtn')?.addEventListener('click', () => navigate(state.lastHeartClearView || 'home'));
+    document.getElementById('vpReelsToMusicBtn')?.addEventListener('click', () => navigate('music'));
 
     // Clear Log Out triggers (Top header, Portal header, Profile sheet)
     document.getElementById('vpTopLogoutBtn')?.addEventListener('click', performLogout);
@@ -3091,15 +3504,19 @@
       }
 
       updateActiveNav();
-      renderCurrentView();
+      if (state.view === 'reels') {
+        openReelsScreen();
+      } else {
+        renderCurrentView();
+      }
       updatePlayerUI();
       hydrateOfflineStores();
 
-      // Hydrate R2 640-track Music, Scriptures & Shadows EN/TA manifests in background for instant offline search
-      Promise.all([ensureR2MusicLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
+      // Hydrate R2 640-track Music, Conscious Reels, Scriptures & Shadows EN/TA manifests in background
+      Promise.all([ensureR2MusicLoaded(), ensureReelsLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
         rebuildLibraryIndex();
         updateSidebarCounts();
-        renderCurrentView();
+        if (state.view !== 'reels') renderCurrentView();
       });
     } catch (err) {
       const stage = document.getElementById('vpStage');
@@ -3118,6 +3535,9 @@
     navigate,
     openPortalOverlay,
     closePortalOverlay,
+    openReelsScreen,
+    closeReelsScreen,
+    clearWatchedReels,
     performLogout,
     playAudioTrack,
     playPrev,

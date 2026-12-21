@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""
+HeartClear Conscious Reels — Approved Downloader, FFmpeg Compressor & R2 Uploader
+Reads approved-reels.txt (exported from scripts/reels-curator.html), downloads each
+approved video watermark-free via yt-dlp, compresses with ffmpeg (720p H.264 crf 24
++faststart for instant mobile streaming), uploads to Cloudflare R2 bucket
+`heartclear-reels` via wrangler, and updates both R2 `reels-manifest.json` and
+local fallback `hc-reels-direct-sources-v1.json`.
+
+Usage:
+  python3 scripts/upload_reels_r2.py [path/to/approved-reels.txt]
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.request
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+APP_DIR = os.path.dirname(SCRIPT_DIR)
+R2_BUCKET = "heartclear-reels"
+R2_PUBLIC_BASE = "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev"
+R2_MANIFEST_URL = f"{R2_PUBLIC_BASE}/reels-manifest.json"
+LOCAL_FALLBACK_MANIFEST = os.path.join(APP_DIR, "hc-reels-direct-sources-v1.json")
+
+
+def resolve_approved_file(argv):
+    if len(argv) > 1:
+        p = os.path.expanduser(argv[1])
+        if os.path.isfile(p):
+            return p
+        raise SystemExit(f"Approved list not found: {p}")
+
+    for candidate in [
+        os.path.join(SCRIPT_DIR, "approved-reels.txt"),
+        os.path.expanduser("~/Downloads/approved-reels.txt"),
+    ]:
+        if os.path.isfile(candidate):
+            return candidate
+    raise SystemExit(
+        "No approved-reels.txt found. Export it from scripts/reels-curator.html first, "
+        "or pass its path: python3 scripts/upload_reels_r2.py ~/Downloads/approved-reels.txt"
+    )
+
+
+def parse_approved_list(path):
+    entries = []
+    with open(path, "r", encoding="utf-8") as f:
+        for raw in f:
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = [p.strip() for p in line.split("|")]
+            url = parts[0]
+            if not url.startswith("http"):
+                continue
+            title = parts[1] if len(parts) > 1 and parts[1] else "Conscious Short"
+            topic = parts[2] if len(parts) > 2 and parts[2] else "Consciousness"
+            entries.append({"url": url, "title": title, "category": topic})
+    return entries
+
+
+def fetch_existing_manifest():
+    try:
+        req = urllib.request.Request(R2_MANIFEST_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        items = data.get("items") or data.get("reels") or (data if isinstance(data, list) else [])
+        return list(items)
+    except Exception as exc:
+        print(f"Warning: could not fetch live R2 manifest ({exc}); using local fallback.")
+        with open(LOCAL_FALLBACK_MANIFEST, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return list(data.get("items") or [])
+
+
+def next_reel_number(items):
+    max_num = 0
+    for it in items:
+        m = re.search(r"reel-(\d+)", str(it.get("id") or ""))
+        if m:
+            max_num = max(max_num, int(m.group(1)))
+    return max_num + 1
+
+
+def download_video(url, out_dir):
+    tmpl = os.path.join(out_dir, "raw.%(ext)s")
+    cmd = [
+        "yt-dlp",
+        "-f",
+        "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/b",
+        "--merge-output-format",
+        "mp4",
+        "--no-playlist",
+        "-o",
+        tmpl,
+        url,
+    ]
+    subprocess.run(cmd, check=True)
+    for fn in os.listdir(out_dir):
+        if fn.startswith("raw."):
+            return os.path.join(out_dir, fn)
+    raise RuntimeError("yt-dlp finished but no output file was found")
+
+
+def compress_video(src_path, dst_path):
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-i",
+        src_path,
+        "-vf",
+        "scale=720:-2:force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "24",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "128k",
+        "-ar",
+        "44100",
+        "-movflags",
+        "+faststart",
+        dst_path,
+    ]
+    subprocess.run(cmd, check=True)
+
+
+def wrangler_put(r2_key, local_file, content_type):
+    env = dict(os.environ)
+    env["WRANGLER_HIDE_BANNER"] = "true"
+    cmd = [
+        "npx",
+        "--yes",
+        "wrangler",
+        "r2",
+        "object",
+        "put",
+        f"{R2_BUCKET}/{r2_key}",
+        "--file",
+        local_file,
+        "--content-type",
+        content_type,
+        "--remote",
+    ]
+    subprocess.run(cmd, check=True, env=env)
+
+
+def main():
+    approved_path = resolve_approved_file(sys.argv)
+    approved = parse_approved_list(approved_path)
+    if not approved:
+        raise SystemExit(f"No valid URLs found in {approved_path}")
+
+    print(f"Loaded {len(approved)} approved reels from {approved_path}")
+    items = fetch_existing_manifest()
+    existing_sources = {it.get("sourceUrl") for it in items if it.get("sourceUrl")}
+    next_num = next_reel_number(items)
+    uploaded = 0
+
+    with tempfile.TemporaryDirectory(prefix="hc-reels-upload-") as tmp:
+        for idx, entry in enumerate(approved, 1):
+            if entry["url"] in existing_sources:
+                print(f"[{idx}/{len(approved)}] Skipping duplicate: {entry['title']}")
+                continue
+
+            reel_id = f"reel-{next_num:03d}"
+            r2_key = f"{reel_id}.mp4"
+            item_dir = os.path.join(tmp, reel_id)
+            os.makedirs(item_dir, exist_ok=True)
+            final_mp4 = os.path.join(item_dir, r2_key)
+
+            print(f"[{idx}/{len(approved)}] Downloading {entry['title']} ({entry['url']})")
+            try:
+                raw_path = download_video(entry["url"], item_dir)
+                print(f"  Compressing -> 720p H.264 crf 24 +faststart")
+                compress_video(raw_path, final_mp4)
+                size_mb = os.path.getsize(final_mp4) / (1024 * 1024)
+                print(f"  Uploading {r2_key} ({size_mb:.2f} MB) -> R2/{R2_BUCKET}")
+                wrangler_put(r2_key, final_mp4, "video/mp4")
+            except Exception as exc:
+                print(f"  FAILED for {entry['url']}: {exc}")
+                continue
+
+            items.append(
+                {
+                    "id": reel_id,
+                    "category": entry["category"],
+                    "title": entry["title"],
+                    "type": "video/mp4",
+                    "url": f"{R2_PUBLIC_BASE}/{r2_key}",
+                    "sourceUrl": entry["url"],
+                }
+            )
+            existing_sources.add(entry["url"])
+            next_num += 1
+            uploaded += 1
+
+        if uploaded == 0:
+            print("No new reels were uploaded; manifest unchanged.")
+            return
+
+        manifest_payload = {
+            "schema": 2,
+            "externalManifestUrl": R2_MANIFEST_URL,
+            "maxItems": 200,
+            "items": items,
+        }
+        tmp_manifest = os.path.join(tmp, "reels-manifest.json")
+        with open(tmp_manifest, "w", encoding="utf-8") as f:
+            json.dump(manifest_payload, f, indent=2, ensure_ascii=False)
+
+        print(f"Uploading updated reels-manifest.json ({len(items)} total reels) -> R2")
+        wrangler_put("reels-manifest.json", tmp_manifest, "application/json")
+
+        shutil.copyfile(tmp_manifest, LOCAL_FALLBACK_MANIFEST)
+        print(f"Updated local fallback -> {LOCAL_FALLBACK_MANIFEST}")
+        print(f"DONE! Uploaded {uploaded} new reels. Total live in R2: {len(items)}.")
+
+
+if __name__ == "__main__":
+    main()

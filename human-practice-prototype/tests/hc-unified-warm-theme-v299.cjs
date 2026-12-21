@@ -48,23 +48,28 @@ for (const [name, content] of [
   }
 }
 
-// 3. Strictly 100% audio-only: zero <video> elements, zero video theater, zero reels nav
-assert.doesNotMatch(html, /<video\b/i, 'index.html must be 100% audio-only (no <video>)');
-assert.doesNotMatch(html, /id="vpVideoTheater"/i, 'index.html must not include video theater');
-assert.doesNotMatch(html, /data-nav="videos"|data-nav="reels"/i, 'index.html must not include Videos or Reels nav');
-assert.doesNotMatch(js, /openVideoTheater|vpTheaterVideo/i, 'hc-app.js must not include video theater code');
-assert.equal(catalog.audioOnly, true, 'Catalog must declare audioOnly: true');
-assert.equal(catalog.videos, undefined, 'Catalog must not include videos array');
-assert.equal(catalog.reels, undefined, 'Catalog must not include reels section');
+// 3. Conscious Reels vertical swipe player + zero legacy video theater
+assert.doesNotMatch(html, /id="vpVideoTheater"/i, 'index.html must not include legacy video theater');
+assert.match(html, /id="vpReelsScreen"/, 'index.html must include full-screen Conscious Reels player');
+assert.match(html, /id="vpReelsFeed"/, 'index.html must include vertical reels feed');
+assert.match(html, /data-nav="reels"/, 'index.html must include Reels navigation');
+assert.match(css, /scroll-snap-type:\s*y mandatory/, 'Reels feed must use CSS scroll-snap-type: y mandatory');
+assert.match(js, /hc:watchedReels:v1/, 'Reels must track watched IDs in hc:watchedReels:v1');
+assert.match(js, /pub-6ce13904d98e4e60a182eba19372cd65\.r2\.dev\/reels-manifest\.json/, 'Reels must load from R2 reels-manifest.json');
+assert.equal(catalog.videos, undefined, 'Catalog must not include legacy videos array');
 
-// 4. Floating-bubble portal launcher explicitly switches between HeartClear and VaultPlay
+// 4. Floating 3-Bubble Portal launcher explicitly switches between HeartClear, Music, and Reels
 assert.match(launcherHtml, /heart:\s*"\.\/human-practice-prototype\/index\.html#home"/, 'launcher.html HeartClear bubble must link to #home');
-assert.match(launcherHtml, /music:\s*"\.\/human-practice-prototype\/index\.html#music"/, 'launcher.html VaultPlay bubble must link to #music');
+assert.match(launcherHtml, /music:\s*"\.\/human-practice-prototype\/index\.html#music"/, 'launcher.html Music bubble must link to #music');
+assert.match(launcherHtml, /reels:\s*"\.\/human-practice-prototype\/index\.html#reels"/, 'launcher.html Reels bubble must link to #reels');
 assert.match(launcherHtml, />HeartClear</, 'launcher.html must explicitly label HeartClear bubble');
-assert.match(launcherHtml, />VaultPlay</, 'launcher.html must explicitly label VaultPlay bubble');
+assert.match(launcherHtml, />Music</, 'launcher.html must explicitly label Music bubble');
+assert.match(launcherHtml, />Reels</, 'launcher.html must explicitly label Reels bubble');
 assert.doesNotMatch(launcherHtml, /localhost:5173/, 'launcher.html must not point to localhost:5173');
 assert.match(html, /data-mode-switch="heartclear"/, 'App must include HeartClear mode switcher');
-assert.match(html, /data-mode-switch="vaultplay"/, 'App must include VaultPlay mode switcher');
+assert.match(html, /data-mode-switch="vaultplay"/, 'App must include Music mode switcher');
+assert.match(html, /data-mode-switch="reels"/, 'App must include Reels mode switcher');
+assert.match(html, /id="vpBubbleReels"/, 'In-app 3-Bubble Portal must include Reels bubble');
 
 // 5. Manifest & PWA icon alignment
 assert.match(manifest, /"name":\s*"HeartClear"/);
@@ -79,17 +84,18 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v334 auto-update contract
-assert.match(html, /href="\.\/hc-app\.css\?v=334"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=334"/);
+// 6. Consolidated runtime & Service Worker v335 auto-update contract
+assert.match(html, /href="\.\/hc-app\.css\?v=335"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=335"/);
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.match(html, /href="\.\.\/launcher\.html"/);
 assert.doesNotMatch(js, /\bowner\b.*\bplay\b/i, 'No secondary owner/play Music login gate may exist');
 assert.match(html, /id="vpLoginGate"/, 'Single unified login screen must exist');
-assert.match(html, /id="vpPortalOverlay"/, 'In-app 2-Bubble Portal overlay must exist');
+assert.match(html, /id="vpPortalOverlay"/, 'In-app 3-Bubble Portal overlay must exist');
 assert.match(html, /id="vpPortalOpenBtn"/, 'Persistent Portal button must exist in top header');
 assert.match(html, /id="vpQuickSwitchBtn"/, 'Persistent 1-click Switch pill must exist in top header');
+assert.match(html, /id="vpQuickReelsBtn"/, 'Persistent 1-click Reels pill must exist in top header');
 assert.match(html, /id="vpTopLogoutBtn"/, 'Clear Log Out button must exist in top header');
 assert.match(html, /id="vpAddSongsInput"/, 'Add My Own Songs file input must exist');
 assert.match(html, /accept="audio\/\*"\s+multiple/, 'Add My Own Songs must accept audio/* multiple');
@@ -100,18 +106,19 @@ assert.match(js, /heartclear-offline-music-v1/, 'IndexedDB offline music store m
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '334', 'App shell version must be 334');
+assert.equal(shell[1], '335', 'App shell version must be 335');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v334/);
-assert.match(sw, /const APP_CACHE='heartclear-v334-vaultplay'/);
+assert.match(html, /HeartClear · HC v335/);
+assert.match(sw, /const APP_CACHE='heartclear-v335-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=334'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=334'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=334'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=334'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=334'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=335'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=335'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=335'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=335'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=335'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=335'/);
 
 // 6b. R2 640-track music manifest (v2 with languages + real cover thumbnails) & 2 Awakening MP3 extracts + 7 normalized breathwork R2 URLs
 const r2Manifest = JSON.parse(read('hc-r2-music-manifest.json'));
