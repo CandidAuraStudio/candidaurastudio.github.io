@@ -1,17 +1,17 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v347) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v348) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=347';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=347';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=347';
-  const CINEMA_URL = './cinema-catalog.json?v=347';
+  const CATALOG_URL = './hc-content-catalog.json?v=348';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=348';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=348';
+  const CINEMA_URL = './cinema-catalog.json?v=348';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=347';
+  const NEWS_URL = './news-latest.json?v=348';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=347';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=348';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -1278,8 +1278,10 @@
       id: item.id,
       section: item.section || 'all',
       title: item.title,
-      artist: item.artist || '',
+      artist: cleanArtistName(item.artist || ''),
       album: item.album || item.playlist || '',
+      year: item.year || null,
+      composer: item.composer || '',
       subtitle: item.subtitle || '',
       url: item.url,
       localBlobUrl: item.localBlobUrl || '',
@@ -1416,7 +1418,16 @@
 
     const tr = state.currentTrack;
     titleEl.textContent = tr ? tr.title : 'Select an item to play';
-    if (catEl) catEl.textContent = tr ? (tr.badge || 'Audio') : 'HeartClear · VaultPlay';
+    if (catEl) {
+      if (!tr) {
+        catEl.textContent = 'HeartClear · VaultPlay';
+      } else {
+        const cleanArt = cleanArtistName(tr.artist || '');
+        const yrStr = tr.year ? String(tr.year) : '';
+        const metaLine = [cleanArt, yrStr].filter(Boolean).join(' · ');
+        catEl.textContent = metaLine || (tr.badge || 'Audio');
+      }
+    }
 
     const playing = !audioEl.paused && !audioEl.ended && Boolean(audioEl.src);
     if (iconEl) {
@@ -2088,16 +2099,17 @@
       });
     }
 
-    // 2. Cloudflare R2 640-Song VaultPlay Music Library (Latest order, Language, Composer, Era & Mood tagged)
+    // 2. Cloudflare R2 640-Song VaultPlay Music Library (Exact release year, clean artist names, zero fake moods)
     if (state.r2Music && Array.isArray(state.r2Music.tracks)) {
       state.r2Music.tracks.forEach((rt, idx) => {
         const plList = Array.isArray(rt.playlists) ? rt.playlists : [];
-        const primaryPl = plList[0] || 'VaultPlay';
-        const lang = rt.language || 'English';
+        const lang = rt.language || '';
         const composer = rt.composer || '';
+        const year = (typeof rt.year === 'number' && rt.year >= 1940 && rt.year <= 2030) ? rt.year : null;
         const era = rt.era || '';
-        const mood = rt.mood || '';
-        const tagParts = [composer, era, mood].filter(Boolean);
+        const mood = (rt.mood && rt.mood !== 'Soulful') ? rt.mood : '';
+        const cleanArt = cleanArtistName(rt.artist || '');
+        const rowBadge = [composer, year ? String(year) : ''].filter(Boolean).join(' · ') || lang || '';
         items.push({
           id: rt.id,
           section: 'music',
@@ -2106,21 +2118,22 @@
           source: 'r2',
           language: lang,
           composer: composer,
+          year: year,
           era: era,
           mood: mood,
           latestOrder: idx,
           playlists: plList,
           title: rt.title,
-          artist: rt.artist || 'VaultPlay',
+          artist: cleanArt,
           album: rt.album || '',
-          subtitle: (rt.artist || 'VaultPlay') + (rt.album ? ' · ' + rt.album : ''),
-          categoryLabel: tagParts.length ? tagParts.slice(0, 2).join(' · ') : (lang + ' · ' + primaryPl),
+          subtitle: [cleanArt, rt.album || ''].filter(Boolean).join(' · '),
+          categoryLabel: rowBadge,
           icon: 'music',
           duration: rt.duration || 0,
           durationLabel: rt.durationLabel || fmtTime(rt.duration || 0),
           url: rt.url,
           coverUrl: rt.coverUrl || '',
-          searchText: [rt.title, rt.artist, rt.album, lang, composer, era, mood, plList.join(' '), 'r2 music vaultplay song'].join(' ').toLowerCase()
+          searchText: [rt.title, cleanArt, rt.album, lang, composer, year ? String(year) : '', era, mood, plList.join(' '), 'r2 music vaultplay song'].join(' ').toLowerCase()
         });
       });
     }
@@ -3308,9 +3321,17 @@
     listBatchObserver.observe(sentinel);
   }
 
+  function cleanArtistName(str) {
+    return String(str || '')
+      .split(';')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .join(', ');
+  }
+
   const MUSIC_COMPOSERS = ['M.S.V.', 'Ilaiyaraaja', 'A.R. Rahman', 'Yuvan', 'Harris Jayaraj', 'Anirudh', 'Santhosh Narayanan'];
   const MUSIC_ERAS = ['Classic', '80s–90s', '2000s', '2010s', '2020s'];
-  const MUSIC_MOODS = ['Soulful', 'Devotional', 'Peaceful', 'Uplifting', 'Nostalgic', 'Melody'];
+  const MUSIC_MOODS = ['Devotional', 'Peaceful', 'Uplifting', 'Nostalgic', 'Melody'];
 
   function getSongOfTheDay() {
     const songs = state.allItems.filter((it) => it.section === 'music' && it.subGroup === 'r2-song' && it.url);
@@ -3325,10 +3346,12 @@
   function renderSongOfTheDayHtml() {
     const song = getSongOfTheDay();
     if (!song) return '';
-    const isPlaying = state.currentTrack && state.currentTrack.id === song.id && !els.audio.paused;
-    const tags = [song.composer, song.era, song.mood].filter(Boolean);
+    const isPlaying = state.currentTrack && state.currentTrack.id === song.id && !audioEl.paused;
+    const tags = [song.composer, song.year ? String(song.year) : '', song.mood].filter(Boolean);
+    const cleanArt = cleanArtistName(song.artist || '');
+    const subLine = [cleanArt, song.album || ''].filter(Boolean).join(' · ');
     const coverHtml = song.coverUrl
-      ? '<img class="vp-sotd-cover" src="' + esc(song.coverUrl) + '" alt="" loading="lazy" />'
+      ? '<img class="vp-sotd-cover" src="' + esc(song.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
       : '<span class="vp-sotd-cover vp-sotd-cover--fallback">' + ICONS.music + '</span>';
 
     return (
@@ -3338,7 +3361,7 @@
           '<div class="vp-sotd-body">' +
             '<span class="vp-kicker">Song of the Day</span>' +
             '<h3 class="vp-sotd-title">' + esc(song.title) + '</h3>' +
-            '<p class="vp-sotd-sub">' + esc(song.artist || 'VaultPlay') + (song.album ? ' · ' + esc(song.album) : '') + '</p>' +
+            (subLine ? '<p class="vp-sotd-sub">' + esc(subLine) + '</p>' : '') +
             (tags.length
               ? '<div class="vp-sotd-tags">' + tags.map((t) => '<span class="vp-sotd-tag">' + esc(t) + '</span>').join('') + '</div>'
               : '') +
@@ -3623,7 +3646,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v347</strong><small>Cache: heartclear-v347-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v348</strong><small>Cache: heartclear-v348-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +

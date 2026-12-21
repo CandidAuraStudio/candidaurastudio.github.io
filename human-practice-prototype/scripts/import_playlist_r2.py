@@ -55,6 +55,38 @@ def clean_title(raw_title):
     return re.sub(r"\s{2,}", " ", t).strip() or str(raw_title or "Untitled Track").strip()
 
 
+def clean_artist_name(raw_artist):
+    parts = [p.strip() for p in str(raw_artist or "").split(";") if p.strip()]
+    return ", ".join(parts)
+
+
+def extract_exact_year(info):
+    ry = info.get("release_year")
+    if ry and str(ry).isdigit() and 1940 <= int(ry) <= 2030:
+        return int(ry)
+    for field in ("release_date", "upload_date"):
+        val = str(info.get(field) or "").strip()
+        if len(val) >= 4 and val[:4].isdigit():
+            yr = int(val[:4])
+            if 1940 <= yr <= 2030:
+                return yr
+    return None
+
+
+def year_to_era(yr):
+    if not yr:
+        return ""
+    if yr < 1980:
+        return "Classic"
+    if yr < 2000:
+        return "80s–90s"
+    if yr < 2010:
+        return "2000s"
+    if yr < 2020:
+        return "2010s"
+    return "2020s"
+
+
 def detect_language(title, artist, composer, explicit_lang=""):
     if explicit_lang:
         return explicit_lang
@@ -290,7 +322,7 @@ def main():
 
             track_uuid = str(uuid.uuid4())
             title = clean_title(info.get("track") or info.get("title") or vid)
-            artist = str(info.get("artist") or info.get("creator") or info.get("uploader") or args.composer or "VaultPlay").strip()
+            artist = clean_artist_name(info.get("artist") or info.get("creator") or info.get("uploader") or args.composer or "")
             album = str(info.get("album") or info.get("playlist_title") or playlist_label).strip()
             duration = round(float(info.get("duration") or 0), 2)
             file_size = os.path.getsize(m4a_path)
@@ -309,7 +341,8 @@ def main():
 
             lang = detect_language(title, artist, args.composer, args.language)
             composer = args.composer or ""
-            era = args.era or ""
+            exact_year = extract_exact_year(info)
+            era = args.era or year_to_era(exact_year)
             mood = args.mood or ""
 
             new_vp_rows.append({
@@ -324,6 +357,7 @@ def main():
                 "audioUrl": audio_url,
                 "coverUrl": cover_url,
                 "composer": composer,
+                "year": exact_year,
                 "era": era,
                 "mood": mood,
                 "language": lang,
@@ -338,6 +372,7 @@ def main():
                 "album": album,
                 "language": lang,
                 "composer": composer,
+                "year": exact_year,
                 "era": era,
                 "mood": mood,
                 "createdAt": now_iso,
