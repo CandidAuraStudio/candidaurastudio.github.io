@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HeartClear · Conscious Reels Curator (Local Review)</title>
+  <title>HeartClear · Conscious Reels Curator (EN + தமிழ்)</title>
   <style>
     :root {
       --bg: #0A0C0E;
@@ -26,9 +26,9 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 20px 80px;
+      padding: 18px 20px 80px;
     }
     .topbar {
       position: sticky;
@@ -37,36 +37,22 @@
       background: rgba(10, 12, 14, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .brand p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+    .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .stat-pill {
       padding: 6px 12px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
     }
@@ -77,13 +63,13 @@
       color: #6EE7B7;
     }
     .btn {
-      height: 38px;
-      padding: 0 16px;
+      height: 36px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -95,21 +81,27 @@
       font-weight: 700;
     }
     .btn--primary:hover { background: var(--accent-hover); }
-    .filters {
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin: 18px 0 14px;
+      margin: 14px 0;
+    }
+    .filter-sep {
+      width: 1px;
+      height: 20px;
+      background: rgba(255,255,255,0.16);
+      margin: 0 4px;
     }
     .chip {
-      height: 32px;
+      height: 31px;
       padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -117,10 +109,11 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #06130A;
+      font-weight: 700;
     }
     .cmd-box {
-      margin: 0 0 18px;
-      padding: 12px 14px;
+      margin: 0 0 16px;
+      padding: 11px 14px;
       border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -139,7 +132,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
       gap: 16px;
     }
     .card {
@@ -155,26 +148,15 @@
       border-color: rgba(29, 185, 84, 0.72);
       box-shadow: 0 0 0 1px rgba(29, 185, 84, 0.32), 0 12px 28px rgba(0, 0, 0, 0.35);
     }
-    .card.is-skipped {
-      opacity: 0.42;
-    }
+    .card.is-skipped { opacity: 0.4; }
     .media {
       position: relative;
       aspect-ratio: 9 / 14;
       background: #050708;
       overflow: hidden;
     }
-    .media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .media iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+    .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media iframe { width: 100%; height: 100%; border: 0; }
     .play-preview {
       position: absolute;
       inset: 0;
@@ -191,15 +173,14 @@
       font-weight: 700;
     }
     .play-circle {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: rgba(29, 185, 84, 0.92);
       color: #06130A;
       display: grid;
       place-items: center;
-      font-size: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      font-size: 19px;
     }
     .dur-badge {
       position: absolute;
@@ -211,14 +192,14 @@
       font-size: 11.5px;
       font-weight: 700;
     }
-    .topic-badge {
+    .lang-badge {
       position: absolute;
       left: 10px;
       top: 10px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(10, 12, 14, 0.84);
-      border: 1px solid rgba(29, 185, 84, 0.45);
+      background: rgba(10, 12, 14, 0.88);
+      border: 1px solid rgba(29, 185, 84, 0.50);
       color: #6EE7B7;
       font-size: 11px;
       font-weight: 700;
@@ -232,7 +213,7 @@
     }
     .title {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       line-height: 1.35;
       color: var(--text);
@@ -242,15 +223,28 @@
       overflow: hidden;
     }
     .meta {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--dim);
       display: flex;
       justify-content: space-between;
       gap: 8px;
     }
-    .meta a {
-      color: #6EE7B7;
-      text-decoration: none;
+    .meta a { color: #6EE7B7; text-decoration: none; }
+    .edit-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .edit-select {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
     }
     .actions {
       margin-top: auto;
@@ -268,7 +262,6 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      user-select: none;
     }
     .approve-label input {
       width: 18px;
@@ -292,12 +285,12 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>HeartClear · Conscious Reels Curator</h1>
-      <p>Local-only preview &amp; approval tool &middot; Generated 2026-12-21 11:39 UTC</p>
+      <h1>HeartClear · Conscious Reels Curator (EN + தமிழ்)</h1>
+      <p>Local-only preview, category/language editor &amp; export &middot; Generated 2026-12-21 12:51 UTC</p>
     </div>
     <div class="stats">
       <span class="stat-pill">Live in R2: <strong>32 reels</strong></span>
-      <span class="stat-pill">Candidates: <strong id="totalCount">48</strong></span>
+      <span class="stat-pill">Candidates: <strong>48</strong> (40 EN · 8 தமிழ்)</span>
       <span class="stat-pill stat-pill--accent">Approved: <strong id="approvedCount">0</strong></span>
       <button type="button" class="btn" id="selectVisibleBtn">Approve Visible</button>
       <button type="button" class="btn" id="clearAllBtn">Clear</button>
@@ -306,27 +299,41 @@
   </header>
 
   <main class="wrap">
-    <div class="filters" id="topicFilters"></div>
+    <div class="filter-row" id="filterBar"></div>
     <div class="cmd-box">
-      <span>After clicking <strong>Export Approved List</strong> (downloads <code>approved-reels.txt</code>), run:</span>
+      <span>After clicking <strong>Export Approved List</strong> (downloads <code>approved-reels.txt</code> with <code>URL | Title | category | language</code>), run:</span>
       <code>python3 /Users/mathihulakmal-work/candidaurastudio.github.io/human-practice-prototype/scripts/upload_reels_r2.py ~/Downloads/approved-reels.txt</code>
     </div>
     <div class="grid" id="grid"></div>
   </main>
 
   <script>
-    const CANDIDATES = [{"id": "kmq55Jr135o", "title": "Adyashanti and Loch Kelly on Embodiment  #adyashanti #opengatesangha #embodiment", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "topic": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/kmq55Jr135o", "embedUrl": "https://www.youtube.com/embed/kmq55Jr135o?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/kmq55Jr135o/hqdefault.jpg"}, {"id": "VlC-8MrWzg8", "title": "This Was Arvis #adyashanti #opengatesangha #spiritualteacher", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "topic": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/VlC-8MrWzg8", "embedUrl": "https://www.youtube.com/embed/VlC-8MrWzg8?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/VlC-8MrWzg8/hqdefault.jpg"}, {"id": "TT7qxUGh4Pg", "title": "Seeking Wholeness  #adyashanti #opengatesangha #spirituality", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "topic": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/TT7qxUGh4Pg", "embedUrl": "https://www.youtube.com/embed/TT7qxUGh4Pg?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/TT7qxUGh4Pg/hqdefault.jpg"}, {"id": "EIGZHbD65fs", "title": "A Sacred Obligation  #adyashanti #opengatesangha #spiritualteacher", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "topic": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/EIGZHbD65fs", "embedUrl": "https://www.youtube.com/embed/EIGZHbD65fs?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/EIGZHbD65fs/hqdefault.jpg"}, {"id": "xc-5aPc3YiA", "title": "The Timeless Dimension  #adyashanti #opengatesangha #spiritualawakening", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "topic": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/xc-5aPc3YiA", "embedUrl": "https://www.youtube.com/embed/xc-5aPc3YiA?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/xc-5aPc3YiA/hqdefault.jpg"}, {"id": "DbU0HvAwGEs", "title": "Is There a Thinker of Thoughts?  #adyashanti #opengatesangha #spiritualawakening", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "topic": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/DbU0HvAwGEs", "embedUrl": "https://www.youtube.com/embed/DbU0HvAwGEs?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/DbU0HvAwGEs/hqdefault.jpg"}, {"id": "t_Z6r6HXyMQ", "title": "How to Stay Unhijacked in a World of Pushy Thoughts, Opinions and Data", "channel": "Deepak Chopra", "duration": 45, "durationLabel": "Short", "topic": "Deepak Chopra", "isShort": true, "url": "https://www.youtube.com/shorts/t_Z6r6HXyMQ", "embedUrl": "https://www.youtube.com/embed/t_Z6r6HXyMQ?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/t_Z6r6HXyMQ/hqdefault.jpg"}, {"id": "G-Vb8C2Mfeo", "title": "As we approach the end of the year, take a moment to ask yourself: What am I grateful for?", "channel": "Deepak Chopra", "duration": 45, "durationLabel": "Short", "topic": "Deepak Chopra", "isShort": true, "url": "https://www.youtube.com/shorts/G-Vb8C2Mfeo", "embedUrl": "https://www.youtube.com/embed/G-Vb8C2Mfeo?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/G-Vb8C2Mfeo/hqdefault.jpg"}, {"id": "ywTbo_0vbEE", "title": "Befuddlement: The Ultimate Awakening", "channel": "Deepak Chopra", "duration": 45, "durationLabel": "Short", "topic": "Deepak Chopra", "isShort": true, "url": "https://www.youtube.com/shorts/ywTbo_0vbEE", "embedUrl": "https://www.youtube.com/embed/ywTbo_0vbEE?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/ywTbo_0vbEE/hqdefault.jpg"}, {"id": "sCsM0VO8mvA", "title": "Looking for Deepak Chopra", "channel": "Deepak Chopra", "duration": 45, "durationLabel": "Short", "topic": "Deepak Chopra", "isShort": true, "url": "https://www.youtube.com/shorts/sCsM0VO8mvA", "embedUrl": "https://www.youtube.com/embed/sCsM0VO8mvA?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/sCsM0VO8mvA/hqdefault.jpg"}, {"id": "p5PY8q1vuag", "title": "This holiday season, Deepak’s two latest books are in a bundle, both signed and personalized by him.", "channel": "Deepak Chopra", "duration": 45, "durationLabel": "Short", "topic": "Deepak Chopra", "isShort": true, "url": "https://www.youtube.com/shorts/p5PY8q1vuag", "embedUrl": "https://www.youtube.com/embed/p5PY8q1vuag?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/p5PY8q1vuag/hqdefault.jpg"}, {"id": "8Gckl5fU6A8", "title": "How Consciousness Appears as Cosmos", "channel": "Deepak Chopra", "duration": 45, "durationLabel": "Short", "topic": "Deepak Chopra", "isShort": true, "url": "https://www.youtube.com/shorts/8Gckl5fU6A8", "embedUrl": "https://www.youtube.com/embed/8Gckl5fU6A8?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/8Gckl5fU6A8/hqdefault.jpg"}, {"id": "bqlZY4OFbos", "title": "This January, I invite you to join me and our global community for Yoga…", "channel": "Deepak Chopra", "duration": 45, "durationLabel": "Short", "topic": "Deepak Chopra", "isShort": true, "url": "https://www.youtube.com/shorts/bqlZY4OFbos", "embedUrl": "https://www.youtube.com/embed/bqlZY4OFbos?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/bqlZY4OFbos/hqdefault.jpg"}, {"id": "sioAZCrUDsA", "title": "One Word Changed Everything for Oprah", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "topic": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/sioAZCrUDsA", "embedUrl": "https://www.youtube.com/embed/sioAZCrUDsA?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/sioAZCrUDsA/hqdefault.jpg"}, {"id": "DBcepBLgHeE", "title": "It Lets Go of You", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "topic": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/DBcepBLgHeE", "embedUrl": "https://www.youtube.com/embed/DBcepBLgHeE?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/DBcepBLgHeE/hqdefault.jpg"}, {"id": "lO6pQT3tvBk", "title": "What Jesus Meant by \"the Fullness of Life\" | Eckhart Tolle", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "topic": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/lO6pQT3tvBk", "embedUrl": "https://www.youtube.com/embed/lO6pQT3tvBk?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/lO6pQT3tvBk/hqdefault.jpg"}, {"id": "rppwkA0iq5E", "title": "Eckhart Tolle: What Your Dog Knows About Joy", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "topic": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/rppwkA0iq5E", "embedUrl": "https://www.youtube.com/embed/rppwkA0iq5E?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/rppwkA0iq5E/hqdefault.jpg"}, {"id": "zJDetE7qXvU", "title": "Eckhart Tolle: There Is Only Now", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "topic": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/zJDetE7qXvU", "embedUrl": "https://www.youtube.com/embed/zJDetE7qXvU?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/zJDetE7qXvU/hqdefault.jpg"}, {"id": "KXbKN3y4D9A", "title": "Present Moment Reminder 🌿✨", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "topic": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/KXbKN3y4D9A", "embedUrl": "https://www.youtube.com/embed/KXbKN3y4D9A?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/KXbKN3y4D9A/hqdefault.jpg"}, {"id": "vFszsOggtIs", "title": "Eckhart Tolle: What Socrates Knew About Not Knowing", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "topic": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/vFszsOggtIs", "embedUrl": "https://www.youtube.com/embed/vFszsOggtIs?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/vFszsOggtIs/hqdefault.jpg"}, {"id": "HOQ_esat9tU", "title": "From Emergency to Mergency", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "topic": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/HOQ_esat9tU", "embedUrl": "https://www.youtube.com/embed/HOQ_esat9tU?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/HOQ_esat9tU/hqdefault.jpg"}, {"id": "QngIk3hFs6s", "title": "Escape the Grip of Maya", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "topic": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/QngIk3hFs6s", "embedUrl": "https://www.youtube.com/embed/QngIk3hFs6s?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/QngIk3hFs6s/hqdefault.jpg"}, {"id": "087rUKPqjaM", "title": "\"Detach? Oh Babaji, That's So Hard!\"", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "topic": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/087rUKPqjaM", "embedUrl": "https://www.youtube.com/embed/087rUKPqjaM?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/087rUKPqjaM/hqdefault.jpg"}, {"id": "F0lHryr7k8E", "title": "Discover What Never Ends", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "topic": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/F0lHryr7k8E", "embedUrl": "https://www.youtube.com/embed/F0lHryr7k8E?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/F0lHryr7k8E/hqdefault.jpg"}, {"id": "uPxBem0ifyk", "title": "The Body Is Not You", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "topic": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/uPxBem0ifyk", "embedUrl": "https://www.youtube.com/embed/uPxBem0ifyk?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/uPxBem0ifyk/hqdefault.jpg"}, {"id": "RfPdMpX2Bo0", "title": "Be Awareness Only", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "topic": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/RfPdMpX2Bo0", "embedUrl": "https://www.youtube.com/embed/RfPdMpX2Bo0?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/RfPdMpX2Bo0/hqdefault.jpg"}, {"id": "q-AOP4udsEQ", "title": "Honour God Within", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "topic": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/q-AOP4udsEQ", "embedUrl": "https://www.youtube.com/embed/q-AOP4udsEQ?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/q-AOP4udsEQ/hqdefault.jpg"}, {"id": "zOHtnXFbu_I", "title": "If a Heart Hurts, We All Hurt", "channel": "Ram Dass & Jack Kornfield", "duration": 45, "durationLabel": "Short", "topic": "Ram Dass & Jack Kornfield", "isShort": true, "url": "https://www.youtube.com/shorts/zOHtnXFbu_I", "embedUrl": "https://www.youtube.com/embed/zOHtnXFbu_I?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/zOHtnXFbu_I/hqdefault.jpg"}, {"id": "Gw-28Ed2Nh4", "title": "Delighting in Being Awake", "channel": "Ram Dass & Jack Kornfield", "duration": 45, "durationLabel": "Short", "topic": "Ram Dass & Jack Kornfield", "isShort": true, "url": "https://www.youtube.com/shorts/Gw-28Ed2Nh4", "embedUrl": "https://www.youtube.com/embed/Gw-28Ed2Nh4?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/Gw-28Ed2Nh4/hqdefault.jpg"}, {"id": "d6pgewK3Sds", "title": "Committing to the Well-being of All People", "channel": "Ram Dass & Jack Kornfield", "duration": 45, "durationLabel": "Short", "topic": "Ram Dass & Jack Kornfield", "isShort": true, "url": "https://www.youtube.com/shorts/d6pgewK3Sds", "embedUrl": "https://www.youtube.com/embed/d6pgewK3Sds?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/d6pgewK3Sds/hqdefault.jpg"}, {"id": "sFjN5iP__ww", "title": "Ram Dass: We Are Equally Important", "channel": "Ram Dass & Jack Kornfield", "duration": 45, "durationLabel": "Short", "topic": "Ram Dass & Jack Kornfield", "isShort": true, "url": "https://www.youtube.com/shorts/sFjN5iP__ww", "embedUrl": "https://www.youtube.com/embed/sFjN5iP__ww?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/sFjN5iP__ww/hqdefault.jpg"}, {"id": "aZVmr8gYPGM", "title": "Graduating from Psychedelics", "channel": "Ram Dass & Jack Kornfield", "duration": 45, "durationLabel": "Short", "topic": "Ram Dass & Jack Kornfield", "isShort": true, "url": "https://www.youtube.com/shorts/aZVmr8gYPGM", "embedUrl": "https://www.youtube.com/embed/aZVmr8gYPGM?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/aZVmr8gYPGM/hqdefault.jpg"}, {"id": "9zY-CdJG7uE", "title": "Just Be Here Now", "channel": "Ram Dass & Jack Kornfield", "duration": 45, "durationLabel": "Short", "topic": "Ram Dass & Jack Kornfield", "isShort": true, "url": "https://www.youtube.com/shorts/9zY-CdJG7uE", "embedUrl": "https://www.youtube.com/embed/9zY-CdJG7uE?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/9zY-CdJG7uE/hqdefault.jpg"}, {"id": "w5MQOocBhJ8", "title": "A Dream of Maharaj-ji", "channel": "Ram Dass & Jack Kornfield", "duration": 45, "durationLabel": "Short", "topic": "Ram Dass & Jack Kornfield", "isShort": true, "url": "https://www.youtube.com/shorts/w5MQOocBhJ8", "embedUrl": "https://www.youtube.com/embed/w5MQOocBhJ8?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/w5MQOocBhJ8/hqdefault.jpg"}, {"id": "IWaJnnsoRl0", "title": "Can I take responsibility without free will?", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "topic": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/IWaJnnsoRl0", "embedUrl": "https://www.youtube.com/embed/IWaJnnsoRl0?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/IWaJnnsoRl0/hqdefault.jpg"}, {"id": "9ehrU7TBhE8", "title": "Can I Still Enjoy Life Established in Being?", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "topic": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/9ehrU7TBhE8", "embedUrl": "https://www.youtube.com/embed/9ehrU7TBhE8?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/9ehrU7TBhE8/hqdefault.jpg"}, {"id": "DP5k5-gVXL4", "title": "Boredom Is the Last Veil", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "topic": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/DP5k5-gVXL4", "embedUrl": "https://www.youtube.com/embed/DP5k5-gVXL4?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/DP5k5-gVXL4/hqdefault.jpg"}, {"id": "xL92gqD0D-c", "title": "Wide Awake and Aware Under Anaesthetic", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "topic": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/xL92gqD0D-c", "embedUrl": "https://www.youtube.com/embed/xL92gqD0D-c?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/xL92gqD0D-c/hqdefault.jpg"}, {"id": "be9-eiKNXd8", "title": "You Cannot Cease Being Aware", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "topic": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/be9-eiKNXd8", "embedUrl": "https://www.youtube.com/embed/be9-eiKNXd8?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/be9-eiKNXd8/hqdefault.jpg"}, {"id": "NJ1LZL5bAG0", "title": "Who Are You Before Your Roles?", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "topic": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/NJ1LZL5bAG0", "embedUrl": "https://www.youtube.com/embed/NJ1LZL5bAG0?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/NJ1LZL5bAG0/hqdefault.jpg"}, {"id": "Re6xHQzvrrc", "title": "Is ultimate reality fundamentally good, or could it be an empty and indifferent void?", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "topic": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/Re6xHQzvrrc", "embedUrl": "https://www.youtube.com/embed/Re6xHQzvrrc?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/Re6xHQzvrrc/hqdefault.jpg"}, {"id": "PBaji9YQR2w", "title": "Effortless Meditation | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "topic": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/PBaji9YQR2w", "embedUrl": "https://www.youtube.com/embed/PBaji9YQR2w?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/PBaji9YQR2w/hqdefault.jpg"}, {"id": "WGFsZH_mfhM", "title": "Don't Burden Your Child With Belief Systems", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "topic": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/WGFsZH_mfhM", "embedUrl": "https://www.youtube.com/embed/WGFsZH_mfhM?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/WGFsZH_mfhM/hqdefault.jpg"}, {"id": "q2TuEv-iVjs", "title": "Out of Control With Control | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "topic": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/q2TuEv-iVjs", "embedUrl": "https://www.youtube.com/embed/q2TuEv-iVjs?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/q2TuEv-iVjs/hqdefault.jpg"}, {"id": "fN4QHnCocQs", "title": "Where Should You Keep Your Phone? | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "topic": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/fN4QHnCocQs", "embedUrl": "https://www.youtube.com/embed/fN4QHnCocQs?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/fN4QHnCocQs/hqdefault.jpg"}, {"id": "P8RNpJa_sAo", "title": "Access the Cosmos With This Tool | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "topic": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/P8RNpJa_sAo", "embedUrl": "https://www.youtube.com/embed/P8RNpJa_sAo?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/P8RNpJa_sAo/hqdefault.jpg"}, {"id": "2sDQLqmpw9I", "title": "Essence of Sadhguru’s Life & Work | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "topic": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/2sDQLqmpw9I", "embedUrl": "https://www.youtube.com/embed/2sDQLqmpw9I?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/2sDQLqmpw9I/hqdefault.jpg"}, {"id": "4Pk-Z6zE-54", "title": "The Devil’s 3 Powerful Tools | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "topic": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/4Pk-Z6zE-54", "embedUrl": "https://www.youtube.com/embed/4Pk-Z6zE-54?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/4Pk-Z6zE-54/hqdefault.jpg"}];
-    const TOPICS = ["Adyashanti", "Deepak Chopra", "Eckhart Tolle", "Mooji", "Ram Dass & Jack Kornfield", "Rupert Spira", "Sadhguru"];
-    const STORAGE_KEY = 'hc_curator_approved_v1';
-    const SKIP_KEY = 'hc_curator_skipped_v1';
+    const CANDIDATES = [{"id": "sioAZCrUDsA", "title": "One Word Changed Everything for Oprah", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "category": "awareness", "language": "en", "source": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/sioAZCrUDsA", "embedUrl": "https://www.youtube.com/embed/sioAZCrUDsA?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/sioAZCrUDsA/hqdefault.jpg"}, {"id": "DBcepBLgHeE", "title": "It Lets Go of You", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "category": "awareness", "language": "en", "source": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/DBcepBLgHeE", "embedUrl": "https://www.youtube.com/embed/DBcepBLgHeE?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/DBcepBLgHeE/hqdefault.jpg"}, {"id": "rppwkA0iq5E", "title": "Eckhart Tolle: What Your Dog Knows About Joy", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "category": "awareness", "language": "en", "source": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/rppwkA0iq5E", "embedUrl": "https://www.youtube.com/embed/rppwkA0iq5E?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/rppwkA0iq5E/hqdefault.jpg"}, {"id": "zJDetE7qXvU", "title": "Eckhart Tolle: There Is Only Now", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "category": "awareness", "language": "en", "source": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/zJDetE7qXvU", "embedUrl": "https://www.youtube.com/embed/zJDetE7qXvU?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/zJDetE7qXvU/hqdefault.jpg"}, {"id": "IWaJnnsoRl0", "title": "Can I take responsibility without free will?", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "category": "awareness", "language": "en", "source": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/IWaJnnsoRl0", "embedUrl": "https://www.youtube.com/embed/IWaJnnsoRl0?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/IWaJnnsoRl0/hqdefault.jpg"}, {"id": "DP5k5-gVXL4", "title": "Boredom Is the Last Veil", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "category": "awareness", "language": "en", "source": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/DP5k5-gVXL4", "embedUrl": "https://www.youtube.com/embed/DP5k5-gVXL4?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/DP5k5-gVXL4/hqdefault.jpg"}, {"id": "xL92gqD0D-c", "title": "Wide Awake and Aware Under Anaesthetic", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "category": "awareness", "language": "en", "source": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/xL92gqD0D-c", "embedUrl": "https://www.youtube.com/embed/xL92gqD0D-c?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/xL92gqD0D-c/hqdefault.jpg"}, {"id": "be9-eiKNXd8", "title": "You Cannot Cease Being Aware", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "category": "awareness", "language": "en", "source": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/be9-eiKNXd8", "embedUrl": "https://www.youtube.com/embed/be9-eiKNXd8?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/be9-eiKNXd8/hqdefault.jpg"}, {"id": "HOQ_esat9tU", "title": "From Emergency to Mergency", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/HOQ_esat9tU", "embedUrl": "https://www.youtube.com/embed/HOQ_esat9tU?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/HOQ_esat9tU/hqdefault.jpg"}, {"id": "QngIk3hFs6s", "title": "Escape the Grip of Maya", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/QngIk3hFs6s", "embedUrl": "https://www.youtube.com/embed/QngIk3hFs6s?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/QngIk3hFs6s/hqdefault.jpg"}, {"id": "087rUKPqjaM", "title": "\"Detach? Oh Babaji, That's So Hard!\"", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/087rUKPqjaM", "embedUrl": "https://www.youtube.com/embed/087rUKPqjaM?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/087rUKPqjaM/hqdefault.jpg"}, {"id": "F0lHryr7k8E", "title": "Discover What Never Ends", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/F0lHryr7k8E", "embedUrl": "https://www.youtube.com/embed/F0lHryr7k8E?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/F0lHryr7k8E/hqdefault.jpg"}, {"id": "uPxBem0ifyk", "title": "The Body Is Not You", "channel": "Mooji", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Mooji", "isShort": true, "url": "https://www.youtube.com/shorts/uPxBem0ifyk", "embedUrl": "https://www.youtube.com/embed/uPxBem0ifyk?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/uPxBem0ifyk/hqdefault.jpg"}, {"id": "WGFsZH_mfhM", "title": "Don't Burden Your Child With Belief Systems", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/WGFsZH_mfhM", "embedUrl": "https://www.youtube.com/embed/WGFsZH_mfhM?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/WGFsZH_mfhM/hqdefault.jpg"}, {"id": "q2TuEv-iVjs", "title": "Out of Control With Control | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/q2TuEv-iVjs", "embedUrl": "https://www.youtube.com/embed/q2TuEv-iVjs?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/q2TuEv-iVjs/hqdefault.jpg"}, {"id": "fN4QHnCocQs", "title": "Where Should You Keep Your Phone? | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/fN4QHnCocQs", "embedUrl": "https://www.youtube.com/embed/fN4QHnCocQs?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/fN4QHnCocQs/hqdefault.jpg"}, {"id": "P8RNpJa_sAo", "title": "Access the Cosmos With This Tool | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/P8RNpJa_sAo", "embedUrl": "https://www.youtube.com/embed/P8RNpJa_sAo?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/P8RNpJa_sAo/hqdefault.jpg"}, {"id": "G-Vb8C2Mfeo", "title": "As we approach the end of the year, take a moment to ask yourself: What am I grateful for?", "channel": "The Chopra Well", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "The Chopra Well", "isShort": true, "url": "https://www.youtube.com/shorts/G-Vb8C2Mfeo", "embedUrl": "https://www.youtube.com/embed/G-Vb8C2Mfeo?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/G-Vb8C2Mfeo/hqdefault.jpg"}, {"id": "ywTbo_0vbEE", "title": "Befuddlement: The Ultimate Awakening", "channel": "The Chopra Well", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "The Chopra Well", "isShort": true, "url": "https://www.youtube.com/shorts/ywTbo_0vbEE", "embedUrl": "https://www.youtube.com/embed/ywTbo_0vbEE?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/ywTbo_0vbEE/hqdefault.jpg"}, {"id": "xc-5aPc3YiA", "title": "The Timeless Dimension  #adyashanti #opengatesangha #spiritualawakening", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "en", "source": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/xc-5aPc3YiA", "embedUrl": "https://www.youtube.com/embed/xc-5aPc3YiA?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/xc-5aPc3YiA/hqdefault.jpg"}, {"id": "lO6pQT3tvBk", "title": "What Jesus Meant by \"the Fullness of Life\" | Eckhart Tolle", "channel": "Eckhart Tolle", "duration": 45, "durationLabel": "Short", "category": "life", "language": "en", "source": "Eckhart Tolle", "isShort": true, "url": "https://www.youtube.com/shorts/lO6pQT3tvBk", "embedUrl": "https://www.youtube.com/embed/lO6pQT3tvBk?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/lO6pQT3tvBk/hqdefault.jpg"}, {"id": "9ehrU7TBhE8", "title": "Can I Still Enjoy Life Established in Being?", "channel": "Rupert Spira", "duration": 45, "durationLabel": "Short", "category": "life", "language": "en", "source": "Rupert Spira", "isShort": true, "url": "https://www.youtube.com/shorts/9ehrU7TBhE8", "embedUrl": "https://www.youtube.com/embed/9ehrU7TBhE8?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/9ehrU7TBhE8/hqdefault.jpg"}, {"id": "zOHtnXFbu_I", "title": "If a Heart Hurts, We All Hurt", "channel": "Be Here Now Network", "duration": 45, "durationLabel": "Short", "category": "life", "language": "en", "source": "Be Here Now Network", "isShort": true, "url": "https://www.youtube.com/shorts/zOHtnXFbu_I", "embedUrl": "https://www.youtube.com/embed/zOHtnXFbu_I?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/zOHtnXFbu_I/hqdefault.jpg"}, {"id": "Gw-28Ed2Nh4", "title": "Delighting in Being Awake", "channel": "Be Here Now Network", "duration": 45, "durationLabel": "Short", "category": "life", "language": "en", "source": "Be Here Now Network", "isShort": true, "url": "https://www.youtube.com/shorts/Gw-28Ed2Nh4", "embedUrl": "https://www.youtube.com/embed/Gw-28Ed2Nh4?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/Gw-28Ed2Nh4/hqdefault.jpg"}, {"id": "d6pgewK3Sds", "title": "Committing to the Well-being of All People", "channel": "Be Here Now Network", "duration": 45, "durationLabel": "Short", "category": "life", "language": "en", "source": "Be Here Now Network", "isShort": true, "url": "https://www.youtube.com/shorts/d6pgewK3Sds", "embedUrl": "https://www.youtube.com/embed/d6pgewK3Sds?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/d6pgewK3Sds/hqdefault.jpg"}, {"id": "sFjN5iP__ww", "title": "Ram Dass: We Are Equally Important", "channel": "Be Here Now Network", "duration": 45, "durationLabel": "Short", "category": "life", "language": "en", "source": "Be Here Now Network", "isShort": true, "url": "https://www.youtube.com/shorts/sFjN5iP__ww", "embedUrl": "https://www.youtube.com/embed/sFjN5iP__ww?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/sFjN5iP__ww/hqdefault.jpg"}, {"id": "aZVmr8gYPGM", "title": "Graduating from Psychedelics", "channel": "Be Here Now Network", "duration": 45, "durationLabel": "Short", "category": "life", "language": "en", "source": "Be Here Now Network", "isShort": true, "url": "https://www.youtube.com/shorts/aZVmr8gYPGM", "embedUrl": "https://www.youtube.com/embed/aZVmr8gYPGM?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/aZVmr8gYPGM/hqdefault.jpg"}, {"id": "PBaji9YQR2w", "title": "Effortless Meditation | Sadhguru", "channel": "Sadhguru", "duration": 45, "durationLabel": "Short", "category": "meditation", "language": "en", "source": "Sadhguru", "isShort": true, "url": "https://www.youtube.com/shorts/PBaji9YQR2w", "embedUrl": "https://www.youtube.com/embed/PBaji9YQR2w?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/PBaji9YQR2w/hqdefault.jpg"}, {"id": "t_Z6r6HXyMQ", "title": "How to Stay Unhijacked in a World of Pushy Thoughts, Opinions and Data", "channel": "The Chopra Well", "duration": 45, "durationLabel": "Short", "category": "meditation", "language": "en", "source": "The Chopra Well", "isShort": true, "url": "https://www.youtube.com/shorts/t_Z6r6HXyMQ", "embedUrl": "https://www.youtube.com/embed/t_Z6r6HXyMQ?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/t_Z6r6HXyMQ/hqdefault.jpg"}, {"id": "sCsM0VO8mvA", "title": "Looking for Deepak Chopra", "channel": "The Chopra Well", "duration": 45, "durationLabel": "Short", "category": "meditation", "language": "en", "source": "The Chopra Well", "isShort": true, "url": "https://www.youtube.com/shorts/sCsM0VO8mvA", "embedUrl": "https://www.youtube.com/embed/sCsM0VO8mvA?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/sCsM0VO8mvA/hqdefault.jpg"}, {"id": "p5PY8q1vuag", "title": "This holiday season, Deepak’s two latest books are in a bundle, both signed and personalized by him.", "channel": "The Chopra Well", "duration": 45, "durationLabel": "Short", "category": "meditation", "language": "en", "source": "The Chopra Well", "isShort": true, "url": "https://www.youtube.com/shorts/p5PY8q1vuag", "embedUrl": "https://www.youtube.com/embed/p5PY8q1vuag?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/p5PY8q1vuag/hqdefault.jpg"}, {"id": "kmq55Jr135o", "title": "Adyashanti and Loch Kelly on Embodiment  #adyashanti #opengatesangha #embodiment", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "category": "meditation", "language": "en", "source": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/kmq55Jr135o", "embedUrl": "https://www.youtube.com/embed/kmq55Jr135o?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/kmq55Jr135o/hqdefault.jpg"}, {"id": "VlC-8MrWzg8", "title": "This Was Arvis #adyashanti #opengatesangha #spiritualteacher", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "category": "meditation", "language": "en", "source": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/VlC-8MrWzg8", "embedUrl": "https://www.youtube.com/embed/VlC-8MrWzg8?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/VlC-8MrWzg8/hqdefault.jpg"}, {"id": "TT7qxUGh4Pg", "title": "Seeking Wholeness  #adyashanti #opengatesangha #spirituality", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "category": "meditation", "language": "en", "source": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/TT7qxUGh4Pg", "embedUrl": "https://www.youtube.com/embed/TT7qxUGh4Pg?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/TT7qxUGh4Pg/hqdefault.jpg"}, {"id": "EIGZHbD65fs", "title": "A Sacred Obligation  #adyashanti #opengatesangha #spiritualteacher", "channel": "Adyashanti", "duration": 45, "durationLabel": "Short", "category": "meditation", "language": "en", "source": "Adyashanti", "isShort": true, "url": "https://www.youtube.com/shorts/EIGZHbD65fs", "embedUrl": "https://www.youtube.com/embed/EIGZHbD65fs?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/EIGZHbD65fs/hqdefault.jpg"}, {"id": "eYQqNGKv4Tc", "title": "What happens when whales and humans compete for the same food? 🤔🐳 #BluePlanet3", "channel": "BBC Earth", "duration": 45, "durationLabel": "Short", "category": "nature", "language": "en", "source": "BBC Earth", "isShort": true, "url": "https://www.youtube.com/shorts/eYQqNGKv4Tc", "embedUrl": "https://www.youtube.com/embed/eYQqNGKv4Tc?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/eYQqNGKv4Tc/hqdefault.jpg"}, {"id": "hjRxVjVK6kI", "title": "Surrounded by over 100 whales in some of the roughest oceans on Earth 🌊 🐋 #BluePlanetIII #Shorts", "channel": "BBC Earth", "duration": 45, "durationLabel": "Short", "category": "nature", "language": "en", "source": "BBC Earth", "isShort": true, "url": "https://www.youtube.com/shorts/hjRxVjVK6kI", "embedUrl": "https://www.youtube.com/embed/hjRxVjVK6kI?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/hjRxVjVK6kI/hqdefault.jpg"}, {"id": "HaBmJc2FXdY", "title": "It takes a village to raise a shark. 🦈💙 #BluePlanet3", "channel": "BBC Earth", "duration": 45, "durationLabel": "Short", "category": "nature", "language": "en", "source": "BBC Earth", "isShort": true, "url": "https://www.youtube.com/shorts/HaBmJc2FXdY", "embedUrl": "https://www.youtube.com/embed/HaBmJc2FXdY?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/HaBmJc2FXdY/hqdefault.jpg"}, {"id": "Gnh-NsSaCXE", "title": "Hitching a ride! 🌊💨 #BluePlanet3", "channel": "BBC Earth", "duration": 45, "durationLabel": "Short", "category": "nature", "language": "en", "source": "BBC Earth", "isShort": true, "url": "https://www.youtube.com/shorts/Gnh-NsSaCXE", "embedUrl": "https://www.youtube.com/embed/Gnh-NsSaCXE?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/Gnh-NsSaCXE/hqdefault.jpg"}, {"id": "MKG75j5lbog", "title": "Dugongs 🤝 After dinner naps | BBC Earth", "channel": "BBC Earth", "duration": 45, "durationLabel": "Short", "category": "nature", "language": "en", "source": "BBC Earth", "isShort": true, "url": "https://www.youtube.com/shorts/MKG75j5lbog", "embedUrl": "https://www.youtube.com/embed/MKG75j5lbog?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/MKG75j5lbog/hqdefault.jpg"}, {"id": "UrGX0xbkXAc", "title": "போதைக்கு அடிமையானவரை மீட்க முடியுமா?  | How To Get Rid Of Addiction?", "channel": "Sadhguru Tamil", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "ta", "source": "Sadhguru Tamil", "isShort": true, "url": "https://www.youtube.com/shorts/UrGX0xbkXAc", "embedUrl": "https://www.youtube.com/embed/UrGX0xbkXAc?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/UrGX0xbkXAc/hqdefault.jpg"}, {"id": "GiRRQxwIAdU", "title": "கர்மாவை கரைக்க வேகமான வழி என்ன? | How to Fast Forward Your Karma?", "channel": "Sadhguru Tamil", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "ta", "source": "Sadhguru Tamil", "isShort": true, "url": "https://www.youtube.com/shorts/GiRRQxwIAdU", "embedUrl": "https://www.youtube.com/embed/GiRRQxwIAdU?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/GiRRQxwIAdU/hqdefault.jpg"}, {"id": "I0BlNOquDtE", "title": "வைகுண்ட ஏகாதசியில் இறந்தால் மோட்சம் கிடைக்குமா?", "channel": "Sadhguru Tamil", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "ta", "source": "Sadhguru Tamil", "isShort": true, "url": "https://www.youtube.com/shorts/I0BlNOquDtE", "embedUrl": "https://www.youtube.com/embed/I0BlNOquDtE?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/I0BlNOquDtE/hqdefault.jpg"}, {"id": "gYJ8ahfLKXk", "title": "இதை செய்தா தினமும் பிறந்தநாள் தான்! | How To Celebrate Your Birthday?", "channel": "Sadhguru Tamil", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "ta", "source": "Sadhguru Tamil", "isShort": true, "url": "https://www.youtube.com/shorts/gYJ8ahfLKXk", "embedUrl": "https://www.youtube.com/embed/gYJ8ahfLKXk?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/gYJ8ahfLKXk/hqdefault.jpg"}, {"id": "ofSxwrrGsmg", "title": "வயிற்றுபோக்கு & மலச்சிக்கலுக்கு தீர்வு! | A Natural Cure For Constipation & Diarrhea", "channel": "Sadhguru Tamil", "duration": 45, "durationLabel": "Short", "category": "consciousness", "language": "ta", "source": "Sadhguru Tamil", "isShort": true, "url": "https://www.youtube.com/shorts/ofSxwrrGsmg", "embedUrl": "https://www.youtube.com/embed/ofSxwrrGsmg?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/ofSxwrrGsmg/hqdefault.jpg"}, {"id": "EBXDoOV8Cjc", "title": "#flower sunset  watering nature beauty whatsapp status hd quality video", "channel": "S All comedy video", "duration": 37, "durationLabel": "0:37", "category": "nature", "language": "ta", "source": "Tamil Nature Calm", "isShort": false, "url": "https://www.youtube.com/watch?v=EBXDoOV8Cjc", "embedUrl": "https://www.youtube.com/embed/EBXDoOV8Cjc?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/EBXDoOV8Cjc/hqdefault.jpg"}, {"id": "doneV-nZToM", "title": "Tamil nature status # Natural videos", "channel": "Tam`s Heaven", "duration": 40, "durationLabel": "0:40", "category": "nature", "language": "ta", "source": "Tamil Nature Calm", "isShort": false, "url": "https://www.youtube.com/watch?v=doneV-nZToM", "embedUrl": "https://www.youtube.com/embed/doneV-nZToM?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/doneV-nZToM/hqdefault.jpg"}, {"id": "nqye02H_H6I", "title": "4K Relaxing Nature Sounds - Short Video Clips of Nature", "channel": "Relaxing Tree", "duration": 59, "durationLabel": "0:59", "category": "nature", "language": "ta", "source": "Tamil Nature Calm", "isShort": false, "url": "https://www.youtube.com/watch?v=nqye02H_H6I", "embedUrl": "https://www.youtube.com/embed/nqye02H_H6I?autoplay=1&rel=0&modestbranding=1", "thumbnail": "https://i.ytimg.com/vi/nqye02H_H6I/hqdefault.jpg"}];
+    const CATEGORIES = ['meditation', 'consciousness', 'awareness', 'life', 'nature'];
+    const CAT_LABELS = {
+      meditation: 'Meditation',
+      consciousness: 'Consciousness',
+      awareness: 'Awareness',
+      life: 'Life',
+      nature: 'Nature'
+    };
+    const STORAGE_KEY = 'hc_curator_approved_v2';
+    const SKIP_KEY = 'hc_curator_skipped_v2';
+    const OVERRIDES_KEY = 'hc_curator_overrides_v2';
 
-    let activeTopic = 'All';
+    let activeLang = 'all';
+    let activeCat = 'all';
     const approved = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
     const skipped = new Set(JSON.parse(localStorage.getItem(SKIP_KEY) || '[]'));
+    const overrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}');
+
+    function getCat(c) { return (overrides[c.id] && overrides[c.id].category) || c.category; }
+    function getLang(c) { return (overrides[c.id] && overrides[c.id].language) || c.language; }
 
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(approved)));
       localStorage.setItem(SKIP_KEY, JSON.stringify(Array.from(skipped)));
+      localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
       document.getElementById('approvedCount').textContent = String(approved.size);
     }
 
@@ -335,19 +342,44 @@
     }
 
     function visibleItems() {
-      return activeTopic === 'All' ? CANDIDATES : CANDIDATES.filter(c => c.topic === activeTopic);
+      return CANDIDATES.filter(c => {
+        if (activeLang !== 'all' && getLang(c) !== activeLang) return false;
+        if (activeCat !== 'all' && getCat(c) !== activeCat) return false;
+        return true;
+      });
     }
 
     function renderFilters() {
-      const wrap = document.getElementById('topicFilters');
-      const all = ['All', ...TOPICS];
-      wrap.innerHTML = all.map(t => {
-        const count = t === 'All' ? CANDIDATES.length : CANDIDATES.filter(c => c.topic === t).length;
-        return `<button type="button" class="chip ${activeTopic === t ? 'is-active' : ''}" data-topic="${esc(t)}">${esc(t)} (${count})</button>`;
+      const bar = document.getElementById('filterBar');
+      const langs = [
+        { id: 'all', label: 'All Languages' },
+        { id: 'en', label: 'English' },
+        { id: 'ta', label: 'தமிழ்' }
+      ];
+      const langHtml = langs.map(l => {
+        const count = l.id === 'all' ? CANDIDATES.length : CANDIDATES.filter(c => getLang(c) === l.id).length;
+        return `<button type="button" class="chip ${activeLang === l.id ? 'is-active' : ''}" data-lang="${l.id}">${esc(l.label)} (${count})</button>`;
       }).join('');
-      wrap.querySelectorAll('.chip').forEach(btn => {
+
+      const cats = [{ id: 'all', label: 'All Topics' }, ...CATEGORIES.map(id => ({ id, label: CAT_LABELS[id] }))];
+      const catHtml = cats.map(ct => {
+        const count = ct.id === 'all'
+          ? CANDIDATES.filter(c => activeLang === 'all' || getLang(c) === activeLang).length
+          : CANDIDATES.filter(c => (activeLang === 'all' || getLang(c) === activeLang) && getCat(c) === ct.id).length;
+        return `<button type="button" class="chip ${activeCat === ct.id ? 'is-active' : ''}" data-cat="${ct.id}">${esc(ct.label)} (${count})</button>`;
+      }).join('');
+
+      bar.innerHTML = langHtml + '<span class="filter-sep"></span>' + catHtml;
+      bar.querySelectorAll('[data-lang]').forEach(btn => {
         btn.addEventListener('click', () => {
-          activeTopic = btn.dataset.topic;
+          activeLang = btn.dataset.lang;
+          renderFilters();
+          renderGrid();
+        });
+      });
+      bar.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
           renderFilters();
           renderGrid();
         });
@@ -360,6 +392,9 @@
       grid.innerHTML = items.map(c => {
         const isApp = approved.has(c.id);
         const isSkip = skipped.has(c.id);
+        const curCat = getCat(c);
+        const curLang = getLang(c);
+        const catOpts = CATEGORIES.map(k => `<option value="${k}" ${curCat === k ? 'selected' : ''}>${CAT_LABELS[k]}</option>`).join('');
         return `
           <article class="card ${isApp ? 'is-approved' : ''} ${isSkip ? 'is-skipped' : ''}" data-id="${esc(c.id)}">
             <div class="media" data-media-for="${esc(c.id)}">
@@ -368,7 +403,7 @@
                 <span class="play-circle">&#9654;</span>
                 <span>Preview Short</span>
               </button>
-              <span class="topic-badge">${esc(c.topic)}</span>
+              <span class="lang-badge">${curLang === 'ta' ? 'தமிழ்' : 'EN'} &middot; ${esc(CAT_LABELS[curCat] || curCat)}</span>
               <span class="dur-badge">${esc(c.durationLabel)}</span>
             </div>
             <div class="body">
@@ -376,6 +411,13 @@
               <div class="meta">
                 <span>${esc(c.channel)}</span>
                 <a href="${esc(c.url)}" target="_blank" rel="noopener">YouTube &nearr;</a>
+              </div>
+              <div class="edit-row">
+                <select class="edit-select" data-edit-cat="${esc(c.id)}" aria-label="Category">${catOpts}</select>
+                <select class="edit-select" data-edit-lang="${esc(c.id)}" aria-label="Language">
+                  <option value="en" ${curLang === 'en' ? 'selected' : ''}>EN</option>
+                  <option value="ta" ${curLang === 'ta' ? 'selected' : ''}>தமிழ்</option>
+                </select>
               </div>
               <div class="actions">
                 <label class="approve-label">
@@ -396,6 +438,24 @@
           if (item && box) {
             box.innerHTML = `<iframe src="${esc(item.embedUrl)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
           }
+        });
+      });
+
+      grid.querySelectorAll('[data-edit-cat]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const id = sel.dataset.editCat;
+          overrides[id] = { ...(overrides[id] || {}), category: sel.value };
+          persist();
+          renderFilters();
+        });
+      });
+
+      grid.querySelectorAll('[data-edit-lang]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const id = sel.dataset.editLang;
+          overrides[id] = { ...(overrides[id] || {}), language: sel.value };
+          persist();
+          renderFilters();
         });
       });
 
@@ -420,12 +480,8 @@
       grid.querySelectorAll('[data-skip]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.skip;
-          if (skipped.has(id)) {
-            skipped.delete(id);
-          } else {
-            skipped.add(id);
-            approved.delete(id);
-          }
+          if (skipped.has(id)) skipped.delete(id);
+          else { skipped.add(id); approved.delete(id); }
           persist();
           renderGrid();
         });
@@ -453,8 +509,8 @@
       }
       const lines = [
         '# HeartClear Approved Conscious Reels',
-        '# Format: URL | Title | Topic',
-        ...chosen.map(c => `${c.url} | ${c.title.replace(/\|/g, '-')} | ${c.topic}`)
+        '# Format: URL | Title | category | language',
+        ...chosen.map(c => `${c.url} | ${c.title.replace(/\|/g, '-')} | ${getCat(c)} | ${getLang(c)}`)
       ];
       const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');

@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="HeartClear" />
   <meta name="description" content="HeartClear · Music · Reels — Unified conscious sanctuary for Breathwork, VaultPlay Music, Conscious Reels, Scriptures, Audiobooks &amp; Reading." />
   <title>HeartClear · VaultPlay</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=336" />
+  <link rel="manifest" href="./manifest.webmanifest?v=337" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=297" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=295" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=330" />
@@ -67,7 +67,7 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=336"
+    href="./hc-app.css?v=337"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -148,6 +148,18 @@
         <button type="button" id="vpReelsToMusicBtn" class="vp-reels-nav-pill" aria-label="Switch to Music">Music</button>
       </div>
     </header>
+    <div id="vpReelsFilterBar" class="vp-reels-filterbar" role="toolbar" aria-label="Filter reels by language and topic">
+      <button type="button" class="vp-reels-filter-pill is-active" data-reels-lang="all">All</button>
+      <button type="button" class="vp-reels-filter-pill" data-reels-lang="en">English</button>
+      <button type="button" class="vp-reels-filter-pill" data-reels-lang="ta">&#2980;&#2990;&#3007;&#2996;&#3021;</button>
+      <span class="vp-reels-filter-sep" aria-hidden="true"></span>
+      <button type="button" class="vp-reels-filter-pill is-active" data-reels-cat="all">All</button>
+      <button type="button" class="vp-reels-filter-pill" data-reels-cat="meditation">Meditation</button>
+      <button type="button" class="vp-reels-filter-pill" data-reels-cat="consciousness">Consciousness</button>
+      <button type="button" class="vp-reels-filter-pill" data-reels-cat="awareness">Awareness</button>
+      <button type="button" class="vp-reels-filter-pill" data-reels-cat="life">Life</button>
+      <button type="button" class="vp-reels-filter-pill" data-reels-cat="nature">Nature</button>
+    </div>
     <div id="vpReelsFeed" class="vp-reels-feed" tabindex="0" aria-label="Vertical reels stream"></div>
   </section>
 
@@ -177,7 +189,7 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v336">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v337">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
@@ -257,7 +269,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v336</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v337</div>
       </div>
     </aside>
 
@@ -441,12 +453,12 @@
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./hc-app.js?v=336" defer></script>
+  <script src="./hc-app.js?v=337" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
       var reloading = false;
-      var reloadGuardKey = 'hc_sw_reloaded_v336';
+      var reloadGuardKey = 'hc_sw_reloaded_v337';
 
       function isMediaActive() {
         try {
@@ -471,7 +483,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=336', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=337', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }

@@ -208,8 +208,17 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       const reelsSnap = await page.evaluate(() => getComputedStyle(document.getElementById('vpReelsFeed')).scrollSnapType);
       assert.match(reelsSnap, /y\s+mandatory/i, 'Reels feed must enforce scroll-snap-type: y mandatory');
       assert.equal(await page.locator('#vpReelsPortalBtn').isVisible(), true, 'Reels must display top-left Portal back button');
+      assert.equal(await page.locator('#vpReelsFilterBar').isVisible(), true, 'Reels must display category & language filter bar');
       assert.equal(await page.locator('.vp-reel-mute-btn').first().isVisible(), true, 'Reels must display Mute/Unmute button');
       assert.equal(await page.locator('.vp-reel-replay-btn').first().isVisible(), true, 'Reels must display Replay button');
+
+      // Test Category & Language filtering (Consciousness -> 5 reels; Tamil -> clean empty state with Show All)
+      await page.locator('#vpReelsFilterBar [data-reels-cat="consciousness"]').click();
+      await page.waitForFunction(() => document.querySelectorAll('#vpReelsFeed .vp-reel-slide[data-reel-id]').length === 5);
+      await page.locator('#vpReelsFilterBar [data-reels-lang="ta"]').click();
+      await page.locator('#vpReelsShowAllBtn').waitFor({ state: 'visible' });
+      await page.locator('#vpReelsShowAllBtn').click();
+      await page.waitForFunction(() => document.querySelectorAll('#vpReelsFeed .vp-reel-slide[data-reel-id]').length >= 30);
 
       // Test Watched Tracking + "All caught up — Replay all" reset card
       await page.evaluate(() => {

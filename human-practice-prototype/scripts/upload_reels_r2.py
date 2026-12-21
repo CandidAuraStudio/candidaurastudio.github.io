@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 HeartClear Conscious Reels — Approved Downloader, FFmpeg Compressor & R2 Uploader
-Reads approved-reels.txt (exported from scripts/reels-curator.html), downloads each
-approved video watermark-free via yt-dlp, compresses with ffmpeg (720p H.264 crf 24
-+faststart for instant mobile streaming), uploads to Cloudflare R2 bucket
-`heartclear-reels` via wrangler, and updates both R2 `reels-manifest.json` and
-local fallback `hc-reels-direct-sources-v1.json`.
+Reads approved-reels.txt (or .json) exported from scripts/reels-curator.html,
+downloads each approved video watermark-free via yt-dlp, compresses with ffmpeg
+(720p H.264 crf 24 +faststart), uploads to Cloudflare R2 bucket `heartclear-reels`
+via wrangler, and writes `category` and `language` into both R2 `reels-manifest.json`
+and local fallback `hc-reels-direct-sources-v1.json`.
 
 Usage:
   python3 scripts/upload_reels_r2.py [path/to/approved-reels.txt]
@@ -26,6 +26,24 @@ R2_BUCKET = "heartclear-reels"
 R2_PUBLIC_BASE = "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev"
 R2_MANIFEST_URL = f"{R2_PUBLIC_BASE}/reels-manifest.json"
 LOCAL_FALLBACK_MANIFEST = os.path.join(APP_DIR, "hc-reels-direct-sources-v1.json")
+VALID_CATEGORIES = {"meditation", "consciousness", "awareness", "life", "nature"}
+VALID_LANGUAGES = {"en", "ta"}
+
+
+def normalize_category(raw):
+    c = str(raw or "").strip().lower()
+    return c if c in VALID_CATEGORIES else "consciousness"
+
+
+def normalize_language(raw, title=""):
+    l = str(raw or "").strip().lower()
+    if l in ("ta", "tamil"):
+        return "ta"
+    if l in ("en", "english"):
+        return "en"
+    if re.search(r"[\u0B80-\u0BFF]", str(title or "")):
+        return "ta"
+    return "en"
 
 
 def resolve_approved_file(argv):
@@ -38,6 +56,8 @@ def resolve_approved_file(argv):
     for candidate in [
         os.path.join(SCRIPT_DIR, "approved-reels.txt"),
         os.path.expanduser("~/Downloads/approved-reels.txt"),
+        os.path.join(SCRIPT_DIR, "approved-reels.json"),
+        os.path.expanduser("~/Downloads/approved-reels.json"),
     ]:
         if os.path.isfile(candidate):
             return candidate
@@ -48,6 +68,25 @@ def resolve_approved_file(argv):
 
 
 def parse_approved_list(path):
+    if path.lower().endswith(".json"):
+        raw = json.load(open(path, "r", encoding="utf-8"))
+        rows = raw if isinstance(raw, list) else (raw.get("items") or raw.get("candidates") or [])
+        entries = []
+        for r in rows:
+            url = str(r.get("url") or "").strip()
+            if not url.startswith("http"):
+                continue
+            title = str(r.get("title") or "Conscious Short").strip()
+            entries.append(
+                {
+                    "url": url,
+                    "title": title,
+                    "category": normalize_category(r.get("category")),
+                    "language": normalize_language(r.get("language"), title),
+                }
+            )
+        return entries
+
     entries = []
     with open(path, "r", encoding="utf-8") as f:
         for raw in f:
@@ -59,8 +98,9 @@ def parse_approved_list(path):
             if not url.startswith("http"):
                 continue
             title = parts[1] if len(parts) > 1 and parts[1] else "Conscious Short"
-            topic = parts[2] if len(parts) > 2 and parts[2] else "Consciousness"
-            entries.append({"url": url, "title": title, "category": topic})
+            category = normalize_category(parts[2] if len(parts) > 2 else "")
+            language = normalize_language(parts[3] if len(parts) > 3 else "", title)
+            entries.append({"url": url, "title": title, "category": category, "language": language})
     return entries
 
 
@@ -153,7 +193,7 @@ def wrangler_put(r2_key, local_file, content_type):
         content_type,
         "--remote",
     ]
-    subprocess.run(cmd, check=True, env=env)
+    subprocess.run(cmd, check=True, env=env, cwd="/tmp")
 
 
 def main():
@@ -180,10 +220,10 @@ def main():
             os.makedirs(item_dir, exist_ok=True)
             final_mp4 = os.path.join(item_dir, r2_key)
 
-            print(f"[{idx}/{len(approved)}] Downloading {entry['title']} ({entry['url']})")
+            print(f"[{idx}/{len(approved)}] Downloading [{entry['language'].upper()} · {entry['category']}] {entry['title']}")
             try:
                 raw_path = download_video(entry["url"], item_dir)
-                print(f"  Compressing -> 720p H.264 crf 24 +faststart")
+                print("  Compressing -> 720p H.264 crf 24 +faststart")
                 compress_video(raw_path, final_mp4)
                 size_mb = os.path.getsize(final_mp4) / (1024 * 1024)
                 print(f"  Uploading {r2_key} ({size_mb:.2f} MB) -> R2/{R2_BUCKET}")
@@ -196,6 +236,7 @@ def main():
                 {
                     "id": reel_id,
                     "category": entry["category"],
+                    "language": entry["language"],
                     "title": entry["title"],
                     "type": "video/mp4",
                     "url": f"{R2_PUBLIC_BASE}/{r2_key}",
@@ -211,14 +252,17 @@ def main():
             return
 
         manifest_payload = {
-            "schema": 2,
+            "schema": 3,
             "externalManifestUrl": R2_MANIFEST_URL,
+            "categories": ["meditation", "consciousness", "awareness", "life", "nature"],
+            "languages": ["en", "ta"],
             "maxItems": 200,
             "items": items,
         }
         tmp_manifest = os.path.join(tmp, "reels-manifest.json")
         with open(tmp_manifest, "w", encoding="utf-8") as f:
             json.dump(manifest_payload, f, indent=2, ensure_ascii=False)
+            f.write("\n")
 
         print(f"Uploading updated reels-manifest.json ({len(items)} total reels) -> R2")
         wrangler_put("reels-manifest.json", tmp_manifest, "application/json")

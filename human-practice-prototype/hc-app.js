@@ -1,14 +1,14 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v336) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v337) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=336';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=336';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=336';
+  const CATALOG_URL = './hc-content-catalog.json?v=337';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=337';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=337';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=336';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=337';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -112,6 +112,8 @@
     reelsQueue: [],
     reelsActiveIdx: 0,
     reelsMuted: false,
+    reelsLangFilter: 'all',
+    reelsCatFilter: 'all',
     reelsLoaded: false,
     reelsObserver: null,
     reelsWatchTimer: null
@@ -3015,17 +3017,66 @@
     return arr;
   }
 
+  const REEL_CATEGORIES = ['meditation', 'consciousness', 'awareness', 'life', 'nature'];
+  const REEL_CAT_LABELS = {
+    meditation: 'Meditation',
+    consciousness: 'Consciousness',
+    awareness: 'Awareness',
+    life: 'Life',
+    nature: 'Nature'
+  };
+  const REEL_LANG_LABELS = {
+    en: 'English',
+    ta: 'தமிழ்'
+  };
+
+  function normalizeReelCategory(rawCat, title) {
+    const clean = String(rawCat || '').toLowerCase().trim();
+    if (REEL_CATEGORIES.includes(clean)) return clean;
+    const t = String(title || '').toLowerCase();
+    if (/meditat|breath|stillness|silence|calm/.test(t)) return 'meditation';
+    if (/nature|ocean|forest|rain|bird|river|mountain/.test(t)) return 'nature';
+    if (/aware|mindful|present|presence|now/.test(t)) return 'awareness';
+    if (/life|wisdom|truth|human|peace/.test(t)) return 'life';
+    return 'consciousness';
+  }
+
+  function normalizeReelLanguage(rawLang, title) {
+    const clean = String(rawLang || '').toLowerCase().trim();
+    if (clean === 'ta' || clean === 'tamil') return 'ta';
+    if (clean === 'en' || clean === 'english') return 'en';
+    if (/[\u0B80-\u0BFF]/.test(String(title || ''))) return 'ta';
+    return 'en';
+  }
+
   function normalizeReelsList(raw) {
     const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.items) ? raw.items : (Array.isArray(raw?.reels) ? raw.reels : []));
     return list
       .filter((item) => item && item.url && /^https?:\/\//i.test(String(item.url)))
-      .map((item, idx) => ({
-        id: String(item.id || ('reel-' + String(idx + 1).padStart(3, '0'))),
-        title: String(item.title || ('Conscious Reel ' + (idx + 1))).replace(/_/g, ' ').trim(),
-        category: String(item.category || 'Consciousness').replace(/-/g, ' ').trim(),
-        url: String(item.url),
-        type: String(item.type || 'video/mp4')
-      }));
+      .map((item, idx) => {
+        const title = String(item.title || ('Conscious Reel ' + (idx + 1))).replace(/_/g, ' ').trim();
+        return {
+          id: String(item.id || ('reel-' + String(idx + 1).padStart(3, '0'))),
+          title,
+          category: normalizeReelCategory(item.category, title),
+          language: normalizeReelLanguage(item.language, title),
+          url: String(item.url),
+          type: String(item.type || 'video/mp4')
+        };
+      });
+  }
+
+  function syncReelsFilterPills() {
+    document.querySelectorAll('[data-reels-lang]').forEach((btn) => {
+      const active = btn.dataset.reelsLang === state.reelsLangFilter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-reels-cat]').forEach((btn) => {
+      const active = btn.dataset.reelsCat === state.reelsCatFilter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
   }
 
   async function ensureReelsLoaded() {
@@ -3184,13 +3235,9 @@
     const feed = document.getElementById('vpReelsFeed');
     if (!feed) return;
     pauseAllReelsVideos();
+    syncReelsFilterPills();
 
     const catalog = state.reelsCatalog || [];
-    const watchedSet = new Set(readWatchedReels());
-    const unwatched = catalog.filter((r) => !watchedSet.has(r.id));
-    state.reelsQueue = shuffleArray(unwatched);
-    state.reelsActiveIdx = 0;
-
     if (!catalog.length) {
       updateReelsCounter(0, 0);
       feed.innerHTML =
@@ -3214,8 +3261,49 @@
       return;
     }
 
+    const matching = catalog.filter((r) => {
+      if (state.reelsLangFilter !== 'all' && r.language !== state.reelsLangFilter) return false;
+      if (state.reelsCatFilter !== 'all' && r.category !== state.reelsCatFilter) return false;
+      return true;
+    });
+
+    if (!matching.length) {
+      state.reelsQueue = [];
+      state.reelsActiveIdx = 0;
+      updateReelsCounter(0, 0);
+      const langLbl = state.reelsLangFilter === 'all' ? '' : (REEL_LANG_LABELS[state.reelsLangFilter] || state.reelsLangFilter);
+      const catLbl = state.reelsCatFilter === 'all' ? '' : (REEL_CAT_LABELS[state.reelsCatFilter] || state.reelsCatFilter);
+      const filterDesc = [langLbl, catLbl].filter(Boolean).join(' · ') || 'this filter';
+      feed.innerHTML =
+        '<div class="vp-reel-slide" data-caught-up="1">' +
+          '<div class="vp-reel-caught-up">' +
+            '<div class="vp-reel-caught-icon">' + ICONS.reels + '</div>' +
+            '<h2>No reels yet in ' + esc(filterDesc) + '</h2>' +
+            '<p>Approve &amp; upload new ' + esc(filterDesc) + ' shorts via the local Reels Curator, or view all live reels now.</p>' +
+            '<div class="vp-reel-caught-actions">' +
+              '<button type="button" class="vp-play-all-btn" id="vpReelsShowAllBtn">Show All</button>' +
+              '<button type="button" class="vp-action-btn" id="vpReelsEmptyPortalBtn">Back to Portal</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.getElementById('vpReelsShowAllBtn')?.addEventListener('click', () => {
+        state.reelsLangFilter = 'all';
+        state.reelsCatFilter = 'all';
+        renderReelsFeed();
+      });
+      document.getElementById('vpReelsEmptyPortalBtn')?.addEventListener('click', openPortalOverlay);
+      return;
+    }
+
+    const watchedSet = new Set(readWatchedReels());
+    const unwatched = matching.filter((r) => !watchedSet.has(r.id));
+    state.reelsQueue = shuffleArray(unwatched);
+    state.reelsActiveIdx = 0;
+
     const slidesHtml = state.reelsQueue.map((reel, idx) => {
       const eagerSrc = idx <= 1 ? ' src="' + esc(reel.url) + '" preload="' + (idx === 0 ? 'auto' : 'metadata') + '"' : ' preload="none"';
+      const catLabel = REEL_CAT_LABELS[reel.category] || reel.category || 'Consciousness';
+      const langLabel = reel.language === 'ta' ? 'தமிழ்' : 'EN';
       return (
         '<article class="vp-reel-slide" data-reel-idx="' + idx + '" data-reel-id="' + esc(reel.id) + '">' +
           '<div class="vp-reel-stage">' +
@@ -3233,7 +3321,10 @@
               '</button>' +
             '</div>' +
             '<div class="vp-reel-bottom">' +
-              '<span class="vp-reel-tag">' + esc(reel.category || 'Consciousness') + '</span>' +
+              '<div class="vp-reel-tags">' +
+                '<span class="vp-reel-tag">' + esc(catLabel) + '</span>' +
+                '<span class="vp-reel-lang-badge">' + esc(langLabel) + '</span>' +
+              '</div>' +
               '<h2 class="vp-reel-title">' + esc(reel.title) + '</h2>' +
               '<p class="vp-reel-sub">Swipe up for next &middot; Tap video to pause</p>' +
             '</div>' +
@@ -3248,8 +3339,8 @@
           '<div class="vp-reel-caught-icon">' + ICONS.reels + '</div>' +
           '<h2>All caught up</h2>' +
           '<p>' + (state.reelsQueue.length
-            ? 'You reached the end of your unwatched conscious reels (' + catalog.length + ' total).'
-            : 'You have watched all ' + catalog.length + ' conscious reels in this library.') + '</p>' +
+            ? 'You reached the end of your unwatched conscious reels (' + matching.length + ' in this view).'
+            : 'You have watched all ' + matching.length + ' conscious reels in this view.') + '</p>' +
           '<div class="vp-reel-caught-actions">' +
             '<button type="button" class="vp-play-all-btn" id="vpReelsReplayAllBtn">All caught up &mdash; Replay all</button>' +
             '<button type="button" class="vp-action-btn" id="vpReelsCaughtPortalBtn">Back to Portal</button>' +
@@ -3462,13 +3553,25 @@
     document.getElementById('vpBubbleMusic')?.addEventListener('click', () => navigate('music'));
     document.getElementById('vpBubbleReels')?.addEventListener('click', () => navigate('reels'));
 
-    // Conscious Reels topbar controls
+    // Conscious Reels topbar & category/language filter controls
     document.getElementById('vpReelsPortalBtn')?.addEventListener('click', () => {
       pauseAllReelsVideos();
       openPortalOverlay();
     });
     document.getElementById('vpReelsToHeartBtn')?.addEventListener('click', () => navigate(state.lastHeartClearView || 'home'));
     document.getElementById('vpReelsToMusicBtn')?.addEventListener('click', () => navigate('music'));
+    document.querySelectorAll('[data-reels-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.reelsLangFilter = btn.dataset.reelsLang || 'all';
+        renderReelsFeed();
+      });
+    });
+    document.querySelectorAll('[data-reels-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.reelsCatFilter = btn.dataset.reelsCat || 'all';
+        renderReelsFeed();
+      });
+    });
 
     // Clear Log Out triggers (Top header, Portal header, Profile sheet)
     document.getElementById('vpTopLogoutBtn')?.addEventListener('click', performLogout);

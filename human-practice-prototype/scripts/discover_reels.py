@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-HeartClear Conscious Reels — Local Discovery & Curator Generator
-Uses yt-dlp (metadata-only, zero downloads) to discover 30-50 watermark-free
-YouTube Shorts on consciousness, pure awareness, stillness, and presence, then
-generates a self-contained dark obsidian/green review page at:
+HeartClear Conscious Reels — Local Bilingual (English + Tamil) Discovery & Curator Generator
+Uses yt-dlp (metadata-only, zero downloads) to discover watermark-free, high-signal
+YouTube Shorts in BOTH English (en) and Tamil (ta) across:
+  meditation | consciousness | awareness | life | nature
+with strict clickbait/spam filtering, then generates a self-contained dark obsidian/green
+review page at:
   scripts/reels-curator.html
 """
 
 import html
 import json
 import os
+import re
 import subprocess
-import sys
 import urllib.request
 from datetime import datetime, timezone
 
@@ -22,19 +24,37 @@ LOCAL_FALLBACK_MANIFEST = os.path.join(APP_DIR, "hc-reels-direct-sources-v1.json
 OUT_JSON = os.path.join(SCRIPT_DIR, "discovered-reels.json")
 OUT_HTML = os.path.join(SCRIPT_DIR, "reels-curator.html")
 
-SEARCH_QUERIES = [
-    ("Eckhart Tolle", "https://www.youtube.com/@EckhartTolle/shorts"),
-    ("Mooji", "https://www.youtube.com/@Moojiji/shorts"),
-    ("Sadhguru", "https://www.youtube.com/@sadhguru/shorts"),
-    ("Deepak Chopra", "https://www.youtube.com/@TheChopraWell/shorts"),
-    ("Rupert Spira", "https://www.youtube.com/@RupertSpira/shorts"),
-    ("Ram Dass & Jack Kornfield", "https://www.youtube.com/@BeHereNowNetwork/shorts"),
-    ("Adyashanti", "https://www.youtube.com/@Adyashanti/shorts"),
-    ("Alan Watts", "https://www.youtube.com/@AlanWattsOrg/shorts"),
+CATEGORIES = ["meditation", "consciousness", "awareness", "life", "nature"]
+
+# (source_label, default_category, default_lang, query_or_shorts_url)
+SOURCES = [
+    # English high-signal channels
+    ("Eckhart Tolle", "awareness", "en", "https://www.youtube.com/@EckhartTolle/shorts"),
+    ("Mooji", "consciousness", "en", "https://www.youtube.com/@Moojiji/shorts"),
+    ("Sadhguru", "consciousness", "en", "https://www.youtube.com/@sadhguru/shorts"),
+    ("The Chopra Well", "meditation", "en", "https://www.youtube.com/@TheChopraWell/shorts"),
+    ("Rupert Spira", "awareness", "en", "https://www.youtube.com/@RupertSpira/shorts"),
+    ("Be Here Now Network", "life", "en", "https://www.youtube.com/@BeHereNowNetwork/shorts"),
+    ("Adyashanti", "meditation", "en", "https://www.youtube.com/@Adyashanti/shorts"),
+    ("BBC Earth", "nature", "en", "https://www.youtube.com/@bbcearth/shorts"),
+    # Tamil (தமிழ்) respected spiritual, mindfulness, awareness & nature channels
+    ("Sadhguru Tamil", "consciousness", "ta", "https://www.youtube.com/@SadhguruTamil/shorts"),
+    ("Art of Living Tamil", "meditation", "ta", "https://www.youtube.com/@ArtofLivingTamil/shorts"),
+    ("Brahma Kumaris Tamil", "awareness", "ta", "https://www.youtube.com/@BrahmaKumarisTamil/shorts"),
+    ("Sadhguru Tamil Meditation", "meditation", "ta", "ytsearch12:Sadhguru Tamil தியானம் meditation shorts"),
+    ("Tamil Awareness & Life", "life", "ta", "ytsearch12:Tamil mindfulness awareness life wisdom peaceful shorts"),
+    ("Tamil Nature Calm", "nature", "ta", "ytsearch12:Tamil nature calm forest rain waterfall peaceful shorts"),
 ]
 
-TARGET_MAX = 48
-PER_TOPIC_CAP = 7
+SPAM_PATTERNS = re.compile(
+    r"(shocking|must watch|prank|roast|exposed|100%\s*real|omg|unbelievable|"
+    r"don't miss|clickbait|subscribe now|viral video|crazy reaction|secret trick|"
+    r"earn money|lottery|giveaway|!!!|\?\?\?)",
+    re.IGNORECASE,
+)
+
+PER_SOURCE_CAP = 5
+TARGET_MAX = 60
 
 
 def fetch_r2_count():
@@ -53,12 +73,46 @@ def fetch_r2_count():
             return 0
 
 
+def is_clickbait_or_spam(title):
+    if SPAM_PATTERNS.search(title):
+        return True
+    # Reject loud ALL-CAPS shouting titles (ignoring short acronyms/Tamil Unicode)
+    latin_letters = [c for c in title if "A" <= c <= "Z" or "a" <= c <= "z"]
+    if len(latin_letters) >= 16:
+        upper_ratio = sum(1 for c in latin_letters if "A" <= c <= "Z") / len(latin_letters)
+        if upper_ratio > 0.82:
+            return True
+    return False
+
+
+def infer_category(title, default_cat):
+    t = title.lower()
+    if any(k in t for k in ["meditat", "breath", "stillness", "silence", "தியானம்", "மூச்சு", "அமைதி"]):
+        return "meditation"
+    if any(k in t for k in ["nature", "forest", "ocean", "rain", "waterfall", "wildlife", "இயற்கை", "மழை", "காடு"]):
+        return "nature"
+    if any(k in t for k in ["aware", "present", "presence", "mindful", "விழிப்புணர்வு", "தற்போது"]):
+        return "awareness"
+    if any(k in t for k in ["conscious", "awakening", "self", "ego", "soul", "ஆன்மீகம்", "உணர்வு"]):
+        return "consciousness"
+    if any(k in t for k in ["life", "happy", "peace", "love", "wisdom", "வாழ்க்கை", "மகிழ்ச்சி", "அன்பு"]):
+        return "life"
+    return default_cat if default_cat in CATEGORIES else "consciousness"
+
+
+def infer_language(title, channel, default_lang):
+    text = f"{title} {channel}"
+    if re.search(r"[\u0B80-\u0BFF]", text) or "tamil" in text.lower():
+        return "ta"
+    return "ta" if default_lang == "ta" else "en"
+
+
 def run_yt_search(query):
     cmd = [
         "yt-dlp",
         "--flat-playlist",
         "--playlist-end",
-        "12",
+        "10",
         "--dump-json",
         "--no-warnings",
         "--ignore-errors",
@@ -81,15 +135,15 @@ def discover_candidates():
     seen_ids = set()
     candidates = []
 
-    for topic, query in SEARCH_QUERIES:
-        print(f"Searching [{topic}]: {query}", flush=True)
+    for label, default_cat, default_lang, query in SOURCES:
+        print(f"Searching [{default_lang.upper()} · {default_cat}] {label}...", flush=True)
         try:
             rows = run_yt_search(query)
         except Exception as exc:
-            print(f"  warning: search failed for {topic}: {exc}", flush=True)
+            print(f"  warning: search failed for {label}: {exc}", flush=True)
             continue
 
-        added_for_topic = 0
+        added = 0
         for row in rows:
             vid = str(row.get("id") or "").strip()
             if not vid or vid in seen_ids or len(vid) != 11:
@@ -105,17 +159,19 @@ def discover_candidates():
                 except (TypeError, ValueError):
                     dur_sec = None
 
-            # Keep crisp vertical shorts <= 65s (channel /shorts feeds guarantee short-form even when flat-playlist omits duration)
             if dur_sec is not None and (dur_sec < 10 or dur_sec > 65):
                 continue
             if dur_sec is None and not is_short_url:
                 continue
 
             title = str(row.get("title") or "").strip()
-            if not title or "[Deleted" in title or "[Private" in title:
+            if not title or "[Deleted" in title or "[Private" in title or is_clickbait_or_spam(title):
                 continue
 
-            channel = str(row.get("channel") or row.get("uploader") or topic).strip()
+            channel = str(row.get("channel") or row.get("uploader") or label).strip()
+            lang = infer_language(title, channel, default_lang)
+            cat = infer_category(title, default_cat)
+
             canonical_url = (
                 f"https://www.youtube.com/shorts/{vid}"
                 if is_short_url
@@ -130,31 +186,32 @@ def discover_candidates():
                     "channel": channel,
                     "duration": dur_sec or 45,
                     "durationLabel": f"{dur_sec // 60}:{dur_sec % 60:02d}" if dur_sec else "Short",
-                    "topic": topic,
+                    "category": cat,
+                    "language": lang,
+                    "source": label,
                     "isShort": is_short_url,
                     "url": canonical_url,
                     "embedUrl": f"https://www.youtube.com/embed/{vid}?autoplay=1&rel=0&modestbranding=1",
                     "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
                 }
             )
-            added_for_topic += 1
-            if added_for_topic >= PER_TOPIC_CAP or len(candidates) >= TARGET_MAX:
+            added += 1
+            if added >= PER_SOURCE_CAP or len(candidates) >= TARGET_MAX:
                 break
 
-        print(f"  found {added_for_topic} shorts for {topic} (total: {len(candidates)})", flush=True)
+        print(f"  found {added} high-signal shorts (total: {len(candidates)})", flush=True)
         if len(candidates) >= TARGET_MAX:
             break
 
-    # Prioritize true /shorts/ URLs first while keeping topic diversity
-    candidates.sort(key=lambda c: (0 if c["isShort"] else 1, c["topic"], c["duration"]))
+    candidates.sort(key=lambda c: (0 if c["isShort"] else 1, c["language"], c["category"], c["duration"]))
     return candidates[:TARGET_MAX]
 
 
 def build_curator_html(candidates, r2_count):
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    topics = sorted(list({c["topic"] for c in candidates}))
+    en_count = sum(1 for c in candidates if c["language"] == "en")
+    ta_count = sum(1 for c in candidates if c["language"] == "ta")
     data_json = json.dumps(candidates, ensure_ascii=False).replace("</", "<\\/")
-    topics_json = json.dumps(topics, ensure_ascii=False)
     upload_cmd = (
         f"python3 {os.path.join(SCRIPT_DIR, 'upload_reels_r2.py')} ~/Downloads/approved-reels.txt"
     )
@@ -164,7 +221,7 @@ def build_curator_html(candidates, r2_count):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HeartClear · Conscious Reels Curator (Local Review)</title>
+  <title>HeartClear · Conscious Reels Curator (EN + தமிழ்)</title>
   <style>
     :root {{
       --bg: #0A0C0E;
@@ -187,9 +244,9 @@ def build_curator_html(candidates, r2_count):
       -webkit-font-smoothing: antialiased;
     }}
     .wrap {{
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 20px 80px;
+      padding: 18px 20px 80px;
     }}
     .topbar {{
       position: sticky;
@@ -198,36 +255,22 @@ def build_curator_html(candidates, r2_count):
       background: rgba(10, 12, 14, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }}
-    .brand h1 {{
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }}
-    .brand p {{
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }}
-    .stats {{
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }}
+    .brand h1 {{ margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }}
+    .brand p {{ margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }}
+    .stats {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }}
     .stat-pill {{
       padding: 6px 12px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
     }}
@@ -238,13 +281,13 @@ def build_curator_html(candidates, r2_count):
       color: #6EE7B7;
     }}
     .btn {{
-      height: 38px;
-      padding: 0 16px;
+      height: 36px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }}
@@ -256,21 +299,27 @@ def build_curator_html(candidates, r2_count):
       font-weight: 700;
     }}
     .btn--primary:hover {{ background: var(--accent-hover); }}
-    .filters {{
+    .filter-row {{
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin: 18px 0 14px;
+      margin: 14px 0;
+    }}
+    .filter-sep {{
+      width: 1px;
+      height: 20px;
+      background: rgba(255,255,255,0.16);
+      margin: 0 4px;
     }}
     .chip {{
-      height: 32px;
+      height: 31px;
       padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }}
@@ -278,10 +327,11 @@ def build_curator_html(candidates, r2_count):
       background: var(--accent);
       border-color: var(--accent);
       color: #06130A;
+      font-weight: 700;
     }}
     .cmd-box {{
-      margin: 0 0 18px;
-      padding: 12px 14px;
+      margin: 0 0 16px;
+      padding: 11px 14px;
       border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -300,7 +350,7 @@ def build_curator_html(candidates, r2_count):
     }}
     .grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
       gap: 16px;
     }}
     .card {{
@@ -316,26 +366,15 @@ def build_curator_html(candidates, r2_count):
       border-color: rgba(29, 185, 84, 0.72);
       box-shadow: 0 0 0 1px rgba(29, 185, 84, 0.32), 0 12px 28px rgba(0, 0, 0, 0.35);
     }}
-    .card.is-skipped {{
-      opacity: 0.42;
-    }}
+    .card.is-skipped {{ opacity: 0.4; }}
     .media {{
       position: relative;
       aspect-ratio: 9 / 14;
       background: #050708;
       overflow: hidden;
     }}
-    .media img {{
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }}
-    .media iframe {{
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }}
+    .media img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+    .media iframe {{ width: 100%; height: 100%; border: 0; }}
     .play-preview {{
       position: absolute;
       inset: 0;
@@ -352,15 +391,14 @@ def build_curator_html(candidates, r2_count):
       font-weight: 700;
     }}
     .play-circle {{
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: rgba(29, 185, 84, 0.92);
       color: #06130A;
       display: grid;
       place-items: center;
-      font-size: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      font-size: 19px;
     }}
     .dur-badge {{
       position: absolute;
@@ -372,14 +410,14 @@ def build_curator_html(candidates, r2_count):
       font-size: 11.5px;
       font-weight: 700;
     }}
-    .topic-badge {{
+    .lang-badge {{
       position: absolute;
       left: 10px;
       top: 10px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(10, 12, 14, 0.84);
-      border: 1px solid rgba(29, 185, 84, 0.45);
+      background: rgba(10, 12, 14, 0.88);
+      border: 1px solid rgba(29, 185, 84, 0.50);
       color: #6EE7B7;
       font-size: 11px;
       font-weight: 700;
@@ -393,7 +431,7 @@ def build_curator_html(candidates, r2_count):
     }}
     .title {{
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       line-height: 1.35;
       color: var(--text);
@@ -403,15 +441,28 @@ def build_curator_html(candidates, r2_count):
       overflow: hidden;
     }}
     .meta {{
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--dim);
       display: flex;
       justify-content: space-between;
       gap: 8px;
     }}
-    .meta a {{
-      color: #6EE7B7;
-      text-decoration: none;
+    .meta a {{ color: #6EE7B7; text-decoration: none; }}
+    .edit-row {{
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-top: 2px;
+    }}
+    .edit-select {{
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
     }}
     .actions {{
       margin-top: auto;
@@ -429,7 +480,6 @@ def build_curator_html(candidates, r2_count):
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      user-select: none;
     }}
     .approve-label input {{
       width: 18px;
@@ -453,12 +503,12 @@ def build_curator_html(candidates, r2_count):
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>HeartClear · Conscious Reels Curator</h1>
-      <p>Local-only preview &amp; approval tool &middot; Generated {html.escape(generated_at)}</p>
+      <h1>HeartClear · Conscious Reels Curator (EN + தமிழ்)</h1>
+      <p>Local-only preview, category/language editor &amp; export &middot; Generated {html.escape(generated_at)}</p>
     </div>
     <div class="stats">
       <span class="stat-pill">Live in R2: <strong>{r2_count} reels</strong></span>
-      <span class="stat-pill">Candidates: <strong id="totalCount">{len(candidates)}</strong></span>
+      <span class="stat-pill">Candidates: <strong>{len(candidates)}</strong> ({en_count} EN · {ta_count} தமிழ்)</span>
       <span class="stat-pill stat-pill--accent">Approved: <strong id="approvedCount">0</strong></span>
       <button type="button" class="btn" id="selectVisibleBtn">Approve Visible</button>
       <button type="button" class="btn" id="clearAllBtn">Clear</button>
@@ -467,9 +517,9 @@ def build_curator_html(candidates, r2_count):
   </header>
 
   <main class="wrap">
-    <div class="filters" id="topicFilters"></div>
+    <div class="filter-row" id="filterBar"></div>
     <div class="cmd-box">
-      <span>After clicking <strong>Export Approved List</strong> (downloads <code>approved-reels.txt</code>), run:</span>
+      <span>After clicking <strong>Export Approved List</strong> (downloads <code>approved-reels.txt</code> with <code>URL | Title | category | language</code>), run:</span>
       <code>{html.escape(upload_cmd)}</code>
     </div>
     <div class="grid" id="grid"></div>
@@ -477,17 +527,31 @@ def build_curator_html(candidates, r2_count):
 
   <script>
     const CANDIDATES = {data_json};
-    const TOPICS = {topics_json};
-    const STORAGE_KEY = 'hc_curator_approved_v1';
-    const SKIP_KEY = 'hc_curator_skipped_v1';
+    const CATEGORIES = ['meditation', 'consciousness', 'awareness', 'life', 'nature'];
+    const CAT_LABELS = {{
+      meditation: 'Meditation',
+      consciousness: 'Consciousness',
+      awareness: 'Awareness',
+      life: 'Life',
+      nature: 'Nature'
+    }};
+    const STORAGE_KEY = 'hc_curator_approved_v2';
+    const SKIP_KEY = 'hc_curator_skipped_v2';
+    const OVERRIDES_KEY = 'hc_curator_overrides_v2';
 
-    let activeTopic = 'All';
+    let activeLang = 'all';
+    let activeCat = 'all';
     const approved = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
     const skipped = new Set(JSON.parse(localStorage.getItem(SKIP_KEY) || '[]'));
+    const overrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{{}}');
+
+    function getCat(c) {{ return (overrides[c.id] && overrides[c.id].category) || c.category; }}
+    function getLang(c) {{ return (overrides[c.id] && overrides[c.id].language) || c.language; }}
 
     function persist() {{
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(approved)));
       localStorage.setItem(SKIP_KEY, JSON.stringify(Array.from(skipped)));
+      localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
       document.getElementById('approvedCount').textContent = String(approved.size);
     }}
 
@@ -496,19 +560,44 @@ def build_curator_html(candidates, r2_count):
     }}
 
     function visibleItems() {{
-      return activeTopic === 'All' ? CANDIDATES : CANDIDATES.filter(c => c.topic === activeTopic);
+      return CANDIDATES.filter(c => {{
+        if (activeLang !== 'all' && getLang(c) !== activeLang) return false;
+        if (activeCat !== 'all' && getCat(c) !== activeCat) return false;
+        return true;
+      }});
     }}
 
     function renderFilters() {{
-      const wrap = document.getElementById('topicFilters');
-      const all = ['All', ...TOPICS];
-      wrap.innerHTML = all.map(t => {{
-        const count = t === 'All' ? CANDIDATES.length : CANDIDATES.filter(c => c.topic === t).length;
-        return `<button type="button" class="chip ${{activeTopic === t ? 'is-active' : ''}}" data-topic="${{esc(t)}}">${{esc(t)}} (${{count}})</button>`;
+      const bar = document.getElementById('filterBar');
+      const langs = [
+        {{ id: 'all', label: 'All Languages' }},
+        {{ id: 'en', label: 'English' }},
+        {{ id: 'ta', label: 'தமிழ்' }}
+      ];
+      const langHtml = langs.map(l => {{
+        const count = l.id === 'all' ? CANDIDATES.length : CANDIDATES.filter(c => getLang(c) === l.id).length;
+        return `<button type="button" class="chip ${{activeLang === l.id ? 'is-active' : ''}}" data-lang="${{l.id}}">${{esc(l.label)}} (${{count}})</button>`;
       }}).join('');
-      wrap.querySelectorAll('.chip').forEach(btn => {{
+
+      const cats = [{{ id: 'all', label: 'All Topics' }}, ...CATEGORIES.map(id => ({{ id, label: CAT_LABELS[id] }}))];
+      const catHtml = cats.map(ct => {{
+        const count = ct.id === 'all'
+          ? CANDIDATES.filter(c => activeLang === 'all' || getLang(c) === activeLang).length
+          : CANDIDATES.filter(c => (activeLang === 'all' || getLang(c) === activeLang) && getCat(c) === ct.id).length;
+        return `<button type="button" class="chip ${{activeCat === ct.id ? 'is-active' : ''}}" data-cat="${{ct.id}}">${{esc(ct.label)}} (${{count}})</button>`;
+      }}).join('');
+
+      bar.innerHTML = langHtml + '<span class="filter-sep"></span>' + catHtml;
+      bar.querySelectorAll('[data-lang]').forEach(btn => {{
         btn.addEventListener('click', () => {{
-          activeTopic = btn.dataset.topic;
+          activeLang = btn.dataset.lang;
+          renderFilters();
+          renderGrid();
+        }});
+      }});
+      bar.querySelectorAll('[data-cat]').forEach(btn => {{
+        btn.addEventListener('click', () => {{
+          activeCat = btn.dataset.cat;
           renderFilters();
           renderGrid();
         }});
@@ -521,6 +610,9 @@ def build_curator_html(candidates, r2_count):
       grid.innerHTML = items.map(c => {{
         const isApp = approved.has(c.id);
         const isSkip = skipped.has(c.id);
+        const curCat = getCat(c);
+        const curLang = getLang(c);
+        const catOpts = CATEGORIES.map(k => `<option value="${{k}}" ${{curCat === k ? 'selected' : ''}}>${{CAT_LABELS[k]}}</option>`).join('');
         return `
           <article class="card ${{isApp ? 'is-approved' : ''}} ${{isSkip ? 'is-skipped' : ''}}" data-id="${{esc(c.id)}}">
             <div class="media" data-media-for="${{esc(c.id)}}">
@@ -529,7 +621,7 @@ def build_curator_html(candidates, r2_count):
                 <span class="play-circle">&#9654;</span>
                 <span>Preview Short</span>
               </button>
-              <span class="topic-badge">${{esc(c.topic)}}</span>
+              <span class="lang-badge">${{curLang === 'ta' ? 'தமிழ்' : 'EN'}} &middot; ${{esc(CAT_LABELS[curCat] || curCat)}}</span>
               <span class="dur-badge">${{esc(c.durationLabel)}}</span>
             </div>
             <div class="body">
@@ -537,6 +629,13 @@ def build_curator_html(candidates, r2_count):
               <div class="meta">
                 <span>${{esc(c.channel)}}</span>
                 <a href="${{esc(c.url)}}" target="_blank" rel="noopener">YouTube &nearr;</a>
+              </div>
+              <div class="edit-row">
+                <select class="edit-select" data-edit-cat="${{esc(c.id)}}" aria-label="Category">${{catOpts}}</select>
+                <select class="edit-select" data-edit-lang="${{esc(c.id)}}" aria-label="Language">
+                  <option value="en" ${{curLang === 'en' ? 'selected' : ''}}>EN</option>
+                  <option value="ta" ${{curLang === 'ta' ? 'selected' : ''}}>தமிழ்</option>
+                </select>
               </div>
               <div class="actions">
                 <label class="approve-label">
@@ -557,6 +656,24 @@ def build_curator_html(candidates, r2_count):
           if (item && box) {{
             box.innerHTML = `<iframe src="${{esc(item.embedUrl)}}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
           }}
+        }});
+      }});
+
+      grid.querySelectorAll('[data-edit-cat]').forEach(sel => {{
+        sel.addEventListener('change', () => {{
+          const id = sel.dataset.editCat;
+          overrides[id] = {{ ...(overrides[id] || {{}}), category: sel.value }};
+          persist();
+          renderFilters();
+        }});
+      }});
+
+      grid.querySelectorAll('[data-edit-lang]').forEach(sel => {{
+        sel.addEventListener('change', () => {{
+          const id = sel.dataset.editLang;
+          overrides[id] = {{ ...(overrides[id] || {{}}), language: sel.value }};
+          persist();
+          renderFilters();
         }});
       }});
 
@@ -581,12 +698,8 @@ def build_curator_html(candidates, r2_count):
       grid.querySelectorAll('[data-skip]').forEach(btn => {{
         btn.addEventListener('click', () => {{
           const id = btn.dataset.skip;
-          if (skipped.has(id)) {{
-            skipped.delete(id);
-          }} else {{
-            skipped.add(id);
-            approved.delete(id);
-          }}
+          if (skipped.has(id)) skipped.delete(id);
+          else {{ skipped.add(id); approved.delete(id); }}
           persist();
           renderGrid();
         }});
@@ -614,8 +727,8 @@ def build_curator_html(candidates, r2_count):
       }}
       const lines = [
         '# HeartClear Approved Conscious Reels',
-        '# Format: URL | Title | Topic',
-        ...chosen.map(c => `${{c.url}} | ${{c.title.replace(/\\|/g, '-')}} | ${{c.topic}}`)
+        '# Format: URL | Title | category | language',
+        ...chosen.map(c => `${{c.url}} | ${{c.title.replace(/\\|/g, '-')}} | ${{getCat(c)}} | ${{getLang(c)}}`)
       ];
       const blob = new Blob([lines.join('\\n') + '\\n'], {{ type: 'text/plain;charset=utf-8' }});
       const a = document.createElement('a');
@@ -644,6 +757,8 @@ def main():
                 "generatedAt": datetime.now(timezone.utc).isoformat(),
                 "r2LiveCount": r2_count,
                 "count": len(candidates),
+                "englishCount": sum(1 for c in candidates if c["language"] == "en"),
+                "tamilCount": sum(1 for c in candidates if c["language"] == "ta"),
                 "candidates": candidates,
             },
             f,
@@ -653,7 +768,9 @@ def main():
     page = build_curator_html(candidates, r2_count)
     with open(OUT_HTML, "w", encoding="utf-8") as f:
         f.write(page)
-    print(f"Saved {len(candidates)} candidates -> {OUT_JSON}")
+    en_n = sum(1 for c in candidates if c["language"] == "en")
+    ta_n = sum(1 for c in candidates if c["language"] == "ta")
+    print(f"Saved {len(candidates)} candidates ({en_n} EN, {ta_n} TA) -> {OUT_JSON}")
     print(f"Generated review page -> {OUT_HTML}")
 
 
