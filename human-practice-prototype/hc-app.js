@@ -1,20 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v352) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v353) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=352';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=352';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=352';
-  const CINEMA_URL = './cinema-catalog.json?v=352';
+  const CATALOG_URL = './hc-content-catalog.json?v=353';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=353';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=353';
+  const CINEMA_URL = './cinema-catalog.json?v=353';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=352';
+  const NEWS_URL = './news-latest.json?v=353';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=352';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=353';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=352';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=353';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const SAVED_REELS_KEY = 'hc:savedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
@@ -3762,7 +3762,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v352</strong><small>Cache: heartclear-v352-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v353</strong><small>Cache: heartclear-v353-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -5170,13 +5170,17 @@
     return arr;
   }
 
-  const REEL_CATEGORIES = ['meditation', 'consciousness', 'awareness', 'life', 'nature'];
+  const REEL_CATEGORIES = ['meditation', 'consciousness', 'awareness', 'life', 'nature', 'wisdom', 'gardening', 'cooking', 'wit'];
   const REEL_CAT_LABELS = {
     meditation: 'Meditation',
-    consciousness: 'Consciousness',
+    consciousness: 'Consciousness & Mind',
     awareness: 'Awareness',
     life: 'Life',
-    nature: 'Nature'
+    nature: 'Nature & Wonders',
+    wisdom: 'Inner Wisdom',
+    gardening: 'Gardening & DIY',
+    cooking: 'Authentic Cooking',
+    wit: 'Lightness & Wit'
   };
   const REEL_LANG_LABELS = {
     en: 'English',
@@ -5268,10 +5272,11 @@
       '<button type="button" class="vp-reels-filter-pill' + (state.reelsLangFilter === 'en' ? ' is-active' : '') + '" data-reels-lang="en">English</button>' +
       '<button type="button" class="vp-reels-filter-pill' + (state.reelsLangFilter === 'ta' ? ' is-active' : '') + '" data-reels-lang="ta">தமிழ்</button>' +
       '<span class="vp-reels-filter-sep" aria-hidden="true"></span>';
+    const isTa = state.reelsLangFilter === 'ta';
     const topicHtml =
-      '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === 'all' ? ' is-active' : '') + '" data-reels-cat="all">All Topics</button>' +
+      '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === 'all' ? ' is-active' : '') + '" data-reels-cat="all">' + (isTa ? 'அனைத்தும்' : 'All Topics') + '</button>' +
       state.reelsTopics.map((t) =>
-        '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === t.id ? ' is-active' : '') + '" data-reels-cat="' + esc(t.id) + '">' + esc(t.label) + '</button>'
+        '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === t.id ? ' is-active' : '') + '" data-reels-cat="' + esc(t.id) + '">' + esc(isTa && t.tamilLabel ? t.tamilLabel : t.label) + '</button>'
       ).join('');
     bar.innerHTML = langHtml + topicHtml;
     bar.querySelectorAll('[data-reels-lang]').forEach((btn) => {
@@ -5496,6 +5501,8 @@
       document.getElementById('vpReelsEmptyPortalBtn')?.addEventListener('click', openPortalOverlay);
       return;
     }
+
+    renderReelsDynamicFilterBar();
 
     const matching = catalog.filter((r) => {
       if (state.reelsLangFilter !== 'all' && r.language !== state.reelsLangFilter) return false;

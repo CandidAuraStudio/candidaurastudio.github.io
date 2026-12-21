@@ -3,11 +3,12 @@
   "generatedAt": "2026-12-21T17:36:00Z",
   "storageMbOnR2": 0,
   "topics": [
-    { "id": "consciousness", "label": "Consciousness & Mind", "fullLabel": "Human Consciousness, Love & Science" },
-    { "id": "wisdom", "label": "Inner Wisdom", "fullLabel": "Universal Inner-World Wisdom" },
-    { "id": "gardening", "label": "Gardening & DIY", "fullLabel": "Backyard Gardening & Practical DIY" },
-    { "id": "cooking", "label": "Authentic Cooking", "fullLabel": "Traditional & Seasonal Cooking" },
-    { "id": "nature", "label": "Nature & Wonders", "fullLabel": "Nature & Ancient Wonders" }
+    { "id": "consciousness", "label": "Consciousness & Mind", "tamilLabel": "விழிப்புணர்வு & மனம்", "fullLabel": "Human Consciousness, Love & Science" },
+    { "id": "wisdom", "label": "Inner Wisdom", "tamilLabel": "உள்ளறிவு", "fullLabel": "Universal Inner-World Wisdom" },
+    { "id": "gardening", "label": "Gardening & DIY", "tamilLabel": "தோட்டக்கலை", "fullLabel": "Backyard Gardening & Practical DIY" },
+    { "id": "cooking", "label": "Authentic Cooking", "tamilLabel": "பாரம்பரிய சமையல்", "fullLabel": "Traditional & Seasonal Cooking" },
+    { "id": "nature", "label": "Nature & Wonders", "tamilLabel": "இயற்கை & அதிசயம்", "fullLabel": "Nature & Ancient Wonders" },
+    { "id": "wit", "label": "Lightness & Wit", "tamilLabel": "நகைச்சுவை & அறிவு", "fullLabel": "Lightness & Wit — Clean Stand-Up & Satire" }
   ],
   "channels": [
     { "name": "The School of Life", "handle": "@theschooloflifetv", "channelId": "UC7IcJI8PUf5Z3zKxnZvTBog", "shortsPlaylistId": "UUSH7IcJI8PUf5Z3zKxnZvTBog", "topic": "consciousness", "language": "en" },
@@ -15,12 +16,17 @@
     { "name": "Dr. Julie Smith", "handle": "@DrJulie", "channelId": "UCl8TEoIOnMq_5ntJOYMq-Zg", "shortsPlaylistId": "UUSHl8TEoIOnMq_5ntJOYMq-Zg", "topic": "consciousness", "language": "en" },
     { "name": "LMES Academy (Tamil Science)", "handle": "@LMES", "channelId": "UCP8nzhGMAUQ1G7NvNwaYLFw", "shortsPlaylistId": "UUSHP8nzhGMAUQ1G7NvNwaYLFw", "topic": "consciousness", "language": "ta" },
     { "name": "Agni Originals (Tamil Awareness)", "handle": "@AgniOriginals", "channelId": "UCyAaf_P1roxa29WCM_v06yQ", "shortsPlaylistId": "UUSHyAaf_P1roxa29WCM_v06yQ", "topic": "consciousness", "language": "ta" },
+    { "name": "Hollow's Bar", "handle": "@HollowsBar", "channelId": "UCh_K67DbT8Ut1TE3RxMK9pQ", "shortsPlaylistId": "UUSHh_K67DbT8Ut1TE3RxMK9pQ", "topic": "consciousness", "language": "en" },
 
     { "name": "Shri AasaanJi", "handle": "@ShriAasaanJi", "channelId": "UC85DYPiVh1q78z0kuir1oaQ", "shortsPlaylistId": "UUSH85DYPiVh1q78z0kuir1oaQ", "topic": "wisdom", "language": "ta" },
     { "name": "Dhayavu Prabhavathi Amma", "handle": "@DhayavuPrabhavathiAmma", "channelId": "UCrhk6DTNxHAw7XNo3sCYwEA", "shortsPlaylistId": "UUSHrhk6DTNxHAw7XNo3sCYwEA", "topic": "wisdom", "language": "ta" },
     { "name": "Eckhart Tolle", "handle": "@EckhartTolle", "channelId": "UCj9fPezLH1HUh7mSo-tB1Mg", "shortsPlaylistId": "UUSHj9fPezLH1HUh7mSo-tB1Mg", "topic": "wisdom", "language": "en" },
     { "name": "Awaken The World", "handle": "@AwakenTheWorldFilm", "channelId": "UCmzsYSXn3zdCsLS063oCt8w", "shortsPlaylistId": "UUSHmzsYSXn3zdCsLS063oCt8w", "topic": "wisdom", "language": "en" },
     { "name": "Sadhguru Tamil", "handle": "@SadhguruTamil", "channelId": "UCsVCyZFXPPL_iYD8-O2UvrQ", "shortsPlaylistId": "UUSHsVCyZFXPPL_iYD8-O2UvrQ", "topic": "wisdom", "language": "ta" },
+    { "name": "Zikrullah TV", "handle": "@ZikrullahTV", "channelId": "UCKQkz17Nh6BJZBd0eHhWdJQ", "shortsPlaylistId": "UUSHKQkz17Nh6BJZBd0eHhWdJQ", "topic": "wisdom", "language": "en" },
+    { "name": "Yaqeen Institute", "handle": "@yaqeeninstituteofficial", "channelId": "UC3vHW2h22WE-pNi5WJtRIjg", "shortsPlaylistId": "UUSH3vHW2h22WE-pNi5WJtRIjg", "topic": "wisdom", "language": "en" },
+    { "name": "Let's Talk Faith Now", "handle": "@letstalkfaithnow", "channelId": "UC60lKbJ4btDCsO26-SxqkwQ", "shortsPlaylistId": "UUSH60lKbJ4btDCsO26-SxqkwQ", "topic": "wisdom", "language": "en" },
+    { "name": "IlmNest Studios", "handle": "@IlmNestStudios", "channelId": "UC-zPd3DPcvF9b0Al4VqiBaA", "shortsPlaylistId": "UUSH-zPd3DPcvF9b0Al4VqiBaA", "topic": "wisdom", "language": "en" },
 
     { "name": "Epic Gardening", "handle": "@epicgardening", "channelId": "UCSbyncU597LMwb3HhnAI_4w", "shortsPlaylistId": "UUSHSbyncU597LMwb3HhnAI_4w", "topic": "gardening", "language": "en" },
     { "name": "Self Sufficient Me", "handle": "@SelfSufficientMe", "channelId": "UCJZTjBlrnDHYmf0F-eYXA3Q", "shortsPlaylistId": "UUSHJZTjBlrnDHYmf0F-eYXA3Q", "topic": "gardening", "language": "en" },
@@ -39,6 +45,9 @@
     { "name": "BBC Earth", "handle": "@bbcearth", "channelId": "UCwmZiChSryoWQCZMIQezgTg", "shortsPlaylistId": "UUSHwmZiChSryoWQCZMIQezgTg", "topic": "nature", "language": "en" },
     { "name": "National Geographic", "handle": "@NatGeo", "channelId": "UCpVm7bg6pXKo1Pr6k5kxG9A", "shortsPlaylistId": "UUSHpVm7bg6pXKo1Pr6k5kxG9A", "topic": "nature", "language": "en" },
     { "name": "Smithsonian Channel", "handle": "@SmithsonianChannel", "channelId": "UCWqPRUsJlZaDp-PVbqEch9g", "shortsPlaylistId": "UUSHWqPRUsJlZaDp-PVbqEch9g", "topic": "nature", "language": "en" },
-    { "name": "Praveen Mohan Tamil (Ancient Temples)", "handle": "@PraveenMohanTamil", "channelId": "UCJ0J7L71A3weQruJpv1J3QA", "shortsPlaylistId": "UUSHJ0J7L71A3weQruJpv1J3QA", "topic": "nature", "language": "ta" }
+    { "name": "Praveen Mohan Tamil (Ancient Temples)", "handle": "@PraveenMohanTamil", "channelId": "UCJ0J7L71A3weQruJpv1J3QA", "shortsPlaylistId": "UUSHJ0J7L71A3weQruJpv1J3QA", "topic": "nature", "language": "ta" },
+
+    { "name": "Max Amini", "handle": "@MaxAmini", "channelId": "UCQTmZczX5kGRgaPIgpy6CyQ", "shortsPlaylistId": "UUSHQTmZczX5kGRgaPIgpy6CyQ", "topic": "wit", "language": "en" },
+    { "name": "Parichay", "handle": "@Parichaychats2", "channelId": "UCab5B4BuOBViyprLijLnBPg", "shortsPlaylistId": "UUSHab5B4BuOBViyprLijLnBPg", "topic": "wit", "language": "en" }
   ]
 }

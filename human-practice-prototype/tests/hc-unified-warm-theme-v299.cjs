@@ -93,9 +93,9 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v352 auto-update contract (Universal HeartClear Bar + AI Feel + News Fixes + Diverse Reels)
-assert.match(html, /href="\.\/hc-app\.css\?v=352"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=352"/);
+// 6. Consolidated runtime & Service Worker v353 auto-update contract (Universal HeartClear Bar + AI Feel + News Fixes + Diverse Reels + Lightness & Wit)
+assert.match(html, /href="\.\/hc-app\.css\?v=353"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=353"/);
 assert.match(html, /Search music, breathwork, cinema, reels — or tell me how you feel/);
 assert.match(js, /analyzeHeartClearIntent/);
 assert.match(js, /diversityShuffleReels/);
@@ -142,30 +142,34 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '352', 'App shell version must be 352');
+assert.equal(shell[1], '353', 'App shell version must be 353');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v352/);
-assert.match(sw, /const APP_CACHE='heartclear-v352-vaultplay'/);
+assert.match(html, /HeartClear · HC v353/);
+assert.match(sw, /const APP_CACHE='heartclear-v353-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=352'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=352'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=352'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=352'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=352'/);
-assert.match(sw, /'\.\/reels-catalog\.json\?v=352'/);
-assert.match(sw, /'\.\/reels-sources\.json\?v=352'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=352'/);
-assert.match(sw, /'\.\/cinema-catalog\.json\?v=352'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=352'/);
-assert.match(sw, /'\.\/news-sources\.json\?v=352'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=353'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=353'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=353'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=353'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=353'/);
+assert.match(sw, /'\.\/reels-catalog\.json\?v=353'/);
+assert.match(sw, /'\.\/reels-sources\.json\?v=353'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=353'/);
+assert.match(sw, /'\.\/cinema-catalog\.json\?v=353'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=353'/);
+assert.match(sw, /'\.\/news-sources\.json\?v=353'/);
 
 // 6a-2. Zero-storage RSS Reels Hub catalog verification (balanced EN+TA, <=3 per channel, 0 blocked/diet, 0 MB R2)
 const reelsHub = JSON.parse(read('reels-catalog.json'));
 assert.ok(Array.isArray(reelsHub.items) && reelsHub.items.length >= 60, 'reels-catalog.json must have >= 60 diverse zero-storage reels');
 assert.equal(reelsHub.storageMbOnR2, 0, 'reels-catalog.json must use 0 MB R2');
 assert.ok(reelsHub.items.some((r) => r.language === 'en') && reelsHub.items.some((r) => r.language === 'ta'), 'reels-catalog.json must include both EN and TA');
+assert.ok((reelsHub.topics || []).some((t) => t.id === 'wit' && t.label === 'Lightness & Wit'), 'reels-catalog.json must include Lightness & Wit topic');
+for (const curatedCh of ['Zikrullah TV', 'Yaqeen Institute', "Let's Talk Faith Now", 'IlmNest Studios', "Hollow's Bar", 'Max Amini', 'Parichay']) {
+  assert.ok(reelsHub.items.some((r) => r.channel === curatedCh), `Curated channel ${curatedCh} must be present in reels-catalog.json`);
+}
 const reelChCounts = {};
 for (const r of reelsHub.items) {
   reelChCounts[r.channel] = (reelChCounts[r.channel] || 0) + 1;
