@@ -1,15 +1,15 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v341) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v342) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=341';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=341';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=341';
-  const NEWS_URL = './news-latest.json?v=341';
+  const CATALOG_URL = './hc-content-catalog.json?v=342';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=342';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=342';
+  const NEWS_URL = './news-latest.json?v=342';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=341';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=342';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -122,7 +122,10 @@
     activeNewsVideoId: '',
     insightPathOverride: '',
     insightIndex: 0,
-    notifyStatusMsg: ''
+    notifyStatusMsg: '',
+    weatherInfo: null,
+    atmosphereMonthOverride: 'auto',
+    atmosphereWeatherOverride: 'auto'
   };
 
   const audioEl = new Audio();
@@ -2050,6 +2053,194 @@
   }
 
   /* =========================
+     12-MONTH NATURE PALETTE & LIVE LOCAL WEATHER ATMOSPHERE
+     ========================= */
+  const NATURE_MONTH_PALETTE = [
+    { month: 0, short: 'Jan', name: 'Frost Pine', accent: '#4ECDC4', hover: '#6EE7DF', rgb: '78, 205, 196' },
+    { month: 1, short: 'Feb', name: 'Dawn Mist', accent: '#7C9EF8', hover: '#9BB5FF', rgb: '124, 158, 248' },
+    { month: 2, short: 'Mar', name: 'Spring Sprout', accent: '#34D399', hover: '#5EEAD4', rgb: '52, 211, 153' },
+    { month: 3, short: 'Apr', name: 'Spring Rain Leaf', accent: '#1DB954', hover: '#1ED760', rgb: '29, 185, 84' },
+    { month: 4, short: 'May', name: 'Sunlit Meadow', accent: '#84CC16', hover: '#A3E635', rgb: '132, 204, 22' },
+    { month: 5, short: 'Jun', name: 'Summer Canopy', accent: '#10B981', hover: '#34D399', rgb: '16, 185, 129' },
+    { month: 6, short: 'Jul', name: 'Warm High Sun', accent: '#F59E0B', hover: '#FBBF24', rgb: '245, 158, 11' },
+    { month: 7, short: 'Aug', name: 'Harvest Earth', accent: '#E8925A', hover: '#F4A977', rgb: '232, 146, 90' },
+    { month: 8, short: 'Sep', name: 'Autumn Cedar', accent: '#D97757', hover: '#E89376', rgb: '217, 119, 87' },
+    { month: 9, short: 'Oct', name: 'Monsoon Sky', accent: '#38BDF8', hover: '#67E8F9', rgb: '56, 189, 248' },
+    { month: 10, short: 'Nov', name: 'Dusk Mist', accent: '#A78BFA', hover: '#C4B5FD', rgb: '167, 139, 250' },
+    { month: 11, short: 'Dec', name: 'Pine & Starlight', accent: '#2DD4BF', hover: '#5EEAD4', rgb: '45, 212, 191' }
+  ];
+
+  const TZ_CITY_COORDS = {
+    'Asia/Colombo': { city: 'Colombo', lat: 6.9271, lon: 79.8612 },
+    'Asia/Kolkata': { city: 'Chennai', lat: 13.0827, lon: 80.2707 },
+    'Asia/Calcutta': { city: 'Chennai', lat: 13.0827, lon: 80.2707 },
+    'Asia/Singapore': { city: 'Singapore', lat: 1.3521, lon: 103.8198 },
+    'Asia/Kuala_Lumpur': { city: 'Kuala Lumpur', lat: 3.1390, lon: 101.6869 },
+    'Asia/Dubai': { city: 'Dubai', lat: 25.2048, lon: 55.2708 },
+    'Asia/Riyadh': { city: 'Riyadh', lat: 24.7136, lon: 46.6753 },
+    'Asia/Qatar': { city: 'Doha', lat: 25.2854, lon: 51.5310 },
+    'Asia/Tokyo': { city: 'Tokyo', lat: 35.6762, lon: 139.6503 },
+    'Europe/London': { city: 'London', lat: 51.5072, lon: -0.1276 },
+    'Europe/Paris': { city: 'Paris', lat: 48.8566, lon: 2.3522 },
+    'Europe/Berlin': { city: 'Berlin', lat: 52.5200, lon: 13.4050 },
+    'Europe/Zurich': { city: 'Zurich', lat: 47.3769, lon: 8.5417 },
+    'Europe/Amsterdam': { city: 'Amsterdam', lat: 52.3676, lon: 4.9041 },
+    'Europe/Rome': { city: 'Rome', lat: 41.9028, lon: 12.4964 },
+    'Europe/Madrid': { city: 'Madrid', lat: 40.4168, lon: -3.7038 },
+    'America/New_York': { city: 'New York', lat: 40.7128, lon: -74.0060 },
+    'America/Toronto': { city: 'Toronto', lat: 43.6532, lon: -79.3832 },
+    'America/Chicago': { city: 'Chicago', lat: 41.8781, lon: -87.6298 },
+    'America/Los_Angeles': { city: 'Los Angeles', lat: 34.0522, lon: -118.2437 },
+    'Australia/Sydney': { city: 'Sydney', lat: -33.8688, lon: 151.2093 },
+    'Australia/Melbourne': { city: 'Melbourne', lat: -37.8136, lon: 144.9631 },
+    'Pacific/Auckland': { city: 'Auckland', lat: -36.8509, lon: 174.7645 }
+  };
+
+  const WEATHER_PREFS_KEY = 'hc:atmospherePrefs:v1';
+  const WEATHER_CACHE_KEY = 'hc:weatherCache:v1';
+
+  function loadAtmospherePrefs() {
+    try {
+      const raw = window.localStorage.getItem(WEATHER_PREFS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.month != null) state.atmosphereMonthOverride = String(parsed.month);
+        if (parsed.weather) state.atmosphereWeatherOverride = String(parsed.weather);
+      }
+    } catch (_) {}
+  }
+
+  function saveAtmospherePrefs() {
+    try {
+      window.localStorage.setItem(WEATHER_PREFS_KEY, JSON.stringify({
+        month: state.atmosphereMonthOverride,
+        weather: state.atmosphereWeatherOverride
+      }));
+    } catch (_) {}
+  }
+
+  function mapWmoToAtmosphere(code, isDay) {
+    const c = Number(code);
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (c >= 95 && c <= 99)) {
+      return { mood: 'rain', desc: c >= 95 ? 'Thunderstorm' : (c >= 61 ? 'Rain' : 'Light Rain') };
+    }
+    if (c >= 71 && c <= 77) {
+      return { mood: 'mist', desc: 'Snowfall' };
+    }
+    if (c === 45 || c === 48 || c === 3) {
+      return { mood: 'mist', desc: c === 3 ? 'Overcast' : 'Misty' };
+    }
+    if (isDay === 0) {
+      return { mood: 'night', desc: c <= 1 ? 'Clear Night' : 'Cloudy Night' };
+    }
+    return { mood: 'sun', desc: c <= 1 ? 'Clear Sun' : 'Partly Sunny' };
+  }
+
+  function resolveUserCityCoords() {
+    const tz = getLocalTimezone();
+    if (TZ_CITY_COORDS[tz]) return TZ_CITY_COORDS[tz];
+    const cityGuess = tz.includes('/') ? tz.split('/').pop().replace(/_/g, ' ') : 'Colombo';
+    return { city: cityGuess, lat: 6.9271, lon: 79.8612 };
+  }
+
+  function applyNatureAtmosphere() {
+    const monthIdx = state.atmosphereMonthOverride !== 'auto'
+      ? Math.max(0, Math.min(11, Number(state.atmosphereMonthOverride)))
+      : new Date().getMonth();
+    const base = NATURE_MONTH_PALETTE[monthIdx] || NATURE_MONTH_PALETTE[3];
+
+    let mood = state.atmosphereWeatherOverride !== 'auto'
+      ? state.atmosphereWeatherOverride
+      : (state.weatherInfo?.mood || (new Date().getHours() >= 19 || new Date().getHours() < 6 ? 'night' : 'sun'));
+
+    let accent = base.accent;
+    let hover = base.hover;
+    let rgb = base.rgb;
+
+    // Gentle weather tinting (Rain shifts slightly cooler monsoon teal-blue; Sun warms slightly)
+    if (mood === 'rain' && state.atmosphereMonthOverride === 'auto') {
+      accent = '#38BDF8';
+      hover = '#67E8F9';
+      rgb = '56, 189, 248';
+    } else if (mood === 'sun' && state.atmosphereWeatherOverride === 'sun') {
+      accent = '#F59E0B';
+      hover = '#FBBF24';
+      rgb = '245, 158, 11';
+    }
+
+    const rootEl = document.documentElement;
+    rootEl.style.setProperty('--vp-accent', accent);
+    rootEl.style.setProperty('--vp-accent-hover', hover);
+    rootEl.style.setProperty('--vp-accent-soft', 'rgba(' + rgb + ', 0.14)');
+    rootEl.style.setProperty('--vp-accent-rgb', rgb);
+    rootEl.dataset.natureMonth = base.short;
+    rootEl.dataset.weatherMood = mood;
+
+    const sky = document.getElementById('vpSkyAmbient');
+    if (sky) sky.dataset.weather = mood;
+  }
+
+  async function ensureLocalWeatherLoaded() {
+    const loc = resolveUserCityCoords();
+    try {
+      const cachedRaw = window.localStorage.getItem(WEATHER_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && cached.city === loc.city && (Date.now() - cached.fetchedAt) < 30 * 60 * 1000) {
+          state.weatherInfo = cached;
+          applyNatureAtmosphere();
+          return cached;
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon + '&current=temperature_2m,weather_code,is_day&timezone=auto';
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+      const res = await fetch(url, { signal: ctrl ? ctrl.signal : undefined });
+      if (timer) clearTimeout(timer);
+      if (res.ok) {
+        const json = await res.json();
+        const cur = json?.current;
+        if (cur && cur.temperature_2m != null) {
+          const mapped = mapWmoToAtmosphere(cur.weather_code, cur.is_day);
+          const info = {
+            city: loc.city,
+            tempC: Math.round(Number(cur.temperature_2m)),
+            mood: mapped.mood,
+            desc: mapped.desc,
+            fetchedAt: Date.now()
+          };
+          state.weatherInfo = info;
+          try { window.localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(info)); } catch (_) {}
+          applyNatureAtmosphere();
+          return info;
+        }
+      }
+    } catch (_) {}
+    applyNatureAtmosphere();
+    return null;
+  }
+
+  function getActiveAtmosphereBadge() {
+    const monthIdx = state.atmosphereMonthOverride !== 'auto'
+      ? Math.max(0, Math.min(11, Number(state.atmosphereMonthOverride)))
+      : new Date().getMonth();
+    const base = NATURE_MONTH_PALETTE[monthIdx] || NATURE_MONTH_PALETTE[3];
+    const w = state.weatherInfo;
+    const moodOverride = state.atmosphereWeatherOverride !== 'auto' ? state.atmosphereWeatherOverride : '';
+    if (moodOverride) {
+      const moodNames = { sun: 'Sunlit Sky', rain: 'Monsoon Rain', mist: 'Quiet Mist', night: 'Starlight Night' };
+      return base.short + ' · ' + base.name + ' · ' + (moodNames[moodOverride] || moodOverride);
+    }
+    if (w) {
+      return w.city + ' · ' + w.tempC + '°C · ' + w.desc + ' · ' + base.short + ' ' + base.name;
+    }
+    return getLocalTimezone() + ' · ' + base.short + ' ' + base.name;
+  }
+
+  /* =========================
      AFFINITY-AWARE CONSCIOUS INSIGHT ENGINE & NOTIFICATIONS
      ========================= */
   const CONSCIOUS_INSIGHTS = {
@@ -2245,7 +2436,7 @@
         '<article class="vp-insight-card">' +
           '<div class="vp-insight-head">' +
             '<span class="vp-insight-kicker">' + esc(getTimeOfDayGreeting()) + ' &middot; ' + esc(group.matchHint) + '</span>' +
-            '<span class="vp-insight-tz">' + esc(getLocalTimezone()) + '</span>' +
+            '<span class="vp-insight-tz vp-weather-pill" id="vpWeatherBadge">' + esc(getActiveAtmosphereBadge()) + '</span>' +
           '</div>' +
           '<blockquote class="vp-insight-quote">&ldquo;' + esc(item.quote) + '&rdquo;</blockquote>' +
           '<p class="vp-insight-tamil">' + esc(item.tamil) + '</p>' +
@@ -2592,9 +2783,26 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v341</strong><small>Cache: heartclear-v341-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v342</strong><small>Cache: heartclear-v342-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
-            '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>Timezone: ' + esc(getLocalTimezone()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
+            '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
+          '</div>' +
+          '<div class="vp-atmosphere-controls">' +
+            '<label class="vp-atmo-field"><span>Nature Month Color</span>' +
+              '<select id="vpAtmoMonthSel" class="vp-playlist-select">' +
+                '<option value="auto"' + (state.atmosphereMonthOverride === 'auto' ? ' selected' : '') + '>Auto (Current Month)</option>' +
+                NATURE_MONTH_PALETTE.map((m) => '<option value="' + m.month + '"' + (state.atmosphereMonthOverride === String(m.month) ? ' selected' : '') + '>' + m.short + ' — ' + m.name + '</option>').join('') +
+              '</select>' +
+            '</label>' +
+            '<label class="vp-atmo-field"><span>Local Sky Atmosphere</span>' +
+              '<select id="vpAtmoWeatherSel" class="vp-playlist-select">' +
+                '<option value="auto"' + (state.atmosphereWeatherOverride === 'auto' ? ' selected' : '') + '>Auto (Live Weather)</option>' +
+                '<option value="sun"' + (state.atmosphereWeatherOverride === 'sun' ? ' selected' : '') + '>Sun / Clear</option>' +
+                '<option value="rain"' + (state.atmosphereWeatherOverride === 'rain' ? ' selected' : '') + '>Rain / Monsoon</option>' +
+                '<option value="mist"' + (state.atmosphereWeatherOverride === 'mist' ? ' selected' : '') + '>Mist / Clouds</option>' +
+                '<option value="night"' + (state.atmosphereWeatherOverride === 'night' ? ' selected' : '') + '>Starlight Night</option>' +
+              '</select>' +
+            '</label>' +
           '</div>' +
           '<div class="vp-settings-actions">' +
             '<button type="button" id="vpSettingsNotifyBtn" class="vp-portal-btn">Enable &amp; Test Conscious Notification</button>' +
@@ -2608,6 +2816,18 @@
     document.getElementById('vpSettingsPortalBtn')?.addEventListener('click', openPortalOverlay);
     document.getElementById('vpSettingsLogoutBtn')?.addEventListener('click', performLogout);
     document.getElementById('vpSettingsNotifyBtn')?.addEventListener('click', triggerConsciousNotification);
+    document.getElementById('vpAtmoMonthSel')?.addEventListener('change', (ev) => {
+      state.atmosphereMonthOverride = ev.target.value || 'auto';
+      saveAtmospherePrefs();
+      applyNatureAtmosphere();
+      renderCurrentView();
+    });
+    document.getElementById('vpAtmoWeatherSel')?.addEventListener('change', (ev) => {
+      state.atmosphereWeatherOverride = ev.target.value || 'auto';
+      saveAtmospherePrefs();
+      applyNatureAtmosphere();
+      renderCurrentView();
+    });
     document.getElementById('vpSettingsInstallBtn')?.addEventListener('click', triggerInstallPrompt);
     document.getElementById('vpSettingsClearHistBtn')?.addEventListener('click', () => {
       clearHistory();
@@ -4083,6 +4303,8 @@
   async function init() {
     state.user = readUnifiedUser();
     state.myPlaylist = loadMyPlaylist();
+    loadAtmospherePrefs();
+    applyNatureAtmosphere();
     const initialHashView = viewFromHash();
     if (initialHashView) state.view = (initialHashView === 'reels' && !isReelsLocallyEnabled()) ? 'home' : initialHashView;
     applyReelsGateUI();
@@ -4121,8 +4343,8 @@
       updatePlayerUI();
       hydrateOfflineStores();
 
-      // Hydrate R2 640-track Music, Conscious Reels, Daily Shakthi TV News, Scriptures & Shadows EN/TA manifests in background
-      Promise.all([ensureR2MusicLoaded(), ensureReelsLoaded(), ensureDailyNewsLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
+      // Hydrate R2 640-track Music, Conscious Reels, Daily Shakthi TV News, Live Local Weather, Scriptures & Shadows EN/TA manifests in background
+      Promise.all([ensureR2MusicLoaded(), ensureReelsLoaded(), ensureDailyNewsLoaded(), ensureLocalWeatherLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
         rebuildLibraryIndex();
         updateSidebarCounts();
         if (state.view !== 'reels') renderCurrentView();
