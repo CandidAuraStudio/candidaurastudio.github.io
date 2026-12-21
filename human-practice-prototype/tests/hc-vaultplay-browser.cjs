@@ -25,6 +25,16 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       });
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
+      await page.addInitScript(() => {
+        window.__msHandlers = {};
+        if (navigator.mediaSession && typeof navigator.mediaSession.setActionHandler === 'function') {
+          const orig = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+          navigator.mediaSession.setActionHandler = function (action, handler) {
+            window.__msHandlers[action] = handler;
+            return orig(action, handler);
+          };
+        }
+      });
       const errors = [];
       page.on('pageerror', (e) => errors.push('pageerror: ' + (e.stack || e.message)));
       page.on('console', (msg) => {
@@ -144,6 +154,32 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('.vp-tr').first().click();
       await page.waitForFunction(() => Boolean(window.hcApp.audioEl.src) && !window.hcApp.audioEl.paused);
       const playingSrcBeforeSwitch = await page.evaluate(() => window.hcApp.audioEl.src);
+
+      // Verify Media Session API handlers & metadata sync for Bluetooth headphone controls
+      const msInfo = await page.evaluate(() => {
+        const md = navigator.mediaSession && navigator.mediaSession.metadata;
+        return {
+          hasPlay: typeof window.__msHandlers?.play === 'function',
+          hasPause: typeof window.__msHandlers?.pause === 'function',
+          hasNext: typeof window.__msHandlers?.nexttrack === 'function',
+          hasPrev: typeof window.__msHandlers?.previoustrack === 'function',
+          title: md ? md.title : '',
+          artist: md ? md.artist : '',
+          album: md ? md.album : '',
+          artworkCount: md && md.artwork ? md.artwork.length : 0,
+          playbackState: navigator.mediaSession ? navigator.mediaSession.playbackState : ''
+        };
+      });
+      assert.equal(msInfo.hasPlay, true, 'Media Session play handler must be registered');
+      assert.equal(msInfo.hasPause, true, 'Media Session pause handler must be registered');
+      assert.equal(msInfo.hasNext, true, 'Media Session nexttrack handler must be registered');
+      assert.equal(msInfo.hasPrev, true, 'Media Session previoustrack handler must be registered');
+      assert.ok(msInfo.title.length > 0 && msInfo.artist.length > 0 && msInfo.album.length > 0 && msInfo.artworkCount >= 2, 'MediaMetadata must populate title, artist, album, artwork: ' + JSON.stringify(msInfo));
+      // Trigger Bluetooth pause -> play via registered Media Session handlers
+      await page.evaluate(() => window.__msHandlers.pause());
+      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), true, 'Media Session pause handler must pause audio');
+      await page.evaluate(() => window.__msHandlers.play());
+      await page.waitForFunction(() => !window.hcApp.audioEl.paused);
 
       // 1-click Switch to HeartClear -> audio MUST keep playing seamlessly
       await page.locator('#vpQuickSwitchBtn').click();
@@ -339,6 +375,16 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
       await page.addInitScript(() => {
+        window.__msHandlers = {};
+        if (navigator.mediaSession && typeof navigator.mediaSession.setActionHandler === 'function') {
+          const orig = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+          navigator.mediaSession.setActionHandler = function (action, handler) {
+            window.__msHandlers[action] = handler;
+            return orig(action, handler);
+          };
+        }
+      });
+      await page.addInitScript(() => {
         try {
           localStorage.setItem('hc_portal_user', JSON.stringify({ name: 'Akmal', email: 'akmal@heartclear.app' }));
         } catch (_) {}
@@ -449,6 +495,41 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.deepEqual(errors, [], 'Mobile must have zero errors: ' + errors.join('; '));
       await context.close();
       console.log('PASS: Mobile 390x844 Phase 3 Audio-Only Suite');
+    }
+
+    // 3. Fallback check: zero console errors when navigator.mediaSession is unavailable
+    {
+      const context = await browser.newContext({
+        viewport: { width: 1280, height: 800 },
+        serviceWorkers: 'block'
+      });
+      const page = await context.newPage();
+      page.setDefaultTimeout(10000);
+      await page.addInitScript(() => {
+        try {
+          Object.defineProperty(navigator, 'mediaSession', { value: undefined, configurable: true });
+          localStorage.setItem('hc_portal_user', JSON.stringify({ name: 'Akmal', email: 'akmal@heartclear.app' }));
+        } catch (_) {}
+      });
+      const errors = [];
+      page.on('pageerror', (e) => errors.push('pageerror: ' + (e.stack || e.message)));
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') errors.push('console.error: ' + msg.text());
+      });
+      await page.route('**/*', (route) => {
+        const url = route.request().url();
+        if (url.startsWith('http://127.0.0.1:8765/')) return route.continue();
+        return route.fulfill({ status: 204, body: '' });
+      });
+      await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await page.locator('.vp-routine-card').first().waitFor({ state: 'visible' });
+      await page.locator('[data-routine-id="routine-morning"] .vp-routine-start').click();
+      await page.locator('#vpBtnPlay').click();
+      await page.locator('#vpBtnNext').click();
+      await page.locator('#vpBtnPrev').click();
+      assert.deepEqual(errors, [], 'Missing mediaSession must cause zero errors: ' + errors.join('; '));
+      await context.close();
+      console.log('PASS: Graceful fallback when navigator.mediaSession is unavailable');
     }
   } finally {
     await browser.close();

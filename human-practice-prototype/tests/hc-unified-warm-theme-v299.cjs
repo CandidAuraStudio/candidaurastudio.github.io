@@ -84,9 +84,9 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v335 auto-update contract
-assert.match(html, /href="\.\/hc-app\.css\?v=335"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=335"/);
+// 6. Consolidated runtime & Service Worker v336 auto-update contract
+assert.match(html, /href="\.\/hc-app\.css\?v=336"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=336"/);
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.match(html, /href="\.\.\/launcher\.html"/);
@@ -103,22 +103,26 @@ assert.match(html, /data-nav="settings"/, 'Settings section with Log Out must ex
 assert.match(html, /id="vpBtnSaveOffline"/, 'Bottom player must include Save Offline button');
 assert.match(js, /api\.audius\.co\/v1/, 'Audius public REST API must be wired');
 assert.match(js, /heartclear-offline-music-v1/, 'IndexedDB offline music store must be wired');
+assert.match(js, /navigator\.mediaSession/, 'Media Session API must be wired for Bluetooth controls');
+assert.match(js, /new MediaMetadata\(/, 'MediaMetadata must be updated on track play');
+assert.match(js, /nexttrack:/, 'nexttrack Media Session handler must be registered');
+assert.match(js, /previoustrack:/, 'previoustrack Media Session handler must be registered');
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '335', 'App shell version must be 335');
+assert.equal(shell[1], '336', 'App shell version must be 336');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v335/);
-assert.match(sw, /const APP_CACHE='heartclear-v335-vaultplay'/);
+assert.match(html, /HeartClear · HC v336/);
+assert.match(sw, /const APP_CACHE='heartclear-v336-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=335'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=335'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=335'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=335'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=335'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=335'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=336'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=336'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=336'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=336'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=336'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=336'/);
 
 // 6b. R2 640-track music manifest (v2 with languages + real cover thumbnails) & 2 Awakening MP3 extracts + 7 normalized breathwork R2 URLs
 const r2Manifest = JSON.parse(read('hc-r2-music-manifest.json'));

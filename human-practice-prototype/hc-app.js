@@ -1,14 +1,14 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v335) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v336) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=335';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=335';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=335';
+  const CATALOG_URL = './hc-content-catalog.json?v=336';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=336';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=336';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=335';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=336';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -975,6 +975,8 @@
     updatePlayerUI();
     updateOfflineUI();
     highlightActiveRows();
+    updateMediaSessionMetadata(state.currentTrack);
+    updateMediaSessionPlaybackState();
   }
 
   function toAudioTrack(item) {
@@ -983,6 +985,7 @@
       section: item.section || 'all',
       title: item.title,
       artist: item.artist || '',
+      album: item.album || item.playlist || '',
       subtitle: item.subtitle || '',
       url: item.url,
       localBlobUrl: item.localBlobUrl || '',
@@ -1064,12 +1067,14 @@
     audioEl.currentTime = next;
     saveTrackProgress(true);
     updatePlayerUI();
+    updateMediaSessionPositionState();
   }
 
   function cycleSpeed() {
     state.speedIndex = (state.speedIndex + 1) % SPEEDS.length;
     audioEl.playbackRate = SPEEDS[state.speedIndex];
     updatePlayerUI();
+    updateMediaSessionPositionState();
   }
 
   function setVolume(val) {
@@ -1166,6 +1171,129 @@
     });
   }
 
+  /* =========================
+     MEDIA SESSION API (BLUETOOTH & LOCK SCREEN CONTROLS)
+     ========================= */
+  function getMediaSession() {
+    try {
+      if (typeof navigator !== 'undefined' && 'mediaSession' in navigator && navigator.mediaSession) {
+        return navigator.mediaSession;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function buildMediaArtwork(track) {
+    const list = [];
+    if (track && track.coverUrl) {
+      const resolved = absUrl(track.coverUrl);
+      if (resolved) {
+        const mime = /\.png(\?|$)/i.test(resolved) ? 'image/png' : 'image/jpeg';
+        list.push({ src: resolved, sizes: '512x512', type: mime });
+      }
+    }
+    list.push(
+      { src: absUrl('./icon-192.png?v=295'), sizes: '192x192', type: 'image/png' },
+      { src: absUrl('./icon-512.png?v=295'), sizes: '512x512', type: 'image/png' }
+    );
+    return list;
+  }
+
+  function updateMediaSessionMetadata(track) {
+    const ms = getMediaSession();
+    if (!ms || !track) return;
+    try {
+      if (typeof MediaMetadata === 'function') {
+        const title = String(track.title || 'HeartClear');
+        const artist = String(track.artist || track.badge || 'HeartClear · VaultPlay');
+        const album = String(
+          track.album ||
+          track.playlist ||
+          (track.section === 'music' ? 'VaultPlay Music' : 'HeartClear Sanctuary')
+        );
+        ms.metadata = new MediaMetadata({
+          title,
+          artist,
+          album,
+          artwork: buildMediaArtwork(track)
+        });
+      }
+    } catch (_) {}
+  }
+
+  function updateMediaSessionPlaybackState() {
+    const ms = getMediaSession();
+    if (!ms) return;
+    try {
+      if (!state.currentTrack || !audioEl.src) {
+        ms.playbackState = 'none';
+      } else {
+        ms.playbackState = (!audioEl.paused && !audioEl.ended) ? 'playing' : 'paused';
+      }
+    } catch (_) {}
+  }
+
+  function updateMediaSessionPositionState() {
+    const ms = getMediaSession();
+    if (!ms || typeof ms.setPositionState !== 'function') return;
+    try {
+      const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+      if (dur > 0) {
+        const pos = Math.min(dur, Math.max(0, audioEl.currentTime || 0));
+        const rate = Number.isFinite(audioEl.playbackRate) && audioEl.playbackRate > 0 ? audioEl.playbackRate : 1;
+        ms.setPositionState({ duration: dur, playbackRate: rate, position: pos });
+      }
+    } catch (_) {}
+  }
+
+  function registerMediaSessionHandlers() {
+    const ms = getMediaSession();
+    if (!ms || typeof ms.setActionHandler !== 'function') return;
+    const handlers = {
+      play: () => {
+        if (!state.currentTrack) {
+          playAllCurrentView();
+          return;
+        }
+        if (audioEl.paused) {
+          pauseAllExcept(audioEl);
+          audioEl.play().catch(() => {});
+          updatePlayerUI();
+          highlightActiveRows();
+          updateMediaSessionPlaybackState();
+        }
+      },
+      pause: () => {
+        if (!audioEl.paused) {
+          audioEl.pause();
+          updatePlayerUI();
+          highlightActiveRows();
+          updateMediaSessionPlaybackState();
+        }
+      },
+      previoustrack: () => playPrev(),
+      nexttrack: () => playNext(),
+      seekbackward: (details) => skipSeconds(-(details?.seekOffset || 15)),
+      seekforward: (details) => skipSeconds(details?.seekOffset || 15),
+      seekto: (details) => {
+        if (!audioEl.src || details?.seekTime == null) return;
+        const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : Infinity;
+        const target = Math.max(0, Math.min(dur, Number(details.seekTime)));
+        if (Number.isFinite(target)) {
+          try { audioEl.currentTime = target; } catch (_) {}
+          saveTrackProgress(true);
+          updatePlayerUI();
+          updateMediaSessionPositionState();
+        }
+      }
+    };
+    Object.entries(handlers).forEach(([action, handler]) => {
+      try {
+        ms.setActionHandler(action, handler);
+      } catch (_) {}
+    });
+  }
+
   audioEl.addEventListener('timeupdate', () => {
     saveTrackProgress(false);
     updatePlayerUI();
@@ -1180,16 +1308,22 @@
       }
     }
     updatePlayerUI();
+    updateMediaSessionPositionState();
   });
   audioEl.addEventListener('play', () => {
     pauseAllExcept(audioEl);
     updatePlayerUI();
     highlightActiveRows();
+    updateMediaSessionMetadata(state.currentTrack);
+    updateMediaSessionPlaybackState();
+    updateMediaSessionPositionState();
   });
   audioEl.addEventListener('pause', () => {
     saveTrackProgress(true);
     updatePlayerUI();
     highlightActiveRows();
+    updateMediaSessionPlaybackState();
+    updateMediaSessionPositionState();
   });
   audioEl.addEventListener('ended', () => {
     saveTrackProgress(true);
@@ -1211,6 +1345,7 @@
     } else {
       updatePlayerUI();
       highlightActiveRows();
+      updateMediaSessionPlaybackState();
     }
   });
   window.addEventListener('pagehide', () => saveTrackProgress(true));
@@ -3429,6 +3564,7 @@
     document.getElementById('vpBtnMute')?.addEventListener('click', toggleMute);
 
     setVolume(loadSavedVolume());
+    registerMediaSessionHandlers();
 
     // Single Main Login Gate
     const loginForm = document.getElementById('vpLoginForm');
