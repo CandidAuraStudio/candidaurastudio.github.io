@@ -1,14 +1,13 @@
 {
-  "version": 2,
-  "generatedAt": "2026-12-20",
+  "version": 3,
+  "generatedAt": "2026-12-21",
   "counts": {
-    "meditations": 17,
+    "meditations": 18,
     "music": 21,
-    "videos": 4,
     "scriptures": 3,
     "audiobooks": 2,
-    "books": 5,
-    "reels": 32
+    "humanChapters": 28,
+    "books": 5
   },
   "music": [
     {
@@ -226,103 +225,135 @@
     {
       "id": "med-ed-energy-10",
       "key": "ed-energy-10",
-      "title": "10 Minute Energy Breathwork Routine",
-      "meta": "15:47 · Breath of Fire & Funnel breathing",
+      "title": "Session 1 · 10 Min Energy Breathwork Routine",
+      "meta": "15:47 · Breath of Fire & Funnel breathing · Clean vocal guidance",
       "url": "./media/meditations/edition-08-energy-breathwork-routine.mp3",
       "duration": 947,
       "durationLabel": "15:47",
       "lang": "en",
       "category": "breathwork",
-      "source": "local"
+      "source": "local",
+      "sessionNumber": 1,
+      "sessionLabel": "Breathing Session 1",
+      "unadornedVocal": true,
+      "noBackgroundMusic": true
     },
     {
       "id": "med-ed-ego-432",
       "key": "ed-ego-432",
-      "title": "15 Min Quiet the Ego Mind — 432Hz",
-      "meta": "20:02 · 3 rounds + 432Hz music",
+      "title": "Session 2 · 15 Min Quiet the Ego Mind",
+      "meta": "20:02 · Clean unadorned vocal guidance · 3 rounds",
       "url": "./media/meditations/edition-09-quiet-ego-mind-432hz.mp3",
       "duration": 1202,
       "durationLabel": "20:02",
       "lang": "en",
       "category": "breathwork",
-      "source": "local"
+      "source": "local",
+      "sessionNumber": 2,
+      "sessionLabel": "Breathing Session 2",
+      "unadornedVocal": true,
+      "noBackgroundMusic": true
     },
     {
       "id": "med-ed-retention-15",
       "key": "ed-retention-15",
-      "title": "15 Min Long Retention Breathwork",
-      "meta": "26:29 · 3 rounds with extended breath holds",
+      "title": "Session 3 · 15 Min Long Retention Breathwork",
+      "meta": "26:29 · 3 rounds with extended breath holds · Clean vocal guidance",
       "url": "./media/meditations/edition-10-long-retention-breathwork.mp3",
       "duration": 1589,
       "durationLabel": "26:29",
       "lang": "en",
       "category": "breathwork",
-      "source": "local"
+      "source": "local",
+      "sessionNumber": 3,
+      "sessionLabel": "Breathing Session 3",
+      "unadornedVocal": true,
+      "noBackgroundMusic": true
     },
     {
       "id": "med-ed-dmt-15",
       "key": "ed-dmt-15",
-      "title": "15 Min Psychedelic Breathwork for DMT Release",
-      "meta": "18:55 · 3 rounds + retentions",
+      "title": "Session 4 · 15 Min Deep Release Breathwork",
+      "meta": "18:55 · 3 rounds + retentions · Clean vocal guidance",
       "url": "./media/meditations/edition-11-psychedelic-dmt-breathwork.mp3",
       "duration": 1135,
       "durationLabel": "18:55",
       "lang": "en",
       "category": "breathwork",
-      "source": "local"
+      "source": "local",
+      "sessionNumber": 4,
+      "sessionLabel": "Breathing Session 4",
+      "unadornedVocal": true,
+      "noBackgroundMusic": true
     },
     {
       "id": "med-ed-ancient-15",
       "key": "ed-ancient-15",
-      "title": "15 Min Ancient Technique Breathwork",
-      "meta": "24:22 · 5 rounds shamanic breathing",
+      "title": "Session 5 · 15 Min Ancient Technique Breathwork",
+      "meta": "24:22 · 5 rounds shamanic breathing · Clean vocal guidance",
       "url": "./media/meditations/edition-12-ancient-technique-breathwork.mp3",
       "duration": 1462,
       "durationLabel": "24:22",
       "lang": "en",
       "category": "breathwork",
-      "source": "local"
+      "source": "local",
+      "sessionNumber": 5,
+      "sessionLabel": "Breathing Session 5",
+      "unadornedVocal": true,
+      "noBackgroundMusic": true
     },
     {
       "id": "med-ed-manifest-15",
       "key": "ed-manifest-15",
-      "title": "15 Min Manifest Elevated Emotions",
-      "meta": "16:10 · Heart-centered gratitude breathwork",
+      "title": "Session 6 · 15 Min Heart-Centered Gratitude Breathwork",
+      "meta": "16:10 · Heart-centered gratitude breathwork · Clean vocal guidance",
       "url": "./media/meditations/edition-13-manifest-elevated-emotions.mp3",
       "duration": 970,
       "durationLabel": "16:10",
       "lang": "en",
       "category": "breathwork",
-      "source": "local"
+      "source": "local",
+      "sessionNumber": 6,
+      "sessionLabel": "Breathing Session 6",
+      "unadornedVocal": true,
+      "noBackgroundMusic": true
     },
     {
       "id": "med-ed-gentle-20",
       "key": "ed-gentle-20",
-      "title": "Evening Release · Gentle Breathwork Journey",
-      "meta": "25:08 · Slow rhythmic nasal/mouth journey",
+      "title": "Session 7 · Evening Release Gentle Breathwork",
+      "meta": "25:08 · Slow rhythmic nasal/mouth journey · Clean vocal guidance",
       "url": "./media/meditations/edition-14-gentle-breathwork-journey.mp3",
       "duration": 1508,
       "durationLabel": "25:08",
       "lang": "en",
       "category": "breathwork",
-      "source": "local"
+      "source": "local",
+      "sessionNumber": 7,
+      "sessionLabel": "Breathing Session 7",
+      "unadornedVocal": true,
+      "noBackgroundMusic": true
     },
     {
       "id": "med-ed-rewire-40",
       "key": "ed-rewire-40",
-      "title": "Noon Reset · Rewire Subconscious Journey",
-      "meta": "60:00 · Connected breath + affirmations",
+      "title": "Session 8 · Noon Reset Connected Breath Journey",
+      "meta": "60:00 · Connected breath + affirmations · Clean vocal guidance",
       "url": "./media/meditations/edition-15-rewire-subconscious-journey.mp3",
       "duration": 3600,
       "durationLabel": "60:00",
       "lang": "en",
       "category": "breathwork",
-      "source": "local"
+      "source": "local",
+      "sessionNumber": 8,
+      "sessionLabel": "Breathing Session 8",
+      "unadornedVocal": true,
+      "noBackgroundMusic": true
     },
     {
       "id": "med-allahu-akmal",
       "key": "allahuAkmal",
-      "title": "Allahu Hu — Breath Reflection (Akmal)",
+      "title": "Session 9 · Allahu Hu — Breath Reflection (Akmal)",
       "meta": "24:32 · Clean unadorned devotional vocal",
       "url": "./media/voice/Allahu_Hu_Breath_Reflection_Akmal.m4a",
       "duration": 1472,
@@ -330,7 +361,10 @@
       "lang": "en,ar",
       "category": "breathwork",
       "source": "local",
-      "unadornedVocal": true
+      "unadornedVocal": true,
+      "sessionNumber": 9,
+      "sessionLabel": "Breathing Session 9",
+      "noBackgroundMusic": true
     },
     {
       "id": "med-om-ambient",
@@ -419,68 +453,31 @@
     {
       "id": "med-favorite-med-65",
       "key": "favorite-med-65",
-      "title": "Favorite Deep Meditation (65 min)",
-      "meta": "64:37 · Guided meditation audio (R2)",
+      "title": "Session 10 · Deep Guided Meditation (65 min)",
+      "meta": "64:37 · Guided meditation audio (R2) · Clean vocal guidance",
       "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/favorite-meditation-65min.mp3",
       "duration": 3877,
       "durationLabel": "64:37",
       "lang": "en",
       "category": "breathwork",
-      "source": "r2"
-    }
-  ],
-  "videos": [
-    {
-      "id": "vid-kundalini-500",
-      "key": "kundalini-500",
-      "title": "Kundalini Explained by a 500-Year-Old Yoga Book",
-      "subtitle": "Awakening & Kundalini · Video + Audio",
-      "duration": 816,
-      "durationLabel": "13:36",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/kundalini-500-year-yoga-book.mp4",
-      "audioUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/kundalini-500-year-yoga-book.mp3",
-      "audioId": "med-kundalini-500",
-      "lang": "en",
-      "category": "videos",
-      "source": "r2"
+      "source": "r2",
+      "sessionNumber": 10,
+      "sessionLabel": "Breathing Session 10",
+      "unadornedVocal": true,
+      "noBackgroundMusic": true
     },
     {
-      "id": "vid-awakening-part-1",
-      "key": "awakening-part-1",
-      "title": "Awakening Mind — Part 1",
-      "subtitle": "Awakening & Kundalini · Long Session",
-      "duration": 4035,
-      "durationLabel": "67:15",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/awakening-mind-part-1.mp4",
-      "lang": "en",
-      "category": "videos",
-      "source": "r2"
-    },
-    {
-      "id": "vid-favorite-med-65",
-      "key": "favorite-med-65",
-      "title": "Favorite Deep Meditation (65 min)",
-      "subtitle": "Deep Meditation · Video + Audio",
-      "duration": 3877,
-      "durationLabel": "64:37",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/favorite-meditation-65min.mp4",
-      "audioUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/favorite-meditation-65min.mp3",
-      "audioId": "med-favorite-med-65",
-      "lang": "en",
-      "category": "videos",
-      "source": "r2"
-    },
-    {
-      "id": "vid-awakening-long-98",
-      "key": "awakening-long-98",
-      "title": "Awakening Long Session (98 min)",
-      "subtitle": "Awakening & Kundalini · Extended Session",
-      "duration": 5907,
-      "durationLabel": "98:27",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/awakening-long-session-98min.mp4",
-      "lang": "en",
-      "category": "videos",
-      "source": "r2"
+      "id": "med-morning-adhkar",
+      "key": "morning-adhkar",
+      "title": "Morning Adhkar · காலை திக்ர்",
+      "meta": "28:18 · Morning remembrance & supplication (CloudFront)",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/b175b71f-4140-4458-baf3-61c9dad3a420.mp3",
+      "duration": 1698,
+      "durationLabel": "28:18",
+      "lang": "ar,en,ta",
+      "category": "breathwork",
+      "source": "cloudfront",
+      "routine": "morning"
     }
   ],
   "scriptures": [
@@ -531,7 +528,7 @@
       "id": "ab-human",
       "title": "Human — When You Are Alone",
       "author": "Akmal Mohamed Jabir",
-      "subtitle": "Parts 0–10 · 1h 56m",
+      "subtitle": "28 chapters · 11 audio parts · 1h 56m",
       "cover": "./books/human-cover.svg",
       "lang": "en",
       "category": "audiobooks",
@@ -616,6 +613,289 @@
           "duration": 435,
           "durationLabel": "7:15"
         }
+      ],
+      "chaptersCount": 28,
+      "chapters": [
+        {
+          "chapter": 0,
+          "title": "Before We Begin",
+          "part": 0,
+          "partLabel": "Part 0 · Preview",
+          "src": "./media/audiobook/human-when-you-are-alone/before-part-one-preview.mp3",
+          "duration": 16,
+          "durationLabel": "0:16",
+          "readerIndex": 0
+        },
+        {
+          "chapter": 1,
+          "title": "Truth Does Not Need My Anger",
+          "part": 1,
+          "partLabel": "Part 1",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-01.mp3",
+          "duration": 597,
+          "durationLabel": "9:57",
+          "readerIndex": 2
+        },
+        {
+          "chapter": 2,
+          "title": "The Ego Wearing Spiritual Clothes",
+          "part": 1,
+          "partLabel": "Part 1",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-01.mp3",
+          "duration": 597,
+          "durationLabel": "9:57",
+          "readerIndex": 3
+        },
+        {
+          "chapter": 3,
+          "title": "The Missing Subtitle",
+          "part": 1,
+          "partLabel": "Part 1",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-01.mp3",
+          "duration": 597,
+          "durationLabel": "9:57",
+          "readerIndex": 4
+        },
+        {
+          "chapter": 4,
+          "title": "What Part of Me Is Mine?",
+          "part": 2,
+          "partLabel": "Part 2",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-02.mp3",
+          "duration": 726,
+          "durationLabel": "12:06",
+          "readerIndex": 5
+        },
+        {
+          "chapter": 5,
+          "title": "When Identity Becomes Silent",
+          "part": 2,
+          "partLabel": "Part 2",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-02.mp3",
+          "duration": 726,
+          "durationLabel": "12:06",
+          "readerIndex": 6
+        },
+        {
+          "chapter": 6,
+          "title": "When Darkness Is Not Empty",
+          "part": 2,
+          "partLabel": "Part 2",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-02.mp3",
+          "duration": 726,
+          "durationLabel": "12:06",
+          "readerIndex": 7
+        },
+        {
+          "chapter": 7,
+          "title": "The Vision Is Not the Proof",
+          "part": 3,
+          "partLabel": "Part 3",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-03.mp3",
+          "duration": 730,
+          "durationLabel": "12:10",
+          "readerIndex": 8
+        },
+        {
+          "chapter": 8,
+          "title": "Autopilot Has a Mind",
+          "part": 3,
+          "partLabel": "Part 3",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-03.mp3",
+          "duration": 730,
+          "durationLabel": "12:10",
+          "readerIndex": 9
+        },
+        {
+          "chapter": 9,
+          "title": "Consciousness Arrived One Second Late",
+          "part": 3,
+          "partLabel": "Part 3",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-03.mp3",
+          "duration": 730,
+          "durationLabel": "12:10",
+          "readerIndex": 11
+        },
+        {
+          "chapter": 10,
+          "title": "The Hand on the Steering Wheel",
+          "part": 4,
+          "partLabel": "Part 4",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-04.mp3",
+          "duration": 754,
+          "durationLabel": "12:34",
+          "readerIndex": 12
+        },
+        {
+          "chapter": 11,
+          "title": "What Makes an Action Good?",
+          "part": 4,
+          "partLabel": "Part 4",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-04.mp3",
+          "duration": 754,
+          "durationLabel": "12:34",
+          "readerIndex": 13
+        },
+        {
+          "chapter": 12,
+          "title": "Become the Medicine You Once Received",
+          "part": 4,
+          "partLabel": "Part 4",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-04.mp3",
+          "duration": 754,
+          "durationLabel": "12:34",
+          "readerIndex": 14
+        },
+        {
+          "chapter": 13,
+          "title": "Before You Plant the Child",
+          "part": 5,
+          "partLabel": "Part 5",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-05.mp3",
+          "duration": 681,
+          "durationLabel": "11:21",
+          "readerIndex": 15
+        },
+        {
+          "chapter": 14,
+          "title": "Forgiveness Does Not Erase the Door",
+          "part": 5,
+          "partLabel": "Part 5",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-05.mp3",
+          "duration": 681,
+          "durationLabel": "11:21",
+          "readerIndex": 16
+        },
+        {
+          "chapter": 15,
+          "title": "Responsibility Was the Debt Created by Control",
+          "part": 5,
+          "partLabel": "Part 5",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-05.mp3",
+          "duration": 681,
+          "durationLabel": "11:21",
+          "readerIndex": 17
+        },
+        {
+          "chapter": 16,
+          "title": "The Camera Inside Memory",
+          "part": 6,
+          "partLabel": "Part 6",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-06.mp3",
+          "duration": 887,
+          "durationLabel": "14:47",
+          "readerIndex": 19
+        },
+        {
+          "chapter": 17,
+          "title": "Pain Is a Door, Not a Home",
+          "part": 6,
+          "partLabel": "Part 6",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-06.mp3",
+          "duration": 887,
+          "durationLabel": "14:47",
+          "readerIndex": 20
+        },
+        {
+          "chapter": 18,
+          "title": "The One Emotion That Keeps a Human in Circles",
+          "part": 6,
+          "partLabel": "Part 6",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-06.mp3",
+          "duration": 887,
+          "durationLabel": "14:47",
+          "readerIndex": 21
+        },
+        {
+          "chapter": 19,
+          "title": "The Ego Is Still at the Table",
+          "part": 7,
+          "partLabel": "Part 7",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-07.mp3",
+          "duration": 716,
+          "durationLabel": "11:56",
+          "readerIndex": 22
+        },
+        {
+          "chapter": 20,
+          "title": "The Body Before the System",
+          "part": 7,
+          "partLabel": "Part 7",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-07.mp3",
+          "duration": 716,
+          "durationLabel": "11:56",
+          "readerIndex": 23
+        },
+        {
+          "chapter": 21,
+          "title": "When the Body Becomes a Scripture",
+          "part": 7,
+          "partLabel": "Part 7",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-07.mp3",
+          "duration": 716,
+          "durationLabel": "11:56",
+          "readerIndex": 24
+        },
+        {
+          "chapter": 22,
+          "title": "Before the Name, There Was Breath",
+          "part": 8,
+          "partLabel": "Part 8",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-08.mp3",
+          "duration": 768,
+          "durationLabel": "12:48",
+          "readerIndex": 25
+        },
+        {
+          "chapter": 23,
+          "title": "One Source, Different Lamps",
+          "part": 8,
+          "partLabel": "Part 8",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-08.mp3",
+          "duration": 768,
+          "durationLabel": "12:48",
+          "readerIndex": 27
+        },
+        {
+          "chapter": 24,
+          "title": "When Unity Has Not Entered the Kitchen",
+          "part": 9,
+          "partLabel": "Part 9",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-09.mp3",
+          "duration": 675,
+          "durationLabel": "11:15",
+          "readerIndex": 28
+        },
+        {
+          "chapter": 25,
+          "title": "Religion Reached the Forehead but Not the Hand",
+          "part": 9,
+          "partLabel": "Part 9",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-09.mp3",
+          "duration": 675,
+          "durationLabel": "11:15",
+          "readerIndex": 29
+        },
+        {
+          "chapter": 26,
+          "title": "Preserve the Principle, Not the Century",
+          "part": 10,
+          "partLabel": "Part 10",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-10.mp3",
+          "duration": 435,
+          "durationLabel": "7:15",
+          "readerIndex": 30
+        },
+        {
+          "chapter": 27,
+          "title": "When You Are Alone",
+          "part": 10,
+          "partLabel": "Part 10",
+          "src": "./media/audiobook/human-when-you-are-alone/chapters/part-10.mp3",
+          "duration": 435,
+          "durationLabel": "7:15",
+          "readerIndex": 31
+        }
       ]
     },
     {
@@ -689,98 +969,74 @@
       "category": "read"
     }
   ],
-  "reels": {
-    "source": "./hc-reels-direct-sources-v1.json",
-    "count": 32,
-    "categories": {
-      "my-talks": 8,
-      "drive-reels": 24
+  "audioOnly": true,
+  "routines": [
+    {
+      "id": "routine-morning",
+      "period": "Morning",
+      "title": "Morning Practice",
+      "subtitle": "Awaken breath, clarity & remembrance",
+      "primaryTrackId": "med-ed-energy-10",
+      "primaryLabel": "Session 1 · Energy Breath",
+      "shortcuts": [
+        {
+          "label": "Morning Adhkar (28m)",
+          "trackId": "med-morning-adhkar"
+        },
+        {
+          "label": "Organic Bansuri (10m)",
+          "trackId": "mus-flute-10"
+        },
+        {
+          "label": "Surah Al-Fatihah",
+          "scripture": "quran:1"
+        }
+      ]
     },
-    "preview": [
-      {
-        "id": "reel-001",
-        "category": "my-talks",
-        "title": "Reel 07 — Highlight",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-001.mp4"
-      },
-      {
-        "id": "reel-002",
-        "category": "my-talks",
-        "title": "Reel 09 — Highlight",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-002.mp4"
-      },
-      {
-        "id": "reel-003",
-        "category": "my-talks",
-        "title": "Reel 10 — Car",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-003.mp4"
-      },
-      {
-        "id": "reel-004",
-        "category": "my-talks",
-        "title": "Shadows of Truth — Next 05",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-004.mp4"
-      },
-      {
-        "id": "reel-005",
-        "category": "my-talks",
-        "title": "Shadows of Truth — Next 06",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-005.mp4"
-      },
-      {
-        "id": "reel-006",
-        "category": "my-talks",
-        "title": "Shadows of Truth — Next 06 (Complete)",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-006.mp4"
-      },
-      {
-        "id": "reel-007",
-        "category": "my-talks",
-        "title": "Shadows of Truth — Next",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-007.mp4"
-      },
-      {
-        "id": "reel-008",
-        "category": "my-talks",
-        "title": "Shadows of Truth — Reel 03 (2 min)",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-008.mp4"
-      },
-      {
-        "id": "reel-009",
-        "category": "drive-reels",
-        "title": "Archive Reel 01 · lv 0 20260822111945",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-009.mp4"
-      },
-      {
-        "id": "reel-010",
-        "category": "drive-reels",
-        "title": "Archive Reel 02 · VID-20260820-WA0004",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-010.mp4"
-      },
-      {
-        "id": "reel-011",
-        "category": "drive-reels",
-        "title": "Archive Reel 03 · VID-20260820-WA0005",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-011.mp4"
-      },
-      {
-        "id": "reel-012",
-        "category": "drive-reels",
-        "title": "Archive Reel 04 · VID-20260820-WA0017",
-        "type": "video/mp4",
-        "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reel-012.mp4"
-      }
-    ]
-  }
+    {
+      "id": "routine-daily",
+      "period": "Daily",
+      "title": "Daily Reset & Focus",
+      "subtitle": "Clean vocal sessions, scriptures & VaultPlay",
+      "primaryTrackId": "med-ed-rewire-40",
+      "primaryLabel": "Session 8 · Noon Reset",
+      "shortcuts": [
+        {
+          "label": "Sessions 1–10",
+          "nav": "breathwork",
+          "filter": "sessions"
+        },
+        {
+          "label": "VaultPlay Music",
+          "nav": "music"
+        },
+        {
+          "label": "28-Ch Audiobook",
+          "nav": "audiobooks"
+        }
+      ]
+    },
+    {
+      "id": "routine-evening",
+      "period": "Evening",
+      "title": "Evening Unwind & Sleep",
+      "subtitle": "Gentle vocal exhale, 432Hz stillness & ocean waves",
+      "primaryTrackId": "med-ed-gentle-20",
+      "primaryLabel": "Session 7 · Evening Release",
+      "shortcuts": [
+        {
+          "label": "Deep Sleep 432Hz",
+          "trackId": "med-om-ambient"
+        },
+        {
+          "label": "Ocean Waves",
+          "trackId": "mus-nat-ocean"
+        },
+        {
+          "label": "Soft Hum (5m)",
+          "trackId": "mus-cf-soft-hum"
+        }
+      ]
+    }
+  ]
 }

@@ -1,15 +1,17 @@
-/* HeartClear — VaultPlay List-First Runtime (hc-app.js) */
+/* HeartClear · VaultPlay — Unified Audio-Only Runtime (hc-app.js v331) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=330';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=330';
+  const CATALOG_URL = './hc-content-catalog.json?v=331';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=331';
+  const MEDIA_CACHE_NAME = 'heartclear-media-v1';
   const PORTAL_USER_KEY = 'hc_portal_user';
   const MEMBER_SESSION_KEY = 'hcMemberSessionV320';
   const SUPABASE_AUTH_KEY = 'sb-usowucqnxbzwleoyngty-auth-token';
   const HISTORY_KEY = 'hc:vaultplay:history:v1';
+  const PROGRESS_KEY = 'hc:progress:v1';
   const LAST_MEDIA_KEY = 'hc:lastMedia';
   const VOLUME_KEY = 'hc:vaultplay:volume:v1';
   const SPEEDS = [1.0, 1.25, 1.5];
@@ -21,9 +23,7 @@
     music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
     scripture: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
     headphones: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
-    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2.5"/><path d="m17 10 5-3v10l-5-3z"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>',
-    reels: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8.5 6 3.5-6 3.5z"/></svg>',
     volHigh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
     volLow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
     volMute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
@@ -31,14 +31,13 @@
   };
 
   const SECTION_META = {
-    all: { title: 'All Library', desc: 'items in your private library' },
-    breathwork: { title: 'Breathwork', desc: 'guided breathwork & meditation tracks' },
-    music: { title: 'Music', desc: 'ambient, flute, nature & 432Hz tracks' },
+    home: { title: 'Home', desc: 'Daily routines & listening history' },
+    all: { title: 'All Library', desc: 'audio tracks, scriptures & books' },
+    breathwork: { title: 'Breathwork', desc: 'clean vocal sessions 1–10 & guided audio' },
+    music: { title: 'VaultPlay', desc: 'ambient, flute, 12 nature sounds & 432Hz' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible & Bhagavad Gita' },
-    audiobooks: { title: 'Audiobooks', desc: 'Human & Shadows of Truth chapters' },
-    videos: { title: 'Videos', desc: 'Awakening & Kundalini R2 videos' },
-    read: { title: 'Read', desc: 'interactive books & letters' },
-    reels: { title: 'Reels', desc: 'curated talks & short reflections' }
+    audiobooks: { title: 'Audiobooks', desc: 'Human (28 ch) & Shadows of Truth (120 ch)' },
+    read: { title: 'Read', desc: 'interactive books & letters' }
   };
 
   const MUSIC_GROUP_LABELS = {
@@ -48,22 +47,15 @@
     om: '432Hz Om'
   };
 
-  const REEL_CATEGORY_LABELS = {
-    'my-talks': 'My Talks',
-    'awareness': 'Awareness',
-    'informative-geopolitics': 'Geopolitics',
-    'drive-reels': 'Archive'
-  };
-
   const state = {
     catalog: null,
     scripturesData: null,
-    reels: null,
     shadowsEn: null,
     shadowsTa: null,
     allItems: [],
     visibleItems: [],
-    view: 'breathwork',
+    view: 'home',
+    allFilter: 'all',
     medFilter: 'all',
     musicFilter: 'all',
     scriptureFilter: 'all',
@@ -73,18 +65,20 @@
     readerState: null,
     readerCache: {},
     audiobookFilter: 'all',
-    reelFilter: 'all',
     searchQuery: '',
     currentTrack: null,
+    pendingResumeSec: null,
+    lastProgressSaveAt: 0,
     queue: [],
     queueIndex: -1,
     speedIndex: 0,
     volume: 1,
     lastVolume: 1,
-    activeVideo: null,
     isScrubbing: false,
     user: null,
-    deferredInstallPrompt: null
+    deferredInstallPrompt: null,
+    savedOfflineUrls: new Set(),
+    savingUrls: new Set()
   };
 
   const audioEl = new Audio();
@@ -104,6 +98,10 @@
     const s = total % 60;
     if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     return m + ':' + String(s).padStart(2, '0');
+  }
+
+  function absUrl(url) {
+    try { return new URL(url, window.location.href).href; } catch (_) { return String(url || ''); }
   }
 
   function cleanMetaSubtitle(meta, durationLabel) {
@@ -259,7 +257,7 @@
   }
 
   /* =========================
-     HISTORY PERSISTENCE
+     HISTORY & EXACT CHAPTER/TIMESTAMP PROGRESS
      ========================= */
   function readHistory() {
     try {
@@ -270,6 +268,13 @@
     }
   }
 
+  function clearHistory() {
+    try {
+      window.localStorage.removeItem(HISTORY_KEY);
+    } catch (_) {}
+    if (state.view === 'home') renderCurrentView();
+  }
+
   function recordHistory(entry) {
     if (!entry || !entry.id) return;
     try {
@@ -277,9 +282,82 @@
       const next = [
         { ...entry, updatedAt: Date.now() },
         ...existing.filter((x) => x.id !== entry.id)
-      ].slice(0, 12);
+      ].slice(0, 20);
       window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
       window.localStorage.setItem(LAST_MEDIA_KEY, JSON.stringify({ ...entry, updatedAt: Date.now() }));
+    } catch (_) {}
+  }
+
+  function readAllProgress() {
+    try {
+      const raw = JSON.parse(window.localStorage.getItem(PROGRESS_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function getTrackProgress(trackId) {
+    if (!trackId) return null;
+    const map = readAllProgress();
+    const rec = map[trackId];
+    if (!rec || !Number.isFinite(rec.currentTime) || rec.currentTime < 1) return null;
+    return rec;
+  }
+
+  function getLatestSectionProgress(sectionName) {
+    const map = readAllProgress();
+    const entries = Object.values(map).filter((r) => r && r.section === sectionName && Number.isFinite(r.updatedAt));
+    if (!entries.length) return null;
+    entries.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    return entries[0];
+  }
+
+  function saveTrackProgress(force) {
+    const tr = state.currentTrack;
+    if (!tr || !tr.id || !audioEl.src) return;
+    const now = Date.now();
+    if (!force && now - state.lastProgressSaveAt < 2000) return;
+    const pos = Number(audioEl.currentTime) || 0;
+    const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0
+      ? audioEl.duration
+      : (tr.duration || 0);
+    if (pos < 1 && !force) return;
+    state.lastProgressSaveAt = now;
+
+    try {
+      const map = readAllProgress();
+      const completed = dur > 10 && (dur - pos) < 4;
+      map[tr.id] = {
+        id: tr.id,
+        title: tr.title,
+        badge: tr.badge || 'Audio',
+        section: tr.section || 'all',
+        url: tr.url,
+        currentTime: completed ? 0 : Math.floor(pos),
+        duration: Math.floor(dur),
+        completed,
+        updatedAt: now
+      };
+      // Keep most recent 120 progress bookmarks
+      const keys = Object.keys(map);
+      if (keys.length > 120) {
+        keys
+          .sort((a, b) => (map[b]?.updatedAt || 0) - (map[a]?.updatedAt || 0))
+          .slice(120)
+          .forEach((k) => delete map[k]);
+      }
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(map));
+
+      // Mirror timestamp into Listening History item
+      const hist = readHistory();
+      const idx = hist.findIndex((h) => h.id === tr.id);
+      if (idx >= 0) {
+        hist[idx].currentTime = completed ? 0 : Math.floor(pos);
+        hist[idx].duration = Math.floor(dur) || hist[idx].duration || 0;
+        hist[idx].updatedAt = now;
+        window.localStorage.setItem(HISTORY_KEY, JSON.stringify(hist));
+      }
     } catch (_) {}
   }
 
@@ -301,13 +379,88 @@
   }
 
   /* =========================
-     STRICT MUTUAL EXCLUSION
+     OFFLINE MEDIA CACHE (heartclear-media-v1)
+     ========================= */
+  async function hydrateOfflineCacheUrls() {
+    if (typeof caches === 'undefined') return;
+    try {
+      const cache = await caches.open(MEDIA_CACHE_NAME);
+      const keys = await cache.keys();
+      state.savedOfflineUrls = new Set(keys.map((req) => req.url));
+      updateOfflineUI();
+    } catch (_) {}
+  }
+
+  function isSavedOffline(url) {
+    if (!url) return false;
+    return state.savedOfflineUrls.has(absUrl(url));
+  }
+
+  async function toggleSaveOffline(url) {
+    if (!url || typeof caches === 'undefined') return false;
+    const full = absUrl(url);
+    if (state.savingUrls.has(full)) return false;
+
+    try {
+      const cache = await caches.open(MEDIA_CACHE_NAME);
+      if (state.savedOfflineUrls.has(full)) {
+        await cache.delete(full);
+        state.savedOfflineUrls.delete(full);
+        updateOfflineUI();
+        return false;
+      }
+      state.savingUrls.add(full);
+      updateOfflineUI();
+      const res = await fetch(full, { cache: 'no-cache' });
+      if (res && (res.ok || res.type === 'opaque')) {
+        await cache.put(full, res.clone());
+        state.savedOfflineUrls.add(full);
+      }
+    } catch (_) {
+      // Network unavailable or CORS opaque — fail silently without breaking playback
+    } finally {
+      state.savingUrls.delete(full);
+      updateOfflineUI();
+    }
+    return state.savedOfflineUrls.has(full);
+  }
+
+  function updateOfflineUI() {
+    document.querySelectorAll('[data-offline-url]').forEach((btn) => {
+      const full = absUrl(btn.dataset.offlineUrl);
+      const saving = state.savingUrls.has(full);
+      const saved = state.savedOfflineUrls.has(full);
+      btn.classList.toggle('is-saved', saved);
+      btn.disabled = saving;
+      btn.textContent = saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    });
+
+    const playerSaveBtn = document.getElementById('vpBtnSaveOffline');
+    if (playerSaveBtn) {
+      const tr = state.currentTrack;
+      if (tr && tr.url && typeof caches !== 'undefined') {
+        const full = absUrl(tr.url);
+        const saving = state.savingUrls.has(full);
+        const saved = state.savedOfflineUrls.has(full);
+        playerSaveBtn.hidden = false;
+        playerSaveBtn.classList.toggle('is-saved', saved);
+        playerSaveBtn.disabled = saving;
+        playerSaveBtn.textContent = saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save';
+      } else {
+        playerSaveBtn.hidden = true;
+      }
+    }
+  }
+
+  /* =========================
+     STRICT AUDIO MUTUAL EXCLUSION
      ========================= */
   function pauseAllExcept(exceptEl) {
     if (audioEl !== exceptEl && !audioEl.paused) {
       try { audioEl.pause(); } catch (_) {}
     }
-    document.querySelectorAll('audio, video').forEach((el) => {
+    document.querySelectorAll('audio').forEach((el) => {
       if (el !== exceptEl && !el.paused) {
         try { el.pause(); } catch (_) {}
       }
@@ -316,7 +469,7 @@
 
   document.addEventListener('play', (ev) => {
     const target = ev.target;
-    if (target && (target.tagName === 'AUDIO' || target.tagName === 'VIDEO')) {
+    if (target && target.tagName === 'AUDIO') {
       pauseAllExcept(target);
       updatePlayerUI();
       highlightActiveRows();
@@ -326,8 +479,11 @@
   /* =========================
      AUDIO PLAYER ENGINE
      ========================= */
-  function playAudioTrack(track, queueList) {
+  function playAudioTrack(track, queueList, opts) {
     if (!track || !track.url) return;
+    if (state.currentTrack && state.currentTrack.id !== track.id) {
+      saveTrackProgress(true);
+    }
     pauseAllExcept(audioEl);
 
     if (Array.isArray(queueList) && queueList.length) {
@@ -338,13 +494,22 @@
       state.queueIndex = 0;
     }
 
-    const sameSrc = state.currentTrack && state.currentTrack.url === track.url;
+    const sameSrc = state.currentTrack && state.currentTrack.url === track.url && state.currentTrack.id === track.id;
     state.currentTrack = track;
 
+    // Exact saved timestamp restore for audiobooks, scriptures & breathing sessions
+    const savedProg = opts?.resume === false ? null : getTrackProgress(track.id);
+    const resumeTarget = opts?.seekTo != null
+      ? Number(opts.seekTo)
+      : (savedProg && savedProg.currentTime >= 5 ? savedProg.currentTime : null);
+
     if (!sameSrc) {
+      state.pendingResumeSec = Number.isFinite(resumeTarget) && resumeTarget > 0 ? resumeTarget : null;
       audioEl.src = track.url;
       audioEl.playbackRate = SPEEDS[state.speedIndex];
       audioEl.load();
+    } else if (Number.isFinite(opts?.seekTo)) {
+      try { audioEl.currentTime = opts.seekTo; } catch (_) {}
     }
 
     const playPromise = audioEl.play();
@@ -355,20 +520,24 @@
     recordHistory({
       id: track.id,
       type: 'audio',
+      section: track.section || 'all',
       title: track.title,
       subtitle: track.badge || track.categoryLabel || 'Audio',
       url: track.url,
       badge: track.badge || track.categoryLabel || 'Audio',
-      duration: track.duration || 0
+      duration: track.duration || 0,
+      currentTime: Number.isFinite(resumeTarget) ? Math.floor(resumeTarget) : 0
     });
 
     updatePlayerUI();
+    updateOfflineUI();
     highlightActiveRows();
   }
 
   function toAudioTrack(item) {
     return {
       id: item.id,
+      section: item.section || 'all',
       title: item.title,
       url: item.url,
       badge: item.categoryLabel || 'Audio',
@@ -411,7 +580,7 @@
     }
     if (!state.queue.length) return;
     const prevIdx = state.queueIndex > 0 ? state.queueIndex - 1 : state.queue.length - 1;
-    playAudioTrack(state.queue[prevIdx], state.queue);
+    playAudioTrack(state.queue[prevIdx], state.queue, { resume: false });
   }
 
   function playNext() {
@@ -424,18 +593,13 @@
     }
     if (!state.queue.length) return;
     const nextIdx = (state.queueIndex + 1) % state.queue.length;
-    playAudioTrack(state.queue[nextIdx], state.queue);
+    playAudioTrack(state.queue[nextIdx], state.queue, { resume: false });
   }
 
   function playAllCurrentView() {
     const visibleAudio = getPlayableAudioQueue(state.visibleItems);
     if (visibleAudio.length) {
       playAudioTrack(visibleAudio[0], visibleAudio);
-      return;
-    }
-    const firstVideo = state.visibleItems.find((it) => it.kind === 'video' && it.url);
-    if (firstVideo) {
-      openVideoTheater(firstVideo, true);
       return;
     }
     const allAudio = getPlayableAudioQueue(state.allItems);
@@ -449,6 +613,7 @@
     const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : (state.currentTrack?.duration || 0);
     const next = Math.max(0, Math.min(dur || Infinity, (audioEl.currentTime || 0) + delta));
     audioEl.currentTime = next;
+    saveTrackProgress(true);
     updatePlayerUI();
   }
 
@@ -503,7 +668,7 @@
 
     const tr = state.currentTrack;
     titleEl.textContent = tr ? tr.title : 'Select an item to play';
-    if (catEl) catEl.textContent = tr ? (tr.badge || 'Audio') : 'HeartClear Library';
+    if (catEl) catEl.textContent = tr ? (tr.badge || 'Audio') : 'HeartClear · VaultPlay';
 
     const playing = !audioEl.paused && !audioEl.ended && Boolean(audioEl.src);
     if (iconEl) iconEl.classList.toggle('is-active', Boolean(tr));
@@ -531,31 +696,43 @@
 
   function highlightActiveRows() {
     const activeAudioId = state.currentTrack ? state.currentTrack.id : '';
-    const activeVideoId = state.activeVideo ? state.activeVideo.id : '';
     const isPlayingAudio = !audioEl.paused && !audioEl.ended && Boolean(audioEl.src);
 
     document.querySelectorAll('[data-row-id]').forEach((row) => {
       const id = row.dataset.rowId;
       const isAudioActive = Boolean(activeAudioId) && id === activeAudioId;
-      const isVideoActive = Boolean(activeVideoId) && id === activeVideoId;
-      const active = isAudioActive || isVideoActive;
-      row.classList.toggle('is-active', active);
+      row.classList.toggle('is-active', isAudioActive);
       row.classList.toggle('is-playing', isAudioActive && isPlayingAudio);
     });
   }
 
-  audioEl.addEventListener('timeupdate', updatePlayerUI);
-  audioEl.addEventListener('loadedmetadata', updatePlayerUI);
+  audioEl.addEventListener('timeupdate', () => {
+    saveTrackProgress(false);
+    updatePlayerUI();
+  });
+  audioEl.addEventListener('loadedmetadata', () => {
+    if (state.pendingResumeSec != null) {
+      const target = state.pendingResumeSec;
+      state.pendingResumeSec = null;
+      const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+      if (target > 0 && (!dur || target < dur - 4)) {
+        try { audioEl.currentTime = target; } catch (_) {}
+      }
+    }
+    updatePlayerUI();
+  });
   audioEl.addEventListener('play', () => {
     pauseAllExcept(audioEl);
     updatePlayerUI();
     highlightActiveRows();
   });
   audioEl.addEventListener('pause', () => {
+    saveTrackProgress(true);
     updatePlayerUI();
     highlightActiveRows();
   });
   audioEl.addEventListener('ended', () => {
+    saveTrackProgress(true);
     const tr = state.currentTrack;
     if (tr && tr.quranVerse && tr.quranVerse.verse < tr.quranVerse.totalVerses) {
       const nextVerse = tr.quranVerse.verse + 1;
@@ -565,153 +742,18 @@
         url: quranAudioUrl(tr.quranVerse.surah, tr.quranVerse.lang, nextVerse),
         quranVerse: { ...tr.quranVerse, verse: nextVerse }
       };
-      playAudioTrack(nextTrack, state.queue);
+      playAudioTrack(nextTrack, state.queue, { resume: false });
       return;
     }
     if (state.queue.length && state.queueIndex >= 0 && state.queueIndex + 1 < state.queue.length) {
       const next = state.queue[state.queueIndex + 1];
-      playAudioTrack(next, state.queue);
+      playAudioTrack(next, state.queue, { resume: false });
     } else {
       updatePlayerUI();
       highlightActiveRows();
     }
   });
-
-  /* =========================
-     VIDEO THEATER ENGINE
-     ========================= */
-  function extractDriveFileId(url) {
-    const s = String(url || '');
-    const m1 = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-    if (m1) return m1[1];
-    const m2 = s.match(/drive\.google\.com\/(?:uc|open)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
-    if (m2) return m2[1];
-    return null;
-  }
-
-  function openVideoTheater(videoItem, autoplay) {
-    if (!videoItem) return;
-    state.activeVideo = videoItem;
-    const box = document.getElementById('vpVideoTheater');
-    const videoEl = document.getElementById('vpTheaterVideo');
-    const iframeEl = document.getElementById('vpTheaterIframe');
-    const fallbackEl = document.getElementById('vpTheaterFallback');
-    const fallbackMsg = document.getElementById('vpTheaterFallbackMsg');
-    const fallbackLink = document.getElementById('vpTheaterFallbackLink');
-    const externalBtn = document.getElementById('vpTheaterExternalBtn');
-    const titleEl = document.getElementById('vpTheaterTitle');
-    const subEl = document.getElementById('vpTheaterSub');
-    const audioBtn = document.getElementById('vpTheaterAudioBtn');
-    if (!box || !videoEl) return;
-
-    box.hidden = false;
-    titleEl.textContent = videoItem.title;
-    subEl.textContent = (videoItem.durationLabel ? videoItem.durationLabel + ' · ' : '') + (videoItem.subtitle || 'Video');
-
-    if (audioBtn) {
-      if (videoItem.audioUrl) {
-        audioBtn.hidden = false;
-        audioBtn.onclick = () => {
-          closeVideoTheater();
-          playAudioTrack({
-            id: videoItem.audioId || (videoItem.id + '-audio'),
-            title: videoItem.title,
-            url: videoItem.audioUrl,
-            badge: 'Audio Only',
-            duration: videoItem.duration || 0
-          });
-        };
-      } else {
-        audioBtn.hidden = true;
-      }
-    }
-
-    const driveId = extractDriveFileId(videoItem.url);
-    const openUrl = driveId ? ('https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/view') : videoItem.url;
-    if (externalBtn) {
-      externalBtn.href = openUrl;
-      externalBtn.hidden = !driveId;
-    }
-    if (fallbackLink) fallbackLink.href = openUrl;
-
-    if (driveId && iframeEl) {
-      // Google Drive URLs cannot stream reliably inside Safari <video>; render embedded Drive preview
-      pauseAllExcept(null);
-      videoEl.pause();
-      videoEl.removeAttribute('src');
-      videoEl.load();
-      videoEl.hidden = true;
-      if (fallbackEl) fallbackEl.hidden = true;
-      iframeEl.hidden = false;
-      iframeEl.src = 'https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview?autoplay=1';
-    } else {
-      if (iframeEl) {
-        iframeEl.hidden = true;
-        iframeEl.src = 'about:blank';
-      }
-      if (fallbackEl) fallbackEl.hidden = true;
-      videoEl.hidden = false;
-      videoEl.playsInline = true;
-      videoEl.setAttribute('playsinline', '');
-      videoEl.setAttribute('webkit-playsinline', '');
-      videoEl.preload = 'metadata';
-
-      videoEl.onerror = () => {
-        if (!state.activeVideo || state.activeVideo.id !== videoItem.id) return;
-        videoEl.hidden = true;
-        if (fallbackMsg) fallbackMsg.textContent = 'Unable to play this video inline in this browser.';
-        if (fallbackEl) fallbackEl.hidden = false;
-        if (externalBtn) externalBtn.hidden = false;
-      };
-
-      if (videoEl.getAttribute('src') !== videoItem.url) {
-        videoEl.pause();
-        videoEl.setAttribute('src', videoItem.url);
-        videoEl.load();
-      }
-
-      if (autoplay) {
-        pauseAllExcept(videoEl);
-        videoEl.play().catch(() => {});
-      }
-    }
-
-    recordHistory({
-      id: videoItem.id,
-      type: 'video',
-      title: videoItem.title,
-      subtitle: 'Video · ' + (videoItem.durationLabel || 'Watch'),
-      videoId: videoItem.id,
-      url: videoItem.url
-    });
-
-    highlightActiveRows();
-    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  function closeVideoTheater() {
-    const box = document.getElementById('vpVideoTheater');
-    const videoEl = document.getElementById('vpTheaterVideo');
-    const iframeEl = document.getElementById('vpTheaterIframe');
-    const fallbackEl = document.getElementById('vpTheaterFallback');
-    const externalBtn = document.getElementById('vpTheaterExternalBtn');
-    if (videoEl) {
-      videoEl.onerror = null;
-      try { videoEl.pause(); } catch (_) {}
-      videoEl.removeAttribute('src');
-      try { videoEl.load(); } catch (_) {}
-      videoEl.hidden = false;
-    }
-    if (iframeEl) {
-      iframeEl.src = 'about:blank';
-      iframeEl.hidden = true;
-    }
-    if (fallbackEl) fallbackEl.hidden = true;
-    if (externalBtn) externalBtn.hidden = true;
-    if (box) box.hidden = true;
-    state.activeVideo = null;
-    highlightActiveRows();
-  }
+  window.addEventListener('pagehide', () => saveTrackProgress(true));
 
   /* =========================
      SCRIPTURE AUDIO & READER ENGINE
@@ -781,7 +823,6 @@
     const nextBtn = document.getElementById('vpReaderNextBtn');
     if (!sd || !box || !bodyEl) return;
 
-    closeVideoTheater();
     const maxNum = tradition === 'quran' ? 114 : tradition === 'bible' ? 50 : 18;
     const chNum = Math.max(1, Math.min(maxNum, Number(num) || 1));
     const activeMode = mode || (state.readerState?.tradition === tradition ? state.readerState.mode : (tradition === 'quran' ? 'all' : tradition === 'bible' ? 'story' : 'overview'));
@@ -1047,7 +1088,7 @@
   }
 
   /* =========================
-     DATA LOADERS & NORMALIZED INDEX
+     DATA LOADERS & UNIFIED AUDIO INDEX
      ========================= */
   async function loadCatalog() {
     const res = await fetch(CATALOG_URL);
@@ -1064,21 +1105,6 @@
       if (res.ok) state.scripturesData = await res.json();
     } catch (_) {}
     return state.scripturesData;
-  }
-
-  async function ensureReelsLoaded() {
-    if (state.reels) return state.reels;
-    const src = state.catalog?.reels?.source || './hc-reels-direct-sources-v1.json';
-    try {
-      const res = await fetch(src);
-      if (res.ok) {
-        const data = await res.json();
-        state.reels = Array.isArray(data.items) ? data.items : [];
-      }
-    } catch (_) {
-      state.reels = state.catalog?.reels?.preview || [];
-    }
-    return state.reels;
   }
 
   async function ensureShadowsLoaded() {
@@ -1109,27 +1135,30 @@
     if (!cat) return [];
     const items = [];
 
-    // 1. Breathwork & Meditations
+    // 1. Breathwork & Meditations (includes Clean Vocal Breathing Sessions 1–10 + R2 audio + Morning Adhkar)
     for (const m of (cat.meditations || [])) {
       const sub = cleanMetaSubtitle(m.meta, m.durationLabel);
       items.push({
         id: m.id,
         section: 'breathwork',
         kind: 'audio',
+        subGroup: m.sessionNumber ? 'sessions' : 'guided',
+        sessionNumber: m.sessionNumber || null,
+        unadornedVocal: Boolean(m.unadornedVocal),
         title: m.title,
-        subtitle: sub || (m.source === 'r2' ? 'Awakening audio · R2' : 'Guided breathwork'),
-        categoryLabel: 'Breathwork',
+        subtitle: sub || (m.source === 'r2' ? 'Awakening audio · R2' : 'Clean vocal breathwork'),
+        categoryLabel: m.sessionNumber ? ('Session ' + m.sessionNumber) : 'Breathwork',
         icon: 'breath',
         duration: m.duration || 0,
         durationLabel: m.durationLabel || fmtTime(m.duration),
         url: m.url,
-        searchText: [m.title, m.meta, m.lang, 'breathwork meditation', m.source].join(' ').toLowerCase()
+        searchText: [m.title, m.meta, m.sessionLabel || '', m.lang, 'breathwork meditation breathing session', m.source].join(' ').toLowerCase()
       });
     }
 
-    // 1b. Music (Unified worldwide HTTPS audio — zero secondary login)
+    // 2. VaultPlay Music & 12 Nature Soundscapes (100% worldwide HTTPS, zero second login)
     for (const t of (cat.music || [])) {
-      const grpLabel = MUSIC_GROUP_LABELS[t.group] || 'Music';
+      const grpLabel = MUSIC_GROUP_LABELS[t.group] || 'VaultPlay';
       const sub = cleanMetaSubtitle(t.subtitle, t.durationLabel);
       items.push({
         id: t.id,
@@ -1137,32 +1166,13 @@
         kind: 'audio',
         subGroup: t.group || 'ambient',
         title: t.title,
-        subtitle: sub || (grpLabel + ' · HeartClear Music'),
-        categoryLabel: 'Music · ' + grpLabel,
+        subtitle: sub || (grpLabel + ' · VaultPlay'),
+        categoryLabel: 'VaultPlay · ' + grpLabel,
         icon: 'music',
         duration: t.duration || 0,
         durationLabel: t.durationLabel || fmtTime(t.duration),
         url: t.url,
-        searchText: [t.title, t.subtitle, t.group, grpLabel, t.source, 'music soundscape'].join(' ').toLowerCase()
-      });
-    }
-
-    // 2. Awakening & Kundalini Videos
-    for (const v of (cat.videos || [])) {
-      items.push({
-        id: v.id,
-        section: 'videos',
-        kind: 'video',
-        title: v.title,
-        subtitle: v.subtitle || 'Awakening & Kundalini · R2 Video',
-        categoryLabel: 'Video',
-        icon: 'video',
-        duration: v.duration || 0,
-        durationLabel: v.durationLabel || fmtTime(v.duration),
-        url: v.url,
-        audioUrl: v.audioUrl || '',
-        audioId: v.audioId || '',
-        searchText: [v.title, v.subtitle, v.lang, 'video awakening kundalini r2'].join(' ').toLowerCase()
+        searchText: [t.title, t.subtitle, t.group, grpLabel, t.source, 'vaultplay music soundscape nature'].join(' ').toLowerCase()
       });
     }
 
@@ -1233,7 +1243,7 @@
       }
     }
 
-    // 4. Readable Books & Letters
+    // 4. Readable Books & Letters (5 obsidian+green standalone readers)
     for (const b of (cat.books || [])) {
       items.push({
         id: b.id,
@@ -1252,25 +1262,26 @@
       });
     }
 
-    // 5. Audiobooks — Human (Parts 0–10)
+    // 5. Audiobooks — Human (All 28 Chapters mapped to verified audio parts)
     const humanAb = (cat.audiobooks || []).find((a) => a.id === 'ab-human');
-    if (humanAb && Array.isArray(humanAb.parts)) {
-      for (const p of humanAb.parts) {
+    if (humanAb && Array.isArray(humanAb.chapters) && humanAb.chapters.length) {
+      for (const ch of humanAb.chapters) {
+        const chPrefix = ch.chapter === 0 ? 'Ch 0' : ('Ch ' + ch.chapter);
         items.push({
-          id: 'ab-human-part-' + p.part,
+          id: 'ab-human-ch-' + ch.chapter,
           section: 'audiobooks',
           kind: 'audio',
           subGroup: 'human',
-          title: 'Human — ' + p.label,
-          subtitle: humanAb.author + ' · When You Are Alone',
-          categoryLabel: 'Audiobook',
+          title: 'Human · ' + chPrefix + ' — ' + ch.title,
+          subtitle: humanAb.author + ' · ' + ch.partLabel,
+          categoryLabel: 'Human · 28 Ch',
           icon: 'headphones',
-          duration: p.duration || 0,
-          durationLabel: p.durationLabel || fmtTime(p.duration),
-          url: p.src,
+          duration: ch.duration || 0,
+          durationLabel: ch.durationLabel || fmtTime(ch.duration),
+          url: ch.src,
           readUrl: humanAb.readerEn || '',
           readLabel: 'Read',
-          searchText: ['human when you are alone', p.label, humanAb.author, 'audiobook part'].join(' ').toLowerCase()
+          searchText: ['human when you are alone', 'chapter ' + ch.chapter, chPrefix, ch.title, ch.partLabel, humanAb.author, '28 chapter audiobook'].join(' ').toLowerCase()
         });
       }
     }
@@ -1321,26 +1332,6 @@
       }
     }
 
-    // 7. Reels (all 101 from hc-reels-direct-sources-v1.json, fallback to catalog preview while loading)
-    const reelsSource = state.reels || cat.reels?.preview || [];
-    for (const r of reelsSource) {
-      const catLbl = REEL_CATEGORY_LABELS[r.category] || r.category || 'Reel';
-      items.push({
-        id: r.id,
-        section: 'reels',
-        kind: 'video',
-        subGroup: r.category || 'drive-reels',
-        title: r.title,
-        subtitle: catLbl + ' · Short video',
-        categoryLabel: 'Reels',
-        icon: 'reels',
-        duration: 0,
-        durationLabel: 'Reel',
-        url: r.url,
-        searchText: [r.title, r.category, catLbl, 'reel video talk'].join(' ').toLowerCase()
-      });
-    }
-
     state.allItems = items;
     return items;
   }
@@ -1350,20 +1341,18 @@
     if (!cat) return {};
     const breathCount = (cat.meditations || []).length;
     const musicCount = (cat.music || []).length;
-    const videoCount = (cat.videos || []).length;
     const readCount = (cat.books || []).length;
     const scriptureCount = state.scripturesData
       ? (state.scripturesData.quran?.surahs?.length || 0) +
         (state.scripturesData.bible?.chapters?.length || 0) +
         (state.scripturesData.gita?.chapters?.length || 0)
       : (cat.scriptures || []).reduce((sum, s) => sum + (s.chaptersCount || 0), 0);
-    const humanPartsCount = (cat.audiobooks || []).find((a) => a.id === 'ab-human')?.parts?.length || 0;
+    const humanChCount = (cat.audiobooks || []).find((a) => a.id === 'ab-human')?.chapters?.length || 28;
     const shadowsAb = (cat.audiobooks || []).find((a) => a.id === 'ab-shadows-of-truth');
     const shadowsEnCount = state.shadowsEn?.chapters?.length || shadowsAb?.chaptersCountEn || 0;
     const shadowsTaCount = state.shadowsTa?.chapters?.length || shadowsAb?.chaptersCountTa || 0;
-    const audiobookCount = humanPartsCount + shadowsEnCount + shadowsTaCount;
-    const reelsCount = state.reels?.length || cat.reels?.count || 0;
-    const allLibraryTotal = breathCount + musicCount + scriptureCount + audiobookCount + videoCount + readCount;
+    const audiobookCount = humanChCount + shadowsEnCount + shadowsTaCount;
+    const allLibraryTotal = breathCount + musicCount + scriptureCount + audiobookCount + readCount;
 
     return {
       all: allLibraryTotal,
@@ -1371,9 +1360,7 @@
       music: musicCount,
       scriptures: scriptureCount,
       audiobooks: audiobookCount,
-      videos: videoCount,
-      read: readCount,
-      reels: reelsCount
+      read: readCount
     };
   }
 
@@ -1386,6 +1373,186 @@
   }
 
   /* =========================
+     HOME SCREEN: ROUTINE CARDS & LISTENING HISTORY
+     ========================= */
+  function renderHomeView(stage) {
+    const routines = state.catalog?.routines || [];
+    const history = readHistory();
+    const progressMap = readAllProgress();
+    const counts = computeSectionCounts();
+
+    const greetingName = state.user?.name ? ('Welcome back, ' + esc(state.user.name)) : 'Your Daily Sanctuary';
+
+    const routineCardsHtml = routines.map((r) => {
+      const shortcutsHtml = (r.shortcuts || []).map((sc) => {
+        if (sc.trackId) {
+          return '<button type="button" class="vp-routine-chip" data-routine-track="' + esc(sc.trackId) + '">' + esc(sc.label) + '</button>';
+        }
+        if (sc.scripture) {
+          return '<button type="button" class="vp-routine-chip" data-routine-scripture="' + esc(sc.scripture) + '">' + esc(sc.label) + '</button>';
+        }
+        if (sc.nav) {
+          return '<button type="button" class="vp-routine-chip" data-routine-nav="' + esc(sc.nav) + '" data-routine-filter="' + esc(sc.filter || '') + '">' + esc(sc.label) + '</button>';
+        }
+        return '';
+      }).join('');
+
+      return (
+        '<article class="vp-routine-card" data-routine-id="' + esc(r.id) + '">' +
+          '<div class="vp-routine-head">' +
+            '<span class="vp-routine-period">' + esc(r.period) + '</span>' +
+            '<button type="button" class="vp-routine-play" data-routine-track="' + esc(r.primaryTrackId) + '" aria-label="Play ' + esc(r.primaryLabel) + '">' +
+              ICONS.play +
+            '</button>' +
+          '</div>' +
+          '<h3 class="vp-routine-title">' + esc(r.title) + '</h3>' +
+          '<p class="vp-routine-sub">' + esc(r.subtitle) + '</p>' +
+          '<div class="vp-routine-primary">' +
+            '<button type="button" class="vp-routine-start" data-routine-track="' + esc(r.primaryTrackId) + '">' +
+              ICONS.play + '<span>' + esc(r.primaryLabel) + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="vp-routine-chips">' + shortcutsHtml + '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    const historyItemsHtml = history.length
+      ? history.slice(0, 8).map((h) => {
+          const prog = progressMap[h.id];
+          const cur = prog?.currentTime ?? h.currentTime ?? 0;
+          const dur = prog?.duration || h.duration || 0;
+          const pct = dur > 0 ? Math.min(100, Math.round((cur / dur) * 100)) : 0;
+          const timeNote = cur >= 5
+            ? ('Resume ' + fmtTime(cur) + (dur > 0 ? ' / ' + fmtTime(dur) : ''))
+            : (dur > 0 ? fmtTime(dur) : 'Recently played');
+          const iconKey = h.section === 'breathwork' ? 'breath'
+            : h.section === 'music' ? 'music'
+            : h.section === 'scriptures' ? 'scripture'
+            : h.type === 'book' ? 'book'
+            : 'headphones';
+
+          return (
+            '<div class="vp-history-item" role="button" tabindex="0" data-history-id="' + esc(h.id) + '">' +
+              '<span class="vp-row-icon vp-row-icon--' + iconKey + '" aria-hidden="true">' + (ICONS[iconKey] || ICONS.headphones) + '</span>' +
+              '<div class="vp-history-copy">' +
+                '<strong class="vp-history-title">' + esc(h.title) + '</strong>' +
+                '<span class="vp-history-meta">' + esc(h.badge || h.subtitle || 'Audio') + ' &middot; ' + esc(timeNote) + '</span>' +
+                (pct > 0 ? '<div class="vp-progress-mini"><span style="width:' + pct + '%"></span></div>' : '') +
+              '</div>' +
+              '<span class="vp-action-btn vp-history-cta">' + (cur >= 5 ? 'Resume' : 'Play') + '</span>' +
+            '</div>'
+          );
+        }).join('')
+      : '<div class="vp-history-empty">Play any breathing session, VaultPlay track, scripture, or audiobook chapter and your exact resume point will appear here.</div>';
+
+    stage.innerHTML =
+      '<section class="vp-home-section" aria-label="Daily Practice Routines">' +
+        '<div class="vp-home-sec-head">' +
+          '<div>' +
+            '<span class="vp-kicker">' + greetingName + '</span>' +
+            '<h2 class="vp-home-heading">Daily Routines</h2>' +
+          '</div>' +
+          '<button type="button" class="vp-action-btn" data-routine-nav="breathwork" data-routine-filter="sessions">Breathing Sessions 1–10</button>' +
+        '</div>' +
+        '<div class="vp-routines-grid">' + routineCardsHtml + '</div>' +
+      '</section>' +
+      '<section class="vp-home-section" id="vpListeningHistory" aria-label="Listening History">' +
+        '<div class="vp-home-sec-head">' +
+          '<div>' +
+            '<span class="vp-kicker">Saved Locally on Device</span>' +
+            '<h2 class="vp-home-heading">Listening History</h2>' +
+          '</div>' +
+          (history.length ? '<button type="button" id="vpClearHistoryBtn" class="vp-action-btn">Clear</button>' : '') +
+        '</div>' +
+        '<div class="vp-history-list">' + historyItemsHtml + '</div>' +
+      '</section>' +
+      '<section class="vp-home-section" aria-label="Explore Audio Sanctuary">' +
+        '<div class="vp-home-sec-head">' +
+          '<div>' +
+            '<span class="vp-kicker">Unified Audio-Only Library</span>' +
+            '<h2 class="vp-home-heading">Explore Collections</h2>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vp-quick-grid">' +
+          '<button type="button" class="vp-quick-card" data-routine-nav="breathwork">' +
+            '<span class="vp-row-icon vp-row-icon--breath">' + ICONS.breath + '</span>' +
+            '<div><strong>Breathwork</strong><small>Sessions 1–10 · Clean vocal · ' + (counts.breathwork || 18) + ' tracks</small></div>' +
+          '</button>' +
+          '<button type="button" class="vp-quick-card" data-routine-nav="music">' +
+            '<span class="vp-row-icon vp-row-icon--music">' + ICONS.music + '</span>' +
+            '<div><strong>VaultPlay Music</strong><small>Ambient, Flute &amp; 12 Nature Sounds · ' + (counts.music || 21) + ' tracks</small></div>' +
+          '</button>' +
+          '<button type="button" class="vp-quick-card" data-routine-nav="scriptures">' +
+            '<span class="vp-row-icon">' + ICONS.scripture + '</span>' +
+            '<div><strong>Scriptures</strong><small>Quran (114), Bible (50), Gita (18)</small></div>' +
+          '</button>' +
+          '<button type="button" class="vp-quick-card" data-routine-nav="audiobooks">' +
+            '<span class="vp-row-icon">' + ICONS.headphones + '</span>' +
+            '<div><strong>Audiobooks</strong><small>Human (28 ch) &amp; Shadows of Truth (120 ch)</small></div>' +
+          '</button>' +
+        '</div>' +
+      '</section>';
+
+    // Wire Home events
+    stage.querySelectorAll('[data-routine-track]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = state.allItems.find((it) => it.id === btn.dataset.routineTrack);
+        if (item) {
+          const queue = getPlayableAudioQueue(state.allItems.filter((x) => x.section === item.section));
+          playAudioTrack(toAudioTrack(item), queue.length ? queue : [toAudioTrack(item)]);
+          renderCurrentView();
+        }
+      });
+    });
+
+    stage.querySelectorAll('[data-routine-scripture]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [trad, num] = btn.dataset.routineScripture.split(':');
+        navigate('scriptures');
+        openScriptureReader(trad, Number(num));
+      });
+    });
+
+    stage.querySelectorAll('[data-routine-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.routineNav;
+        const flt = btn.dataset.routineFilter;
+        if (target === 'breathwork' && flt) state.medFilter = flt;
+        navigate(target);
+      });
+    });
+
+    stage.querySelectorAll('[data-history-id]').forEach((row) => {
+      const launch = () => {
+        const hid = row.dataset.historyId;
+        const histEntry = readHistory().find((h) => h.id === hid);
+        const liveItem = state.allItems.find((it) => it.id === hid);
+        if (liveItem) {
+          activateItem(liveItem);
+        } else if (histEntry && histEntry.url && histEntry.type === 'audio') {
+          playAudioTrack({
+            id: histEntry.id,
+            section: histEntry.section || 'all',
+            title: histEntry.title,
+            url: histEntry.url,
+            badge: histEntry.badge || 'Audio',
+            duration: histEntry.duration || 0
+          });
+        } else if (histEntry && histEntry.url && histEntry.type === 'book') {
+          window.location.href = histEntry.url;
+        }
+      };
+      row.addEventListener('click', launch);
+      row.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); launch(); }
+      });
+    });
+
+    document.getElementById('vpClearHistoryBtn')?.addEventListener('click', clearHistory);
+  }
+
+  /* =========================
      FILTERING & VIEW LOGIC
      ========================= */
   function getFilteredItems() {
@@ -1395,43 +1562,85 @@
       return state.allItems.filter((it) => tokens.every((tok) => it.searchText.includes(tok)));
     }
 
+    if (state.view === 'home') return [];
+
     let list = state.view === 'all'
-      ? state.allItems.filter((it) => it.section !== 'reels')
+      ? state.allItems.slice()
       : state.allItems.filter((it) => it.section === state.view);
 
-    if (state.view === 'breathwork' && state.medFilter !== 'all') {
-      list = list.filter((m) => {
-        const d = m.duration || 0;
-        if (state.medFilter === 'quick') return d <= 960;
-        if (state.medFilter === 'mid') return d > 960 && d <= 1860;
-        if (state.medFilter === 'deep') return d >= 3540;
-        return true;
-      });
+    if (state.view === 'all' && state.allFilter === 'offline') {
+      list = list.filter((it) => it.kind === 'audio' && isSavedOffline(it.url));
+    } else if (state.view === 'breathwork' && state.medFilter !== 'all') {
+      if (state.medFilter === 'sessions') {
+        list = list.filter((m) => Boolean(m.sessionNumber));
+      } else {
+        list = list.filter((m) => {
+          const d = m.duration || 0;
+          if (state.medFilter === 'quick') return d <= 960;
+          if (state.medFilter === 'mid') return d > 960 && d <= 1860;
+          if (state.medFilter === 'deep') return d >= 3540;
+          return true;
+        });
+      }
     } else if (state.view === 'music' && state.musicFilter !== 'all') {
-      list = list.filter((t) => t.subGroup === state.musicFilter);
+      if (state.musicFilter === 'offline') {
+        list = list.filter((t) => isSavedOffline(t.url));
+      } else {
+        list = list.filter((t) => t.subGroup === state.musicFilter);
+      }
     } else if (state.view === 'scriptures' && state.scriptureFilter !== 'all') {
       list = list.filter((s) => s.subGroup === state.scriptureFilter);
     } else if (state.view === 'audiobooks' && state.audiobookFilter !== 'all') {
       list = list.filter((a) => a.subGroup === state.audiobookFilter);
-    } else if (state.view === 'reels' && state.reelFilter !== 'all') {
-      list = list.filter((r) => r.subGroup === state.reelFilter);
     }
 
     return list;
   }
 
+  function renderContinueBanner() {
+    if (state.searchQuery.trim()) return '';
+    if (state.view !== 'scriptures' && state.view !== 'audiobooks') return '';
+    const latest = getLatestSectionProgress(state.view);
+    if (!latest || !latest.id || latest.currentTime < 5) return '';
+    const durStr = latest.duration > 0 ? (' / ' + fmtTime(latest.duration)) : '';
+    return (
+      '<div class="vp-continue-card">' +
+        '<div class="vp-continue-meta">' +
+          '<span class="vp-kicker">Continue ' + (state.view === 'scriptures' ? 'Scriptures' : 'Audiobook') + '</span>' +
+          '<strong>' + esc(latest.title) + '</strong>' +
+          '<small>Saved at ' + fmtTime(latest.currentTime) + durStr + '</small>' +
+        '</div>' +
+        '<button type="button" class="vp-play-all-btn vp-reader-play" data-resume-id="' + esc(latest.id) + '">' +
+          ICONS.play + '<span>Resume</span>' +
+        '</button>' +
+      '</div>'
+    );
+  }
+
   function renderFilterPills() {
     if (state.searchQuery.trim()) return '';
+
+    if (state.view === 'all') {
+      const savedCount = state.allItems.filter((it) => it.kind === 'audio' && isSavedOffline(it.url)).length;
+      if (!savedCount && state.allFilter === 'all') return '';
+      return (
+        '<div class="vp-filters" role="group" aria-label="Filter library">' +
+          '<button type="button" class="vp-pill' + (state.allFilter === 'all' ? ' is-active' : '') + '" data-filter-type="all" data-filter-val="all">All</button>' +
+          '<button type="button" class="vp-pill' + (state.allFilter === 'offline' ? ' is-active' : '') + '" data-filter-type="all" data-filter-val="offline">Offline Saved (' + savedCount + ')</button>' +
+        '</div>'
+      );
+    }
 
     if (state.view === 'breathwork') {
       const pills = [
         ['all', 'All'],
+        ['sessions', 'Sessions 1–10 (Clean Vocal)'],
         ['quick', '≤15m'],
         ['mid', '16–30m'],
         ['deep', '60m+']
       ];
       return (
-        '<div class="vp-filters" role="group" aria-label="Filter breathwork duration">' +
+        '<div class="vp-filters" role="group" aria-label="Filter breathwork sessions">' +
           pills.map(([k, lbl]) =>
             '<button type="button" class="vp-pill' + (state.medFilter === k ? ' is-active' : '') + '" data-filter-type="med" data-filter-val="' + k + '">' + lbl + '</button>'
           ).join('') +
@@ -1441,13 +1650,17 @@
 
     if (state.view === 'music') {
       const musicItems = state.allItems.filter((it) => it.section === 'music');
+      const savedCount = musicItems.filter((m) => isSavedOffline(m.url)).length;
       const pills = [['all', 'All (' + musicItems.length + ')']];
       for (const [k, label] of Object.entries(MUSIC_GROUP_LABELS)) {
         const count = musicItems.filter((m) => m.subGroup === k).length;
         if (count > 0) pills.push([k, label + ' (' + count + ')']);
       }
+      if (savedCount > 0 || state.musicFilter === 'offline') {
+        pills.push(['offline', 'Offline Saved (' + savedCount + ')']);
+      }
       return (
-        '<div class="vp-filters" role="group" aria-label="Filter music style">' +
+        '<div class="vp-filters" role="group" aria-label="Filter VaultPlay style">' +
           pills.map(([k, lbl]) =>
             '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
           ).join('') +
@@ -1511,7 +1724,7 @@
       };
       const pills = [
         ['all', 'All'],
-        ['human', 'Human (' + counts.human + ')'],
+        ['human', 'Human (' + counts.human + ' Ch)'],
         ['shadows-en', 'Shadows EN (' + counts.en + ')'],
         ['shadows-ta', 'Shadows தமிழ் (' + counts.ta + ')']
       ];
@@ -1519,22 +1732,6 @@
         '<div class="vp-filters" role="group" aria-label="Filter audiobooks">' +
           pills.map(([k, lbl]) =>
             '<button type="button" class="vp-pill' + (state.audiobookFilter === k ? ' is-active' : '') + '" data-filter-type="audiobook" data-filter-val="' + k + '">' + lbl + '</button>'
-          ).join('') +
-        '</div>'
-      );
-    }
-
-    if (state.view === 'reels') {
-      const reelItems = state.allItems.filter((it) => it.section === 'reels');
-      const pills = [['all', 'All (' + reelItems.length + ')']];
-      for (const [k, label] of Object.entries(REEL_CATEGORY_LABELS)) {
-        const count = reelItems.filter((r) => r.subGroup === k).length;
-        if (count > 0) pills.push([k, label + ' (' + count + ')']);
-      }
-      return (
-        '<div class="vp-filters" role="group" aria-label="Filter reels category">' +
-          pills.map(([k, lbl]) =>
-            '<button type="button" class="vp-pill' + (state.reelFilter === k ? ' is-active' : '') + '" data-filter-type="reel" data-filter-val="' + k + '">' + lbl + '</button>'
           ).join('') +
         '</div>'
       );
@@ -1553,12 +1750,14 @@
       if (titleEl) titleEl.textContent = 'Search Results';
       if (subEl) subEl.textContent = items.length + (items.length === 1 ? ' match' : ' matches') + ' for "' + q + '" across your offline library';
     } else {
-      const meta = SECTION_META[state.view] || SECTION_META.all;
+      const meta = SECTION_META[state.view] || SECTION_META.home;
       const counts = computeSectionCounts();
       if (titleEl) titleEl.textContent = meta.title;
       if (subEl) {
-        if (state.view === 'all') {
-          subEl.textContent = (counts.all || items.length) + ' items in your private library';
+        if (state.view === 'home') {
+          subEl.textContent = (counts.all || 0) + ' audio tracks, scriptures & books ready';
+        } else if (state.view === 'all') {
+          subEl.textContent = (counts.all || items.length) + ' items in your private audio library';
         } else {
           subEl.textContent = items.length + ' ' + meta.desc;
         }
@@ -1566,21 +1765,16 @@
     }
 
     if (playAllBtn) {
-      const hasAudioOrVideo = items.some((it) => it.kind === 'audio' || it.kind === 'video');
-      playAllBtn.disabled = !hasAudioOrVideo && state.view !== 'read';
+      const hasAudio = state.view === 'home' ? state.allItems.some((it) => it.kind === 'audio') : items.some((it) => it.kind === 'audio');
+      playAllBtn.disabled = !hasAudio && state.view !== 'read';
     }
   }
 
   /* =========================
-     SLEEK BORDERLESS LIST RENDERER
+     SLEEK BORDERLESS AUDIO LIST RENDERER
      ========================= */
   function renderRowActions(item) {
     const parts = [];
-    if (item.audioUrl) {
-      parts.push(
-        '<button type="button" class="vp-action-btn" data-audio-only="' + esc(item.id) + '" title="Play audio only">Audio Only</button>'
-      );
-    }
     if (item.scriptureRef) {
       parts.push(
         '<button type="button" class="vp-action-btn" data-read-scripture="' + esc(item.scriptureRef.tradition + ':' + item.scriptureRef.num) + '">Read</button>'
@@ -1591,6 +1785,12 @@
         '<a class="vp-action-btn" href="' + esc(item.readUrl) + '" data-row-link="1">' + esc(item.readLabel || 'Read') + '</a>'
       );
     }
+    if (item.kind === 'audio' && item.url && typeof caches !== 'undefined') {
+      const saved = isSavedOffline(item.url);
+      parts.push(
+        '<button type="button" class="vp-action-btn vp-save-btn' + (saved ? ' is-saved' : '') + '" data-offline-url="' + esc(item.url) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? 'Saved ✓' : 'Save') + '</button>'
+      );
+    }
     return parts.join('');
   }
 
@@ -1598,32 +1798,46 @@
     const stage = document.getElementById('vpStage');
     if (!stage || !state.catalog) return;
 
+    if (state.view === 'home' && !state.searchQuery.trim()) {
+      state.visibleItems = state.allItems.filter((it) => it.section === 'breathwork');
+      updateHeader(state.visibleItems);
+      renderHomeView(stage);
+      highlightActiveRows();
+      return;
+    }
+
     const items = getFilteredItems();
     state.visibleItems = items;
     updateHeader(items);
 
+    const continueHtml = renderContinueBanner();
     const filtersHtml = renderFilterPills();
 
     if (!items.length) {
       stage.innerHTML =
+        continueHtml +
         filtersHtml +
         '<div class="vp-empty">' +
           (state.searchQuery.trim()
-            ? 'No tracks, surahs, books, or videos match "' + esc(state.searchQuery.trim()) + '".'
+            ? 'No tracks, surahs, or chapters match "' + esc(state.searchQuery.trim()) + '".'
             : 'No items match this filter.') +
         '</div>';
       wireStageEvents(stage);
       return;
     }
 
+    const progressMap = readAllProgress();
     const rowsHtml = items.map((item, idx) => {
       const iconSvg = ICONS[item.icon] || ICONS.headphones;
       const hoverGlyph = item.kind === 'book' ? ICONS.open : ICONS.play;
       const actionsHtml = renderRowActions(item);
-      const isInfo = item.kind === 'info';
+      const prog = progressMap[item.id];
+      const resumeChip = (prog && prog.currentTime >= 5)
+        ? (' <span class="vp-resume-badge">Resume ' + fmtTime(prog.currentTime) + '</span>')
+        : '';
 
       return (
-        '<div class="vp-tr' + (isInfo ? ' is-info' : '') + '" role="row" tabindex="0" data-row-id="' + esc(item.id) + '" data-row-idx="' + idx + '">' +
+        '<div class="vp-tr" role="row" tabindex="0" data-row-id="' + esc(item.id) + '" data-row-idx="' + idx + '">' +
           '<div class="vp-td vp-td--num" role="cell">' +
             '<span class="vp-num-text">' + (idx + 1) + '</span>' +
             '<span class="vp-num-hover" aria-hidden="true">' + hoverGlyph + '</span>' +
@@ -1632,7 +1846,7 @@
           '<div class="vp-td vp-td--title" role="cell">' +
             '<span class="vp-row-icon vp-row-icon--' + esc(item.icon) + '" aria-hidden="true">' + iconSvg + '</span>' +
             '<div class="vp-row-text">' +
-              '<span class="vp-row-title">' + esc(item.title) + '</span>' +
+              '<span class="vp-row-title">' + esc(item.title) + resumeChip + '</span>' +
               '<span class="vp-row-sub">' + esc(item.subtitle) + '</span>' +
             '</div>' +
           '</div>' +
@@ -1644,6 +1858,7 @@
     }).join('');
 
     stage.innerHTML =
+      continueHtml +
       filtersHtml +
       '<div class="vp-table" role="table" aria-label="Library items">' +
         '<div class="vp-table-head" role="row">' +
@@ -1663,19 +1878,18 @@
   function activateItem(item) {
     if (!item) return;
     if (item.kind === 'audio' && item.url) {
-      const queue = getPlayableAudioQueue(state.visibleItems);
+      const queue = getPlayableAudioQueue(state.visibleItems.length ? state.visibleItems : state.allItems.filter((x) => x.section === item.section));
       const track = toAudioTrack(item);
       if (state.currentTrack && state.currentTrack.id === track.id && audioEl.src) {
         togglePlayPause();
         return;
       }
       playAudioTrack(track, queue.length ? queue : [track]);
-    } else if (item.kind === 'video' && item.url) {
-      openVideoTheater(item, true);
     } else if (item.kind === 'book' && item.url) {
       recordHistory({
         id: item.id,
         type: 'book',
+        section: 'read',
         title: item.title,
         subtitle: item.subtitle,
         url: item.url
@@ -1689,29 +1903,19 @@
       btn.addEventListener('click', () => {
         const type = btn.dataset.filterType;
         const val = btn.dataset.filterVal;
-        if (type === 'med') state.medFilter = val;
+        if (type === 'all') state.allFilter = val;
+        else if (type === 'med') state.medFilter = val;
         else if (type === 'music') state.musicFilter = val;
         else if (type === 'scripture') state.scriptureFilter = val;
         else if (type === 'audiobook') state.audiobookFilter = val;
-        else if (type === 'reel') state.reelFilter = val;
         renderCurrentView();
       });
     });
 
-    root.querySelectorAll('[data-audio-only]').forEach((btn) => {
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        const item = state.allItems.find((x) => x.id === btn.dataset.audioOnly);
-        if (item && item.audioUrl) {
-          closeVideoTheater();
-          playAudioTrack({
-            id: item.audioId || (item.id + '-audio'),
-            title: item.title,
-            url: item.audioUrl,
-            badge: 'Audio Only',
-            duration: item.duration || 0
-          });
-        }
+    root.querySelectorAll('[data-resume-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = state.allItems.find((x) => x.id === btn.dataset.resumeId);
+        if (item) activateItem(item);
       });
     });
 
@@ -1727,6 +1931,13 @@
         ev.stopPropagation();
         const [trad, num] = btn.dataset.readScripture.split(':');
         openScriptureReader(trad, Number(num));
+      });
+    });
+
+    root.querySelectorAll('[data-offline-url]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        toggleSaveOffline(btn.dataset.offlineUrl);
       });
     });
 
@@ -1752,7 +1963,7 @@
   }
 
   /* =========================
-     NAVIGATION
+     NAVIGATION & PORTAL MODE SWITCHING
      ========================= */
   function updateActiveNav() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
@@ -1761,6 +1972,14 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
+
+    const isVaultPlay = state.view === 'music';
+    document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
+      const isActive = (btn.dataset.modeSwitch === 'vaultplay') === isVaultPlay;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
     const activeChip = document.querySelector('.vp-mobile-sections .vp-mob-chip.is-active');
     if (activeChip && typeof activeChip.scrollIntoView === 'function') {
       try { activeChip.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (_) {}
@@ -1770,14 +1989,13 @@
   function viewFromHash() {
     const raw = String(window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
     if (!raw) return null;
-    if (raw === 'home') return 'breathwork';
+    if (raw === 'vaultplay') return 'music';
     return SECTION_META[raw] ? raw : null;
   }
 
   function navigate(nextView, options) {
-    const normalized = nextView === 'home' ? 'breathwork' : nextView;
+    const normalized = nextView === 'vaultplay' ? 'music' : nextView;
     if (!SECTION_META[normalized]) return;
-    closeVideoTheater();
     closeScriptureReader();
     state.view = normalized;
     if (state.searchQuery) {
@@ -1789,7 +2007,7 @@
     }
     if (!options?.skipHash && window.location.hash !== '#' + normalized) {
       try {
-        window.history.replaceState(null, '', normalized === 'breathwork' ? window.location.pathname + window.location.search : '#' + normalized);
+        window.history.replaceState(null, '', normalized === 'home' ? window.location.pathname + window.location.search : '#' + normalized);
       } catch (_) {}
     }
     updateActiveNav();
@@ -1803,6 +2021,12 @@
   function wireShellControls() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.addEventListener('click', () => navigate(btn.dataset.nav));
+    });
+
+    document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigate(btn.dataset.modeSwitch === 'vaultplay' ? 'music' : 'home');
+      });
     });
 
     const searchInput = document.getElementById('vpSearchInput');
@@ -1824,7 +2048,6 @@
       });
     }
 
-    // Subtle '/' keyboard shortcut to focus search
     document.addEventListener('keydown', (ev) => {
       if (ev.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
         ev.preventDefault();
@@ -1838,8 +2061,10 @@
     });
 
     document.getElementById('vpPlayAllBtn')?.addEventListener('click', playAllCurrentView);
-    document.getElementById('vpTheaterCloseBtn')?.addEventListener('click', closeVideoTheater);
     document.getElementById('vpReaderCloseBtn')?.addEventListener('click', closeScriptureReader);
+    document.getElementById('vpBtnSaveOffline')?.addEventListener('click', () => {
+      if (state.currentTrack?.url) toggleSaveOffline(state.currentTrack.url);
+    });
 
     document.getElementById('vpBtnPlay')?.addEventListener('click', togglePlayPause);
     document.getElementById('vpBtnPrev')?.addEventListener('click', playPrev);
@@ -1864,6 +2089,7 @@
         const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
         if (dur > 0) audioEl.currentTime = (pct / 100) * dur;
         state.isScrubbing = false;
+        saveTrackProgress(true);
         updatePlayerUI();
       });
     }
@@ -1874,7 +2100,6 @@
     }
     document.getElementById('vpBtnMute')?.addEventListener('click', toggleMute);
 
-    // Initialize saved volume
     setVolume(loadSavedVolume());
 
     // Single Main Login Gate
@@ -1889,6 +2114,7 @@
         if (!name || !email) return;
         saveUnifiedUser(name, email);
         loginForm.reset();
+        if (state.view === 'home') renderCurrentView();
       });
     }
 
@@ -1933,25 +2159,31 @@
       rebuildLibraryIndex();
       updateSidebarCounts();
 
-      // Restore last played audio track metadata (paused, ready to play)
+      // Restore last played audio track metadata (paused, with exact saved timestamp ready)
       const lastAudio = readHistory().find((x) => x.type === 'audio' && x.url);
       if (lastAudio) {
+        const prog = getTrackProgress(lastAudio.id);
         state.currentTrack = {
           id: lastAudio.id,
+          section: lastAudio.section || 'all',
           title: lastAudio.title,
           url: lastAudio.url,
           badge: lastAudio.badge || 'Audio',
           duration: lastAudio.duration || 0
         };
+        if (prog && prog.currentTime >= 5) {
+          state.pendingResumeSec = prog.currentTime;
+        }
         audioEl.src = lastAudio.url;
       }
 
       updateActiveNav();
       renderCurrentView();
       updatePlayerUI();
+      hydrateOfflineCacheUrls();
 
-      // Immediately hydrate precached Scriptures, Shadows EN/TA & Reels JSON in background for full offline search
-      Promise.all([ensureScripturesLoaded(), ensureShadowsLoaded(), ensureReelsLoaded()]).then(() => {
+      // Hydrate Scriptures & Shadows EN/TA manifests in background for instant offline search
+      Promise.all([ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
         rebuildLibraryIndex();
         updateSidebarCounts();
         renderCurrentView();
@@ -1969,16 +2201,16 @@
     }
   }
 
-  // Expose lightweight runtime API for diagnostics and integration
   window.hcApp = {
     navigate,
     playAudioTrack,
     playPrev,
     playNext,
-    openVideoTheater,
-    closeVideoTheater,
     openScriptureReader,
     closeScriptureReader,
+    toggleSaveOffline,
+    getTrackProgress,
+    saveTrackProgress,
     pauseAllExcept,
     getState: () => state,
     audioEl

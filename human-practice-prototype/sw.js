@@ -1,20 +1,19 @@
-const APP_CACHE='heartclear-v330-vaultplay';
+const APP_CACHE='heartclear-v331-vaultplay';
 const MEDIA_CACHE='heartclear-media-v1';
 
 const PRECACHE_ASSETS=[
-  './hc-app.css?v=330',
-  './hc-app.js?v=330',
-  './hc-content-catalog.json?v=330',
-  './hc-scriptures-data.json?v=330',
-  './watch-catalog.json?v=330',
-  './manifest.webmanifest?v=330',
-  './manifest.json?v=330',
+  './hc-app.css?v=331',
+  './hc-app.js?v=331',
+  './hc-content-catalog.json?v=331',
+  './hc-scriptures-data.json?v=331',
+  './watch-catalog.json?v=331',
+  './manifest.webmanifest?v=331',
+  './manifest.json?v=331',
   './icon.svg?v=297',
   './icon-192.png?v=295',
   './icon-512.png?v=295',
   './icon-maskable-512.png?v=330',
   './apple-touch-icon.png?v=330',
-  './hc-reels-direct-sources-v1.json',
   './hc-shadows-audiobook-en.json',
   './hc-shadows-audiobook-ta.json',
   './books/human-when-you-are-alone.html',
@@ -110,7 +109,6 @@ async function cachedMediaResponse(request,cached){
 self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET')return;
-  if(request.destination==='video')return;
   if(request.url.includes('.supabase.co/'))return;
 
   if(request.mode==='navigate'){

@@ -61,12 +61,12 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     assert.ok(rgb.every((ch) => ch <= 20), 'First-paint colour must be obsidian #0A0C0E, got: ' + early.background);
 
     await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'), { timeout: 20000 });
-    await page.waitForSelector('.vp-tr', { timeout: 15000 });
+    await page.waitForSelector('.vp-routine-card', { timeout: 15000 });
     await page.locator('.hc-boot-screen').waitFor({ state: 'hidden', timeout: 5000 });
 
     assert.equal(await page.locator('.hc-boot-screen').isVisible(), false, 'Boot screen must hide after CSS loads');
     assert.equal(await page.locator('.vp-shell').evaluate((el) => getComputedStyle(el).opacity), '1');
-    assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Breathwork');
+    assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
     assert.ok(delayed >= 1, 'hc-app.css request was not intercepted');
 
     await sleep(600);
@@ -74,7 +74,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     await page.reload({ waitUntil: 'commit' });
     await page.waitForFunction(() => !document.documentElement.classList.contains('hc-booting'), { timeout: 20000 });
-    await page.waitForSelector('.vp-tr', { timeout: 15000 });
+    await page.waitForSelector('.vp-routine-card', { timeout: 15000 });
     await sleep(600);
     assert.equal(navigations, 2, 'Refreshing once must not trigger a duplicate reload');
     assert.equal(await page.locator('.vp-shell').evaluate((el) => getComputedStyle(el).opacity), '1');

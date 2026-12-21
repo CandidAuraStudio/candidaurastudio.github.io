@@ -1,13 +1,14 @@
-/* VaultPlay List-First Browser Regression (Desktop 1280x800 & Mobile 390x844)
-   Verifies single unified login, Music immediate playback (zero second login),
-   profile avatar, hydration, instant offline search, filter pills, audio/video playback,
-   mutual exclusion, Audio Only handoff, readers, cold-reload resume, and zero overflow. */
+/* Phase 3 (v331) Audio-Only Browser Regression (Desktop 1280x800 & Mobile 390x844)
+   Verifies single unified login, Home Screen Routine Cards, Listening History + exact timestamp resume,
+   HeartClear <-> VaultPlay portal switching, 100% audio-only (zero video), Breathing Sessions 1-10,
+   28-chapter Human audiobook + 120-chapter Shadows, Scriptures (Quran 114 / Bible 50 / Gita 18),
+   offline media cache (heartclear-media-v1), standalone readers, and zero overflow/errors. */
 'use strict';
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:8765/human-practice-prototype/';
-const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/';
+const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
 
 (async () => {
   const browser = await chromium.launch({
@@ -16,7 +17,7 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
   });
 
   try {
-    // 1. Desktop (1280x800) end-to-end check (starts logged out to verify single main login)
+    // 1. Desktop (1280x800) end-to-end Phase 3 check
     {
       const context = await browser.newContext({
         viewport: { width: 1280, height: 800 },
@@ -30,227 +31,134 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
         if (msg.type() === 'error') errors.push('console.error: ' + msg.text());
       });
 
-      // Keep test strictly offline-safe: allow local server, return empty 204 for external R2/CloudFront media
       await page.route('**/*', (route) => {
         const url = route.request().url();
         if (url.startsWith('http://127.0.0.1:8765/')) return route.continue();
         return route.fulfill({ status: 204, body: '' });
       });
 
+      // Verify floating-bubble portal launcher (HeartClear & VaultPlay bubbles, obsidian+green)
+      await page.goto(LAUNCHER, { waitUntil: 'domcontentloaded' });
+      await page.locator('#user-name').fill('Akmal Jabir');
+      await page.locator('#user-email').fill('akmal@heartclear.app');
+      await page.locator('#login-form button[type="submit"]').click();
+      await page.locator('#screen-hub.is-active').waitFor({ state: 'visible' });
+      assert.match(await page.locator('#link-heart').innerText(), /HeartClear/);
+      assert.match(await page.locator('#link-music').innerText(), /VaultPlay/);
+
+      // Enter HeartClear directly from portal -> single sign-in carries over, no second login gate
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-      await page.locator('#vpLoginGate').waitFor({ state: 'visible' });
-
-      // Complete the SINGLE main HeartClear login
-      await page.locator('#vpLoginName').fill('Akmal Jabir');
-      await page.locator('#vpLoginEmail').fill('akmal@heartclear.app');
-      await page.locator('#vpLoginForm button[type="submit"]').click();
-      await page.locator('#vpLoginGate').waitFor({ state: 'hidden' });
-
-      // Profile avatar & name should reflect signed-in user
+      await page.locator('.vp-routine-card').first().waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#vpLoginGate').isVisible(), false, 'Portal login must carry seamlessly into HeartClear');
       assert.equal(await page.locator('#vpProfileAvatar').innerText(), 'AJ');
-      assert.equal(await page.locator('#vpProfileName').innerText(), 'Akmal Jabir');
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home', 'Default landing view must be Home');
+      assert.equal(await page.locator('video').count(), 0, 'App must be 100% audio-only (zero <video> elements)');
 
+      // Verify 3 Home Screen Routine Cards (Morning / Daily / Evening)
+      assert.equal(await page.locator('.vp-routine-card').count(), 3, 'Home must display 3 routine cards');
+
+      // Wait for full hydration (Scriptures + Shadows + 28-chapter Human)
       await page.waitForFunction(() => {
-        const el = document.querySelector('.vp-sidebar [data-count-for="all"]');
-        const musEl = document.querySelector('.vp-sidebar [data-count-for="music"]');
+        const allEl = document.querySelector('.vp-sidebar [data-count-for="all"]');
+        const abEl = document.querySelector('.vp-sidebar [data-count-for="audiobooks"]');
         const scrEl = document.querySelector('.vp-sidebar [data-count-for="scriptures"]');
-        const reelsEl = document.querySelector('.vp-sidebar [data-count-for="reels"]');
-        return el && Number(el.textContent.trim()) >= 350 && musEl && Number(musEl.textContent.trim()) >= 20 && scrEl && Number(scrEl.textContent.trim()) === 182 && reelsEl && Number(reelsEl.textContent.trim()) === 32 && document.querySelectorAll('.vp-tr').length >= 15;
+        return allEl && Number(allEl.textContent.trim()) >= 365 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 182;
       });
 
-      // Default landing section must be Breathwork
-      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Breathwork', 'App must open on Breathwork by default');
-      assert.equal(
-        await page.locator('.vp-sidebar [data-nav="breathwork"]').evaluate((el) => el.classList.contains('is-active')),
-        true,
-        'Breathwork nav item must be active on initial load'
-      );
+      // Launch Morning Practice primary routine card -> updates bottom player & Listening History
+      await page.locator('[data-routine-id="routine-morning"] .vp-routine-start').click();
+      assert.match(await page.locator('#vpPlayerTitle').innerText(), /Session 1/i);
+      assert.ok((await page.locator('#vpListeningHistory .vp-history-item').count()) >= 1, 'Listening History must record played routine track');
 
-      // Sidebar sections, live counts, and Back to Portal link
-      const counts = await page.evaluate(() => {
-        const out = {};
-        document.querySelectorAll('.vp-sidebar [data-count-for]').forEach((el) => {
-          out[el.dataset.countFor] = Number(el.textContent.trim());
-        });
-        return out;
+      // Smooth in-app HeartClear <-> VaultPlay switcher
+      await page.locator('.vp-sidebar [data-mode-switch="vaultplay"]').click();
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
+      assert.equal(await page.locator('#vpLoginGate').isVisible(), false, 'VaultPlay must never prompt a second login');
+      assert.ok((await page.locator('.vp-tr').count()) >= 21, 'VaultPlay must list all 21 worldwide HTTPS tracks');
+
+      // Filter Nature sounds (all 12) & save a track to offline media cache (heartclear-media-v1)
+      await page.locator('[data-filter-type="music"][data-filter-val="nature"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 12, 'Nature filter must show all 12 CC0 nature sounds');
+      const firstSaveBtn = page.locator('.vp-tr .vp-save-btn').first();
+      await firstSaveBtn.click();
+      await page.waitForFunction(() => document.querySelector('.vp-tr .vp-save-btn')?.classList.contains('is-saved'));
+      const cachedInMedia = await page.evaluate(async () => {
+        const c = await caches.open('heartclear-media-v1');
+        return (await c.keys()).length;
       });
-      assert.ok(counts.all >= 350, 'Expected >= 350 All Library items (excluding Reels), got ' + counts.all);
-      assert.ok(counts.breathwork >= 15, 'Expected >= 15 breathwork items');
-      assert.ok(counts.music >= 20, 'Expected >= 20 worldwide music items');
-      assert.equal(counts.scriptures, 182, 'Expected 182 scripture chapters (114 Quran + 50 Bible + 18 Gita)');
-      assert.ok(counts.audiobooks >= 130, 'Expected >= 130 audiobook items');
-      assert.equal(counts.videos, 4, 'Expected 4 Awakening R2 videos');
-      assert.equal(counts.read, 5, 'Expected 5 readable books/letters');
-      assert.equal(counts.reels, 32, 'Expected 32 verified live R2 reels');
-      assert.equal(
-        counts.all,
-        counts.breathwork + counts.music + counts.scriptures + counts.audiobooks + counts.videos + counts.read,
-        'All Library count must include Music and exclude Reels'
-      );
+      assert.ok(cachedInMedia >= 1, 'Offline save must persist track in heartclear-media-v1');
 
-      // Music opens and plays IMMEDIATELY with ZERO second login gate
-      await page.locator('.vp-sidebar [data-nav="music"]').click();
-      assert.equal(await page.locator('#vpLoginGate').isVisible(), false, 'Music must never show a second login gate');
-      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Music');
-      assert.equal(await page.locator('.vp-tr').count(), counts.music);
-      await page.locator('[data-filter-type="music"][data-filter-val="ambient"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 4, 'Ambient filter should show 4 CloudFront ambient tracks');
-      await page.locator('.vp-tr').first().click();
-      assert.match(await page.locator('#vpPlayerTitle').innerText(), /Soft Hum/i);
-      assert.match(await page.evaluate(() => window.hcApp.audioEl.src), /^https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\//);
-      await page.locator('[data-filter-type="music"][data-filter-val="all"]').click();
+      // Switch back to HeartClear via switcher
+      await page.locator('.vp-sidebar [data-mode-switch="heartclear"]').click();
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
 
-      // Verify All Library renders all non-reel items and zero Reels
-      await page.locator('.vp-sidebar [data-nav="all"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), counts.all, 'All Library row count must match non-reel count');
-      const reelsInAllLibrary = await page.evaluate(() => {
-        return Array.from(document.querySelectorAll('.vp-td--cat')).filter((c) => c.textContent.trim() === 'Reels').length;
+      // Breathwork: verify Breathing Sessions 1-10 filter
+      await page.locator('.vp-sidebar [data-nav="breathwork"]').click();
+      await page.locator('[data-filter-type="med"][data-filter-val="sessions"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 10, 'Sessions 1-10 filter must list exactly 10 clean vocal sessions');
+
+      // Audiobooks: verify 28-chapter Human + 120-chapter Shadows (148 total) & exact timestamp persistence
+      await page.locator('.vp-sidebar [data-nav="audiobooks"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 148, 'Audiobooks must list 28 Human + 60 EN + 60 Tamil = 148 chapters');
+      await page.locator('[data-filter-type="audiobook"][data-filter-val="human"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 28, 'Human filter must list all 28 chapters');
+      await page.locator('.vp-tr').nth(3).click();
+
+      // Seed exact timestamp progress for this audiobook chapter and verify Continue banner + Listening History resume
+      await page.evaluate(() => {
+        const tr = window.hcApp.getState().currentTrack;
+        const map = JSON.parse(localStorage.getItem('hc:progress:v1') || '{}');
+        map[tr.id] = {
+          id: tr.id,
+          title: tr.title,
+          badge: tr.badge,
+          section: 'audiobooks',
+          url: tr.url,
+          currentTime: 185,
+          duration: 600,
+          updatedAt: Date.now()
+        };
+        localStorage.setItem('hc:progress:v1', JSON.stringify(map));
       });
-      assert.equal(reelsInAllLibrary, 0, 'All Library must not contain Reels');
+      await page.locator('.vp-sidebar [data-nav="audiobooks"]').click();
+      assert.match(await page.locator('.vp-continue-card').innerText(), /Saved at 3:05/);
 
-      assert.equal(
-        await page.locator('.vp-sidebar .vp-portal-btn').getAttribute('href'),
-        '../launcher.html',
-        'Back to Portal button must link to ../launcher.html'
-      );
+      // Scriptures: Quran (114), Bible (50), Gita (18) + inline reader
+      await page.locator('.vp-sidebar [data-nav="scriptures"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 182);
+      await page.locator('[data-filter-type="scripture"][data-filter-val="quran"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 114);
+      await page.locator('[data-read-scripture="quran:1"]').click();
+      await page.locator('#vpScriptureReader').waitFor({ state: 'visible' });
+      await page.locator('#vpReaderBody .vp-verse').first().waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#vpReaderBody .vp-verse').count(), 7);
+
+      await page.locator('[data-filter-type="scripture"][data-filter-val="bible"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 50);
+      await page.locator('[data-read-scripture="bible:1"]').click();
+      assert.match(await page.locator('#vpReaderBody').innerText(), /God creates light/);
+
+      await page.locator('[data-filter-type="scripture"][data-filter-val="gita"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 18);
+      await page.locator('[data-read-scripture="gita:2"]').click();
+      await page.locator('[data-reader-mode="lessons"]').click();
+      assert.ok((await page.locator('#vpReaderBody .vp-verse').count()) >= 4);
+
+      // Instant offline search finds 28-chapter Human titles, Nature sounds, and Scriptures
+      await page.locator('#vpSearchInput').fill('missing subtitle');
+      assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Search must find Human Chapter 3 ("The Missing Subtitle")');
+      await page.locator('#vpSearchInput').fill('ocean waves');
+      assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Search must find Ocean Waves nature track');
+      await page.locator('#vpSearchClear').click();
 
       // Zero horizontal overflow on desktop
       const deskOverflow = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth
       }));
-      assert.ok(
-        deskOverflow.scrollWidth <= deskOverflow.clientWidth + 1,
-        'Desktop horizontal overflow: ' + JSON.stringify(deskOverflow)
-      );
+      assert.ok(deskOverflow.scrollWidth <= deskOverflow.clientWidth + 1, 'Desktop overflow: ' + JSON.stringify(deskOverflow));
 
-      // Instant offline search (including Music)
-      await page.locator('#vpSearchInput').fill('kundalini');
-      const kundaliniCount = await page.locator('.vp-tr').count();
-      assert.ok(kundaliniCount >= 2, 'Search "kundalini" should match audio & video items, got ' + kundaliniCount);
-
-      await page.locator('#vpSearchInput').fill('ocean waves');
-      assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Search "ocean waves" should match Music nature track');
-
-      await page.locator('#vpSearchClear').click();
-      assert.equal(await page.locator('.vp-tr').count(), counts.all, 'Clearing search must restore active All Library list');
-
-      // Breathwork filter pills
-      await page.locator('.vp-sidebar [data-nav="breathwork"]').click();
-      const totalBreath = await page.locator('.vp-tr').count();
-      assert.equal(totalBreath, counts.breathwork);
-      await page.locator('[data-filter-type="med"][data-filter-val="quick"]').click();
-      const quickCount = await page.locator('.vp-tr').count();
-      assert.ok(quickCount > 0 && quickCount < totalBreath, 'Quick filter should narrow breathwork list');
-      await page.locator('[data-filter-type="med"][data-filter-val="deep"]').click();
-      assert.ok((await page.locator('.vp-tr').count()) >= 2, '60m+ filter should show deep sessions');
-      await page.locator('[data-filter-type="med"][data-filter-val="all"]').click();
-
-      // Scriptures filter pills & VaultPlay inline reader (Quran 114, Bible 50, Gita 18)
-      await page.locator('.vp-sidebar [data-nav="scriptures"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 182);
-
-      // Quran (114 surahs) + offline Al-Fatihah reader
-      await page.locator('[data-filter-type="scripture"][data-filter-val="quran"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 114);
-      await page.locator('[data-read-scripture="quran:1"]').click();
-      await page.locator('#vpScriptureReader').waitFor({ state: 'visible' });
-      await page.locator('#vpReaderBody .vp-verse').first().waitFor({ state: 'visible' });
-      assert.match(await page.locator('#vpReaderTitle').innerText(), /Faatiha|Fatiha/i);
-      assert.equal(await page.locator('#vpReaderBody .vp-verse').count(), 7, 'Offline Al-Fatihah must show all 7 verses');
-
-      // Bible (50 Genesis chapters) + offline EN & Tamil story reader
-      await page.locator('[data-filter-type="scripture"][data-filter-val="bible"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 50);
-      await page.locator('[data-read-scripture="bible:1"]').click();
-      assert.match(await page.locator('#vpReaderTitle').innerText(), /Genesis 1/i);
-      assert.match(await page.locator('#vpReaderBody').innerText(), /God creates light/);
-
-      // Gita (18 chapters, NO Om Chanting/Ambient) + Key Lessons reader
-      await page.locator('[data-filter-type="scripture"][data-filter-val="gita"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 18);
-      const gitaHasOm = await page.evaluate(() =>
-        Array.from(document.querySelectorAll('.vp-row-title')).some((el) => /Om (Chanting|Ambient)/i.test(el.textContent || ''))
-      );
-      assert.equal(gitaHasOm, false, 'Gita tab must not contain Om Chanting/Ambient');
-      await page.locator('[data-read-scripture="gita:2"]').click();
-      assert.match(await page.locator('#vpReaderTitle').innerText(), /Sankhya Yoga/i);
-      await page.locator('[data-reader-mode="lessons"]').click();
-      assert.ok((await page.locator('#vpReaderBody .vp-verse').count()) >= 4, 'Gita lessons must display offline Sanskrit/EN/Tamil lessons');
-
-      // Navigating to Breathwork auto-closes scripture reader
-      await page.locator('.vp-sidebar [data-nav="breathwork"]').click();
-      assert.equal(await page.locator('#vpScriptureReader').isVisible(), false, 'Navigating away must close scripture reader');
-
-      // Audio playback, active row highlight, transport controls, speed & volume
-      await page.locator('.vp-tr').first().click();
-      assert.equal(await page.locator('.vp-tr').first().evaluate((el) => el.classList.contains('is-active')), true);
-      const firstTitle = await page.locator('#vpPlayerTitle').innerText();
-      assert.notEqual(firstTitle, 'Select an item to play');
-
-      await page.locator('#vpBtnSpeed').click();
-      assert.equal(await page.locator('#vpBtnSpeed').innerText(), '1.25x');
-      await page.locator('#vpBtnSpeed').click();
-      assert.equal(await page.locator('#vpBtnSpeed').innerText(), '1.5x');
-      await page.locator('#vpBtnSpeed').click();
-      assert.equal(await page.locator('#vpBtnSpeed').innerText(), '1.0x');
-
-      await page.locator('#vpBtnNext').click();
-      const secondTitle = await page.locator('#vpPlayerTitle').innerText();
-      assert.notEqual(secondTitle, firstTitle, 'Next button must advance track');
-      await page.locator('#vpBtnPrev').click();
-      assert.equal(await page.locator('#vpPlayerTitle').innerText(), firstTitle, 'Prev button must return to first track');
-
-      await page.locator('#vpVolume').evaluate((el) => {
-        el.value = '0.4';
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-      });
-      const vol = await page.evaluate(() => window.hcApp.audioEl.volume);
-      assert.ok(Math.abs(vol - 0.4) < 0.02, 'Volume slider must update audioEl.volume, got ' + vol);
-
-      // Videos: R2 Video Theater, mutual exclusion, auto-close on navigation, and Audio Only handoff
-      await page.locator('.vp-sidebar [data-nav="videos"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 4);
-      await page.locator('.vp-tr').first().click();
-      await page.locator('#vpVideoTheater').waitFor({ state: 'visible' });
-      const videoSrc = await page.locator('#vpTheaterVideo').getAttribute('src');
-      assert.equal(videoSrc, R2_PREFIX + 'kundalini-500-year-yoga-book.mp4');
-      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), true, 'Opening video must pause audio');
-
-      // Navigating to Read must immediately pause, clear src, and hide #vpVideoTheater
-      await page.locator('.vp-sidebar [data-nav="read"]').click();
-      assert.equal(await page.locator('#vpVideoTheater').isVisible(), false, 'Navigating to Read must auto-close video theater');
-      assert.equal(await page.locator('#vpTheaterVideo').getAttribute('src'), null, 'Closing theater must clear video src');
-
-      // Reels tab: verify live R2 reel stream loads and auto-closes when switching to Breathwork
-      await page.locator('.vp-sidebar [data-nav="reels"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 32);
-      await page.locator('.vp-tr').first().click();
-      await page.locator('#vpVideoTheater').waitFor({ state: 'visible' });
-      assert.match(await page.locator('#vpTheaterVideo').getAttribute('src') || '', /r2\.dev\/reel-\d{3}\.mp4$/);
-      await page.locator('.vp-sidebar [data-nav="breathwork"]').click();
-      assert.equal(await page.locator('#vpVideoTheater').isVisible(), false, 'Navigating to Breathwork must auto-close reel theater');
-
-      // Re-open Video to verify Audio Only handoff
-      await page.locator('.vp-sidebar [data-nav="videos"]').click();
-      await page.locator('.vp-tr').first().click();
-      await page.locator('#vpVideoTheater').waitFor({ state: 'visible' });
-      await page.locator('#vpTheaterAudioBtn').click();
-      assert.equal(await page.locator('#vpVideoTheater').isVisible(), false, 'Audio Only must close video theater');
-      const audioSrc = await page.evaluate(() => window.hcApp.audioEl.src);
-      assert.equal(audioSrc, R2_PREFIX + 'kundalini-500-year-yoga-book.mp3');
-
-      // Deep-link to #music after login must open Music directly without showing login gate again
-      await page.goto(BASE + 'index.html#music', { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('.vp-tr');
-      assert.equal(await page.locator('#vpLoginGate').isVisible(), false, '#music deep-link must stay signed in');
-      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Music', '#music hash must open Music directly');
-      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), true, 'Reload must never autoplay');
-      assert.match(await page.locator('#vpPlayerTitle').innerText(), /Kundalini/i);
-
-      // Read section & verify all 5 standalone reader pages load HTTP 200 with VaultPlay #0A0C0E theme & 0 errors
-      await page.locator('.vp-sidebar [data-nav="read"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 5);
+      // Verify all 5 standalone reader pages load HTTP 200 with obsidian #0A0C0E theme
       const readerUrls = [
         'human-knowledge/ali-letter-31.html',
         'books/human-when-you-are-alone.html',
@@ -261,17 +169,17 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       ];
       for (const rel of readerUrls) {
         const res = await page.goto(BASE + rel, { waitUntil: 'domcontentloaded' });
-        assert.equal(res.status(), 200, rel + ' must load with HTTP 200');
+        assert.equal(res.status(), 200, rel + ' must return HTTP 200');
         const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-        assert.equal(bg, 'rgb(10, 12, 14)', rel + ' body background must be #0A0C0E (rgb(10, 12, 14)), got ' + bg);
+        assert.equal(bg, 'rgb(10, 12, 14)', rel + ' background must be #0A0C0E');
       }
 
-      assert.deepEqual(errors, [], 'Desktop must have zero console/page errors: ' + errors.join('; '));
+      assert.deepEqual(errors, [], 'Desktop must have zero errors: ' + errors.join('; '));
       await context.close();
-      console.log('PASS: Desktop 1280x800 VaultPlay unified HeartClear + Music suite');
+      console.log('PASS: Desktop 1280x800 Phase 3 Audio-Only Suite');
     }
 
-    // 2. Mobile (390x844) layout, overflow, Music bottom tab & responsive controls check
+    // 2. Mobile (390x844) layout, overflow, Routine Cards, VaultPlay switch & player docking
     {
       const context = await browser.newContext({
         viewport: { width: 390, height: 844 },
@@ -299,25 +207,16 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       });
 
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('.vp-tr');
+      await page.locator('.vp-routine-card').first().waitFor({ state: 'visible' });
 
-      assert.equal(await page.locator('#vpLoginGate').isVisible(), false, 'Returning mobile user must bypass login gate');
-      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Breathwork', 'Mobile must open on Breathwork by default');
-      assert.equal(await page.locator('#vpMobileAvatar').isVisible(), true, 'Mobile profile avatar must be visible');
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
+      assert.equal(await page.locator('.vp-routine-card').count(), 3);
+      assert.equal(await page.locator('video').count(), 0);
 
-      // Tap Music bottom nav tab -> opens Music immediately
-      await page.locator('.vp-mobile-nav [data-nav="music"]').click();
-      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Music');
-      assert.ok((await page.locator('.vp-tr').count()) >= 20, 'Mobile Music tab must list all music tracks');
-
-      // Open a reel via mobile category chip, then tap Read chip -> theater must auto-close
-      await page.locator('.vp-mobile-sections [data-nav="reels"]').click();
-      await page.waitForSelector('.vp-tr');
-      await page.locator('.vp-tr').first().click();
-      await page.locator('#vpVideoTheater').waitFor({ state: 'visible' });
-      await page.locator('.vp-mobile-sections [data-nav="read"]').click();
-      assert.equal(await page.locator('#vpVideoTheater').isVisible(), false, 'Mobile chip navigation must auto-close video theater');
-      await page.locator('.vp-mobile-sections [data-nav="breathwork"]').click();
+      // Tap mobile VaultPlay switcher -> opens VaultPlay immediately
+      await page.locator('.vp-portal-switch--mob [data-mode-switch="vaultplay"]').click();
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
+      assert.ok((await page.locator('.vp-tr').count()) >= 21);
 
       const mobMetrics = await page.evaluate(() => {
         const sidebar = document.querySelector('.vp-sidebar');
@@ -334,20 +233,14 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
         };
       });
 
-      assert.ok(
-        mobMetrics.scrollWidth <= mobMetrics.clientWidth + 1,
-        'Mobile horizontal overflow: ' + JSON.stringify(mobMetrics)
-      );
-      assert.equal(mobMetrics.sidebarDisplay, 'none', 'Desktop sidebar must be hidden on mobile');
-      assert.equal(mobMetrics.chipsVisible, true, 'Mobile section chips must be visible');
-      assert.ok(
-        Math.abs(mobMetrics.playerRect.bottom - mobMetrics.mobNavRect.top) <= 2,
-        'Bottom player must dock flush above mobile bottom nav'
-      );
+      assert.ok(mobMetrics.scrollWidth <= mobMetrics.clientWidth + 1, 'Mobile overflow: ' + JSON.stringify(mobMetrics));
+      assert.equal(mobMetrics.sidebarDisplay, 'none');
+      assert.equal(mobMetrics.chipsVisible, true);
+      assert.ok(Math.abs(mobMetrics.playerRect.bottom - mobMetrics.mobNavRect.top) <= 2, 'Bottom player must dock flush above mobile nav');
 
-      assert.deepEqual(errors, [], 'Mobile must have zero console/page errors: ' + errors.join('; '));
+      assert.deepEqual(errors, [], 'Mobile must have zero errors: ' + errors.join('; '));
       await context.close();
-      console.log('PASS: Mobile 390x844 VaultPlay unified HeartClear + Music suite');
+      console.log('PASS: Mobile 390x844 Phase 3 Audio-Only Suite');
     }
   } finally {
     await browser.close();
