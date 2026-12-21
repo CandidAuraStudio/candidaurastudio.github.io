@@ -93,9 +93,9 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v340 auto-update contract (Reels + Auto-Updating Daily Shakthi TV Tamil News)
-assert.match(html, /href="\.\/hc-app\.css\?v=340"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=340"/);
+// 6. Consolidated runtime & Service Worker v341 auto-update contract (Reels + Shakthi TV News + Affinity Conscious Insights)
+assert.match(html, /href="\.\/hc-app\.css\?v=341"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=341"/);
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.match(html, /href="\.\.\/launcher\.html"/);
@@ -116,25 +116,27 @@ assert.match(js, /new MediaMetadata\(/, 'MediaMetadata must be updated on track 
 assert.match(js, /nexttrack:/, 'nexttrack Media Session handler must be registered');
 assert.match(js, /previoustrack:/, 'previoustrack Media Session handler must be registered');
 assert.match(js, /news-latest\.json/, 'Daily Shakthi TV Tamil News feed must be wired');
+assert.match(js, /CONSCIOUS_INSIGHTS/, 'Affinity-aware Conscious Insights library must be wired');
+assert.match(sw, /notificationclick/, 'Service Worker must handle notification clicks');
 const dailyNews = JSON.parse(read('news-latest.json'));
 assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-latest.json must contain latest Shakthi TV bulletin');
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '340', 'App shell version must be 340');
+assert.equal(shell[1], '341', 'App shell version must be 341');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v340/);
-assert.match(sw, /const APP_CACHE='heartclear-v340-vaultplay'/);
+assert.match(html, /HeartClear · HC v341/);
+assert.match(sw, /const APP_CACHE='heartclear-v341-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=340'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=340'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=340'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=340'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=340'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=340'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=340'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=341'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=341'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=341'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=341'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=341'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=341'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=341'/);
 
 // 6a. Strict Reels manifest validator (zero duplicates, zero quarantined/personal clips, both EN and Tamil present)
 const reelsFallback = JSON.parse(read('hc-reels-direct-sources-v1.json'));

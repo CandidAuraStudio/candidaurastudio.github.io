@@ -1,15 +1,15 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v340) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v341) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=340';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=340';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=340';
-  const NEWS_URL = './news-latest.json?v=340';
+  const CATALOG_URL = './hc-content-catalog.json?v=341';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=341';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=341';
+  const NEWS_URL = './news-latest.json?v=341';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=340';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=341';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -119,7 +119,10 @@
     reelsObserver: null,
     reelsWatchTimer: null,
     dailyNews: null,
-    activeNewsVideoId: ''
+    activeNewsVideoId: '',
+    insightPathOverride: '',
+    insightIndex: 0,
+    notifyStatusMsg: ''
   };
 
   const audioEl = new Audio();
@@ -2046,6 +2049,219 @@
     });
   }
 
+  /* =========================
+     AFFINITY-AWARE CONSCIOUS INSIGHT ENGINE & NOTIFICATIONS
+     ========================= */
+  const CONSCIOUS_INSIGHTS = {
+    sufi: {
+      label: 'Sufi · Ibn Arabi & Rumi',
+      matchHint: 'Matched to your Quran & Islamic reflections',
+      items: [
+        {
+          quote: 'He who knows himself knows his Lord — guilt dissolves the moment you stop mistaking the passing shadow for the mirror of the heart.',
+          author: 'Ibn Arabi',
+          tamil: 'உன்னை அறிந்தால் உண்மையை அறிவாய் — குற்ற உணர்வு நிழல் மட்டுமே; உள்ளம் எப்போதும் தூய்மையான கண்ணாடி.'
+        },
+        {
+          quote: 'Out beyond ideas of wrongdoing and rightdoing, there is a field. Pause in one quiet breath and meet yourself there.',
+          author: 'Rumi',
+          tamil: 'சரி-தவறு என்ற எண்ணங்களுக்கு அப்பால் அமைதியான வெளி உள்ளது; ஒரு மூச்சில் அங்கே நில்.'
+        },
+        {
+          quote: 'Do not carry yesterday’s regret as today’s identity. Let remembrance soften the heart into clarity.',
+          author: 'Imam Ali · Letter 31',
+          tamil: 'நேற்றைய வருத்தத்தை இன்றைய அடையாளமாக சுமக்காதே; நினைவு கூர்தல் உள்ளத்தை தெளிவாக்கும்.'
+        }
+      ]
+    },
+    contemplative: {
+      label: 'Contemplative · Eckhart & Weil',
+      matchHint: 'Matched to your Bible & stillness path',
+      items: [
+        {
+          quote: 'Nothing in all creation is so like God as stillness. Put down the weight of guilt and listen to the silence beneath your thoughts.',
+          author: 'Meister Eckhart',
+          tamil: 'படைப்பில் இறைவனுக்கு மிக நெருக்கமானது அமைதி; குற்ற உணர்வின் பாரத்தை இறக்கி நிசப்தத்தை கேள்.'
+        },
+        {
+          quote: 'Attention is the rarest and purest form of generosity — begin by offering quiet attention to this very breath.',
+          author: 'Simone Weil',
+          tamil: 'முழுமையான கவனமே மிகத் தூய கருணை — இந்த ஒரு மூச்சில் இருந்து தொடங்கு.'
+        },
+        {
+          quote: 'Peace is not the absence of storms, but the quiet awareness that sees them pass without breaking.',
+          author: 'Thomas Merton',
+          tamil: 'புயல் இல்லாதது அமைதியல்ல; அது கடந்து செல்வதை அசையாமல் காணும் விழிப்புணர்வே அமைதி.'
+        }
+      ]
+    },
+    dharmic: {
+      label: 'Witness · Ramana & Gita',
+      matchHint: 'Matched to your Breathwork & Gita path',
+      items: [
+        {
+          quote: 'The mind is only a bundle of thoughts. Ask quietly: to whom does this guilt appear? Rest in the silent witness.',
+          author: 'Ramana Maharshi',
+          tamil: 'மனம் என்பது எண்ணங்களின் தொகுப்பு மட்டுமே; இந்த குற்ற உணர்வு யாருக்கு தோன்றுகிறது என அமைதியாக கவனி.'
+        },
+        {
+          quote: 'You have the right to calm action, never to the anxiety of its fruit. Return to steady breath and clear awareness.',
+          author: 'Bhagavad Gita · Ch. 2',
+          tamil: 'அமைதியான செயலில் மட்டுமே உனக்கு உரிமை உண்டு; பலனின் பதற்றத்தை விட்டு தெளிவான மூச்சிற்கு திரும்பு.'
+        },
+        {
+          quote: 'Silence is not empty; it is the unshaken awareness in which every sound and emotion rises and fades.',
+          author: 'Advaita Reflection',
+          tamil: 'மௌனம் வெறுமையல்ல; எல்லா உணர்வுகளும் தோன்றி மறையும் அசையாத விழிப்புணர்வு.'
+        }
+      ]
+    },
+    literary: {
+      label: 'Mind · Dostoevsky & Kafka',
+      matchHint: 'Matched to your Music, Books & Mind path',
+      items: [
+        {
+          quote: 'Man is unhappy only because he does not know he is free. Guilt is often the mind’s courtroom where no judge sits except your own fear.',
+          author: 'Fyodor Dostoevsky',
+          tamil: 'குற்ற உணர்வு என்பது நம் பயமே நீதிபதியாக அமர்ந்திருக்கும் மன நீதிமன்றம்; விழித்துப் பார்த்தால் நீ விடுதலையானவன்.'
+        },
+        {
+          quote: 'You do not need to leave your room. Remain sitting at your table and listen — the world will freely offer itself to be unmasked.',
+          author: 'Franz Kafka',
+          tamil: 'வெளியே தேட வேண்டாம்; அமைதியாக அமர்ந்து கவனித்தால் உண்மை தானாகவே வெளிப்படும்.'
+        },
+        {
+          quote: 'Guilt asks you to relive the past; awareness asks you only to see clearly now and walk lighter.',
+          author: 'Human · Shadows of Truth',
+          tamil: 'குற்ற உணர்வு கடந்த காலத்தை மீண்டும் வாழச் சொல்லும்; விழிப்புணர்வு இப்போது தெளிவாகப் பார்த்து இலகுவாக நடக்கச் சொல்லும்.'
+        }
+      ]
+    }
+  };
+
+  function detectUserAffinityPath() {
+    if (state.insightPathOverride && CONSCIOUS_INSIGHTS[state.insightPathOverride]) {
+      return state.insightPathOverride;
+    }
+    const history = readHistory();
+    const scores = { sufi: 0, contemplative: 0, dharmic: 0, literary: 0 };
+    history.slice(0, 15).forEach((h, idx) => {
+      const weight = Math.max(1, 5 - Math.floor(idx / 3));
+      const text = (String(h.id || '') + ' ' + String(h.title || '') + ' ' + String(h.badge || '') + ' ' + String(h.section || '')).toLowerCase();
+      if (/quran|surah|ali-letter|islam|sufi/.test(text)) scores.sufi += weight * 2;
+      else if (/bible|genesis|psalm|gospel/.test(text)) scores.contemplative += weight * 2;
+      else if (/gita|breath|session|om |meditat/.test(text)) scores.dharmic += weight;
+      else scores.literary += weight;
+    });
+    const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0];
+    return (best && best[1] > 0) ? best[0] : 'literary';
+  }
+
+  function getTimeOfDayGreeting() {
+    const hr = new Date().getHours();
+    if (hr < 12) return 'Morning Conscious Insight';
+    if (hr < 17) return 'Midday Clarity';
+    return 'Evening Conscious Reflection';
+  }
+
+  function getCurrentInsightBundle() {
+    const pathKey = detectUserAffinityPath();
+    const group = CONSCIOUS_INSIGHTS[pathKey] || CONSCIOUS_INSIGHTS.literary;
+    const daySeed = Math.floor(Date.now() / 86400000);
+    const idx = Math.abs(daySeed + state.insightIndex) % group.items.length;
+    return { pathKey, group, item: group.items[idx] };
+  }
+
+  function getLocalTimezone() {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local Time';
+    } catch (_) {
+      return 'Local Time';
+    }
+  }
+
+  async function triggerConsciousNotification() {
+    const { group, item } = getCurrentInsightBundle();
+    const history = readHistory();
+    const resumeHint = history.length ? ('Continue: ' + history[0].title) : 'Tap to return to HeartClear';
+    const title = 'HeartClear · ' + item.author;
+    const body = '“' + item.quote + '”\n' + resumeHint;
+
+    if (typeof Notification === 'undefined') {
+      state.notifyStatusMsg = 'Notifications are not supported in this browser (on iPhone, tap Share → Add to Home Screen first).';
+      renderCurrentView();
+      return;
+    }
+
+    try {
+      let perm = Notification.permission;
+      if (perm === 'default') {
+        perm = await Notification.requestPermission();
+      }
+      if (perm !== 'granted') {
+        state.notifyStatusMsg = 'Notification permission was not granted. Enable notifications in browser settings to test lock-screen alerts.';
+        renderCurrentView();
+        return;
+      }
+
+      let shown = false;
+      if ('serviceWorker' in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && typeof reg.showNotification === 'function') {
+            await reg.showNotification(title, {
+              body,
+              icon: './icon-192.png?v=295',
+              badge: './icon-192.png?v=295',
+              tag: 'heartclear-conscious-insight',
+              data: { url: './index.html#home' }
+            });
+            shown = true;
+          }
+        } catch (_) {}
+      }
+      if (!shown) {
+        new Notification(title, { body, icon: './icon-192.png?v=295' });
+      }
+      state.notifyStatusMsg = 'Sent conscious notification (' + group.label + ') for ' + getLocalTimezone() + '!';
+    } catch (_) {
+      state.notifyStatusMsg = 'Could not display system notification in this browser tab.';
+    }
+    renderCurrentView();
+  }
+
+  function renderConsciousInsightHtml() {
+    const { pathKey, group, item } = getCurrentInsightBundle();
+    const history = readHistory();
+    const continueLabel = history.length ? ('Continue: ' + history[0].title.slice(0, 34)) : 'Start 5-Min Breath';
+    const pathPills = Object.entries(CONSCIOUS_INSIGHTS).map(([key, cfg]) => (
+      '<button type="button" class="vp-insight-pill' + (key === pathKey ? ' is-active' : '') + '" data-insight-path="' + key + '">' +
+        esc(cfg.label) +
+      '</button>'
+    )).join('');
+
+    return (
+      '<section class="vp-home-section" id="vpInsightSection" aria-label="Affinity-Aware Conscious Insight">' +
+        '<article class="vp-insight-card">' +
+          '<div class="vp-insight-head">' +
+            '<span class="vp-insight-kicker">' + esc(getTimeOfDayGreeting()) + ' &middot; ' + esc(group.matchHint) + '</span>' +
+            '<span class="vp-insight-tz">' + esc(getLocalTimezone()) + '</span>' +
+          '</div>' +
+          '<blockquote class="vp-insight-quote">&ldquo;' + esc(item.quote) + '&rdquo;</blockquote>' +
+          '<p class="vp-insight-tamil">' + esc(item.tamil) + '</p>' +
+          '<div class="vp-insight-author">&mdash; ' + esc(item.author) + '</div>' +
+          '<div class="vp-insight-actions">' +
+            '<button type="button" class="vp-routine-start" id="vpInsightContinueBtn">' + ICONS.play + '<span>' + esc(continueLabel) + '</span></button>' +
+            '<button type="button" class="vp-action-btn" id="vpInsightNextBtn">Next Insight</button>' +
+            '<button type="button" class="vp-action-btn vp-insight-notify-btn" id="vpInsightNotifyBtn">Send Test Notification</button>' +
+          '</div>' +
+          (state.notifyStatusMsg ? '<p class="vp-insight-status" role="status">' + esc(state.notifyStatusMsg) + '</p>' : '') +
+          '<div class="vp-insight-paths" aria-label="Preview insight paths">' + pathPills + '</div>' +
+        '</article>' +
+      '</section>'
+    );
+  }
+
   async function ensureDailyNewsLoaded() {
     if (state.dailyNews) return state.dailyNews;
     try {
@@ -2198,6 +2414,7 @@
       : '<div class="vp-history-empty">Play any breathing session, VaultPlay track, scripture, or audiobook chapter and your exact resume point will appear here.</div>';
 
     stage.innerHTML =
+      renderConsciousInsightHtml() +
       '<section class="vp-home-section" aria-label="Daily Practice Routines">' +
         '<div class="vp-home-sec-head">' +
           '<div>' +
@@ -2255,6 +2472,37 @@
           playAudioTrack(toAudioTrack(item), queue.length ? queue : [toAudioTrack(item)]);
           renderCurrentView();
         }
+      });
+    });
+
+    stage.querySelector('#vpInsightNextBtn')?.addEventListener('click', () => {
+      state.insightIndex += 1;
+      state.notifyStatusMsg = '';
+      renderCurrentView();
+    });
+
+    stage.querySelector('#vpInsightNotifyBtn')?.addEventListener('click', () => {
+      triggerConsciousNotification();
+    });
+
+    stage.querySelector('#vpInsightContinueBtn')?.addEventListener('click', () => {
+      const hist = readHistory();
+      if (hist.length && hist[0].url && hist[0].type === 'audio') {
+        const live = state.allItems.find((it) => it.id === hist[0].id);
+        if (live) activateItem(live);
+        else playAudioTrack(hist[0]);
+      } else {
+        const firstBreath = state.allItems.find((it) => it.section === 'breathwork' && it.kind === 'audio');
+        if (firstBreath) activateItem(firstBreath);
+      }
+    });
+
+    stage.querySelectorAll('[data-insight-path]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.insightPathOverride = btn.dataset.insightPath || '';
+        state.insightIndex = 0;
+        state.notifyStatusMsg = '';
+        renderCurrentView();
       });
     });
 
@@ -2337,26 +2585,29 @@
             '</div>' +
           '</div>' +
           '<div class="vp-settings-actions">' +
-            '<button type="button" id="vpSettingsPortalBtn" class="vp-portal-btn">Open 2-Bubble Portal</button>' +
+            '<button type="button" id="vpSettingsPortalBtn" class="vp-portal-btn">Open 3-Bubble Portal</button>' +
             '<button type="button" id="vpSettingsLogoutBtn" class="vp-logout-btn vp-sheet-full">Log Out</button>' +
           '</div>' +
         '</section>' +
         '<section class="vp-settings-card">' +
-          '<span class="vp-kicker">Offline Media &amp; App</span>' +
+          '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v334</strong><small>Cache: heartclear-v334-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v341</strong><small>Cache: heartclear-v341-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
-            '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>Exact chapter &amp; timestamp resume saved locally</small></div>' +
+            '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>Timezone: ' + esc(getLocalTimezone()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
           '<div class="vp-settings-actions">' +
+            '<button type="button" id="vpSettingsNotifyBtn" class="vp-portal-btn">Enable &amp; Test Conscious Notification</button>' +
             (canInstall ? '<button type="button" id="vpSettingsInstallBtn" class="vp-play-all-btn vp-sheet-full">Install HeartClear App</button>' : '') +
             (histCount ? '<button type="button" id="vpSettingsClearHistBtn" class="vp-portal-btn">Clear Listening History</button>' : '') +
           '</div>' +
+          (state.notifyStatusMsg ? '<p class="vp-insight-status" role="status">' + esc(state.notifyStatusMsg) + '</p>' : '') +
         '</section>' +
       '</div>';
 
     document.getElementById('vpSettingsPortalBtn')?.addEventListener('click', openPortalOverlay);
     document.getElementById('vpSettingsLogoutBtn')?.addEventListener('click', performLogout);
+    document.getElementById('vpSettingsNotifyBtn')?.addEventListener('click', triggerConsciousNotification);
     document.getElementById('vpSettingsInstallBtn')?.addEventListener('click', triggerInstallPrompt);
     document.getElementById('vpSettingsClearHistBtn')?.addEventListener('click', () => {
       clearHistory();

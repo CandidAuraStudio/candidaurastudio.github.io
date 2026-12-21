@@ -3499,3 +3499,109 @@ html.hc-booting .hc-boot-screen {
     aspect-ratio: 16 / 9;
   }
 }
+
+/* =========================
+   AFFINITY-AWARE CONSCIOUS INSIGHT CARD
+   ========================= */
+.vp-insight-card {
+  background: linear-gradient(145deg, rgba(18, 24, 21, 0.94) 0%, rgba(18, 21, 24, 0.96) 65%);
+  border: 1px solid rgba(29, 185, 84, 0.24);
+  border-left: 3px solid var(--vp-accent);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vp-insight-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vp-insight-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6EE7B7;
+}
+
+.vp-insight-tz {
+  font-size: 11px;
+  color: var(--vp-text-muted);
+}
+
+.vp-insight-quote {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--vp-text);
+}
+
+.vp-insight-tamil {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #C4D0D8;
+}
+
+.vp-insight-author {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--vp-accent);
+}
+
+.vp-insight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.vp-insight-notify-btn {
+  border-color: rgba(29, 185, 84, 0.35);
+  color: #6EE7B7;
+}
+
+.vp-insight-status {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #6EE7B7;
+}
+
+.vp-insight-paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--vp-border);
+}
+
+.vp-insight-pill {
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--vp-subtitle);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.vp-insight-pill:hover {
+  border-color: rgba(29, 185, 84, 0.45);
+  color: var(--vp-text);
+}
+
+.vp-insight-pill.is-active {
+  background: rgba(29, 185, 84, 0.20);
+  border-color: rgba(29, 185, 84, 0.65);
+  color: #6EE7B7;
+}
