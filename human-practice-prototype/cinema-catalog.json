@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "storageMbOnR2": 0,
+  "categories": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "english-consciousness",
+      "label": "English Consciousness"
+    },
+    {
+      "id": "classic-tamil",
+      "label": "Classic Tamil"
+    },
+    {
+      "id": "mindful-doc",
+      "label": "Mindful Docs"
+    }
+  ],
+  "items": [
+    {
+      "id": "cin-samadhi-1",
+      "title": "Samadhi Part 1 — Maya, the Illusion of the Self",
+      "tamilTitle": "சமாதி பாகம் 1 — மாயை",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Samadhi Series",
+      "sourceType": "youtube",
+      "youtubeId": "Bw9zSMsKcwk",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2017,
+      "channel": "Awaken The World",
+      "durationMin": 59,
+      "tags": [
+        "consciousness",
+        "samadhi",
+        "meditation",
+        "awakening"
+      ]
+    },
+    {
+      "id": "cin-samadhi-2",
+      "title": "Samadhi Part 2 — It's Not What You Think",
+      "tamilTitle": "சமாதி பாகம் 2",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Samadhi Series",
+      "sourceType": "youtube",
+      "youtubeId": "AQL6qcGqQ0Y",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2018,
+      "channel": "Awaken The World",
+      "durationMin": 70,
+      "tags": [
+        "consciousness",
+        "samadhi",
+        "awareness"
+      ]
+    },
+    {
+      "id": "cin-samadhi-3",
+      "title": "Samadhi Part 3 — The Pathless Path",
+      "tamilTitle": "சமாதி பாகம் 3 — பாதையற்ற பாதை",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Samadhi Series",
+      "sourceType": "youtube",
+      "youtubeId": "Vu-Nw_ea9N4",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2021,
+      "channel": "Awaken The World",
+      "durationMin": 90,
+      "tags": [
+        "consciousness",
+        "samadhi",
+        "stillness"
+      ]
+    },
+    {
+      "id": "cin-samadhi-4",
+      "title": "Samadhi Part 4 — Sadhana",
+      "tamilTitle": "சமாதி பாகம் 4 — சாதனா",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Samadhi Series",
+      "sourceType": "youtube",
+      "youtubeId": "70joViWXqeo",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2025,
+      "channel": "Awaken The World",
+      "durationMin": 138,
+      "tags": [
+        "consciousness",
+        "sadhana",
+        "awakening"
+      ]
+    },
+    {
+      "id": "cin-awakening-mind-1",
+      "title": "Awakening Mind Part 1 — Know Thyself",
+      "tamilTitle": "விழிப்புணர்வு மனம் 1 — உன்னை அறி",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Awakening Mind Series",
+      "sourceType": "youtube",
+      "youtubeId": "uUZJea1UnS8",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2023,
+      "channel": "Awaken The World",
+      "durationMin": 67,
+      "tags": [
+        "consciousness",
+        "mind",
+        "self-inquiry"
+      ]
+    },
+    {
+      "id": "cin-awakening-mind-2",
+      "title": "Awakening Mind Part 2 — The Mind Unveiled",
+      "tamilTitle": "விழிப்புணர்வு மனம் 2",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Awakening Mind Series",
+      "sourceType": "youtube",
+      "youtubeId": "OEqAtYEbU5Q",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2024,
+      "channel": "Awaken The World",
+      "durationMin": 68,
+      "tags": [
+        "consciousness",
+        "mind",
+        "awareness"
+      ]
+    },
+    {
+      "id": "cin-awakening-mind-3",
+      "title": "Awakening Mind Part 3 — Liberation",
+      "tamilTitle": "விழிப்புணர்வு மனம் 3 — விடுதலை",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Awakening Mind Series",
+      "sourceType": "youtube",
+      "youtubeId": "6mTniMNLDwg",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2025,
+      "channel": "Awaken The World",
+      "durationMin": 70,
+      "tags": [
+        "consciousness",
+        "liberation",
+        "stillness"
+      ]
+    },
+    {
+      "id": "cin-inner-worlds-1",
+      "title": "Inner Worlds, Outer Worlds — Part 1: Akasha",
+      "tamilTitle": "உள் உலகம், வெளி உலகம் — பாகம் 1",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Inner Worlds Series",
+      "sourceType": "youtube",
+      "youtubeId": "aXuTt7c3Jkg",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2012,
+      "channel": "Awaken The World",
+      "durationMin": 31,
+      "tags": [
+        "akasha",
+        "vibration",
+        "consciousness"
+      ]
+    },
+    {
+      "id": "cin-inner-worlds-2",
+      "title": "Inner Worlds, Outer Worlds — Part 2: The Spiral",
+      "tamilTitle": "உள் உலகம், வெளி உலகம் — பாகம் 2",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Inner Worlds Series",
+      "sourceType": "youtube",
+      "youtubeId": "ZIMoxXO0XvM",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2012,
+      "channel": "Awaken The World",
+      "durationMin": 32,
+      "tags": [
+        "spiral",
+        "sacred-geometry",
+        "consciousness"
+      ]
+    },
+    {
+      "id": "cin-remembering-self",
+      "title": "Remembering The Self — A Meditative Journey",
+      "tamilTitle": "ஆன்ம நினைவு — தியானப் பயணம்",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Awaken The World",
+      "sourceType": "youtube",
+      "youtubeId": "D16mhaFzKXI",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2025,
+      "channel": "Awaken The World",
+      "durationMin": 74,
+      "tags": [
+        "meditation",
+        "self",
+        "presence"
+      ]
+    },
+    {
+      "id": "cin-quantum-mind",
+      "title": "The Quantum Mind — The Search for Consciousness",
+      "tamilTitle": "குவாண்டம் மனம் — விழிப்புணர்வுத் தேடல்",
+      "language": "en",
+      "category": "english-consciousness",
+      "playlistGroup": "Quantum & Mind",
+      "sourceType": "youtube",
+      "youtubeId": "qX4ejJe_-vw",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2024,
+      "channel": "Free Documentary - Space",
+      "durationMin": 45,
+      "tags": [
+        "quantum",
+        "consciousness",
+        "science"
+      ]
+    },
+    {
+      "id": "cin-tamil-palum-pazhamum",
+      "title": "Palum Pazhamum — Sivaji Ganesan Classic",
+      "tamilTitle": "பாலும் பழமும் (1961)",
+      "language": "ta",
+      "category": "classic-tamil",
+      "playlistGroup": "Sivaji Classics",
+      "sourceType": "youtube",
+      "youtubeId": "IsBYe9JA5eA",
+      "mp4Url": "",
+      "resolution": "720p",
+      "year": 1961,
+      "channel": "Rajshri Tamil",
+      "durationMin": 181,
+      "tags": [
+        "tamil",
+        "sivaji",
+        "classic",
+        "drama"
+      ]
+    },
+    {
+      "id": "cin-tamil-pesum-deivam",
+      "title": "Pesum Deivam — Sivaji Ganesan & Padmini",
+      "tamilTitle": "பேசும் தெய்வம் (1967)",
+      "language": "ta",
+      "category": "classic-tamil",
+      "playlistGroup": "Sivaji Classics",
+      "sourceType": "youtube",
+      "youtubeId": "yYQHIoasFqI",
+      "mp4Url": "",
+      "resolution": "720p",
+      "year": 1967,
+      "channel": "Rajshri Tamil",
+      "durationMin": 169,
+      "tags": [
+        "tamil",
+        "sivaji",
+        "family",
+        "classic"
+      ]
+    },
+    {
+      "id": "cin-tamil-pattikada-pattanama",
+      "title": "Pattikada Pattanama — Sivaji Ganesan",
+      "tamilTitle": "பட்டிக்காடா பட்டணமா (1972)",
+      "language": "ta",
+      "category": "classic-tamil",
+      "playlistGroup": "Sivaji Classics",
+      "sourceType": "youtube",
+      "youtubeId": "InbLfPh59SM",
+      "mp4Url": "",
+      "resolution": "720p",
+      "year": 1972,
+      "channel": "Rajshri Tamil",
+      "durationMin": 147,
+      "tags": [
+        "tamil",
+        "sivaji",
+        "classic"
+      ]
+    },
+    {
+      "id": "cin-tamil-parakkum-paavai",
+      "title": "Parakkum Paavai — M. G. Ramachandran Classic",
+      "tamilTitle": "பறக்கும் பாவை (1966)",
+      "language": "ta",
+      "category": "classic-tamil",
+      "playlistGroup": "MGR Classics",
+      "sourceType": "youtube",
+      "youtubeId": "JZf0ENp-E78",
+      "mp4Url": "",
+      "resolution": "720p",
+      "year": 1966,
+      "channel": "Rajshri Tamil",
+      "durationMin": 168,
+      "tags": [
+        "tamil",
+        "mgr",
+        "classic"
+      ]
+    },
+    {
+      "id": "cin-tamil-mugarasi",
+      "title": "Mugarasi — M. G. Ramachandran & Gemini Ganesan",
+      "tamilTitle": "முகராசி (1966)",
+      "language": "ta",
+      "category": "classic-tamil",
+      "playlistGroup": "MGR Classics",
+      "sourceType": "youtube",
+      "youtubeId": "aOrHAJi3M5s",
+      "mp4Url": "",
+      "resolution": "720p",
+      "year": 1966,
+      "channel": "Rajshri Tamil",
+      "durationMin": 143,
+      "tags": [
+        "tamil",
+        "mgr",
+        "classic"
+      ]
+    },
+    {
+      "id": "cin-tamil-pattanathil-bhootham",
+      "title": "Pattanathil Bhootham — Jaishankar & Nagesh",
+      "tamilTitle": "பட்டணத்தில் பூதம் (1967)",
+      "language": "ta",
+      "category": "classic-tamil",
+      "playlistGroup": "Golden Era Tamil",
+      "sourceType": "youtube",
+      "youtubeId": "chfUi-0pIi8",
+      "mp4Url": "",
+      "resolution": "720p",
+      "year": 1967,
+      "channel": "Rajshri Tamil",
+      "durationMin": 162,
+      "tags": [
+        "tamil",
+        "nagesh",
+        "fantasy",
+        "classic"
+      ]
+    },
+    {
+      "id": "cin-tamil-thanga-magan",
+      "title": "Thanga Magan — Dhanush & Anirudh",
+      "tamilTitle": "தங்க மகன் (2015)",
+      "language": "ta",
+      "category": "classic-tamil",
+      "playlistGroup": "Modern Tamil",
+      "sourceType": "youtube",
+      "youtubeId": "wuV9EMlh18M",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2015,
+      "channel": "AP International",
+      "durationMin": 114,
+      "tags": [
+        "tamil",
+        "family",
+        "drama",
+        "anirudh"
+      ]
+    },
+    {
+      "id": "cin-our-planet-1",
+      "title": "Our Planet — One Planet",
+      "tamilTitle": "நம் பூமி — ஒரு கிரகம்",
+      "language": "en",
+      "category": "mindful-doc",
+      "playlistGroup": "Our Planet Series",
+      "sourceType": "youtube",
+      "youtubeId": "GfO-3Oir-qM",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2019,
+      "channel": "Netflix",
+      "durationMin": 49,
+      "tags": [
+        "nature",
+        "earth",
+        "documentary",
+        "hd"
+      ]
+    },
+    {
+      "id": "cin-our-planet-2",
+      "title": "Our Planet — Coastal Seas",
+      "tamilTitle": "நம் பூமி — கடலோர கடல்கள்",
+      "language": "en",
+      "category": "mindful-doc",
+      "playlistGroup": "Our Planet Series",
+      "sourceType": "youtube",
+      "youtubeId": "r9PeYPHdpNo",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2019,
+      "channel": "Netflix",
+      "durationMin": 49,
+      "tags": [
+        "nature",
+        "ocean",
+        "documentary"
+      ]
+    },
+    {
+      "id": "cin-our-planet-3",
+      "title": "Our Planet — Frozen Worlds",
+      "tamilTitle": "நம் பூமி — உறைபனி உலகம்",
+      "language": "en",
+      "category": "mindful-doc",
+      "playlistGroup": "Our Planet Series",
+      "sourceType": "youtube",
+      "youtubeId": "cTQ3Ko9ZKg8",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2019,
+      "channel": "Netflix",
+      "durationMin": 53,
+      "tags": [
+        "nature",
+        "arctic",
+        "documentary"
+      ]
+    },
+    {
+      "id": "cin-our-planet-4",
+      "title": "Our Planet — Forests",
+      "tamilTitle": "நம் பூமி — காடுகள்",
+      "language": "en",
+      "category": "mindful-doc",
+      "playlistGroup": "Our Planet Series",
+      "sourceType": "youtube",
+      "youtubeId": "JkaxUblCGz0",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2019,
+      "channel": "Netflix",
+      "durationMin": 48,
+      "tags": [
+        "nature",
+        "forests",
+        "documentary"
+      ]
+    },
+    {
+      "id": "cin-our-planet-5",
+      "title": "Our Planet — Fresh Water",
+      "tamilTitle": "நம் பூமி — நன்னீர்",
+      "language": "en",
+      "category": "mindful-doc",
+      "playlistGroup": "Our Planet Series",
+      "sourceType": "youtube",
+      "youtubeId": "R2DU85qLfJQ",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2019,
+      "channel": "Netflix",
+      "durationMin": 48,
+      "tags": [
+        "nature",
+        "rivers",
+        "documentary"
+      ]
+    },
+    {
+      "id": "cin-forests-of-world",
+      "title": "Forests of Our World — Where Wildlife & Wilderness Thrive",
+      "tamilTitle": "உலகின் காடுகள் — வன உயிர்",
+      "language": "en",
+      "category": "mindful-doc",
+      "playlistGroup": "Earth & Nature",
+      "sourceType": "youtube",
+      "youtubeId": "vl_lZO7Ttb4",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2024,
+      "channel": "Free Documentary - Nature",
+      "durationMin": 89,
+      "tags": [
+        "nature",
+        "forests",
+        "wildlife"
+      ]
+    },
+    {
+      "id": "cin-dw-inner-strength",
+      "title": "Mental Health & Resilience — The Secrets of Inner Strength",
+      "tamilTitle": "மன வலிமை மற்றும் அமைதி",
+      "language": "en",
+      "category": "mindful-doc",
+      "playlistGroup": "Mind & Resilience",
+      "sourceType": "youtube",
+      "youtubeId": "YdMCL9_UTE4",
+      "mp4Url": "",
+      "resolution": "1080p",
+      "year": 2024,
+      "channel": "DW Documentary",
+      "durationMin": 51,
+      "tags": [
+        "mindfulness",
+        "resilience",
+        "mental-health"
+      ]
+    }
+  ]
+}

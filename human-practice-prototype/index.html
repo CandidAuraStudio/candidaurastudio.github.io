@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="HeartClear" />
   <meta name="description" content="HeartClear · Music · Reels — Unified conscious sanctuary for Breathwork, VaultPlay Music, Conscious Reels, Scriptures, Audiobooks &amp; Reading." />
   <title>HeartClear · VaultPlay</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=346" />
+  <link rel="manifest" href="./manifest.webmanifest?v=347" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=297" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=295" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=330" />
@@ -67,7 +67,7 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=346"
+    href="./hc-app.css?v=347"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -132,9 +132,17 @@
         <span class="vp-bubble-label">Reels</span>
         <span class="vp-bubble-sub">Conscious Shorts</span>
       </button>
+      <button type="button" id="vpBubbleCinema" class="vp-bubble vp-bubble--cinema" aria-label="Open Legal HD Cinema">
+        <svg class="vp-bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2.5" />
+          <path d="M7 4v16M17 4v16M2 9.5h5M17 9.5h5M2 14.5h5M17 14.5h5" />
+        </svg>
+        <span class="vp-bubble-label">Cinema</span>
+        <span class="vp-bubble-sub">HD Films &middot; Docs</span>
+      </button>
     </div>
     <footer class="vp-portal-foot">
-      <span>heartclear &middot; music &middot; reels</span>
+      <span>heartclear &middot; music &middot; reels &middot; cinema</span>
       <a class="vp-portal-link-sub" href="../music/index.html" style="display:inline-block;margin-left:12px;">Standalone Music &nearr;</a>
     </footer>
   </section>
@@ -193,7 +201,7 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v346">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v347">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
@@ -238,6 +246,11 @@
           <span class="vp-nav-label">Reels</span>
           <span class="vp-nav-count" data-count-for="reels"></span>
         </button>
+        <button type="button" class="vp-nav-item" data-nav="cinema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M2 9.5h5M17 9.5h5M2 14.5h5M17 14.5h5"/></svg>
+          <span class="vp-nav-label">Cinema</span>
+          <span class="vp-nav-count" data-count-for="cinema"></span>
+        </button>
         <button type="button" class="vp-nav-item" data-nav="scriptures">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
           <span class="vp-nav-label">Scriptures</span>
@@ -273,7 +286,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v346</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v347</div>
       </div>
     </aside>
 
@@ -349,6 +362,7 @@
         <button type="button" class="vp-mob-chip" data-nav="breathwork">Breathwork <span data-count-for="breathwork"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="music">VaultPlay <span data-count-for="music"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="reels">Reels <span data-count-for="reels"></span></button>
+        <button type="button" class="vp-mob-chip" data-nav="cinema">Cinema <span data-count-for="cinema"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="scriptures">Scriptures <span data-count-for="scriptures"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="audiobooks">Audiobooks <span data-count-for="audiobooks"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="read">Read <span data-count-for="read"></span></button>
@@ -567,16 +581,44 @@
     </button>
   </nav>
 
+  <!-- Dual Clean Cinema Theater Modal (Zero iframe/video mounted on page load) -->
+  <div id="vpCinemaModal" class="vp-cinema-modal" role="dialog" aria-modal="true" aria-label="Legal HD Cinema Theater" hidden>
+    <div class="vp-cinema-dialog">
+      <div class="vp-cinema-dialog-head">
+        <div class="vp-cinema-dialog-meta">
+          <span id="vpCinemaModalGroup" class="vp-kicker">Legal HD Cinema</span>
+          <h3 id="vpCinemaModalTitle" class="vp-drawer-title">Film</h3>
+          <small id="vpCinemaModalSub" class="vp-drawer-sub"></small>
+        </div>
+        <div class="vp-cinema-dialog-btns">
+          <button type="button" id="vpCinemaFullscreenBtn" class="vp-action-btn" aria-label="Toggle fullscreen">Fullscreen</button>
+          <button type="button" id="vpCinemaCloseBtn" class="vp-action-btn" aria-label="Close cinema theater">Close &times;</button>
+        </div>
+      </div>
+      <div id="vpCinemaStage" class="vp-cinema-stage-16x9"></div>
+      <div class="vp-cinema-dialog-foot">
+        <div class="vp-cinema-state-actions">
+          <button type="button" id="vpCinemaWatchlistBtn" class="vp-action-btn">+ Watchlist</button>
+          <button type="button" id="vpCinemaWatchedBtn" class="vp-action-btn">Mark Watched</button>
+        </div>
+        <div class="vp-cinema-note-row">
+          <input id="vpCinemaNoteInput" class="vp-pin-input" type="text" maxlength="160" placeholder="Private 1-line note on this film (device only)..." />
+          <button type="button" id="vpCinemaNoteSaveBtn" class="vp-play-all-btn">Save Note</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden Local Phone Audio Importer ("Add My Own Songs") -->
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./hc-app.js?v=346" defer></script>
+  <script src="./hc-app.js?v=347" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
       var reloading = false;
-      var reloadGuardKey = 'hc_sw_reloaded_v346';
+      var reloadGuardKey = 'hc_sw_reloaded_v347';
 
       function isMediaActive() {
         try {
@@ -601,7 +643,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=346', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=347', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }

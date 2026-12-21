@@ -1,15 +1,17 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v346) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v347) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=346';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=346';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=346';
-  const NEWS_URL = './news-latest.json?v=346';
+  const CATALOG_URL = './hc-content-catalog.json?v=347';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=347';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=347';
+  const CINEMA_URL = './cinema-catalog.json?v=347';
+  const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
+  const NEWS_URL = './news-latest.json?v=347';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=346';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=347';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -49,6 +51,7 @@
     breathwork: { title: 'Breathwork', desc: 'clean vocal sessions 1–10, Sound Lab & nature' },
     music: { title: 'VaultPlay', desc: 'songs · Language & Playlist Library' },
     reels: { title: 'Conscious Reels', desc: 'vertical awareness shorts' },
+    cinema: { title: 'Legal HD Cinema', desc: 'official HD films & documentaries (0 MB R2)' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible & Bhagavad Gita' },
     audiobooks: { title: 'Audiobooks', desc: 'Human (28 ch) & Shadows of Truth (120 ch)' },
     read: { title: 'Read', desc: 'interactive books & letters' },
@@ -96,6 +99,10 @@
     flowActive: false,
     flowRemainingSec: 1500,
     flowRunning: false,
+    cinemaItems: [],
+    cinemaFilter: 'all',
+    cinemaState: { watchlist: {}, watched: {}, notes: {} },
+    activeCinemaFilm: null,
     scriptureFilter: 'all',
     quranAudioLang: 'ar',
     bibleAudioLang: 'en',
@@ -2325,6 +2332,7 @@
       breathwork: breathCount,
       music: musicCount,
       reels: state.reelsCatalog.length || 32,
+      cinema: state.cinemaItems.length || 25,
       scriptures: scriptureCount,
       audiobooks: audiobookCount,
       read: readCount
@@ -3615,7 +3623,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v346</strong><small>Cache: heartclear-v346-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v347</strong><small>Cache: heartclear-v347-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -4168,6 +4176,231 @@
     });
   }
 
+  /* =========================
+     LEGAL HD CINEMA (FACADE GRID, DUAL THEATER MODAL & SAFEGUARDED hc_cinema_state_v1)
+     ========================= */
+  function normalizeCinemaState(raw) {
+    const out = { watchlist: {}, watched: {}, notes: {} };
+    if (!raw || typeof raw !== 'object') return out;
+    if (raw.watchlist && typeof raw.watchlist === 'object') {
+      for (const [k, v] of Object.entries(raw.watchlist)) {
+        if (v) out.watchlist[String(k)] = true;
+      }
+    }
+    if (raw.watched && typeof raw.watched === 'object') {
+      for (const [k, v] of Object.entries(raw.watched)) {
+        if (v) out.watched[String(k)] = true;
+      }
+    }
+    if (raw.notes && typeof raw.notes === 'object') {
+      for (const [k, v] of Object.entries(raw.notes)) {
+        const s = String(v || '').trim().slice(0, 160);
+        if (s) out.notes[String(k)] = s;
+      }
+    }
+    return out;
+  }
+
+  function readCinemaState() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(CINEMA_STATE_KEY) || 'null');
+      return normalizeCinemaState(parsed);
+    } catch (_) {
+      return { watchlist: {}, watched: {}, notes: {} };
+    }
+  }
+
+  function saveCinemaState() {
+    try {
+      const clean = normalizeCinemaState(state.cinemaState);
+      state.cinemaState = clean;
+      localStorage.setItem(CINEMA_STATE_KEY, JSON.stringify(clean));
+    } catch (_) {
+      // Safeguarded against QuotaExceededError or private browsing storage restrictions
+    }
+  }
+
+  async function ensureCinemaLoaded() {
+    if (state.cinemaItems.length) return state.cinemaItems;
+    try {
+      const res = await fetch(CINEMA_URL);
+      if (res.ok) {
+        const data = await res.json();
+        state.cinemaItems = Array.isArray(data?.items) ? data.items : [];
+      }
+    } catch (_) {}
+    return state.cinemaItems;
+  }
+
+  function updateCinemaModalStateUI() {
+    const film = state.activeCinemaFilm;
+    if (!film) return;
+    const wlBtn = document.getElementById('vpCinemaWatchlistBtn');
+    const wdBtn = document.getElementById('vpCinemaWatchedBtn');
+    const noteIn = document.getElementById('vpCinemaNoteInput');
+    const inWl = Boolean(state.cinemaState.watchlist[film.id]);
+    const isWd = Boolean(state.cinemaState.watched[film.id]);
+    if (wlBtn) {
+      wlBtn.textContent = inWl ? 'In Watchlist ✓' : '+ Watchlist';
+      wlBtn.classList.toggle('is-saved', inWl);
+    }
+    if (wdBtn) {
+      wdBtn.textContent = isWd ? 'Watched ✓' : 'Mark Watched';
+      wdBtn.classList.toggle('is-saved', isWd);
+    }
+    if (noteIn) noteIn.value = state.cinemaState.notes[film.id] || '';
+  }
+
+  function openCinemaTheater(film) {
+    if (!film) return;
+    const modal = document.getElementById('vpCinemaModal');
+    const stageEl = document.getElementById('vpCinemaStage');
+    const titleEl = document.getElementById('vpCinemaModalTitle');
+    const subEl = document.getElementById('vpCinemaModalSub');
+    const grpEl = document.getElementById('vpCinemaModalGroup');
+    if (!modal || !stageEl) return;
+
+    // Pause HeartClear/Music audio cleanly before opening Cinema theater
+    pauseAllExcept(null);
+    updatePlayerUI();
+
+    state.activeCinemaFilm = film;
+    if (grpEl) grpEl.textContent = (film.playlistGroup || 'Legal HD Cinema') + ' · ' + (film.resolution || 'HD');
+    if (titleEl) titleEl.textContent = film.title || 'Film';
+    if (subEl) {
+      subEl.textContent = [film.tamilTitle, film.channel, film.year, film.durationMin ? (film.durationMin + ' min') : ''].filter(Boolean).join(' · ');
+    }
+
+    // Mount clean player ONLY on user click (Facade Pattern)
+    stageEl.innerHTML = '';
+    if (film.sourceType === 'mp4' && film.mp4Url) {
+      const vid = document.createElement('video');
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.playsInline = true;
+      vid.src = film.mp4Url;
+      stageEl.appendChild(vid);
+    } else if (film.youtubeId) {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(film.youtubeId) + '?rel=0&playsinline=1&autoplay=1';
+      iframe.title = film.title || 'Legal HD Cinema';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      stageEl.appendChild(iframe);
+    }
+
+    updateCinemaModalStateUI();
+    modal.hidden = false;
+  }
+
+  function closeCinemaTheater() {
+    const modal = document.getElementById('vpCinemaModal');
+    const stageEl = document.getElementById('vpCinemaStage');
+    if (stageEl) {
+      stageEl.querySelectorAll('video').forEach((v) => { try { v.pause(); v.src = ''; } catch (_) {} });
+      stageEl.innerHTML = '';
+    }
+    if (modal) modal.hidden = true;
+    state.activeCinemaFilm = null;
+    if (state.view === 'cinema') renderCurrentView();
+  }
+
+  function renderCinemaView(stage) {
+    const items = state.cinemaItems || [];
+    const q = state.searchQuery.trim().toLowerCase();
+    const wlCount = items.filter((f) => state.cinemaState.watchlist[f.id]).length;
+
+    const tabs = [
+      ['all', 'All (' + items.length + ')'],
+      ['english-consciousness', 'English Consciousness'],
+      ['classic-tamil', 'Classic Tamil'],
+      ['mindful-doc', 'Mindful Docs'],
+      ['watchlist', 'My Watchlist (' + wlCount + ')']
+    ];
+
+    let filtered = items.slice();
+    if (state.cinemaFilter === 'watchlist') {
+      filtered = filtered.filter((f) => Boolean(state.cinemaState.watchlist[f.id]));
+    } else if (state.cinemaFilter !== 'all') {
+      filtered = filtered.filter((f) => f.category === state.cinemaFilter);
+    }
+    if (q) {
+      filtered = filtered.filter((f) =>
+        [f.title, f.tamilTitle, f.channel, f.playlistGroup, (f.tags || []).join(' ')].join(' ').toLowerCase().includes(q)
+      );
+    }
+
+    const tabsHtml =
+      '<div class="vp-filters" role="group" aria-label="Filter Legal HD Cinema">' +
+        tabs.map(([k, lbl]) =>
+          '<button type="button" class="vp-pill' + (state.cinemaFilter === k ? ' is-active' : '') + '" data-cinema-filter="' + k + '">' + esc(lbl) + '</button>'
+        ).join('') +
+      '</div>';
+
+    const cardsHtml = filtered.length
+      ? '<div class="vp-cinema-grid">' + filtered.map((f) => {
+          const posterUrl = f.sourceType === 'youtube' && f.youtubeId
+            ? ('https://i.ytimg.com/vi/' + encodeURIComponent(f.youtubeId) + '/hqdefault.jpg')
+            : '';
+          const inWl = Boolean(state.cinemaState.watchlist[f.id]);
+          const isWd = Boolean(state.cinemaState.watched[f.id]);
+          const note = state.cinemaState.notes[f.id] || '';
+          const langLabel = f.language === 'ta' ? 'தமிழ்' : 'EN';
+
+          return (
+            '<article class="vp-cinema-card" data-cinema-id="' + esc(f.id) + '">' +
+              '<button type="button" class="vp-cinema-poster-btn" data-cinema-play="' + esc(f.id) + '" aria-label="Play ' + esc(f.title) + '">' +
+                (posterUrl ? '<img class="vp-cinema-poster" src="' + esc(posterUrl) + '" alt="" loading="lazy" decoding="async" />' : '') +
+                '<span class="vp-cinema-lang-pill">' + langLabel + '</span>' +
+                '<span class="vp-cinema-hd-pill">' + esc(f.resolution || 'HD') + '</span>' +
+                '<span class="vp-cinema-play-badge" aria-hidden="true"><span>' + ICONS.play + '</span></span>' +
+              '</button>' +
+              '<div class="vp-cinema-body">' +
+                '<div class="vp-cinema-group-row">' +
+                  '<span class="vp-cinema-group">' + esc(f.playlistGroup || 'Feature') + '</span>' +
+                  (isWd ? '<span class="vp-offline-pill">Watched ✓</span>' : '') +
+                '</div>' +
+                '<h3 class="vp-cinema-title">' + esc(f.title) + '</h3>' +
+                (f.tamilTitle ? '<div class="vp-cinema-ta">' + esc(f.tamilTitle) + '</div>' : '') +
+                '<div class="vp-cinema-meta">' + esc([f.channel, f.year, f.durationMin ? (f.durationMin + 'm') : ''].filter(Boolean).join(' · ')) + '</div>' +
+                (note ? '<span class="vp-pin-note">' + esc(note) + '</span>' : '') +
+                '<div class="vp-cinema-card-actions">' +
+                  '<button type="button" class="vp-action-btn" data-cinema-play="' + esc(f.id) + '">Watch HD</button>' +
+                  '<button type="button" class="vp-action-btn' + (inWl ? ' is-saved' : '') + '" data-cinema-wl="' + esc(f.id) + '">' + (inWl ? 'Watchlist ✓' : '+ Watchlist') + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('') + '</div>'
+      : '<div class="vp-empty">' + (state.cinemaFilter === 'watchlist' ? 'Your Watchlist is empty. Tap "+ Watchlist" on any HD film to save it here.' : 'No HD films match this filter.') + '</div>';
+
+    stage.innerHTML = tabsHtml + cardsHtml;
+
+    stage.querySelectorAll('[data-cinema-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.cinemaFilter = btn.dataset.cinemaFilter || 'all';
+        renderCurrentView();
+      });
+    });
+    stage.querySelectorAll('[data-cinema-play]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const film = state.cinemaItems.find((x) => x.id === btn.dataset.cinemaPlay);
+        if (film) openCinemaTheater(film);
+      });
+    });
+    stage.querySelectorAll('[data-cinema-wl]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fid = btn.dataset.cinemaWl;
+        if (!fid) return;
+        if (state.cinemaState.watchlist[fid]) delete state.cinemaState.watchlist[fid];
+        else state.cinemaState.watchlist[fid] = true;
+        saveCinemaState();
+        renderCurrentView();
+      });
+    });
+  }
+
   function renderCurrentView() {
     const stage = document.getElementById('vpStage');
     if (!stage || !state.catalog) return;
@@ -4177,6 +4410,13 @@
       updateHeader(state.visibleItems);
       renderHomeView(stage);
       highlightActiveRows();
+      return;
+    }
+
+    if (state.view === 'cinema') {
+      state.visibleItems = [];
+      updateHeader(state.cinemaItems);
+      renderCinemaView(stage);
       return;
     }
 
@@ -5065,6 +5305,47 @@
     document.getElementById('vpBubbleHeart')?.addEventListener('click', () => navigate(state.lastHeartClearView || 'home'));
     document.getElementById('vpBubbleMusic')?.addEventListener('click', () => navigate('music'));
     document.getElementById('vpBubbleReels')?.addEventListener('click', () => navigate('reels'));
+    document.getElementById('vpBubbleCinema')?.addEventListener('click', () => navigate('cinema'));
+
+    // Cinema Theater Modal controls
+    document.getElementById('vpCinemaCloseBtn')?.addEventListener('click', closeCinemaTheater);
+    document.getElementById('vpCinemaModal')?.addEventListener('click', (ev) => {
+      if (ev.target === ev.currentTarget) closeCinemaTheater();
+    });
+    document.getElementById('vpCinemaFullscreenBtn')?.addEventListener('click', () => {
+      const stageEl = document.getElementById('vpCinemaStage');
+      if (!stageEl) return;
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      } else {
+        stageEl.requestFullscreen?.().catch(() => {});
+      }
+    });
+    document.getElementById('vpCinemaWatchlistBtn')?.addEventListener('click', () => {
+      const f = state.activeCinemaFilm;
+      if (!f) return;
+      if (state.cinemaState.watchlist[f.id]) delete state.cinemaState.watchlist[f.id];
+      else state.cinemaState.watchlist[f.id] = true;
+      saveCinemaState();
+      updateCinemaModalStateUI();
+    });
+    document.getElementById('vpCinemaWatchedBtn')?.addEventListener('click', () => {
+      const f = state.activeCinemaFilm;
+      if (!f) return;
+      if (state.cinemaState.watched[f.id]) delete state.cinemaState.watched[f.id];
+      else state.cinemaState.watched[f.id] = true;
+      saveCinemaState();
+      updateCinemaModalStateUI();
+    });
+    document.getElementById('vpCinemaNoteSaveBtn')?.addEventListener('click', () => {
+      const f = state.activeCinemaFilm;
+      if (!f) return;
+      const val = (document.getElementById('vpCinemaNoteInput')?.value || '').trim().slice(0, 160);
+      if (val) state.cinemaState.notes[f.id] = val;
+      else delete state.cinemaState.notes[f.id];
+      saveCinemaState();
+      updateCinemaModalStateUI();
+    });
 
     // Conscious Reels topbar & category/language filter controls
     document.getElementById('vpReelsPortalBtn')?.addEventListener('click', () => {
@@ -5291,6 +5572,7 @@
     state.myPlaylist = loadMyPlaylist();
     state.memoryPins = loadMemoryPins();
     state.lyricsCache = loadLyricsCache();
+    state.cinemaState = readCinemaState();
     try {
       const savedEq = localStorage.getItem(EQ_PRESET_KEY);
       if (savedEq && EQ_PRESETS[savedEq]) state.eqPreset = savedEq;
@@ -5340,8 +5622,8 @@
       updatePlayerUI();
       hydrateOfflineStores();
 
-      // Hydrate R2 640-track Music, Conscious Reels, Daily Shakthi TV News, Live Local Weather, Scriptures & Shadows EN/TA manifests in background
-      Promise.all([ensureR2MusicLoaded(), ensureReelsLoaded(), ensureDailyNewsLoaded(), ensureLocalWeatherLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
+      // Hydrate R2 640-track Music, Legal HD Cinema, Conscious Reels, Daily Shakthi TV News, Live Local Weather, Scriptures & Shadows EN/TA manifests in background
+      Promise.all([ensureR2MusicLoaded(), ensureCinemaLoaded(), ensureReelsLoaded(), ensureDailyNewsLoaded(), ensureLocalWeatherLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
         rebuildLibraryIndex();
         updateSidebarCounts();
         if (state.view !== 'reels') renderCurrentView();
