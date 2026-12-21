@@ -70,15 +70,46 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.match(await page.locator('#vpPlayerTitle').innerText(), /Session 1/i);
       assert.ok((await page.locator('#vpListeningHistory .vp-history-item').count()) >= 1, 'Listening History must record played routine track');
 
-      // Smooth in-app HeartClear <-> VaultPlay switcher
-      await page.locator('.vp-sidebar [data-mode-switch="vaultplay"]').click();
+      // Smooth in-app 2-Bubble Portal -> tap Music bubble -> play real local track -> 1-click Switch to HeartClear (audio keeps playing!)
+      assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'Music', 'Switch pill must say Music when inside HeartClear');
+      await page.locator('#vpPortalOpenBtn').click();
+      await page.locator('#vpPortalOverlay').waitFor({ state: 'visible' });
+      await page.locator('#vpBubbleMusic').click();
+      await page.locator('#vpPortalOverlay').waitFor({ state: 'hidden' });
+
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
+      assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'HeartClear', 'Switch pill must say HeartClear when inside Music');
       assert.equal(await page.locator('#vpLoginGate').isVisible(), false, 'VaultPlay must never prompt a second login');
       assert.ok((await page.locator('.vp-tr').count()) >= 21, 'VaultPlay must list all 21 worldwide HTTPS tracks');
 
-      // Filter Nature sounds (all 12) & save a track to offline media cache (heartclear-media-v1)
+      // Filter Nature sounds (all 12), play a local track, and verify audio keeps playing seamlessly across 1-click Switch AND 2-Bubble Portal!
       await page.locator('[data-filter-type="music"][data-filter-val="nature"]').click();
       assert.equal(await page.locator('.vp-tr').count(), 12, 'Nature filter must show all 12 CC0 nature sounds');
+      await page.locator('.vp-tr').first().click();
+      await page.waitForFunction(() => Boolean(window.hcApp.audioEl.src) && !window.hcApp.audioEl.paused);
+      const playingSrcBeforeSwitch = await page.evaluate(() => window.hcApp.audioEl.src);
+
+      // 1-click Switch to HeartClear -> audio MUST keep playing seamlessly
+      await page.locator('#vpQuickSwitchBtn').click();
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
+      const afterSwitch = await page.evaluate(() => ({
+        paused: window.hcApp.audioEl.paused,
+        src: window.hcApp.audioEl.src
+      }));
+      assert.equal(afterSwitch.paused, false, 'Switching from Music to HeartClear must NOT pause audio');
+      assert.equal(afterSwitch.src, playingSrcBeforeSwitch, 'Switching views must NOT reset audio src');
+
+      // Open 2-Bubble Portal -> audio MUST still keep playing and mini-player stays visible
+      await page.locator('#vpPortalOpenBtn').click();
+      await page.locator('#vpPortalOverlay').waitFor({ state: 'visible' });
+      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Opening 2-Bubble Portal must NOT stop audio');
+      assert.equal(await page.locator('.vp-player').isVisible(), true, 'Global mini-player must remain visible on 2-Bubble Portal');
+      await page.locator('#vpBubbleMusic').click();
+      await page.locator('#vpPortalOverlay').waitFor({ state: 'hidden' });
+      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Returning from Portal must keep audio playing');
+
+      // Save a track to offline media cache (heartclear-media-v1)
+      await page.locator('[data-filter-type="music"][data-filter-val="nature"]').click();
       const firstSaveBtn = page.locator('.vp-tr .vp-save-btn').first();
       await firstSaveBtn.click();
       await page.waitForFunction(() => document.querySelector('.vp-tr .vp-save-btn')?.classList.contains('is-saved'));
@@ -88,7 +119,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       });
       assert.ok(cachedInMedia >= 1, 'Offline save must persist track in heartclear-media-v1');
 
-      // Switch back to HeartClear via switcher
+      // Switch back to HeartClear via sidebar switcher
       await page.locator('.vp-sidebar [data-mode-switch="heartclear"]').click();
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
 
@@ -158,6 +189,21 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       }));
       assert.ok(deskOverflow.scrollWidth <= deskOverflow.clientWidth + 1, 'Desktop overflow: ' + JSON.stringify(deskOverflow));
 
+      // Verify Settings Log Out AND Topbar Log Out return cleanly to single main login screen
+      await page.locator('.vp-sidebar [data-nav="settings"]').click();
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Settings');
+      await page.locator('#vpSettingsLogoutBtn').click();
+      await page.locator('#vpLoginGate').waitFor({ state: 'visible' });
+      assert.equal(await page.evaluate(() => localStorage.getItem('hc_portal_user')), null, 'Log Out must clear session');
+
+      // Log back in and verify Topbar Log Out too
+      await page.locator('#vpLoginName').fill('Akmal Jabir');
+      await page.locator('#vpLoginEmail').fill('akmal@heartclear.app');
+      await page.locator('#vpLoginForm button[type="submit"]').click();
+      await page.locator('#vpLoginGate').waitFor({ state: 'hidden' });
+      await page.locator('#vpTopLogoutBtn').click();
+      await page.locator('#vpLoginGate').waitFor({ state: 'visible' });
+
       // Verify all 5 standalone reader pages load HTTP 200 with obsidian #0A0C0E theme
       const readerUrls = [
         'human-knowledge/ali-letter-31.html',
@@ -213,10 +259,26 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.equal(await page.locator('.vp-routine-card').count(), 3);
       assert.equal(await page.locator('video').count(), 0);
 
-      // Tap mobile VaultPlay switcher -> opens VaultPlay immediately
-      await page.locator('.vp-portal-switch--mob [data-mode-switch="vaultplay"]').click();
+      // Mobile: tap 1-click Switch pill -> Music, play a local track, switch back to HeartClear & open 2-Bubble Portal (audio keeps playing!)
+      assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'Music');
+      await page.locator('#vpQuickSwitchBtn').click();
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
+      assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'HeartClear');
       assert.ok((await page.locator('.vp-tr').count()) >= 21);
+
+      await page.locator('[data-filter-type="music"][data-filter-val="nature"]').click();
+      await page.locator('.vp-tr').first().click();
+      await page.waitForFunction(() => Boolean(window.hcApp.audioEl.src) && !window.hcApp.audioEl.paused);
+
+      await page.locator('#vpQuickSwitchBtn').click();
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
+      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Mobile 1-click switch must keep audio playing');
+
+      await page.locator('#vpPortalOpenBtn').click();
+      await page.locator('#vpPortalOverlay').waitFor({ state: 'visible' });
+      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Mobile Portal overlay must keep audio playing');
+      await page.locator('#vpBubbleHeart').click();
+      await page.locator('#vpPortalOverlay').waitFor({ state: 'hidden' });
 
       const mobMetrics = await page.evaluate(() => {
         const sidebar = document.querySelector('.vp-sidebar');
@@ -237,6 +299,10 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.equal(mobMetrics.sidebarDisplay, 'none');
       assert.equal(mobMetrics.chipsVisible, true);
       assert.ok(Math.abs(mobMetrics.playerRect.bottom - mobMetrics.mobNavRect.top) <= 2, 'Bottom player must dock flush above mobile nav');
+
+      // Mobile Log Out returns cleanly to login gate
+      await page.locator('#vpTopLogoutBtn').click();
+      await page.locator('#vpLoginGate').waitFor({ state: 'visible' });
 
       assert.deepEqual(errors, [], 'Mobile must have zero errors: ' + errors.join('; '));
       await context.close();

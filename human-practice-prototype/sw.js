@@ -1,14 +1,14 @@
-const APP_CACHE='heartclear-v331-vaultplay';
+const APP_CACHE='heartclear-v332-vaultplay';
 const MEDIA_CACHE='heartclear-media-v1';
 
 const PRECACHE_ASSETS=[
-  './hc-app.css?v=331',
-  './hc-app.js?v=331',
-  './hc-content-catalog.json?v=331',
-  './hc-scriptures-data.json?v=331',
-  './watch-catalog.json?v=331',
-  './manifest.webmanifest?v=331',
-  './manifest.json?v=331',
+  './hc-app.css?v=332',
+  './hc-app.js?v=332',
+  './hc-content-catalog.json?v=332',
+  './hc-scriptures-data.json?v=332',
+  './watch-catalog.json?v=332',
+  './manifest.webmanifest?v=332',
+  './manifest.json?v=332',
   './icon.svg?v=297',
   './icon-192.png?v=295',
   './icon-512.png?v=295',

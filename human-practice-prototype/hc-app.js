@@ -4,8 +4,8 @@
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=331';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=331';
+  const CATALOG_URL = './hc-content-catalog.json?v=332';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=332';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
   const PORTAL_USER_KEY = 'hc_portal_user';
   const MEMBER_SESSION_KEY = 'hcMemberSessionV320';
@@ -27,7 +27,8 @@
     volHigh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
     volLow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
     volMute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
-    open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
+    open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.566Z"/></svg>'
   };
 
   const SECTION_META = {
@@ -37,7 +38,8 @@
     music: { title: 'VaultPlay', desc: 'ambient, flute, 12 nature sounds & 432Hz' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible & Bhagavad Gita' },
     audiobooks: { title: 'Audiobooks', desc: 'Human (28 ch) & Shadows of Truth (120 ch)' },
-    read: { title: 'Read', desc: 'interactive books & letters' }
+    read: { title: 'Read', desc: 'interactive books & letters' },
+    settings: { title: 'Settings', desc: 'Account, offline media & app preferences' }
   };
 
   const MUSIC_GROUP_LABELS = {
@@ -55,6 +57,8 @@
     allItems: [],
     visibleItems: [],
     view: 'home',
+    lastHeartClearView: 'home',
+    portalOpen: false,
     allFilter: 'all',
     medFilter: 'all',
     musicFilter: 'all',
@@ -219,7 +223,40 @@
     if (sheetName) sheetName.textContent = displayName;
     if (sheetEmail) sheetEmail.textContent = displayEmail;
 
+    const portalUser = document.getElementById('vpPortalUserName');
+    if (portalUser) portalUser.textContent = displayName;
+
     updateInstallButtons();
+  }
+
+  function openPortalOverlay() {
+    const portal = document.getElementById('vpPortalOverlay');
+    if (!portal) return;
+    state.portalOpen = true;
+    portal.hidden = false;
+    document.body.classList.add('is-portal-open');
+  }
+
+  function closePortalOverlay() {
+    const portal = document.getElementById('vpPortalOverlay');
+    if (!portal) return;
+    state.portalOpen = false;
+    portal.hidden = true;
+    document.body.classList.remove('is-portal-open');
+  }
+
+  function performLogout() {
+    closeProfileModal();
+    closePortalOverlay();
+    closeScriptureReader();
+    try {
+      saveTrackProgress(true);
+      audioEl.pause();
+    } catch (_) {}
+    clearUnifiedUser();
+    updatePlayerUI();
+    highlightActiveRows();
+    setTimeout(() => document.getElementById('vpLoginName')?.focus(), 80);
   }
 
   function updateInstallButtons() {
@@ -1552,6 +1589,52 @@
     document.getElementById('vpClearHistoryBtn')?.addEventListener('click', clearHistory);
   }
 
+  function renderSettingsView(stage) {
+    const user = state.user;
+    const initials = user ? getUserInitials(user.name) : 'HC';
+    const savedCount = state.savedOfflineUrls.size;
+    const histCount = readHistory().length;
+    const canInstall = Boolean(state.deferredInstallPrompt);
+
+    stage.innerHTML =
+      '<div class="vp-settings-grid">' +
+        '<section class="vp-settings-card">' +
+          '<span class="vp-kicker">Signed-In Account</span>' +
+          '<div class="vp-settings-profile">' +
+            '<span class="vp-avatar vp-avatar--lg" aria-hidden="true">' + esc(initials) + '</span>' +
+            '<div class="vp-settings-profile-meta">' +
+              '<strong>' + esc(user?.name || 'Guest') + '</strong>' +
+              '<small>' + esc(user?.email || 'Local device session') + '</small>' +
+            '</div>' +
+          '</div>' +
+          '<div class="vp-settings-actions">' +
+            '<button type="button" id="vpSettingsPortalBtn" class="vp-portal-btn">Open 2-Bubble Portal</button>' +
+            '<button type="button" id="vpSettingsLogoutBtn" class="vp-logout-btn vp-sheet-full">Log Out</button>' +
+          '</div>' +
+        '</section>' +
+        '<section class="vp-settings-card">' +
+          '<span class="vp-kicker">Offline Media &amp; App</span>' +
+          '<div class="vp-settings-stats">' +
+            '<div><strong>HeartClear · HC v332</strong><small>Cache: heartclear-v332-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>' + savedCount + ' Offline Saved Track' + (savedCount === 1 ? '' : 's') + '</strong><small>Stored in heartclear-media-v1 (preserved across updates)</small></div>' +
+            '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>Exact chapter &amp; timestamp resume saved locally</small></div>' +
+          '</div>' +
+          '<div class="vp-settings-actions">' +
+            (canInstall ? '<button type="button" id="vpSettingsInstallBtn" class="vp-play-all-btn vp-sheet-full">Install HeartClear App</button>' : '') +
+            (histCount ? '<button type="button" id="vpSettingsClearHistBtn" class="vp-portal-btn">Clear Listening History</button>' : '') +
+          '</div>' +
+        '</section>' +
+      '</div>';
+
+    document.getElementById('vpSettingsPortalBtn')?.addEventListener('click', openPortalOverlay);
+    document.getElementById('vpSettingsLogoutBtn')?.addEventListener('click', performLogout);
+    document.getElementById('vpSettingsInstallBtn')?.addEventListener('click', triggerInstallPrompt);
+    document.getElementById('vpSettingsClearHistBtn')?.addEventListener('click', () => {
+      clearHistory();
+      renderCurrentView();
+    });
+  }
+
   /* =========================
      FILTERING & VIEW LOGIC
      ========================= */
@@ -1806,6 +1889,13 @@
       return;
     }
 
+    if (state.view === 'settings' && !state.searchQuery.trim()) {
+      state.visibleItems = [];
+      updateHeader(state.visibleItems);
+      renderSettingsView(stage);
+      return;
+    }
+
     const items = getFilteredItems();
     state.visibleItems = items;
     updateHeader(items);
@@ -1980,6 +2070,22 @@
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
+    // Update persistent 1-click topbar Switch pill ("HeartClear" inside Music, "Music" inside HeartClear)
+    const quickBtn = document.getElementById('vpQuickSwitchBtn');
+    const quickLbl = document.getElementById('vpQuickSwitchLabel');
+    const quickIcon = document.getElementById('vpQuickSwitchIcon');
+    if (quickBtn && quickLbl) {
+      if (isVaultPlay) {
+        quickLbl.textContent = 'HeartClear';
+        quickBtn.setAttribute('aria-label', 'Switch to HeartClear');
+        if (quickIcon) quickIcon.innerHTML = ICONS.heart;
+      } else {
+        quickLbl.textContent = 'Music';
+        quickBtn.setAttribute('aria-label', 'Switch to Music');
+        if (quickIcon) quickIcon.innerHTML = ICONS.music;
+      }
+    }
+
     const activeChip = document.querySelector('.vp-mobile-sections .vp-mob-chip.is-active');
     if (activeChip && typeof activeChip.scrollIntoView === 'function') {
       try { activeChip.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (_) {}
@@ -1996,7 +2102,11 @@
   function navigate(nextView, options) {
     const normalized = nextView === 'vaultplay' ? 'music' : nextView;
     if (!SECTION_META[normalized]) return;
+    closePortalOverlay();
     closeScriptureReader();
+    if (normalized !== 'music' && normalized !== 'settings') {
+      state.lastHeartClearView = normalized;
+    }
     state.view = normalized;
     if (state.searchQuery) {
       state.searchQuery = '';
@@ -2025,8 +2135,33 @@
 
     document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        navigate(btn.dataset.modeSwitch === 'vaultplay' ? 'music' : 'home');
+        navigate(btn.dataset.modeSwitch === 'vaultplay' ? 'music' : (state.lastHeartClearView || 'home'));
       });
+    });
+
+    // Persistent topbar 1-click Switch pill (Music <-> HeartClear, audio stays running!)
+    document.getElementById('vpQuickSwitchBtn')?.addEventListener('click', () => {
+      if (state.view === 'music') {
+        navigate(state.lastHeartClearView || 'home');
+      } else {
+        navigate('music');
+      }
+    });
+
+    // Persistent 2-Bubble Portal triggers (audio keeps playing seamlessly!)
+    document.querySelectorAll('[data-open-portal]').forEach((btn) => {
+      btn.addEventListener('click', openPortalOverlay);
+    });
+    document.getElementById('vpPortalCloseBtn')?.addEventListener('click', closePortalOverlay);
+    document.getElementById('vpBubbleHeart')?.addEventListener('click', () => navigate(state.lastHeartClearView || 'home'));
+    document.getElementById('vpBubbleMusic')?.addEventListener('click', () => navigate('music'));
+
+    // Clear Log Out triggers (Top header, Portal header, Profile sheet)
+    document.getElementById('vpTopLogoutBtn')?.addEventListener('click', performLogout);
+    document.getElementById('vpPortalLogoutBtn')?.addEventListener('click', performLogout);
+    document.getElementById('vpSheetSettingsBtn')?.addEventListener('click', () => {
+      closeProfileModal();
+      navigate('settings');
     });
 
     const searchInput = document.getElementById('vpSearchInput');
@@ -2125,11 +2260,7 @@
     document.getElementById('vpProfileModal')?.addEventListener('click', (ev) => {
       if (ev.target === ev.currentTarget) closeProfileModal();
     });
-    document.getElementById('vpSheetSwitchBtn')?.addEventListener('click', () => {
-      closeProfileModal();
-      clearUnifiedUser();
-      setTimeout(() => document.getElementById('vpLoginName')?.focus(), 80);
-    });
+    document.getElementById('vpSheetSwitchBtn')?.addEventListener('click', performLogout);
     document.getElementById('vpInstallBtn')?.addEventListener('click', triggerInstallPrompt);
     document.getElementById('vpSheetInstallBtn')?.addEventListener('click', triggerInstallPrompt);
 
@@ -2203,6 +2334,9 @@
 
   window.hcApp = {
     navigate,
+    openPortalOverlay,
+    closePortalOverlay,
+    performLogout,
     playAudioTrack,
     playPrev,
     playNext,
