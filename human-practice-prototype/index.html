@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="HeartClear" />
   <meta name="description" content="HeartClear · Music · Reels — Unified conscious sanctuary for Breathwork, VaultPlay Music, Conscious Reels, Scriptures, Audiobooks &amp; Reading." />
   <title>HeartClear · VaultPlay</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=353" />
+  <link rel="manifest" href="./manifest.webmanifest?v=354" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=297" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=295" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=330" />
@@ -67,7 +67,7 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=353"
+    href="./hc-app.css?v=354"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -201,7 +201,7 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v353">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v354">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
@@ -286,7 +286,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v353</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v354</div>
       </div>
     </aside>
 
@@ -434,6 +434,7 @@
     <div class="vp-player-right">
       <button type="button" id="vpLyricsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open lyrics and meaning" title="Tamil Lyrics &amp; Meaning">Lyrics</button>
       <button type="button" id="vpAudioToolsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open EQ, Crossfade and Sleep Timer" title="EQ · Crossfade · Sleep">EQ</button>
+      <button type="button" id="vpShareTrackBtn" class="vp-save-btn vp-tool-btn" aria-label="Copy share link for current item" title="Copy Link">Share</button>
       <button type="button" id="vpBtnSaveOffline" class="vp-save-btn" aria-label="Save current track offline" title="Save offline" hidden>Save</button>
       <button type="button" id="vpBtnSpeed" class="vp-speed-btn" aria-label="Playback speed" title="Playback speed">1.0x</button>
       <div class="vp-volume-wrap">
@@ -614,12 +615,12 @@
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./hc-app.js?v=353" defer></script>
+  <script src="./hc-app.js?v=354" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
       var reloading = false;
-      var reloadGuardKey = 'hc_sw_reloaded_v353';
+      var reloadGuardKey = 'hc_sw_reloaded_v354';
 
       function isMediaActive() {
         try {
@@ -644,7 +645,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=353', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=354', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }
@@ -671,6 +672,19 @@
           });
         }
       });
+    }
+  </script>
+  <!-- Optional HeartClear Public Config (all blank/disabled by default; zero cookies, zero pop-ups) -->
+  <script>
+    window.HC_CF_ANALYTICS_TOKEN = window.HC_CF_ANALYTICS_TOKEN || '';
+    window.HC_GRATITUDE_URL = window.HC_GRATITUDE_URL || '';
+    window.HC_GUESTBOOK_ENDPOINT = window.HC_GUESTBOOK_ENDPOINT || '';
+    if (window.HC_CF_ANALYTICS_TOKEN && navigator.onLine !== false) {
+      var cfScript = document.createElement('script');
+      cfScript.defer = true;
+      cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cfScript.setAttribute('data-cf-beacon', JSON.stringify({ token: window.HC_CF_ANALYTICS_TOKEN }));
+      document.body.appendChild(cfScript);
     }
   </script>
 </body>

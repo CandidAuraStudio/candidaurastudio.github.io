@@ -1,20 +1,22 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v353) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v354) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=353';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=353';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=353';
-  const CINEMA_URL = './cinema-catalog.json?v=353';
+  const CATALOG_URL = './hc-content-catalog.json?v=354';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=354';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=354';
+  const CINEMA_URL = './cinema-catalog.json?v=354';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=353';
+  const NEWS_URL = './news-latest.json?v=354';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=353';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=354';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=353';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=354';
+  const GUESTBOOK_KEY = 'hc:guestbook:v1';
+  const HC_GRATITUDE_URL = String(window.HC_GRATITUDE_URL || '').trim();
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const SAVED_REELS_KEY = 'hc:savedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
@@ -3736,6 +3738,43 @@
     document.getElementById('vpClearHistoryBtn')?.addEventListener('click', clearHistory);
   }
 
+  function copyShareLink(url, label) {
+    const target = String(url || (window.location.origin + window.location.pathname)).trim();
+    const showToast = (msg) => {
+      let el = document.getElementById('vpShareToast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'vpShareToast';
+        el.setAttribute('role', 'status');
+        el.style.cssText = 'position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#1A1F24;color:#FFFFFF;border:1px solid rgba(255,255,255,0.16);padding:8px 16px;border-radius:999px;font-size:13px;z-index:9999;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.45);transition:opacity .2s;';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+    };
+    const fallbackCopy = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = target;
+        ta.style.cssText = 'position:fixed;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied link · ' + (label || 'HeartClear'));
+      } catch (_) {
+        showToast(target);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(target).then(() => showToast('Copied link · ' + (label || 'HeartClear'))).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+
   function renderSettingsView(stage) {
     const user = state.user;
     const initials = user ? getUserInitials(user.name) : 'HC';
@@ -3762,7 +3801,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v353</strong><small>Cache: heartclear-v353-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v354</strong><small>Cache: heartclear-v354-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -3790,7 +3829,67 @@
           '</div>' +
           (state.notifyStatusMsg ? '<p class="vp-insight-status" role="status">' + esc(state.notifyStatusMsg) + '</p>' : '') +
         '</section>' +
+        '<section class="vp-settings-card">' +
+          '<span class="vp-kicker">Family Sharing &amp; Install Guide</span>' +
+          '<div class="vp-settings-stats">' +
+            '<div><strong>Add to Home Screen</strong><small>iPhone (Safari): Tap Share → Add to Home Screen. Android (Chrome): Menu (⋮) → Add to Home screen.</small></div>' +
+            '<div><small>ஐபோன் (Safari): Share → Add to Home Screen · ஆண்ட்ராய்டு (Chrome): Menu → Add to Home screen.</small></div>' +
+          '</div>' +
+          '<div class="vp-settings-actions">' +
+            '<button type="button" id="vpSettingsCopyAppLinkBtn" class="vp-play-all-btn">Copy Family Share Link</button>' +
+          '</div>' +
+        '</section>' +
+        '<section class="vp-settings-card">' +
+          '<span class="vp-kicker">Privacy-First Gratitude · Zero Pop-Ups</span>' +
+          '<div class="vp-settings-stats">' +
+            '<div><strong>Offer Gratitude</strong><small>HeartClear stays free for family and friends. குடும்பத்தினருக்கும் நண்பர்களுக்கும் HeartClear எப்போதும் இலவசமாகவே இருக்கும்.</small></div>' +
+            '<div><small>Anonymous, cookie-free analytics only (no names or personal tracking). Disabled until a Cloudflare token is configured.</small></div>' +
+          '</div>' +
+          '<div class="vp-settings-actions">' +
+            (HC_GRATITUDE_URL
+              ? '<a href="' + esc(HC_GRATITUDE_URL) + '" target="_blank" rel="noopener noreferrer" class="vp-portal-btn" id="vpOfferGratitudeLink">Offer Gratitude</a>'
+              : '<span class="vp-insight-status" id="vpOfferGratitudeNote">Set <code>window.HC_GRATITUDE_URL</code> (Revolut.me / Ko-fi) to enable the quiet link.</span>') +
+          '</div>' +
+        '</section>' +
+        '<section class="vp-settings-card">' +
+          '<span class="vp-kicker">Say Hello (Optional)</span>' +
+          '<div class="vp-settings-stats">' +
+            '<div><small>Leave an optional note stored strictly on this device (or connected form endpoint when enabled).</small></div>' +
+          '</div>' +
+          '<div class="vp-settings-actions" style="flex-direction:column;align-items:stretch;gap:8px;">' +
+            '<input id="vpGuestbookInput" class="vp-pin-input" type="text" maxlength="200" placeholder="Write a quiet hello or reflection..." />' +
+            '<button type="button" id="vpGuestbookSaveBtn" class="vp-portal-btn">Save Note</button>' +
+          '</div>' +
+          '<div id="vpGuestbookList" class="vp-settings-stats" style="margin-top:8px;"></div>' +
+        '</section>' +
       '</div>';
+
+    document.getElementById('vpSettingsCopyAppLinkBtn')?.addEventListener('click', () => {
+      copyShareLink(window.location.origin + window.location.pathname, 'HeartClear');
+    });
+    const renderGuestbook = () => {
+      const box = document.getElementById('vpGuestbookList');
+      if (!box) return;
+      let notes = [];
+      try { notes = JSON.parse(localStorage.getItem(GUESTBOOK_KEY) || '[]'); } catch (_) {}
+      if (!Array.isArray(notes) || !notes.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = notes.slice(0, 5).map((n) => '<div><small>“' + esc(n.text) + '”</small></div>').join('');
+    };
+    renderGuestbook();
+    document.getElementById('vpGuestbookSaveBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('vpGuestbookInput');
+      const text = String(inp?.value || '').trim();
+      if (!text) return;
+      let notes = [];
+      try { notes = JSON.parse(localStorage.getItem(GUESTBOOK_KEY) || '[]'); } catch (_) {}
+      notes.unshift({ text, ts: new Date().toISOString() });
+      try { localStorage.setItem(GUESTBOOK_KEY, JSON.stringify(notes.slice(0, 20))); } catch (_) {}
+      if (inp) inp.value = '';
+      renderGuestbook();
+    });
 
     document.getElementById('vpSettingsPortalBtn')?.addEventListener('click', openPortalOverlay);
     document.getElementById('vpSettingsLogoutBtn')?.addEventListener('click', performLogout);
@@ -4739,6 +4838,7 @@
                 '<div class="vp-cinema-card-actions">' +
                   '<button type="button" class="vp-action-btn" data-cinema-play="' + esc(f.id) + '">Play Now</button>' +
                   '<button type="button" class="vp-action-btn' + (inWl ? ' is-saved' : '') + '" data-cinema-wl="' + esc(f.id) + '">' + (inWl ? 'Watchlist ✓' : '+ Watchlist') + '</button>' +
+                  '<button type="button" class="vp-action-btn" data-cinema-share="' + esc(f.id) + '">Copy Link</button>' +
                 '</div>' +
               '</div>' +
             '</article>'
@@ -4771,6 +4871,13 @@
       state.cinemaLangFilter = 'all';
       state.cinemaFilter = 'all';
       renderCurrentView();
+    });
+    stage.querySelectorAll('[data-cinema-share]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const film = films.find((x) => x.id === btn.dataset.cinemaShare);
+        const shareUrl = window.location.origin + window.location.pathname + '#cinema';
+        copyShareLink(shareUrl, film ? film.title : 'Cinema');
+      });
     });
     stage.querySelectorAll('[data-cinema-play]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -5592,6 +5699,9 @@
                 '<span class="vp-reel-rail-icon">' + ICONS.open + '</span>' +
                 '<span class="vp-reel-rail-label">' + (isSaved ? 'Saved' : 'Save') + '</span>' +
               '</button>' +
+              '<button type="button" class="vp-reel-rail-btn vp-reel-share-btn" aria-label="Copy link to share reel">' +
+                '<span class="vp-reel-rail-label">Copy</span>' +
+              '</button>' +
               '<button type="button" class="vp-reel-rail-btn vp-reel-prev-btn" aria-label="Previous reel">' +
                 '<span class="vp-reel-rail-label">Prev</span>' +
               '</button>' +
@@ -5686,6 +5796,12 @@
         ev.currentTarget.classList.toggle('is-active', saved);
         const lblEl = ev.currentTarget.querySelector('.vp-reel-rail-label');
         if (lblEl) lblEl.textContent = saved ? 'Saved' : 'Save';
+      });
+
+      slideEl.querySelector('.vp-reel-share-btn')?.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const shareUrl = window.location.origin + window.location.pathname + '#reels';
+        copyShareLink(shareUrl, slideEl.dataset.reelTitle || 'Conscious Reel');
       });
 
       slideEl.querySelector('.vp-reel-prev-btn')?.addEventListener('click', (ev) => {
@@ -6066,6 +6182,11 @@
     // Profile & Install Controls
     document.getElementById('vpProfileBtn')?.addEventListener('click', openProfileModal);
     document.getElementById('vpMobileAvatar')?.addEventListener('click', openProfileModal);
+    document.getElementById('vpShareTrackBtn')?.addEventListener('click', () => {
+      const cur = state.currentItem;
+      const hash = state.section === 'music' ? '#music' : (state.section === 'reels' ? '#reels' : (state.section === 'cinema' ? '#cinema' : '#home'));
+      copyShareLink(window.location.origin + window.location.pathname + hash, cur ? cur.title : 'HeartClear');
+    });
     document.getElementById('vpLyricsBtn')?.addEventListener('click', () => openLyricsDrawer());
     document.getElementById('vpLyricsCloseBtn')?.addEventListener('click', () => {
       const m = document.getElementById('vpLyricsDrawer');
