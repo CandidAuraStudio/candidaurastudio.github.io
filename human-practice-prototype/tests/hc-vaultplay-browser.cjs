@@ -531,6 +531,61 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await context.close();
       console.log('PASS: Graceful fallback when navigator.mediaSession is unavailable');
     }
+
+    // 4. Cloud VaultPlay standalone PWA (/vaultplay/) — static R2 tracks.json + Media Session track-skipping
+    {
+      const context = await browser.newContext({
+        viewport: { width: 1280, height: 800 },
+        serviceWorkers: 'block'
+      });
+      const page = await context.newPage();
+      page.setDefaultTimeout(10000);
+      await page.addInitScript(() => {
+        window.__msHandlers = {};
+        if (navigator.mediaSession && typeof navigator.mediaSession.setActionHandler === 'function') {
+          const orig = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+          navigator.mediaSession.setActionHandler = function (action, handler) {
+            window.__msHandlers[action] = handler;
+            return orig(action, handler);
+          };
+        }
+      });
+      const errors = [];
+      page.on('pageerror', (e) => errors.push('pageerror: ' + (e.stack || e.message)));
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') errors.push('console.error: ' + msg.text());
+      });
+      await page.route('**/*', (route) => {
+        const url = route.request().url();
+        if (url.startsWith('http://127.0.0.1:8765/')) return route.continue();
+        return route.fulfill({ status: 204, body: '' });
+      });
+
+      await page.goto('http://127.0.0.1:8765/vaultplay/index.html', { waitUntil: 'domcontentloaded' });
+      await page.locator('text=640 tracks in your private vault').waitFor({ state: 'visible' });
+      await page.locator('button:has-text("Play All")').click();
+      await page.waitForFunction(() => Boolean(navigator.mediaSession && navigator.mediaSession.metadata && navigator.mediaSession.metadata.title));
+
+      const vpBefore = await page.evaluate(() => ({
+        title: navigator.mediaSession.metadata.title,
+        artist: navigator.mediaSession.metadata.artist,
+        artworkSrc: navigator.mediaSession.metadata.artwork?.[0]?.src || '',
+        hasNext: typeof window.__msHandlers?.nexttrack === 'function',
+        hasPrev: typeof window.__msHandlers?.previoustrack === 'function',
+        hasPlay: typeof window.__msHandlers?.play === 'function',
+        hasPause: typeof window.__msHandlers?.pause === 'function'
+      }));
+      assert.equal(vpBefore.hasNext && vpBefore.hasPrev && vpBefore.hasPlay && vpBefore.hasPause, true, 'VaultPlay Media Session handlers must all be registered');
+      assert.match(vpBefore.artworkSrc, /pub-6ce13904d98e4e60a182eba19372cd65\.r2\.dev\/music-covers\//, 'VaultPlay cover art must point to R2');
+
+      // Simulate Bluetooth double-press (nexttrack) -> skips to next song and updates metadata!
+      await page.evaluate(() => window.__msHandlers.nexttrack());
+      await page.waitForFunction((prevTitle) => navigator.mediaSession.metadata && navigator.mediaSession.metadata.title !== prevTitle, vpBefore.title);
+
+      assert.deepEqual(errors, [], 'Cloud VaultPlay PWA must have zero errors: ' + errors.join('; '));
+      await context.close();
+      console.log('PASS: Cloud VaultPlay PWA (/vaultplay/) R2 tracks.json + Media Session nexttrack');
+    }
   } finally {
     await browser.close();
   }

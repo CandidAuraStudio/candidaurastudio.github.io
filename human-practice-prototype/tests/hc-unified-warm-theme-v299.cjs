@@ -60,8 +60,10 @@ assert.equal(catalog.videos, undefined, 'Catalog must not include legacy videos 
 
 // 4. Floating 3-Bubble Portal launcher explicitly switches between HeartClear, Music, and Reels
 assert.match(launcherHtml, /heart:\s*"\.\/human-practice-prototype\/index\.html#home"/, 'launcher.html HeartClear bubble must link to #home');
-assert.match(launcherHtml, /music:\s*"\.\/human-practice-prototype\/index\.html#music"/, 'launcher.html Music bubble must link to #music');
+assert.match(launcherHtml, /music:\s*"\.\/vaultplay\/index\.html"/, 'launcher.html Music bubble must link to live GitHub Pages VaultPlay');
 assert.match(launcherHtml, /reels:\s*"\.\/human-practice-prototype\/index\.html#reels"/, 'launcher.html Reels bubble must link to #reels');
+assert.ok(fs.existsSync(path.join(repoRoot, 'vaultplay/index.html')), 'Published VaultPlay PWA index.html must exist');
+assert.ok(fs.existsSync(path.join(repoRoot, 'vaultplay/tracks.json')), 'Published VaultPlay tracks.json must exist');
 assert.match(launcherHtml, />HeartClear</, 'launcher.html must explicitly label HeartClear bubble');
 assert.match(launcherHtml, />Music</, 'launcher.html must explicitly label Music bubble');
 assert.match(launcherHtml, />Reels</, 'launcher.html must explicitly label Reels bubble');
