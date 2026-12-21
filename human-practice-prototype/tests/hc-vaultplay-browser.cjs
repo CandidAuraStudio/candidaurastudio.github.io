@@ -71,7 +71,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
         return route.fulfill({ status: 204, body: '' });
       });
 
-      // Verify 3-Bubble Portal launcher (HeartClear, Music & Reels bubbles, obsidian+green)
+      // Verify Portal launcher hides Reels bubble publicly (HeartClear & Music visible)
       await page.goto(LAUNCHER, { waitUntil: 'domcontentloaded' });
       await page.locator('#user-name').fill('Akmal Jabir');
       await page.locator('#user-email').fill('akmal@heartclear.app');
@@ -79,7 +79,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('#screen-hub.is-active').waitFor({ state: 'visible' });
       assert.match(await page.locator('#link-heart').innerText(), /HeartClear/);
       assert.match(await page.locator('#link-music').innerText(), /Music/);
-      assert.match(await page.locator('#link-reels').innerText(), /Reels/);
+      assert.equal(await page.locator('#link-reels').isVisible(), false, 'Reels bubble must be hidden publicly while quarantined');
 
       // Enter HeartClear directly from portal -> single sign-in carries over, no second login gate
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
@@ -191,53 +191,24 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.equal(afterSwitch.paused, false, 'Switching from Music to HeartClear must NOT pause audio');
       assert.equal(afterSwitch.src, playingSrcBeforeSwitch, 'Switching views must NOT reset audio src');
 
-      // Open 3-Bubble Portal -> audio MUST still keep playing and mini-player stays visible
+      // Open Portal -> audio MUST still keep playing, mini-player stays visible, and Reels bubble is hidden publicly
       await page.locator('#vpPortalOpenBtn').click();
       await page.locator('#vpPortalOverlay').waitFor({ state: 'visible' });
-      assert.equal(await page.locator('#vpBubbleHeart').isVisible(), true, '3-Bubble Portal must show HeartClear bubble');
-      assert.equal(await page.locator('#vpBubbleMusic').isVisible(), true, '3-Bubble Portal must show Music bubble');
-      assert.equal(await page.locator('#vpBubbleReels').isVisible(), true, '3-Bubble Portal must show Reels bubble');
-      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Opening 3-Bubble Portal must NOT stop audio');
-      assert.equal(await page.locator('.vp-player').isVisible(), true, 'Global mini-player must remain visible on 3-Bubble Portal');
+      assert.equal(await page.locator('#vpBubbleHeart').isVisible(), true, 'Portal must show HeartClear bubble');
+      assert.equal(await page.locator('#vpBubbleMusic').isVisible(), true, 'Portal must show Music bubble');
+      assert.equal(await page.locator('#vpBubbleReels').isVisible(), false, 'Reels bubble must be hidden publicly while quarantined');
+      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Opening Portal must NOT stop audio');
+      assert.equal(await page.locator('.vp-player').isVisible(), true, 'Global mini-player must remain visible on Portal');
 
-      // Tap Reels bubble -> Audio Handoff MUST pause background audio, open vertical scroll-snap feed
-      await page.locator('#vpBubbleReels').click();
-      await page.locator('#vpReelsScreen').waitFor({ state: 'visible' });
-      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), true, 'Entering Reels MUST auto-pause global audio player');
-      await page.waitForFunction(() => document.querySelectorAll('#vpReelsFeed .vp-reel-slide').length >= 2);
-      const reelsSnap = await page.evaluate(() => getComputedStyle(document.getElementById('vpReelsFeed')).scrollSnapType);
-      assert.match(reelsSnap, /y\s+mandatory/i, 'Reels feed must enforce scroll-snap-type: y mandatory');
-      assert.equal(await page.locator('#vpReelsPortalBtn').isVisible(), true, 'Reels must display top-left Portal back button');
-      assert.equal(await page.locator('#vpReelsFilterBar').isVisible(), true, 'Reels must display category & language filter bar');
-      assert.equal(await page.locator('.vp-reel-mute-btn').first().isVisible(), true, 'Reels must display Mute/Unmute button');
-      assert.equal(await page.locator('.vp-reel-replay-btn').first().isVisible(), true, 'Reels must display Replay button');
+      // Direct navigate('reels') must redirect safely to Home while quarantined (no public access)
+      await page.evaluate(() => window.hcApp.navigate('reels'));
+      assert.equal(await page.locator('#vpReelsScreen').isVisible(), false, 'Reels screen must stay closed publicly while quarantined');
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
 
-      // Test Category & Language filtering (Consciousness -> 5 reels; Tamil -> clean empty state with Show All)
-      await page.locator('#vpReelsFilterBar [data-reels-cat="consciousness"]').click();
-      await page.waitForFunction(() => document.querySelectorAll('#vpReelsFeed .vp-reel-slide[data-reel-id]').length === 5);
-      await page.locator('#vpReelsFilterBar [data-reels-lang="ta"]').click();
-      await page.locator('#vpReelsShowAllBtn').waitFor({ state: 'visible' });
-      await page.locator('#vpReelsShowAllBtn').click();
-      await page.waitForFunction(() => document.querySelectorAll('#vpReelsFeed .vp-reel-slide[data-reel-id]').length >= 30);
-
-      // Test Watched Tracking + "All caught up — Replay all" reset card
-      await page.evaluate(() => {
-        const ids = window.hcApp.getState().reelsCatalog.map((r) => r.id);
-        localStorage.setItem('hc:watchedReels:v1', JSON.stringify(ids));
-        window.hcApp.openReelsScreen();
-      });
-      await page.locator('#vpReelsReplayAllBtn').waitFor({ state: 'visible' });
-      assert.match(await page.locator('#vpReelsReplayAllBtn').innerText(), /All caught up.*Replay all/i);
-      await page.locator('#vpReelsReplayAllBtn').click();
-      await page.waitForFunction(() => document.querySelectorAll('#vpReelsFeed .vp-reel-slide[data-reel-id]').length >= 30);
-      assert.equal(await page.evaluate(() => localStorage.getItem('hc:watchedReels:v1')), null, 'Replay all must clear hc:watchedReels:v1');
-
-      // Tap <- Portal from Reels -> returns to 3-Bubble Portal -> tap Music
-      await page.locator('#vpReelsPortalBtn').click();
+      await page.locator('#vpPortalOpenBtn').click();
       await page.locator('#vpPortalOverlay').waitFor({ state: 'visible' });
       await page.locator('#vpBubbleMusic').click();
       await page.locator('#vpPortalOverlay').waitFor({ state: 'hidden' });
-      await page.locator('#vpReelsScreen').waitFor({ state: 'hidden' });
 
       // Verify + Playlist on an R2 song & Unified Search (R2 catalog first + Live Free Audius results below with Play, + Playlist, Save Offline)
       await page.locator('[data-filter-type="music"][data-filter-val="latest"]').click();
@@ -468,14 +439,9 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('#vpPortalOpenBtn').click();
       await page.locator('#vpPortalOverlay').waitFor({ state: 'visible' });
       assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Mobile Portal overlay must keep audio playing');
-      await page.locator('#vpBubbleReels').click();
-      await page.locator('#vpReelsScreen').waitFor({ state: 'visible' });
-      assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), true, 'Mobile entering Reels must auto-pause audio');
-      await page.locator('#vpReelsPortalBtn').click();
-      await page.locator('#vpPortalOverlay').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#vpBubbleReels').isVisible(), false, 'Mobile Reels bubble must be hidden publicly while quarantined');
       await page.locator('#vpBubbleHeart').click();
       await page.locator('#vpPortalOverlay').waitFor({ state: 'hidden' });
-      await page.locator('#vpReelsScreen').waitFor({ state: 'hidden' });
 
       const mobMetrics = await page.evaluate(() => {
         const sidebar = document.querySelector('.vp-sidebar');

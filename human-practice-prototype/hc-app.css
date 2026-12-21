@@ -204,10 +204,9 @@ html.hc-booting .hc-boot-screen {
   letter-spacing: 0.04em;
 }
 
-/* Unified HeartClear | Music | Reels Mode Switcher */
+/* Unified HeartClear | Music Mode Switcher (Reels gated to local-only preview) */
 .vp-portal-switch {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: 3px;
   padding: 3px;
   border-radius: 10px;
@@ -216,8 +215,9 @@ html.hc-booting .hc-boot-screen {
 }
 
 .vp-switch-pill {
+  flex: 1 1 0;
   height: 30px;
-  padding: 0 5px;
+  padding: 0 6px;
   border-radius: 7px;
   border: none;
   background: transparent;
@@ -226,6 +226,14 @@ html.hc-booting .hc-boot-screen {
   font-weight: 600;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vp-switch-pill[hidden],
+.vp-bubble[hidden],
+.vp-nav-item[hidden],
+.vp-mob-chip[hidden],
+.vp-icon-pill[hidden] {
+  display: none !important;
 }
 
 .vp-switch-pill:hover {

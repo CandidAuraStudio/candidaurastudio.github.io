@@ -702,7 +702,7 @@
         </a>
       </div>
 
-      <div class="bubble-float bubble-float--reels">
+      <div class="bubble-float bubble-float--reels" id="bubble-wrap-reels" hidden>
         <a id="link-reels" class="bubble bubble--reels" href="./human-practice-prototype/index.html#reels" aria-label="Open Conscious Reels">
           <svg
             class="bubble-icon"
@@ -834,7 +834,13 @@
 
     attachLaunchHandler(heartLink, APP_LINKS.heart);
     attachLaunchHandler(musicLink, APP_LINKS.music);
-    attachLaunchHandler(reelsLink, APP_LINKS.reels);
+    const isLocalHost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
+    const reelsLocalFlag = isLocalHost && (new URLSearchParams(window.location.search).get("reels_local") === "1" || localStorage.getItem("hc_enable_reels_local") === "1");
+    const reelsWrap = document.getElementById("bubble-wrap-reels");
+    if (reelsWrap && reelsLocalFlag) {
+      reelsWrap.hidden = false;
+      attachLaunchHandler(reelsLink, APP_LINKS.reels);
+    }
   </script>
 </body>
 </html>

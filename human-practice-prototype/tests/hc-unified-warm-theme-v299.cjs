@@ -93,18 +93,17 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v337 auto-update contract
-assert.match(html, /href="\.\/hc-app\.css\?v=337"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=337"/);
+// 6. Consolidated runtime & Service Worker v338 auto-update contract (Reels privacy-quarantined on public Pages)
+assert.match(html, /href="\.\/hc-app\.css\?v=338"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=338"/);
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.match(html, /href="\.\.\/launcher\.html"/);
 assert.doesNotMatch(js, /\bowner\b.*\bplay\b/i, 'No secondary owner/play Music login gate may exist');
 assert.match(html, /id="vpLoginGate"/, 'Single unified login screen must exist');
-assert.match(html, /id="vpPortalOverlay"/, 'In-app 3-Bubble Portal overlay must exist');
+assert.match(html, /id="vpPortalOverlay"/, 'In-app Portal overlay must exist');
 assert.match(html, /id="vpPortalOpenBtn"/, 'Persistent Portal button must exist in top header');
 assert.match(html, /id="vpQuickSwitchBtn"/, 'Persistent 1-click Switch pill must exist in top header');
-assert.match(html, /id="vpQuickReelsBtn"/, 'Persistent 1-click Reels pill must exist in top header');
 assert.match(html, /id="vpTopLogoutBtn"/, 'Clear Log Out button must exist in top header');
 assert.match(html, /id="vpAddSongsInput"/, 'Add My Own Songs file input must exist');
 assert.match(html, /accept="audio\/\*"\s+multiple/, 'Add My Own Songs must accept audio/* multiple');
@@ -116,29 +115,28 @@ assert.match(js, /navigator\.mediaSession/, 'Media Session API must be wired for
 assert.match(js, /new MediaMetadata\(/, 'MediaMetadata must be updated on track play');
 assert.match(js, /nexttrack:/, 'nexttrack Media Session handler must be registered');
 assert.match(js, /previoustrack:/, 'previoustrack Media Session handler must be registered');
+assert.match(js, /function isReelsLocallyEnabled\(/, 'Reels must be gated behind local-only preview flag');
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '337', 'App shell version must be 337');
+assert.equal(shell[1], '338', 'App shell version must be 338');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v337/);
-assert.match(sw, /const APP_CACHE='heartclear-v337-vaultplay'/);
+assert.match(html, /HeartClear · HC v338/);
+assert.match(sw, /const APP_CACHE='heartclear-v338-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=337'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=337'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=337'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=337'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=337'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=337'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=338'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=338'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=338'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=338'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=338'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=338'/);
 
-// 6a. Reels fallback manifest schema (category + language on all 32 reels)
+// 6a. Reels privacy quarantine: public fallback manifest must be empty (0 unvetted personal reels)
 const reelsFallback = JSON.parse(read('hc-reels-direct-sources-v1.json'));
-assert.equal(reelsFallback.items.length, 32, 'Reels fallback must contain all 32 R2 reels');
-const validReelCats = new Set(['meditation', 'consciousness', 'awareness', 'life', 'nature']);
-const validReelLangs = new Set(['en', 'ta']);
-assert.ok(reelsFallback.items.every((r) => validReelCats.has(r.category) && validReelLangs.has(r.language)), 'Every reel must have valid category and language');
+assert.equal(reelsFallback.quarantined, true, 'Public reels fallback manifest must be marked quarantined');
+assert.equal(reelsFallback.items.length, 0, 'Public reels fallback manifest must contain 0 unvetted reels');
 
 // 6b. R2 640-track music manifest (v2 with languages + real cover thumbnails) & 2 Awakening MP3 extracts + 7 normalized breathwork R2 URLs
 const r2Manifest = JSON.parse(read('hc-r2-music-manifest.json'));
