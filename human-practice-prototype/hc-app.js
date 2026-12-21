@@ -1,15 +1,15 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v342) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v343) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=342';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=342';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=342';
-  const NEWS_URL = './news-latest.json?v=342';
+  const CATALOG_URL = './hc-content-catalog.json?v=343';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=343';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=343';
+  const NEWS_URL = './news-latest.json?v=343';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=342';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=343';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -122,6 +122,8 @@
     activeNewsVideoId: '',
     insightPathOverride: '',
     insightIndex: 0,
+    activeInsightId: '',
+    activeInsightPath: '',
     notifyStatusMsg: '',
     weatherInfo: null,
     atmosphereMonthOverride: 'auto',
@@ -982,6 +984,7 @@
       duration: track.duration || 0,
       currentTime: Number.isFinite(resumeTarget) ? Math.floor(resumeTarget) : 0
     });
+    refreshInsightForActivity();
 
     updatePlayerUI();
     updateOfflineUI();
@@ -2243,92 +2246,130 @@
   /* =========================
      AFFINITY-AWARE CONSCIOUS INSIGHT ENGINE & NOTIFICATIONS
      ========================= */
+  const SEEN_INSIGHTS_KEY = 'hc:seenInsights:v1';
+
   const CONSCIOUS_INSIGHTS = {
     sufi: {
       label: 'Sufi · Ibn Arabi & Rumi',
       matchHint: 'Matched to your Quran & Islamic reflections',
       items: [
-        {
-          quote: 'He who knows himself knows his Lord — guilt dissolves the moment you stop mistaking the passing shadow for the mirror of the heart.',
-          author: 'Ibn Arabi',
-          tamil: 'உன்னை அறிந்தால் உண்மையை அறிவாய் — குற்ற உணர்வு நிழல் மட்டுமே; உள்ளம் எப்போதும் தூய்மையான கண்ணாடி.'
-        },
-        {
-          quote: 'Out beyond ideas of wrongdoing and rightdoing, there is a field. Pause in one quiet breath and meet yourself there.',
-          author: 'Rumi',
-          tamil: 'சரி-தவறு என்ற எண்ணங்களுக்கு அப்பால் அமைதியான வெளி உள்ளது; ஒரு மூச்சில் அங்கே நில்.'
-        },
-        {
-          quote: 'Do not carry yesterday’s regret as today’s identity. Let remembrance soften the heart into clarity.',
-          author: 'Imam Ali · Letter 31',
-          tamil: 'நேற்றைய வருத்தத்தை இன்றைய அடையாளமாக சுமக்காதே; நினைவு கூர்தல் உள்ளத்தை தெளிவாக்கும்.'
-        }
+        { id: 'sufi-01', quote: 'He who knows himself knows his Lord — guilt dissolves the moment you stop mistaking the passing shadow for the mirror of the heart.', author: 'Ibn Arabi', tamil: 'உன்னை அறிந்தால் உண்மையை அறிவாய் — குற்ற உணர்வு நிழல் மட்டுமே; உள்ளம் எப்போதும் தூய்மையான கண்ணாடி.' },
+        { id: 'sufi-02', quote: 'Out beyond ideas of wrongdoing and rightdoing, there is a field. Pause in one quiet breath and meet yourself there.', author: 'Rumi', tamil: 'சரி-தவறு என்ற எண்ணங்களுக்கு அப்பால் அமைதியான வெளி உள்ளது; ஒரு மூச்சில் அங்கே நில்.' },
+        { id: 'sufi-03', quote: 'Do not carry yesterday’s regret as today’s identity. Let remembrance soften the heart into clarity.', author: 'Imam Ali · Letter 31', tamil: 'நேற்றைய வருத்தத்தை இன்றைய அடையாளமாக சுமக்காதே; நினைவு கூர்தல் உள்ளத்தை தெளிவாக்கும்.' },
+        { id: 'sufi-04', quote: 'Knowledge without stillness makes noise; stillness without pride turns every breath into prayer.', author: 'Al-Ghazali', tamil: 'அமைதியில்லாத அறிவு சத்தம் மட்டுமே; அகந்தையில்லாத அமைதி ஒவ்வொரு மூச்சையும் பிரார்த்தனையாக்கும்.' },
+        { id: 'sufi-05', quote: 'The wound is the place where the Light enters you. Do not hide from your sorrow; let it widen your awareness.', author: 'Rumi', tamil: 'காயம் ஏற்பட்ட இடத்தின் வழியாகவே ஒளி உள்ளே நுழைகிறது; துயரத்தை விழிப்புணர்வால் அரவணை.' },
+        { id: 'sufi-06', quote: 'My heart has become capable of every form: a pasture for gazelles, a monastery, a temple, the Kaaba of the pilgrim — I follow the religion of Love.', author: 'Ibn Arabi', tamil: 'என் உள்ளம் அனைத்து வடிவங்களையும் ஏற்கும் அன்பின் கோவிலாக மாறிவிட்டது.' },
+        { id: 'sufi-07', quote: 'If I worship You from fear of hell, burn me; if from hope of paradise, exclude me; but if for Your own sake alone, do not withhold Your beauty.', author: 'Rabia al-Adawiyya', tamil: 'பயத்தினாலோ பலனுக்காகவோ அல்ல; தூய அன்பிற்காக மட்டுமே இறைவனை நினை.' },
+        { id: 'sufi-08', quote: 'Even after all this time, the sun never says to the earth, “You owe me.” Look what happens with a love like that — it lights the whole sky.', author: 'Hafiz', tamil: 'சூரியன் ஒருபோதும் பூமியிடம் கடன் கேட்பதில்லை; எதிர்பார்ப்பில்லாத அன்பு வானம் முழுவதையும் ஒளிரச் செய்யும்.' },
+        { id: 'sufi-09', quote: 'Thirty birds flew across seven valleys to find their King, only to discover in the mirror that they themselves were what they sought.', author: 'Farid ud-Din Attar', tamil: 'வெளியே தேடிய உண்மை இறுதியில் நம் உள்ளுக்குள்ளேயே இருப்பதை அமைதி உணர்த்தும்.' },
+        { id: 'sufi-10', quote: 'Detachment is not that you own nothing; detachment is that nothing owns you.', author: 'Imam Ali', tamil: 'பற்றின்மை என்பது எதுவும் இல்லாமல் இருப்பதல்ல; எதுவும் உன்னை அடிமைப்படுத்தாமல் இருப்பதே.' }
       ]
     },
     contemplative: {
       label: 'Contemplative · Eckhart & Weil',
       matchHint: 'Matched to your Bible & stillness path',
       items: [
-        {
-          quote: 'Nothing in all creation is so like God as stillness. Put down the weight of guilt and listen to the silence beneath your thoughts.',
-          author: 'Meister Eckhart',
-          tamil: 'படைப்பில் இறைவனுக்கு மிக நெருக்கமானது அமைதி; குற்ற உணர்வின் பாரத்தை இறக்கி நிசப்தத்தை கேள்.'
-        },
-        {
-          quote: 'Attention is the rarest and purest form of generosity — begin by offering quiet attention to this very breath.',
-          author: 'Simone Weil',
-          tamil: 'முழுமையான கவனமே மிகத் தூய கருணை — இந்த ஒரு மூச்சில் இருந்து தொடங்கு.'
-        },
-        {
-          quote: 'Peace is not the absence of storms, but the quiet awareness that sees them pass without breaking.',
-          author: 'Thomas Merton',
-          tamil: 'புயல் இல்லாதது அமைதியல்ல; அது கடந்து செல்வதை அசையாமல் காணும் விழிப்புணர்வே அமைதி.'
-        }
+        { id: 'cont-01', quote: 'Nothing in all creation is so like God as stillness. Put down the weight of guilt and listen to the silence beneath your thoughts.', author: 'Meister Eckhart', tamil: 'படைப்பில் இறைவனுக்கு மிக நெருக்கமானது அமைதி; குற்ற உணர்வின் பாரத்தை இறக்கி நிசப்தத்தை கேள்.' },
+        { id: 'cont-02', quote: 'Attention is the rarest and purest form of generosity — begin by offering quiet attention to this very breath.', author: 'Simone Weil', tamil: 'முழுமையான கவனமே மிகத் தூய கருணை — இந்த ஒரு மூச்சில் இருந்து தொடங்கு.' },
+        { id: 'cont-03', quote: 'Peace is not the absence of storms, but the quiet awareness that sees them pass without breaking.', author: 'Thomas Merton', tamil: 'புயல் இல்லாதது அமைதியல்ல; அது கடந்து செல்வதை அசையாமல் காணும் விழிப்புணர்வே அமைதி.' },
+        { id: 'cont-04', quote: 'If the only prayer you ever say in your entire life is “thank you,” it will be enough.', author: 'Meister Eckhart', tamil: 'வாழ்நாள் முழுவதும் நீ சொல்லும் ஒரே பிரார்த்தனை “நன்றி” என்றாலும் அது போதுமானது.' },
+        { id: 'cont-05', quote: 'In the dark night of confusion, the soul is not lost — it is simply being emptied of false certainty.', author: 'St. John of the Cross', tamil: 'குழப்பத்தின் இருளில் ஆன்மா தொலைந்து போகவில்லை; அது பொய்யான பிடிப்புகளில் இருந்து விடுதலை பெறுகிறது.' },
+        { id: 'cont-06', quote: 'All shall be well, and all shall be well, and all manner of thing shall be well.', author: 'Julian of Norwich', tamil: 'எல்லாம் நலமாகும்; ஆழமான நம்பிக்கையில் உள்ளம் அமைதி கொள்ளும்.' },
+        { id: 'cont-07', quote: 'We do not need grand acts to meet the sacred; washing a cup in quiet presence is already complete.', author: 'Brother Lawrence', tamil: 'பெரிய செயல்கள் தேவையில்லை; ஒரு கோப்பையை அமைதியான கவனத்துடன் கழுவுவதே முழுமை.' },
+        { id: 'cont-08', quote: 'Start by doing what is necessary; then do what is possible; and suddenly you are doing the impossible.', author: 'St. Francis of Assisi', tamil: 'முதலில் அவசியமானதைச் செய்; பிறகு சாத்தியமானதைச் செய்; அமைதியாக அசாத்தியமும் கைகூடும்.' },
+        { id: 'cont-09', quote: 'Grace enters the cracks where pride has finally grown tired of defending itself.', author: 'Simone Weil', tamil: 'அகந்தை தன்னை நியாயப்படுத்தி சோர்வடையும் விரிசல்களில்தான் அருள் நுழைகிறது.' },
+        { id: 'cont-10', quote: 'Do not look for peace in another place or another year; be still and know that it is already here.', author: 'Psalm 46 · Contemplation', tamil: 'வேறொரு இடத்திலோ காலத்திலோ அமைதியைத் தேடாதே; அமைதியாய் இரு, அது இங்கேயே உள்ளது.' }
       ]
     },
     dharmic: {
       label: 'Witness · Ramana & Gita',
       matchHint: 'Matched to your Breathwork & Gita path',
       items: [
-        {
-          quote: 'The mind is only a bundle of thoughts. Ask quietly: to whom does this guilt appear? Rest in the silent witness.',
-          author: 'Ramana Maharshi',
-          tamil: 'மனம் என்பது எண்ணங்களின் தொகுப்பு மட்டுமே; இந்த குற்ற உணர்வு யாருக்கு தோன்றுகிறது என அமைதியாக கவனி.'
-        },
-        {
-          quote: 'You have the right to calm action, never to the anxiety of its fruit. Return to steady breath and clear awareness.',
-          author: 'Bhagavad Gita · Ch. 2',
-          tamil: 'அமைதியான செயலில் மட்டுமே உனக்கு உரிமை உண்டு; பலனின் பதற்றத்தை விட்டு தெளிவான மூச்சிற்கு திரும்பு.'
-        },
-        {
-          quote: 'Silence is not empty; it is the unshaken awareness in which every sound and emotion rises and fades.',
-          author: 'Advaita Reflection',
-          tamil: 'மௌனம் வெறுமையல்ல; எல்லா உணர்வுகளும் தோன்றி மறையும் அசையாத விழிப்புணர்வு.'
-        }
+        { id: 'dhar-01', quote: 'The mind is only a bundle of thoughts. Ask quietly: to whom does this guilt appear? Rest in the silent witness.', author: 'Ramana Maharshi', tamil: 'மனம் என்பது எண்ணங்களின் தொகுப்பு மட்டுமே; இந்த குற்ற உணர்வு யாருக்கு தோன்றுகிறது என அமைதியாக கவனி.' },
+        { id: 'dhar-02', quote: 'You have the right to calm action, never to the anxiety of its fruit. Return to steady breath and clear awareness.', author: 'Bhagavad Gita · Ch. 2', tamil: 'அமைதியான செயலில் மட்டுமே உனக்கு உரிமை உண்டு; பலனின் பதற்றத்தை விட்டு தெளிவான மூச்சிற்கு திரும்பு.' },
+        { id: 'dhar-03', quote: 'Wisdom tells me I am nothing. Love tells me I am everything. Between the two my life flows.', author: 'Nisargadatta Maharaj', tamil: 'ஞானம் என்னை ஒன்றுமில்லை என்கிறது; அன்பு என்னை எல்லாமே என்கிறது — இரண்டிற்கும் இடையில் வாழ்வு பாய்கிறது.' },
+        { id: 'dhar-04', quote: 'Love and the Supreme are not two different things; the ignorant say love and God are separate, none know that love itself is God.', author: 'Thirumoolar · Thirumanthiram', tamil: 'அன்பும் சிவமும் இரண்டென்பர் அறிவிலார்; அன்பே சிவமாவது ஆரும் அறிகிலார்.' },
+        { id: 'dhar-05', quote: 'Silence is the true teaching; everything spoken is only a finger pointing back to the quiet sky within.', author: 'Ramana Maharshi', tamil: 'மௌனமே உண்மையான உபதேசம்; வார்த்தைகள் அனைத்தும் உள்ளிருக்கும் அமைதியைச் சுட்டிக்காட்டும் விரல் மட்டுமே.' },
+        { id: 'dhar-06', quote: 'You will not be punished for your anger; you will be punished by your anger. Release it with one slow exhale.', author: 'Buddha', tamil: 'உன் கோபத்திற்காக நீ தண்டிக்கப்பட மாட்டாய்; உன் கோபத்தினாலேயே தண்டிக்கப்படுவாய் — மெதுவான மூச்சில் அதை விடு.' },
+        { id: 'dhar-07', quote: 'Nature does not hurry, yet everything is accomplished. Let your breath return to nature’s rhythm.', author: 'Lao Tzu', tamil: 'இயற்கை ஒருபோதும் அவசரப்படுவதில்லை, ஆனாலும் எல்லாம் நிறைவேறுகிறது; மூச்சின் இயல்பான தாளத்திற்குத் திரும்பு.' },
+        { id: 'dhar-08', quote: 'Guard your mind with clear awareness; a calm mind is the truest wealth no storm can steal.', author: 'Tirukkural Reflection', tamil: 'தெளிவான விழிப்புணர்வால் மனதைக் காத்திடு; எந்தப் புயலும் திருட முடியாத செல்வம் அமைதியான மனம்.' },
+        { id: 'dhar-09', quote: 'Watch thoughts like clouds crossing an open mountain sky. You are the sky, never the passing weather.', author: 'Upanishadic Witness', tamil: 'மலை வானில் கடக்கும் மேகங்களைப் போல எண்ணங்களைக் கவனி; நீ வானம், கடந்து செல்லும் வானிலை அல்ல.' },
+        { id: 'dhar-10', quote: 'When you stop trying to control the next moment, this moment reveals its quiet perfection.', author: 'Advaita Reflection', tamil: 'அடுத்த கணத்தைக் கட்டுப்படுத்தும் முயற்சியை நிறுத்தும்போது, இந்தக் கணத்தின் அமைதியான முழுமை புலப்படும்.' }
       ]
     },
     literary: {
       label: 'Mind · Dostoevsky & Kafka',
       matchHint: 'Matched to your Music, Books & Mind path',
       items: [
-        {
-          quote: 'Man is unhappy only because he does not know he is free. Guilt is often the mind’s courtroom where no judge sits except your own fear.',
-          author: 'Fyodor Dostoevsky',
-          tamil: 'குற்ற உணர்வு என்பது நம் பயமே நீதிபதியாக அமர்ந்திருக்கும் மன நீதிமன்றம்; விழித்துப் பார்த்தால் நீ விடுதலையானவன்.'
-        },
-        {
-          quote: 'You do not need to leave your room. Remain sitting at your table and listen — the world will freely offer itself to be unmasked.',
-          author: 'Franz Kafka',
-          tamil: 'வெளியே தேட வேண்டாம்; அமைதியாக அமர்ந்து கவனித்தால் உண்மை தானாகவே வெளிப்படும்.'
-        },
-        {
-          quote: 'Guilt asks you to relive the past; awareness asks you only to see clearly now and walk lighter.',
-          author: 'Human · Shadows of Truth',
-          tamil: 'குற்ற உணர்வு கடந்த காலத்தை மீண்டும் வாழச் சொல்லும்; விழிப்புணர்வு இப்போது தெளிவாகப் பார்த்து இலகுவாக நடக்கச் சொல்லும்.'
-        }
+        { id: 'lit-01', quote: 'Man is unhappy only because he does not know he is free. Guilt is often the mind’s courtroom where no judge sits except your own fear.', author: 'Fyodor Dostoevsky', tamil: 'குற்ற உணர்வு என்பது நம் பயமே நீதிபதியாக அமர்ந்திருக்கும் மன நீதிமன்றம்; விழித்துப் பார்த்தால் நீ விடுதலையானவன்.' },
+        { id: 'lit-02', quote: 'You do not need to leave your room. Remain sitting at your table and listen — the world will freely offer itself to be unmasked.', author: 'Franz Kafka', tamil: 'வெளியே தேட வேண்டாம்; அமைதியாக அமர்ந்து கவனித்தால் உண்மை தானாகவே வெளிப்படும்.' },
+        { id: 'lit-03', quote: 'Guilt asks you to relive the past; awareness asks you only to see clearly now and walk lighter.', author: 'Human · Shadows of Truth', tamil: 'குற்ற உணர்வு கடந்த காலத்தை மீண்டும் வாழச் சொல்லும்; விழிப்புணர்வு இப்போது தெளிவாகப் பார்த்து இலகுவாக நடக்கச் சொல்லும்.' },
+        { id: 'lit-04', quote: 'You have power over your mind — not outside events. Realize this, and you will find quiet strength.', author: 'Marcus Aurelius', tamil: 'வெளி நிகழ்வுகளின் மீது அல்ல, உன் மனதின் மீதுதான் உனக்கு அதிகாரம் உள்ளது; இதை உணர்ந்தால் அமைதியான வலிமை பிறக்கும்.' },
+        { id: 'lit-05', quote: 'We suffer more often in imagination than in reality. Come back to what is actually here right now.', author: 'Seneca', tamil: 'உண்மையை விட கற்பனையில்தான் நாம் அதிகம் துன்பப்படுகிறோம்; இப்போது இங்கே இருப்பதற்குத் திரும்பு.' },
+        { id: 'lit-06', quote: 'Between stimulus and response there is a space. In that space lies our power to choose our freedom.', author: 'Viktor Frankl', tamil: 'தூண்டுதலுக்கும் எதிர்வினைக்கும் இடையில் ஒரு அமைதியான இடைவெளி உள்ளது; அந்த இடைவெளியில்தான் நம் சுதந்திரம் உள்ளது.' },
+        { id: 'lit-07', quote: 'Your pain is the breaking of the shell that encloses your understanding.', author: 'Khalil Gibran', tamil: 'உன் வலி என்பது உன் புரிதலை மூடியிருக்கும் ஓட்டை உடைக்கும் தருணம்.' },
+        { id: 'lit-08', quote: 'Above all, do not lie to yourself. When you face yourself with gentle honesty, every shadow loses its power.', author: 'Fyodor Dostoevsky', tamil: 'எல்லாவற்றிற்கும் மேலாக உனக்கு நீயே பொய் சொல்லாதே; மென்மையான நேர்மையில் எல்லா நிழல்களும் வலுவிழக்கும்.' },
+        { id: 'lit-09', quote: 'A cage went in search of a bird — notice which worries are only habits looking for your attention.', author: 'Franz Kafka', tamil: 'கவலைகள் வெறும் பழக்கங்கள் மட்டுமே; அவற்றுக்கு கவனத்தைக் கொடுக்காமல் அமைதியாக கடந்து செல்.' },
+        { id: 'lit-10', quote: 'When you are alone and stop performing for invisible eyes, peace arrives without needing permission.', author: 'Human · When You Are Alone', tamil: 'தனிமையில் நடிப்பை நிறுத்தும்போது, எந்த அனுமதியும் இன்றி அமைதி தானாகவே வந்து சேரும்.' }
       ]
     }
   };
+
+  function readSeenInsights() {
+    try {
+      const raw = window.localStorage.getItem(SEEN_INSIGHTS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveSeenInsights(map) {
+    try {
+      window.localStorage.setItem(SEEN_INSIGHTS_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function pickFreshInsightForPath(pathKey, forceNew) {
+    const group = CONSCIOUS_INSIGHTS[pathKey] || CONSCIOUS_INSIGHTS.literary;
+    const items = group.items;
+    if (!forceNew && state.activeInsightPath === pathKey && state.activeInsightId) {
+      const existing = items.find((x) => x.id === state.activeInsightId);
+      if (existing) {
+        const seenMap = readSeenInsights();
+        const seenList = Array.isArray(seenMap[pathKey]) ? seenMap[pathKey] : [];
+        return { pathKey, group, item: existing, seenCount: Math.min(items.length, Math.max(1, seenList.length)), totalCount: items.length };
+      }
+    }
+
+    const seenMap = readSeenInsights();
+    let seenList = Array.isArray(seenMap[pathKey]) ? seenMap[pathKey].filter((id) => items.some((x) => x.id === id)) : [];
+    let unseen = items.filter((x) => !seenList.includes(x.id));
+
+    if (!unseen.length) {
+      // Completed full cycle of all 10 quotes: reset list while avoiding immediate back-to-back repeat
+      const lastId = state.activeInsightId;
+      seenList = [];
+      unseen = items.filter((x) => x.id !== lastId);
+      if (!unseen.length) unseen = items;
+    }
+
+    const chosen = unseen[Math.floor(Math.random() * unseen.length)] || items[0];
+    seenList.push(chosen.id);
+    seenMap[pathKey] = seenList;
+    saveSeenInsights(seenMap);
+
+    state.activeInsightId = chosen.id;
+    state.activeInsightPath = pathKey;
+    return { pathKey, group, item: chosen, seenCount: seenList.length, totalCount: items.length };
+  }
+
+  function refreshInsightForActivity() {
+    state.insightPathOverride = '';
+    const nextPath = detectUserAffinityPath();
+    pickFreshInsightForPath(nextPath, true);
+  }
 
   function detectUserAffinityPath() {
     if (state.insightPathOverride && CONSCIOUS_INSIGHTS[state.insightPathOverride]) {
@@ -2357,10 +2398,7 @@
 
   function getCurrentInsightBundle() {
     const pathKey = detectUserAffinityPath();
-    const group = CONSCIOUS_INSIGHTS[pathKey] || CONSCIOUS_INSIGHTS.literary;
-    const daySeed = Math.floor(Date.now() / 86400000);
-    const idx = Math.abs(daySeed + state.insightIndex) % group.items.length;
-    return { pathKey, group, item: group.items[idx] };
+    return pickFreshInsightForPath(pathKey, false);
   }
 
   function getLocalTimezone() {
@@ -2422,7 +2460,7 @@
   }
 
   function renderConsciousInsightHtml() {
-    const { pathKey, group, item } = getCurrentInsightBundle();
+    const { pathKey, group, item, seenCount, totalCount } = getCurrentInsightBundle();
     const history = readHistory();
     const continueLabel = history.length ? ('Continue: ' + history[0].title.slice(0, 34)) : 'Start 5-Min Breath';
     const pathPills = Object.entries(CONSCIOUS_INSIGHTS).map(([key, cfg]) => (
@@ -2433,14 +2471,14 @@
 
     return (
       '<section class="vp-home-section" id="vpInsightSection" aria-label="Affinity-Aware Conscious Insight">' +
-        '<article class="vp-insight-card">' +
+        '<article class="vp-insight-card" data-insight-id="' + esc(item.id) + '">' +
           '<div class="vp-insight-head">' +
             '<span class="vp-insight-kicker">' + esc(getTimeOfDayGreeting()) + ' &middot; ' + esc(group.matchHint) + '</span>' +
             '<span class="vp-insight-tz vp-weather-pill" id="vpWeatherBadge">' + esc(getActiveAtmosphereBadge()) + '</span>' +
           '</div>' +
           '<blockquote class="vp-insight-quote">&ldquo;' + esc(item.quote) + '&rdquo;</blockquote>' +
           '<p class="vp-insight-tamil">' + esc(item.tamil) + '</p>' +
-          '<div class="vp-insight-author">&mdash; ' + esc(item.author) + '</div>' +
+          '<div class="vp-insight-author">&mdash; ' + esc(item.author) + ' <span class="vp-insight-progress">&middot; Fresh ' + seenCount + '/' + totalCount + '</span></div>' +
           '<div class="vp-insight-actions">' +
             '<button type="button" class="vp-routine-start" id="vpInsightContinueBtn">' + ICONS.play + '<span>' + esc(continueLabel) + '</span></button>' +
             '<button type="button" class="vp-action-btn" id="vpInsightNextBtn">Next Insight</button>' +
@@ -2667,7 +2705,7 @@
     });
 
     stage.querySelector('#vpInsightNextBtn')?.addEventListener('click', () => {
-      state.insightIndex += 1;
+      pickFreshInsightForPath(detectUserAffinityPath(), true);
       state.notifyStatusMsg = '';
       renderCurrentView();
     });
@@ -2690,8 +2728,9 @@
 
     stage.querySelectorAll('[data-insight-path]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.insightPathOverride = btn.dataset.insightPath || '';
-        state.insightIndex = 0;
+        const nextPath = btn.dataset.insightPath || '';
+        state.insightPathOverride = nextPath;
+        pickFreshInsightForPath(nextPath || detectUserAffinityPath(), true);
         state.notifyStatusMsg = '';
         renderCurrentView();
       });
@@ -2783,7 +2822,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v342</strong><small>Cache: heartclear-v342-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v343</strong><small>Cache: heartclear-v343-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -4083,6 +4122,9 @@
     closeScriptureReader();
     if (normalized !== 'music' && normalized !== 'reels' && normalized !== 'settings') {
       state.lastHeartClearView = normalized;
+    }
+    if (normalized === 'home' && state.view !== 'home') {
+      pickFreshInsightForPath(detectUserAffinityPath(), true);
     }
     state.view = normalized;
     if (state.searchQuery) {

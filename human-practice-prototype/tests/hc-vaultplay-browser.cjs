@@ -88,12 +88,15 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.equal(await page.locator('#vpProfileAvatar').innerText(), 'AJ');
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home', 'Default landing view must be Home');
 
-      // Verify Affinity-Aware Conscious Insight Card + 3 Routine Cards + Daily Shakthi TV Tamil News Card
+      // Verify Affinity-Aware Non-Repeating Conscious Insight Card + 3 Routine Cards + Daily Shakthi TV Tamil News Card
       await page.locator('#vpInsightSection').waitFor({ state: 'visible' });
       await page.locator('#vpInsightSection [data-insight-path="sufi"]').click();
-      assert.match(await page.locator('#vpInsightSection').innerText(), /Ibn Arabi|Rumi|Imam Ali/);
+      const firstSufiId = await page.locator('#vpInsightSection .vp-insight-card').getAttribute('data-insight-id');
+      await page.locator('#vpInsightNextBtn').click();
+      const secondSufiId = await page.locator('#vpInsightSection .vp-insight-card').getAttribute('data-insight-id');
+      assert.notEqual(secondSufiId, firstSufiId, 'Next Insight must show a different, non-repeating quote');
       await page.locator('#vpInsightSection [data-insight-path="literary"]').click();
-      assert.match(await page.locator('#vpInsightSection').innerText(), /Dostoevsky|Kafka|Human/);
+      assert.match(await page.locator('#vpInsightSection').innerText(), /Dostoevsky|Kafka|Marcus Aurelius|Seneca|Frankl|Gibran|Human/);
       assert.equal(await page.locator('.vp-routine-card').count(), 3, 'Home must display 3 routine cards');
       await page.locator('#vpDailyNewsSection').waitFor({ state: 'visible' });
       assert.match(await page.locator('#vpDailyNewsSection').innerText(), /Sri Lanka Tamil News/i);

@@ -93,9 +93,9 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v342 auto-update contract (12-Month Nature Palette + Live Weather Atmosphere)
-assert.match(html, /href="\.\/hc-app\.css\?v=342"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=342"/);
+// 6. Consolidated runtime & Service Worker v343 auto-update contract (40 Non-Repeating Activity-Driven Insights + 12-Month Nature Weather)
+assert.match(html, /href="\.\/hc-app\.css\?v=343"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=343"/);
 assert.match(html, /id="vpSkyAmbient"/, 'Ambient weather sky layer must exist');
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
@@ -118,6 +118,7 @@ assert.match(js, /nexttrack:/, 'nexttrack Media Session handler must be register
 assert.match(js, /previoustrack:/, 'previoustrack Media Session handler must be registered');
 assert.match(js, /news-latest\.json/, 'Daily Shakthi TV Tamil News feed must be wired');
 assert.match(js, /CONSCIOUS_INSIGHTS/, 'Affinity-aware Conscious Insights library must be wired');
+assert.match(js, /hc:seenInsights:v1/, 'Non-repeating insight tracker must be wired');
 assert.match(js, /NATURE_MONTH_PALETTE/, '12-Month Nature Palette must be wired');
 assert.match(js, /api\.open-meteo\.com/, 'Open-Meteo local weather must be wired');
 assert.match(sw, /notificationclick/, 'Service Worker must handle notification clicks');
@@ -126,20 +127,20 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '342', 'App shell version must be 342');
+assert.equal(shell[1], '343', 'App shell version must be 343');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v342/);
-assert.match(sw, /const APP_CACHE='heartclear-v342-vaultplay'/);
+assert.match(html, /HeartClear · HC v343/);
+assert.match(sw, /const APP_CACHE='heartclear-v343-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=342'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=342'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=342'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=342'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=342'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=342'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=342'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=343'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=343'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=343'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=343'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=343'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=343'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=343'/);
 
 // 6a. Strict Reels manifest validator (zero duplicates, zero quarantined/personal clips, both EN and Tamil present)
 const reelsFallback = JSON.parse(read('hc-reels-direct-sources-v1.json'));
