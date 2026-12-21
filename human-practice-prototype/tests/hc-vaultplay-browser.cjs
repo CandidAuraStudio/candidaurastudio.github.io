@@ -155,6 +155,7 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       assert.equal(await page.locator('.vp-tr').count(), 114);
       await page.locator('[data-read-scripture="quran:1"]').click();
       await page.locator('#vpScriptureReader').waitFor({ state: 'visible' });
+      await page.locator('#vpReaderBody .vp-verse').first().waitFor({ state: 'visible' });
       assert.match(await page.locator('#vpReaderTitle').innerText(), /Faatiha|Fatiha/i);
       assert.equal(await page.locator('#vpReaderBody .vp-verse').count(), 7, 'Offline Al-Fatihah must show all 7 verses');
 
