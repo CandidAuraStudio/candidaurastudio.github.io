@@ -34,7 +34,7 @@ REJECT_RE = re.compile(
     r"zero\s*diet|weight\s*loss\s*shake|fat\s*loss|bulking|cutting|macros?\b|low\s*calorie|"
     r"prank|roast|troll|meme|gossip|drama|reaction|fail|giveaway|crypto|betting|"
     r"politics|breaking\s*news|clickbait|sponsored|paid\s*promotion|unboxing|lottery|"
-    r"100%\s*real|shocking|exposed|chopra|ai\s*slop|!!!|\?\?\?)",
+    r"horror|slasher|nightmare|trailer|100%\s*real|shocking|exposed|chopra|ai\s*slop|!!!|\?\?\?)",
     re.IGNORECASE,
 )
 
@@ -118,13 +118,15 @@ def main():
         rows, used_url = fetch_channel_items(ch)
         added_here = 0
 
-        # Fallback to vetted sampleShorts from reels-sources.json if RSS feed is temporarily empty
-        if not rows and ch.get("sampleShorts"):
-            rows = [
+        # Prepend explicitly curated sampleShorts if provided, then merge RSS entries
+        if ch.get("sampleShorts"):
+            curated_rows = [
                 {"youtubeId": s["youtubeId"], "title": s["title"], "published": sources.get("generatedAt", "")}
                 for s in ch["sampleShorts"]
                 if s.get("youtubeId")
             ]
+            seen_cur = {s["youtubeId"] for s in curated_rows}
+            rows = curated_rows + [r for r in rows if r.get("youtubeId") not in seen_cur]
 
         for r in rows:
             vid = r["youtubeId"]
