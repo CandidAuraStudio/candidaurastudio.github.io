@@ -4,11 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0A0C0E" />
-  <meta name="description" content="HeartClear — Private offline-first library for Breathwork, Scriptures, Audiobooks, Videos, Books &amp; Reels." />
-  <title>HeartClear · VaultPlay Library</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=329" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HeartClear" />
+  <meta name="description" content="HeartClear — Private offline-first library for Breathwork, Music, Scriptures, Audiobooks, Videos, Books &amp; Reels." />
+  <title>HeartClear</title>
+  <link rel="manifest" href="./manifest.webmanifest?v=330" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=297" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=295" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=295" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=330" />
   <style id="hc-refresh-first-paint">
     html, body {
       margin: 0;
@@ -19,7 +24,8 @@
     }
     html.hc-booting .vp-shell,
     html.hc-booting .vp-player,
-    html.hc-booting .vp-mobile-nav {
+    html.hc-booting .vp-mobile-nav,
+    html.hc-booting .vp-login-gate {
       opacity: 0;
       pointer-events: none;
     }
@@ -32,14 +38,22 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
+    }
+    .hc-boot-emblem {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      border: 1px solid rgba(216, 180, 119, 0.34);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: block;
     }
   </style>
 </head>
 <body>
   <!-- First-paint boot splash -->
   <div class="hc-boot-screen" aria-hidden="true">
-    <div class="hc-boot-dot"></div>
+    <img class="hc-boot-emblem" src="./icon.svg?v=297" alt="" width="56" height="56" />
     <div class="hc-boot-title">heartclear</div>
   </div>
   <script id="hcBootSafety">
@@ -51,21 +65,70 @@
   <!-- Consolidated VaultPlay List-First Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=329"
+    href="./hc-app.css?v=330"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v329">
+  <!-- Single Unified HeartClear + Music Login Gate -->
+  <div id="vpLoginGate" class="vp-login-gate" role="dialog" aria-modal="true" aria-labelledby="vpLoginTitle" hidden>
+    <div class="vp-login-card">
+      <div class="vp-login-emblem-wrap" aria-hidden="true">
+        <img class="vp-login-emblem" src="./icon.svg?v=297" alt="HeartClear" width="68" height="68" />
+      </div>
+      <h1 id="vpLoginTitle" class="vp-login-title">HeartClear</h1>
+      <p class="vp-login-sub">Breathwork &middot; Music &middot; Scriptures &middot; Books</p>
+      <form id="vpLoginForm" class="vp-login-form">
+        <label class="vp-login-field">
+          <span>Your Name</span>
+          <input id="vpLoginName" name="name" type="text" placeholder="Enter your name" autocomplete="name" required />
+        </label>
+        <label class="vp-login-field">
+          <span>Email</span>
+          <input id="vpLoginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </label>
+        <button type="submit" class="vp-login-submit">Enter HeartClear</button>
+      </form>
+      <p class="vp-login-note">One sign-in unlocks HeartClear &amp; Music on this device.</p>
+    </div>
+  </div>
+
+  <!-- Non-disruptive Update Banner (shown if a new version arrives while audio/video is playing) -->
+  <div id="vpUpdateBanner" class="vp-update-banner" role="status" aria-live="polite" hidden>
+    <span>A new version of HeartClear is ready.</span>
+    <button type="button" id="vpUpdateReloadBtn" class="vp-update-btn">Update Now</button>
+  </div>
+
+  <!-- Compact Profile & Install Popover (Mobile & Desktop) -->
+  <div id="vpProfileModal" class="vp-profile-modal" role="dialog" aria-modal="true" aria-label="Profile and app install" hidden>
+    <div class="vp-profile-sheet">
+      <div class="vp-profile-sheet-head">
+        <div class="vp-avatar vp-avatar--lg" id="vpSheetAvatar" aria-hidden="true">HC</div>
+        <div class="vp-profile-sheet-meta">
+          <strong id="vpSheetName">Guest</strong>
+          <small id="vpSheetEmail">Signed in on this device</small>
+        </div>
+        <button type="button" id="vpSheetClose" class="vp-action-btn" aria-label="Close profile menu">&times;</button>
+      </div>
+      <div class="vp-profile-sheet-actions">
+        <button type="button" id="vpSheetInstallBtn" class="vp-play-all-btn vp-sheet-full" hidden>Install HeartClear App</button>
+        <p id="vpIosInstallHint" class="vp-ios-hint" hidden>On iPhone/iPad Safari: tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong> to install HeartClear with the gold icon.</p>
+        <button type="button" id="vpSheetSwitchBtn" class="vp-portal-btn">Switch Account / Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="vp-shell" data-shell-version="HeartClear · HC v330">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
         <div class="vp-brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.566Z" />
-          </svg>
+          <img src="./icon.svg?v=297" alt="" width="30" height="30" />
         </div>
-        <strong class="vp-brand-name">HeartClear</strong>
+        <div class="vp-brand-text">
+          <strong class="vp-brand-name">HeartClear</strong>
+          <span class="vp-brand-sub">Heart &middot; Music</span>
+        </div>
       </div>
 
       <nav class="vp-nav" aria-label="Library sections">
@@ -78,6 +141,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
           <span class="vp-nav-label">Breathwork</span>
           <span class="vp-nav-count" data-count-for="breathwork"></span>
+        </button>
+        <button type="button" class="vp-nav-item" data-nav="music">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="vp-nav-label">Music</span>
+          <span class="vp-nav-count" data-count-for="music"></span>
         </button>
         <button type="button" class="vp-nav-item" data-nav="scriptures">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
@@ -107,11 +175,19 @@
       </nav>
 
       <div class="vp-sidebar-bottom">
+        <button type="button" id="vpProfileBtn" class="vp-profile-card" aria-label="Account profile and install options">
+          <span id="vpProfileAvatar" class="vp-avatar" aria-hidden="true">HC</span>
+          <span class="vp-profile-info">
+            <strong id="vpProfileName">HeartClear</strong>
+            <small id="vpProfileEmail">Private Library</small>
+          </span>
+        </button>
+        <button type="button" id="vpInstallBtn" class="vp-install-btn" hidden>Install App</button>
         <a class="vp-portal-btn" href="../launcher.html" aria-label="Back to Portal">
           <span aria-hidden="true">&larr;</span>
           <span>Back to Portal</span>
         </a>
-        <div class="vp-sidebar-ver">HeartClear · HC v329</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v330</div>
       </div>
     </aside>
 
@@ -121,12 +197,13 @@
       <header class="vp-topbar">
         <div class="vp-topbar-left">
           <a class="vp-mobile-portal" href="../launcher.html" aria-label="Back to Portal">
-            <span aria-hidden="true">&larr;</span>
+            <img src="./icon.svg?v=297" alt="HeartClear" width="24" height="24" />
           </a>
           <div class="vp-topbar-heading">
             <h1 id="vpSectionTitle">Breathwork</h1>
             <span id="vpSectionSubtitle">Loading your private library…</span>
           </div>
+          <button type="button" id="vpMobileAvatar" class="vp-avatar vp-mob-avatar" aria-label="Account profile">HC</button>
         </div>
 
         <div class="vp-topbar-right">
@@ -139,7 +216,7 @@
               id="vpSearchInput"
               class="vp-search-input"
               type="search"
-              placeholder="Search tracks, surahs, books, videos..."
+              placeholder="Search tracks, music, surahs, books, videos..."
               aria-label="Search HeartClear library"
               autocomplete="off"
               spellcheck="false"
@@ -153,9 +230,10 @@
         </div>
       </header>
 
-      <!-- Mobile Quick Section Strip (only shown <= 820px for instant access to all 7 sections) -->
+      <!-- Mobile Quick Section Strip (only shown <= 820px for instant access to all 8 sections) -->
       <div class="vp-mobile-sections" role="tablist" aria-label="Library sections">
         <button type="button" class="vp-mob-chip is-active" data-nav="breathwork">Breathwork <span data-count-for="breathwork"></span></button>
+        <button type="button" class="vp-mob-chip" data-nav="music">Music <span data-count-for="music"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="scriptures">Scriptures <span data-count-for="scriptures"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="audiobooks">Audiobooks <span data-count-for="audiobooks"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="videos">Videos <span data-count-for="videos"></span></button>
@@ -265,6 +343,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
       <span>Breath</span>
     </button>
+    <button type="button" class="vp-mob-tab" data-nav="music">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Music</span>
+    </button>
     <button type="button" class="vp-mob-tab" data-nav="audiobooks">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
       <span>Audio</span>
@@ -277,18 +359,67 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>
       <span>Read</span>
     </button>
-    <button type="button" class="vp-mob-tab" data-nav="all">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
-      <span>All</span>
-    </button>
   </nav>
 
   <!-- Consolidated VaultPlay Runtime -->
-  <script src="./hc-app.js?v=329" defer></script>
+  <script src="./hc-app.js?v=330" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
+      var hadController = Boolean(navigator.serviceWorker.controller);
+      var reloading = false;
+      var reloadGuardKey = 'hc_sw_reloaded_v330';
+
+      function isMediaActive() {
+        try {
+          if (window.hcApp && window.hcApp.audioEl && !window.hcApp.audioEl.paused && !window.hcApp.audioEl.ended) return true;
+          var vid = document.getElementById('vpTheaterVideo');
+          if (vid && !vid.paused && !vid.ended) return true;
+        } catch (_) {}
+        return false;
+      }
+
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || reloading) return;
+        if (isMediaActive()) {
+          var banner = document.getElementById('vpUpdateBanner');
+          if (banner) banner.hidden = false;
+          return;
+        }
+        try {
+          if (sessionStorage.getItem(reloadGuardKey)) return;
+          sessionStorage.setItem(reloadGuardKey, '1');
+        } catch (_) {}
+        reloading = true;
+        window.location.reload();
+      });
+
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=329').catch(function () {});
+        navigator.serviceWorker.register('./sw.js?v=330', { updateViaCache: 'none' }).then(function (reg) {
+          if (reg.waiting) {
+            reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          }
+          reg.addEventListener('updatefound', function () {
+            var next = reg.installing;
+            if (!next) return;
+            next.addEventListener('statechange', function () {
+              if (next.state === 'installed' && navigator.serviceWorker.controller) {
+                next.postMessage({ type: 'SKIP_WAITING' });
+              }
+            });
+          });
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') {
+              reg.update().catch(function () {});
+            }
+          });
+        }).catch(function () {});
+
+        var reloadBtn = document.getElementById('vpUpdateReloadBtn');
+        if (reloadBtn) {
+          reloadBtn.addEventListener('click', function () {
+            window.location.reload();
+          });
+        }
       });
     }
   </script>

@@ -4,8 +4,11 @@
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=329';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=329';
+  const CATALOG_URL = './hc-content-catalog.json?v=330';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=330';
+  const PORTAL_USER_KEY = 'hc_portal_user';
+  const MEMBER_SESSION_KEY = 'hcMemberSessionV320';
+  const SUPABASE_AUTH_KEY = 'sb-usowucqnxbzwleoyngty-auth-token';
   const HISTORY_KEY = 'hc:vaultplay:history:v1';
   const LAST_MEDIA_KEY = 'hc:lastMedia';
   const VOLUME_KEY = 'hc:vaultplay:volume:v1';
@@ -15,6 +18,7 @@
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zm7 0h4v14h-4z"/></svg>',
     breath: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>',
+    music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
     scripture: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
     headphones: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
     video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2.5"/><path d="m17 10 5-3v10l-5-3z"/></svg>',
@@ -29,11 +33,19 @@
   const SECTION_META = {
     all: { title: 'All Library', desc: 'items in your private library' },
     breathwork: { title: 'Breathwork', desc: 'guided breathwork & meditation tracks' },
+    music: { title: 'Music', desc: 'ambient, flute, nature & 432Hz tracks' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible & Bhagavad Gita' },
     audiobooks: { title: 'Audiobooks', desc: 'Human & Shadows of Truth chapters' },
     videos: { title: 'Videos', desc: 'Awakening & Kundalini R2 videos' },
     read: { title: 'Read', desc: 'interactive books & letters' },
     reels: { title: 'Reels', desc: 'curated talks & short reflections' }
+  };
+
+  const MUSIC_GROUP_LABELS = {
+    ambient: 'Ambient',
+    flute: 'Flute',
+    nature: 'Nature',
+    om: '432Hz Om'
   };
 
   const REEL_CATEGORY_LABELS = {
@@ -53,6 +65,7 @@
     visibleItems: [],
     view: 'breathwork',
     medFilter: 'all',
+    musicFilter: 'all',
     scriptureFilter: 'all',
     quranAudioLang: 'ar',
     bibleAudioLang: 'en',
@@ -69,7 +82,9 @@
     volume: 1,
     lastVolume: 1,
     activeVideo: null,
-    isScrubbing: false
+    isScrubbing: false,
+    user: null,
+    deferredInstallPrompt: null
   };
 
   const audioEl = new Audio();
@@ -99,6 +114,148 @@
       if (stripped) return stripped;
     }
     return raw;
+  }
+
+  /* =========================
+     SINGLE UNIFIED LOGIN & PROFILE
+     ========================= */
+  function readUnifiedUser() {
+    try {
+      const portalRaw = window.localStorage.getItem(PORTAL_USER_KEY);
+      if (portalRaw) {
+        const p = JSON.parse(portalRaw);
+        if (p && typeof p.name === 'string' && p.name.trim()) {
+          return { name: p.name.trim(), email: String(p.email || '').trim() };
+        }
+      }
+    } catch (_) {}
+    try {
+      const memberRaw = window.localStorage.getItem(MEMBER_SESSION_KEY);
+      if (memberRaw) {
+        const m = JSON.parse(memberRaw);
+        const name = String(m?.name || m?.fullName || m?.email || '').trim();
+        if (name) {
+          return { name: name.includes('@') ? name.split('@')[0] : name, email: String(m?.email || '').trim() };
+        }
+      }
+    } catch (_) {}
+    try {
+      const sbRaw = window.localStorage.getItem(SUPABASE_AUTH_KEY);
+      if (sbRaw) {
+        const s = JSON.parse(sbRaw);
+        const u = s?.user || s?.currentSession?.user;
+        const email = String(u?.email || '').trim();
+        const name = String(u?.user_metadata?.full_name || u?.user_metadata?.name || (email ? email.split('@')[0] : '')).trim();
+        if (name || email) return { name: name || 'Member', email };
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function saveUnifiedUser(name, email) {
+    const clean = { name: String(name || '').trim(), email: String(email || '').trim() };
+    if (!clean.name) return null;
+    try {
+      window.localStorage.setItem(PORTAL_USER_KEY, JSON.stringify(clean));
+      window.localStorage.setItem(MEMBER_SESSION_KEY, JSON.stringify({ ...clean, signedInAt: Date.now() }));
+    } catch (_) {}
+    state.user = clean;
+    renderProfileUI();
+    return clean;
+  }
+
+  function clearUnifiedUser() {
+    try {
+      window.localStorage.removeItem(PORTAL_USER_KEY);
+      window.localStorage.removeItem(MEMBER_SESSION_KEY);
+    } catch (_) {}
+    state.user = null;
+    renderProfileUI();
+  }
+
+  function getUserInitials(name) {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'HC';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function isStandalonePwa() {
+    try {
+      return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isIosSafari() {
+    const ua = navigator.userAgent || '';
+    return /iPhone|iPad|iPod/i.test(ua) && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+  }
+
+  function renderProfileUI() {
+    const user = state.user;
+    const gate = document.getElementById('vpLoginGate');
+    const initials = user ? getUserInitials(user.name) : 'HC';
+    const displayName = user ? user.name : 'HeartClear';
+    const displayEmail = user?.email || 'Private Library';
+
+    if (gate) gate.hidden = Boolean(user);
+
+    const sideAv = document.getElementById('vpProfileAvatar');
+    const sideName = document.getElementById('vpProfileName');
+    const sideEmail = document.getElementById('vpProfileEmail');
+    const mobAv = document.getElementById('vpMobileAvatar');
+    const sheetAv = document.getElementById('vpSheetAvatar');
+    const sheetName = document.getElementById('vpSheetName');
+    const sheetEmail = document.getElementById('vpSheetEmail');
+
+    if (sideAv) sideAv.textContent = initials;
+    if (sideName) sideName.textContent = displayName;
+    if (sideEmail) sideEmail.textContent = displayEmail;
+    if (mobAv) {
+      mobAv.textContent = initials;
+      mobAv.setAttribute('title', displayName);
+    }
+    if (sheetAv) sheetAv.textContent = initials;
+    if (sheetName) sheetName.textContent = displayName;
+    if (sheetEmail) sheetEmail.textContent = displayEmail;
+
+    updateInstallButtons();
+  }
+
+  function updateInstallButtons() {
+    const canPrompt = Boolean(state.deferredInstallPrompt);
+    const showIos = !canPrompt && isIosSafari() && !isStandalonePwa();
+    const sideBtn = document.getElementById('vpInstallBtn');
+    const sheetBtn = document.getElementById('vpSheetInstallBtn');
+    const iosHint = document.getElementById('vpIosInstallHint');
+    if (sideBtn) sideBtn.hidden = !(canPrompt || showIos);
+    if (sheetBtn) sheetBtn.hidden = !canPrompt;
+    if (iosHint) iosHint.hidden = !showIos;
+  }
+
+  async function triggerInstallPrompt() {
+    if (state.deferredInstallPrompt) {
+      try {
+        state.deferredInstallPrompt.prompt();
+        await state.deferredInstallPrompt.userChoice;
+      } catch (_) {}
+      state.deferredInstallPrompt = null;
+      updateInstallButtons();
+      return;
+    }
+    openProfileModal();
+  }
+
+  function openProfileModal() {
+    const modal = document.getElementById('vpProfileModal');
+    if (modal) modal.hidden = false;
+  }
+
+  function closeProfileModal() {
+    const modal = document.getElementById('vpProfileModal');
+    if (modal) modal.hidden = true;
   }
 
   /* =========================
@@ -970,6 +1127,26 @@
       });
     }
 
+    // 1b. Music (Unified worldwide HTTPS audio — zero secondary login)
+    for (const t of (cat.music || [])) {
+      const grpLabel = MUSIC_GROUP_LABELS[t.group] || 'Music';
+      const sub = cleanMetaSubtitle(t.subtitle, t.durationLabel);
+      items.push({
+        id: t.id,
+        section: 'music',
+        kind: 'audio',
+        subGroup: t.group || 'ambient',
+        title: t.title,
+        subtitle: sub || (grpLabel + ' · HeartClear Music'),
+        categoryLabel: 'Music · ' + grpLabel,
+        icon: 'music',
+        duration: t.duration || 0,
+        durationLabel: t.durationLabel || fmtTime(t.duration),
+        url: t.url,
+        searchText: [t.title, t.subtitle, t.group, grpLabel, t.source, 'music soundscape'].join(' ').toLowerCase()
+      });
+    }
+
     // 2. Awakening & Kundalini Videos
     for (const v of (cat.videos || [])) {
       items.push({
@@ -1172,6 +1349,7 @@
     const cat = state.catalog;
     if (!cat) return {};
     const breathCount = (cat.meditations || []).length;
+    const musicCount = (cat.music || []).length;
     const videoCount = (cat.videos || []).length;
     const readCount = (cat.books || []).length;
     const scriptureCount = state.scripturesData
@@ -1185,11 +1363,12 @@
     const shadowsTaCount = state.shadowsTa?.chapters?.length || shadowsAb?.chaptersCountTa || 0;
     const audiobookCount = humanPartsCount + shadowsEnCount + shadowsTaCount;
     const reelsCount = state.reels?.length || cat.reels?.count || 0;
-    const allLibraryTotal = breathCount + scriptureCount + audiobookCount + videoCount + readCount;
+    const allLibraryTotal = breathCount + musicCount + scriptureCount + audiobookCount + videoCount + readCount;
 
     return {
       all: allLibraryTotal,
       breathwork: breathCount,
+      music: musicCount,
       scriptures: scriptureCount,
       audiobooks: audiobookCount,
       videos: videoCount,
@@ -1228,6 +1407,8 @@
         if (state.medFilter === 'deep') return d >= 3540;
         return true;
       });
+    } else if (state.view === 'music' && state.musicFilter !== 'all') {
+      list = list.filter((t) => t.subGroup === state.musicFilter);
     } else if (state.view === 'scriptures' && state.scriptureFilter !== 'all') {
       list = list.filter((s) => s.subGroup === state.scriptureFilter);
     } else if (state.view === 'audiobooks' && state.audiobookFilter !== 'all') {
@@ -1253,6 +1434,22 @@
         '<div class="vp-filters" role="group" aria-label="Filter breathwork duration">' +
           pills.map(([k, lbl]) =>
             '<button type="button" class="vp-pill' + (state.medFilter === k ? ' is-active' : '') + '" data-filter-type="med" data-filter-val="' + k + '">' + lbl + '</button>'
+          ).join('') +
+        '</div>'
+      );
+    }
+
+    if (state.view === 'music') {
+      const musicItems = state.allItems.filter((it) => it.section === 'music');
+      const pills = [['all', 'All (' + musicItems.length + ')']];
+      for (const [k, label] of Object.entries(MUSIC_GROUP_LABELS)) {
+        const count = musicItems.filter((m) => m.subGroup === k).length;
+        if (count > 0) pills.push([k, label + ' (' + count + ')']);
+      }
+      return (
+        '<div class="vp-filters" role="group" aria-label="Filter music style">' +
+          pills.map(([k, lbl]) =>
+            '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
           ).join('') +
         '</div>'
       );
@@ -1493,6 +1690,7 @@
         const type = btn.dataset.filterType;
         const val = btn.dataset.filterVal;
         if (type === 'med') state.medFilter = val;
+        else if (type === 'music') state.musicFilter = val;
         else if (type === 'scripture') state.scriptureFilter = val;
         else if (type === 'audiobook') state.audiobookFilter = val;
         else if (type === 'reel') state.reelFilter = val;
@@ -1569,7 +1767,14 @@
     }
   }
 
-  function navigate(nextView) {
+  function viewFromHash() {
+    const raw = String(window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+    if (!raw) return null;
+    if (raw === 'home') return 'breathwork';
+    return SECTION_META[raw] ? raw : null;
+  }
+
+  function navigate(nextView, options) {
     const normalized = nextView === 'home' ? 'breathwork' : nextView;
     if (!SECTION_META[normalized]) return;
     closeVideoTheater();
@@ -1581,6 +1786,11 @@
       const clr = document.getElementById('vpSearchClear');
       if (inp) inp.value = '';
       if (clr) clr.hidden = true;
+    }
+    if (!options?.skipHash && window.location.hash !== '#' + normalized) {
+      try {
+        window.history.replaceState(null, '', normalized === 'breathwork' ? window.location.pathname + window.location.search : '#' + normalized);
+      } catch (_) {}
     }
     updateActiveNav();
     renderCurrentView();
@@ -1666,10 +1876,58 @@
 
     // Initialize saved volume
     setVolume(loadSavedVolume());
+
+    // Single Main Login Gate
+    const loginForm = document.getElementById('vpLoginForm');
+    if (loginForm) {
+      loginForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const nameEl = document.getElementById('vpLoginName');
+        const emailEl = document.getElementById('vpLoginEmail');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const email = emailEl ? emailEl.value.trim() : '';
+        if (!name || !email) return;
+        saveUnifiedUser(name, email);
+        loginForm.reset();
+      });
+    }
+
+    // Profile & Install Controls
+    document.getElementById('vpProfileBtn')?.addEventListener('click', openProfileModal);
+    document.getElementById('vpMobileAvatar')?.addEventListener('click', openProfileModal);
+    document.getElementById('vpSheetClose')?.addEventListener('click', closeProfileModal);
+    document.getElementById('vpProfileModal')?.addEventListener('click', (ev) => {
+      if (ev.target === ev.currentTarget) closeProfileModal();
+    });
+    document.getElementById('vpSheetSwitchBtn')?.addEventListener('click', () => {
+      closeProfileModal();
+      clearUnifiedUser();
+      setTimeout(() => document.getElementById('vpLoginName')?.focus(), 80);
+    });
+    document.getElementById('vpInstallBtn')?.addEventListener('click', triggerInstallPrompt);
+    document.getElementById('vpSheetInstallBtn')?.addEventListener('click', triggerInstallPrompt);
+
+    window.addEventListener('beforeinstallprompt', (ev) => {
+      ev.preventDefault();
+      state.deferredInstallPrompt = ev;
+      updateInstallButtons();
+    });
+    window.addEventListener('appinstalled', () => {
+      state.deferredInstallPrompt = null;
+      updateInstallButtons();
+    });
+    window.addEventListener('hashchange', () => {
+      const target = viewFromHash();
+      if (target && target !== state.view) navigate(target, { skipHash: true });
+    });
   }
 
   async function init() {
+    state.user = readUnifiedUser();
+    const initialHashView = viewFromHash();
+    if (initialHashView) state.view = initialHashView;
     wireShellControls();
+    renderProfileUI();
     try {
       await loadCatalog();
       rebuildLibraryIndex();

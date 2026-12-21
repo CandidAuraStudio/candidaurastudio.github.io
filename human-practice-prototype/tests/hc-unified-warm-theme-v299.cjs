@@ -1,4 +1,4 @@
-/* HeartClear v329 — VaultPlay list-first dark + green theme, full Quran/Bible/Gita scriptures, live R2 reels, reader alignment, catalog & SW contract.
+/* HeartClear v330 — Unified HeartClear + Music (single login), PWA auto-update, gold icon/manifest/profile, VaultPlay list-first dark + green theme, full Quran/Bible/Gita scriptures, live R2 reels & SW contract.
  * Run: node human-practice-prototype/tests/hc-unified-warm-theme-v299.cjs
  */
 'use strict';
@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
+const repoRoot = path.resolve(root, '..');
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
 
 const css = read('hc-app.css');
@@ -14,6 +15,8 @@ const js = read('hc-app.js');
 const html = read('index.html');
 const sw = read('sw.js');
 const manifest = read('manifest.webmanifest');
+const manifestJson = read('manifest.json');
+const launcherHtml = fs.readFileSync(path.join(repoRoot, 'launcher.html'), 'utf8');
 const catalog = JSON.parse(read('hc-content-catalog.json'));
 const watchCatalog = JSON.parse(read('watch-catalog.json'));
 
@@ -37,38 +40,66 @@ for (const [name, content] of [['index.html', html], ['hc-app.css', css], ['hc-a
   }
 }
 
-// 3. Manifest dark theme alignment
+// 3. Manifest & PWA icon alignment (gold infinity-heart icons + maskable + apple-touch-icon)
+assert.match(manifest, /"name":\s*"HeartClear"/);
+assert.match(manifest, /"short_name":\s*"HeartClear"/);
 assert.match(manifest, /"background_color":\s*"#0A0C0E"/i);
 assert.match(manifest, /"theme_color":\s*"#0A0C0E"/i);
+assert.match(manifest, /"src": "\.\/icon-maskable-512\.png\?v=330"/);
+assert.match(manifest, /"purpose":\s*"maskable"/);
+assert.equal(manifest.trim(), manifestJson.trim(), 'manifest.json and manifest.webmanifest must stay in sync');
+assert.ok(fs.existsSync(path.join(root, 'apple-touch-icon.png')), 'apple-touch-icon.png must exist');
+assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskable-512.png must exist');
+assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/, 'index.html must reference versioned apple-touch-icon.png');
+assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 4. Consolidated runtime bundle & removal of superseded hc-*-v*.js/.css references
-assert.match(html, /href="\.\/hc-app\.css\?v=329"/, 'index.html must load hc-app.css?v=329');
-assert.match(html, /src="\.\/hc-app\.js\?v=329"/, 'index.html must load hc-app.js?v=329');
+// 4. Consolidated runtime bundle & unified HeartClear + Music connection (no localhost or owner/play gate)
+assert.match(html, /href="\.\/hc-app\.css\?v=330"/, 'index.html must load hc-app.css?v=330');
+assert.match(html, /src="\.\/hc-app\.js\?v=330"/, 'index.html must load hc-app.js?v=330');
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'index.html must not load superseded hc-*-v* modules');
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i, 'sw.js must not precache superseded hc-*-v* modules');
 assert.match(html, /href="\.\.\/launcher\.html"/, 'index.html must include Back to Portal link to ../launcher.html');
+assert.match(launcherHtml, /music:\s*"\.\/human-practice-prototype\/index\.html#music"/, 'launcher.html Music bubble must link to unified worldwide #music URL');
+assert.doesNotMatch(launcherHtml, /localhost:5173/, 'launcher.html must not point Music to localhost:5173');
+assert.doesNotMatch(js, /\bowner\b.*\bplay\b/i, 'No secondary owner/play Music login gate may exist');
+assert.match(html, /id="vpLoginGate"/, 'Single unified login screen must exist in index.html');
+assert.match(html, /data-nav="music"/, 'Music section nav item must exist in index.html');
 
-// 5. Service Worker cache alignment
-const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)'\)/);
-assert.ok(shell, 'Versioned service worker registration exists');
-assert.equal(shell[1], '329', 'App shell version must be 329 (Full Scriptures restoration)');
-assert.match(html, /HeartClear · HC v329/);
-assert.match(sw, /const APP_CACHE='heartclear-v329-vaultplay'/);
+// 5. Service Worker auto-update & cache alignment
+const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
+assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
+assert.equal(shell[1], '330', 'App shell version must be 330');
+assert.match(html, /controllerchange/, 'index.html must handle controllerchange for PWA auto-update');
+assert.match(html, /HeartClear · HC v330/);
+assert.match(sw, /const APP_CACHE='heartclear-v330-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved media cache must remain unchanged');
-assert.match(sw, /'\.\/hc-app\.css\?v=329'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=329'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=329'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=329'/);
-assert.match(sw, /'\.\/watch-catalog\.json\?v=329'/);
+assert.match(sw, /self\.skipWaiting\(\)/, 'SW must call skipWaiting()');
+assert.match(sw, /self\.clients\.claim\(\)/, 'SW must call clients.claim()');
+assert.match(sw, /'\.\/hc-app\.css\?v=330'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=330'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=330'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=330'/);
+assert.match(sw, /'\.\/watch-catalog\.json\?v=330'/);
+assert.match(sw, /'\.\/manifest\.json\?v=330'/);
+assert.match(sw, /'\.\/apple-touch-icon\.png\?v=330'/);
+assert.match(sw, /'\.\/icon-maskable-512\.png\?v=330'/);
 assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-english\.js'/);
 assert.match(sw, /'\.\/human-knowledge\/ali-letter-31-tamil\.js'/);
 assert.match(html, /href="\.\/icon\.svg\?v=297"/);
 assert.match(manifest, /"src": "\.\/icon\.svg\?v=297"/);
 assert.match(sw, /'\.\/icon\.svg\?v=297'/);
 
-// 6. Single-source catalog & Watch mirror integrity
+// 6. Single-source catalog & Watch mirror integrity (including Music worldwide HTTPS tracks)
 assert.equal(catalog.videos.length, 4, 'Catalog must contain all 4 Awakening R2 videos');
 assert.ok(catalog.meditations.length >= 15, 'Catalog must contain all local + R2 meditations');
+assert.ok(Array.isArray(catalog.music) && catalog.music.length >= 20, 'Catalog must contain >= 20 worldwide Music tracks');
+for (const tr of catalog.music) {
+  assert.ok(
+    /^https:\/\//.test(tr.url) || /^\.\/media\//.test(tr.url),
+    'Music track URL must be worldwide HTTPS or repo-hosted ./media/: ' + tr.url
+  );
+  assert.equal(/localhost|127\.0\.0\.1|\/Users\//i.test(tr.url), false, 'Music track must not use local Mac path: ' + tr.url);
+}
 assert.equal(catalog.scriptures.length, 3, 'Catalog must contain Quran, Bible, Bhagavad Gita shelves');
 assert.equal(catalog.audiobooks.length, 2, 'Catalog must contain Human & Shadows of Truth audiobooks');
 assert.equal(catalog.books.length, 5, 'Catalog must contain all 5 readable books/letters');
@@ -88,10 +119,12 @@ for (const mp3 of ['kundalini-500-year-yoga-book.mp3', 'favorite-meditation-65mi
   assert.ok(catalog.meditations.some((m) => m.url === r2Base + mp3), 'Missing verified R2 audio: ' + mp3);
 }
 
-// 7. VaultPlay list-first UI contract (borderless list, bottom player with volume + prev/next, Play All)
+// 7. VaultPlay list-first UI contract (borderless list, bottom player with volume + prev/next, Play All, profile avatar)
 assert.match(css, /--vp-row-hover:\s*#161A1E/i, 'Row hover token must be #161A1E');
 assert.match(css, /--vp-player-bg:\s*#0E1114/i, 'Bottom player background must be #0E1114');
 assert.match(html, /id="vpPlayAllBtn"/, 'Topbar must include Play All button');
+assert.match(html, /id="vpProfileAvatar"/, 'Sidebar must include profile avatar');
+assert.match(html, /id="vpMobileAvatar"/, 'Mobile topbar must include profile avatar');
 assert.match(html, /id="vpVolume"/, 'Bottom player must include volume slider');
 assert.match(html, /id="vpBtnPrev"/, 'Bottom player must include Prev control');
 assert.match(html, /id="vpBtnNext"/, 'Bottom player must include Next control');
@@ -125,4 +158,4 @@ const gitaCatalog = catalog.scriptures.find((s) => s.tradition === 'gita');
 assert.equal((gitaCatalog?.tracks || []).some((t) => /om-(chanting|ambient)/i.test(t.url || t.id || '')), false, 'Om Chanting/Ambient must not be under Gita');
 assert.ok(catalog.meditations.some((m) => m.id === 'med-om-chanting') && catalog.meditations.some((m) => m.id === 'med-om-ambient'), 'Om Chanting & Ambient must remain in Breathwork');
 
-console.log('PASS: VaultPlay list-first dark + green palette, full Quran/Bible/Gita scriptures, standalone readers, live R2 reels, consolidated hc-app.js/hc-app.css bundle, single-source catalog, watch-catalog mirror, and v329 SW cache alignment.');
+console.log('PASS: Unified HeartClear + Music (single login), gold PWA icons/manifest, SW auto-update (v330), VaultPlay dark + green palette, full Scriptures, standalone readers & live R2 reels.');

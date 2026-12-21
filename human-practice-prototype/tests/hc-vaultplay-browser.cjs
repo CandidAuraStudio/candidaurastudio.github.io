@@ -1,5 +1,6 @@
 /* VaultPlay List-First Browser Regression (Desktop 1280x800 & Mobile 390x844)
-   Verifies hydration, instant offline search, filter pills, audio/video playback,
+   Verifies single unified login, Music immediate playback (zero second login),
+   profile avatar, hydration, instant offline search, filter pills, audio/video playback,
    mutual exclusion, Audio Only handoff, readers, cold-reload resume, and zero overflow. */
 'use strict';
 const assert = require('node:assert/strict');
@@ -15,7 +16,7 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
   });
 
   try {
-    // 1. Desktop (1280x800) end-to-end check
+    // 1. Desktop (1280x800) end-to-end check (starts logged out to verify single main login)
     {
       const context = await browser.newContext({
         viewport: { width: 1280, height: 800 },
@@ -29,7 +30,7 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
         if (msg.type() === 'error') errors.push('console.error: ' + msg.text());
       });
 
-      // Keep test strictly offline-safe: allow local server, return empty 204 for external R2 media
+      // Keep test strictly offline-safe: allow local server, return empty 204 for external R2/CloudFront media
       await page.route('**/*', (route) => {
         const url = route.request().url();
         if (url.startsWith('http://127.0.0.1:8765/')) return route.continue();
@@ -37,11 +38,24 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       });
 
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await page.locator('#vpLoginGate').waitFor({ state: 'visible' });
+
+      // Complete the SINGLE main HeartClear login
+      await page.locator('#vpLoginName').fill('Akmal Jabir');
+      await page.locator('#vpLoginEmail').fill('akmal@heartclear.app');
+      await page.locator('#vpLoginForm button[type="submit"]').click();
+      await page.locator('#vpLoginGate').waitFor({ state: 'hidden' });
+
+      // Profile avatar & name should reflect signed-in user
+      assert.equal(await page.locator('#vpProfileAvatar').innerText(), 'AJ');
+      assert.equal(await page.locator('#vpProfileName').innerText(), 'Akmal Jabir');
+
       await page.waitForFunction(() => {
         const el = document.querySelector('.vp-sidebar [data-count-for="all"]');
+        const musEl = document.querySelector('.vp-sidebar [data-count-for="music"]');
         const scrEl = document.querySelector('.vp-sidebar [data-count-for="scriptures"]');
         const reelsEl = document.querySelector('.vp-sidebar [data-count-for="reels"]');
-        return el && Number(el.textContent.trim()) >= 330 && scrEl && Number(scrEl.textContent.trim()) === 182 && reelsEl && Number(reelsEl.textContent.trim()) === 32 && document.querySelectorAll('.vp-tr').length >= 15;
+        return el && Number(el.textContent.trim()) >= 350 && musEl && Number(musEl.textContent.trim()) >= 20 && scrEl && Number(scrEl.textContent.trim()) === 182 && reelsEl && Number(reelsEl.textContent.trim()) === 32 && document.querySelectorAll('.vp-tr').length >= 15;
       });
 
       // Default landing section must be Breathwork
@@ -60,8 +74,9 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
         });
         return out;
       });
-      assert.ok(counts.all >= 330, 'Expected >= 330 All Library items (excluding Reels), got ' + counts.all);
+      assert.ok(counts.all >= 350, 'Expected >= 350 All Library items (excluding Reels), got ' + counts.all);
       assert.ok(counts.breathwork >= 15, 'Expected >= 15 breathwork items');
+      assert.ok(counts.music >= 20, 'Expected >= 20 worldwide music items');
       assert.equal(counts.scriptures, 182, 'Expected 182 scripture chapters (114 Quran + 50 Bible + 18 Gita)');
       assert.ok(counts.audiobooks >= 130, 'Expected >= 130 audiobook items');
       assert.equal(counts.videos, 4, 'Expected 4 Awakening R2 videos');
@@ -69,9 +84,21 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       assert.equal(counts.reels, 32, 'Expected 32 verified live R2 reels');
       assert.equal(
         counts.all,
-        counts.breathwork + counts.scriptures + counts.audiobooks + counts.videos + counts.read,
-        'All Library count must exclude Reels'
+        counts.breathwork + counts.music + counts.scriptures + counts.audiobooks + counts.videos + counts.read,
+        'All Library count must include Music and exclude Reels'
       );
+
+      // Music opens and plays IMMEDIATELY with ZERO second login gate
+      await page.locator('.vp-sidebar [data-nav="music"]').click();
+      assert.equal(await page.locator('#vpLoginGate').isVisible(), false, 'Music must never show a second login gate');
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Music');
+      assert.equal(await page.locator('.vp-tr').count(), counts.music);
+      await page.locator('[data-filter-type="music"][data-filter-val="ambient"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 4, 'Ambient filter should show 4 CloudFront ambient tracks');
+      await page.locator('.vp-tr').first().click();
+      assert.match(await page.locator('#vpPlayerTitle').innerText(), /Soft Hum/i);
+      assert.match(await page.evaluate(() => window.hcApp.audioEl.src), /^https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\//);
+      await page.locator('[data-filter-type="music"][data-filter-val="all"]').click();
 
       // Verify All Library renders all non-reel items and zero Reels
       await page.locator('.vp-sidebar [data-nav="all"]').click();
@@ -97,13 +124,13 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
         'Desktop horizontal overflow: ' + JSON.stringify(deskOverflow)
       );
 
-      // Instant offline search
+      // Instant offline search (including Music)
       await page.locator('#vpSearchInput').fill('kundalini');
       const kundaliniCount = await page.locator('.vp-tr').count();
       assert.ok(kundaliniCount >= 2, 'Search "kundalini" should match audio & video items, got ' + kundaliniCount);
 
-      await page.locator('#vpSearchInput').fill('bible');
-      assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Search "bible" should match Bible shelf');
+      await page.locator('#vpSearchInput').fill('ocean waves');
+      assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Search "ocean waves" should match Music nature track');
 
       await page.locator('#vpSearchClear').click();
       assert.equal(await page.locator('.vp-tr').count(), counts.all, 'Clearing search must restore active All Library list');
@@ -155,7 +182,6 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       assert.equal(await page.locator('#vpScriptureReader').isVisible(), false, 'Navigating away must close scripture reader');
 
       // Audio playback, active row highlight, transport controls, speed & volume
-      await page.locator('.vp-sidebar [data-nav="breathwork"]').click();
       await page.locator('.vp-tr').first().click();
       assert.equal(await page.locator('.vp-tr').first().evaluate((el) => el.classList.contains('is-active')), true);
       const firstTitle = await page.locator('#vpPlayerTitle').innerText();
@@ -213,9 +239,11 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       const audioSrc = await page.evaluate(() => window.hcApp.audioEl.src);
       assert.equal(audioSrc, R2_PREFIX + 'kundalini-500-year-yoga-book.mp3');
 
-      // Cold-reload persistence (restores track paused, never autoplaying)
-      await page.reload({ waitUntil: 'domcontentloaded' });
+      // Deep-link to #music after login must open Music directly without showing login gate again
+      await page.goto(BASE + 'index.html#music', { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.vp-tr');
+      assert.equal(await page.locator('#vpLoginGate').isVisible(), false, '#music deep-link must stay signed in');
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Music', '#music hash must open Music directly');
       assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), true, 'Reload must never autoplay');
       assert.match(await page.locator('#vpPlayerTitle').innerText(), /Kundalini/i);
 
@@ -239,10 +267,10 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
 
       assert.deepEqual(errors, [], 'Desktop must have zero console/page errors: ' + errors.join('; '));
       await context.close();
-      console.log('PASS: Desktop 1280x800 VaultPlay list-first suite');
+      console.log('PASS: Desktop 1280x800 VaultPlay unified HeartClear + Music suite');
     }
 
-    // 2. Mobile (390x844) layout, overflow & responsive controls check
+    // 2. Mobile (390x844) layout, overflow, Music bottom tab & responsive controls check
     {
       const context = await browser.newContext({
         viewport: { width: 390, height: 844 },
@@ -252,6 +280,11 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       });
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
+      await page.addInitScript(() => {
+        try {
+          localStorage.setItem('hc_portal_user', JSON.stringify({ name: 'Akmal', email: 'akmal@heartclear.app' }));
+        } catch (_) {}
+      });
       const errors = [];
       page.on('pageerror', (e) => errors.push('pageerror: ' + (e.stack || e.message)));
       page.on('console', (msg) => {
@@ -267,7 +300,14 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.vp-tr');
 
+      assert.equal(await page.locator('#vpLoginGate').isVisible(), false, 'Returning mobile user must bypass login gate');
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Breathwork', 'Mobile must open on Breathwork by default');
+      assert.equal(await page.locator('#vpMobileAvatar').isVisible(), true, 'Mobile profile avatar must be visible');
+
+      // Tap Music bottom nav tab -> opens Music immediately
+      await page.locator('.vp-mobile-nav [data-nav="music"]').click();
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Music');
+      assert.ok((await page.locator('.vp-tr').count()) >= 20, 'Mobile Music tab must list all music tracks');
 
       // Open a reel via mobile category chip, then tap Read chip -> theater must auto-close
       await page.locator('.vp-mobile-sections [data-nav="reels"]').click();
@@ -306,7 +346,7 @@ const R2_PREFIX = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening
 
       assert.deepEqual(errors, [], 'Mobile must have zero console/page errors: ' + errors.join('; '));
       await context.close();
-      console.log('PASS: Mobile 390x844 VaultPlay list-first suite');
+      console.log('PASS: Mobile 390x844 VaultPlay unified HeartClear + Music suite');
     }
   } finally {
     await browser.close();

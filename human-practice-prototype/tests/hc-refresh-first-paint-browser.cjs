@@ -15,6 +15,11 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       reducedMotion: 'reduce'
     });
     const page = await context.newPage();
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('hc_portal_user', JSON.stringify({ name: 'Akmal', email: 'akmal@heartclear.app' }));
+      } catch (_) {}
+    });
     await page.route(/cdn\.jsdelivr\.net|\.supabase\.co/, (route) => route.abort());
 
     const errors = [];
