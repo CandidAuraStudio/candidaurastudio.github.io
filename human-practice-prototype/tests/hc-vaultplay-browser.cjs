@@ -97,9 +97,12 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.notEqual(secondSufiId, firstSufiId, 'Next Insight must show a different, non-repeating quote');
       await page.locator('#vpInsightSection [data-insight-path="literary"]').click();
       assert.match(await page.locator('#vpInsightSection').innerText(), /Dostoevsky|Kafka|Marcus Aurelius|Seneca|Frankl|Gibran|Human/);
-      assert.equal(await page.locator('.vp-routine-card').count(), 3, 'Home must display 3 routine cards');
+      assert.equal(await page.locator('.vp-routine-card').count(), 1, 'Home must display 1 active time-aware hero routine card');
+      assert.equal(await page.locator('.vp-routine-switcher-pill').count(), 2, 'Home must display 2 compact routine switcher pills');
       await page.locator('#vpDailyNewsSection').waitFor({ state: 'visible' });
-      assert.match(await page.locator('#vpDailyNewsSection').innerText(), /Sri Lanka Tamil News/i);
+      assert.match(await page.locator('#vpDailyNewsSection').innerText(), /Sri Lanka தமிழ்/);
+      assert.match(await page.locator('#vpDailyNewsSection').innerText(), /Sri Lanka English/);
+      assert.match(await page.locator('#vpDailyNewsSection').innerText(), /World English/);
 
       // Wait for full hydration (640 R2 Music + HeartClear Sound Lab/Breathwork + Scriptures + Shadows + 28-chapter Human)
       await page.waitForFunction(() => {
@@ -111,8 +114,8 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       });
 
       // Launch Morning Practice primary routine card -> updates bottom player & Listening History
-      await page.locator('[data-routine-id="routine-morning"] .vp-routine-start').click();
-      assert.match(await page.locator('#vpPlayerTitle').innerText(), /Session 1/i);
+      await page.locator('.vp-routine-card--hero .vp-routine-start').click();
+      assert.match(await page.locator('#vpPlayerTitle').innerText(), /Session \d+/i);
       assert.ok((await page.locator('#vpListeningHistory .vp-history-item').count()) >= 1, 'Listening History must record played routine track');
 
       // Smooth in-app 2-Bubble Portal -> tap Music bubble -> play real local track -> 1-click Switch to HeartClear (audio keeps playing!)
@@ -417,7 +420,8 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('.vp-routine-card').first().waitFor({ state: 'visible' });
 
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
-      assert.equal(await page.locator('.vp-routine-card').count(), 3);
+      assert.equal(await page.locator('.vp-routine-card').count(), 1);
+      assert.equal(await page.locator('.vp-routine-switcher-pill').count(), 2);
 
       // Mobile: tap 1-click Switch pill -> Music (640 real songs, real cover at row #1, Log Out never clipped)
       assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'Music');
@@ -506,7 +510,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       });
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
       await page.locator('.vp-routine-card').first().waitFor({ state: 'visible' });
-      await page.locator('[data-routine-id="routine-morning"] .vp-routine-start').click();
+      await page.locator('.vp-routine-card--hero .vp-routine-start').click();
       await page.locator('#vpBtnPlay').click();
       await page.locator('#vpBtnNext').click();
       await page.locator('#vpBtnPrev').click();

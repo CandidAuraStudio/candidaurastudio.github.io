@@ -1,10 +1,10 @@
-name: Update Daily Sri Lanka Tamil News (Shakthi TV)
+name: Refresh Multi-Source News Hub (EN + TA)
 
 on:
   schedule:
-    # Runs automatically every day at 15:30 UTC (9:00 PM Sri Lanka Time) & 17:00 UTC (10:30 PM SL Time)
     - cron: '30 15 * * *'
     - cron: '0 17 * * *'
+    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,20 +14,25 @@ jobs:
   update-news:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch latest Shakthi TV Tamil News bulletin
-        run: python3 human-practice-prototype/scripts/update_daily_news.py
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-      - name: Commit & push if today's news changed
+      - name: Refresh multi-source EN/TA news-latest.json
+        run: python3 human-practice-prototype/scripts/refresh_news.py
+
+      - name: Commit and push updated news-latest.json if changed
         run: |
           if git diff --quiet human-practice-prototype/news-latest.json; then
-            echo "No new Shakthi TV news bulletin yet."
+            echo "No news changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.io"
           git add human-practice-prototype/news-latest.json
-          git commit -m "Auto-update daily Shakthi TV Tamil News"
-          git push origin main
+          git commit -m "chore(news): refresh multi-source EN/TA news hub"
+          git push

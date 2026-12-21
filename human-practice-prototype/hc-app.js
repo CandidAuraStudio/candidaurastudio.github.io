@@ -1,18 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v349) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v350) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=349';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=349';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=349';
-  const CINEMA_URL = './cinema-catalog.json?v=349';
+  const CATALOG_URL = './hc-content-catalog.json?v=350';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=350';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=350';
+  const CINEMA_URL = './cinema-catalog.json?v=350';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=349';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=349';
+  const NEWS_URL = './news-latest.json?v=350';
+  const NEWS_TAB_KEY = 'hc:newsTab:v1';
+  const NEWS_MODE_KEY = 'hc:newsMode:v1';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=350';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=349';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=350';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const SAVED_REELS_KEY = 'hc:savedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
@@ -109,6 +111,11 @@
     cinemaPaused: false,
     reelsTopics: [],
     savedReels: {},
+    activeRoutineOverride: null,
+    newsTab: 'sl-ta',
+    newsMode: 'watch',
+    newsVideoIdx: 0,
+    newsPlayerOpen: false,
     scriptureFilter: 'all',
     quranAudioLang: 'ar',
     bibleAudioLang: 'en',
@@ -2817,63 +2824,141 @@
     return null;
   }
 
+  function fmtRelativeTime(isoStr) {
+    if (!isoStr) return '';
+    const t = Date.parse(isoStr);
+    if (!Number.isFinite(t)) return '';
+    const diffMin = Math.max(1, Math.round((Date.now() - t) / 60000));
+    if (diffMin < 60) return diffMin + 'm ago';
+    const diffHr = Math.round(diffMin / 60);
+    if (diffHr < 24) return diffHr + 'h ago';
+    return Math.round(diffHr / 24) + 'd ago';
+  }
+
+  function getTamilSolarMonth(dateObj) {
+    const m = dateObj.getMonth() + 1;
+    const d = dateObj.getDate();
+    if ((m === 12 && d >= 16) || (m === 1 && d <= 13)) return 'Margazhi · மார்கழி';
+    if ((m === 1 && d >= 14) || (m === 2 && d <= 12)) return 'Thai · தை';
+    if ((m === 2 && d >= 13) || (m === 3 && d <= 13)) return 'Maasi · மாசி';
+    if ((m === 3 && d >= 14) || (m === 4 && d <= 13)) return 'Panguni · பங்குனி';
+    if ((m === 4 && d >= 14) || (m === 5 && d <= 14)) return 'Chithirai · சித்திரை';
+    if ((m === 5 && d >= 15) || (m === 6 && d <= 14)) return 'Vaikasi · வைகாசி';
+    if ((m === 6 && d >= 15) || (m === 7 && d <= 15)) return 'Aani · ஆனி';
+    if ((m === 7 && d >= 16) || (m === 8 && d <= 16)) return 'Aadi · ஆடி';
+    if ((m === 8 && d >= 17) || (m === 9 && d <= 16)) return 'Avani · ஆவணி';
+    if ((m === 9 && d >= 17) || (m === 10 && d <= 16)) return 'Purattasi · புரட்டாசி';
+    if ((m === 10 && d >= 17) || (m === 11 && d <= 15)) return 'Aippasi · ஐப்பசி';
+    return 'Karthigai · கார்த்திகை';
+  }
+
+  function getDefaultRoutineIndex(routines) {
+    const hr = new Date().getHours();
+    if (hr >= 5 && hr < 12) return 0;
+    if (hr >= 12 && hr < 17) return Math.min(1, routines.length - 1);
+    return Math.min(2, routines.length - 1);
+  }
+
+  function renderHomeGreetingHtml() {
+    const now = new Date();
+    const hr = now.getHours();
+    const greet = hr >= 5 && hr < 12 ? 'Good morning' : (hr >= 12 && hr < 17 ? 'Good afternoon' : 'Good evening');
+    const tamilMonth = getTamilSolarMonth(now);
+    const wLabel = state.weatherSummary || (state.weatherCondition === 'rain' ? 'Rainy sky' : state.weatherCondition === 'mist' ? 'Soft mist' : state.weatherCondition === 'night' ? 'Quiet night' : 'Clear sky');
+    return (
+      '<div class="vp-calm-greeting" aria-label="Time of day, Tamil month and weather">' +
+        '<span>' + esc(greet) + '</span>' +
+        '<span class="vp-greet-dot" aria-hidden="true">&middot;</span>' +
+        '<span class="vp-greet-accent">' + esc(tamilMonth) + '</span>' +
+        '<span class="vp-greet-dot" aria-hidden="true">&middot;</span>' +
+        '<span>' + esc(wLabel) + '</span>' +
+      '</div>'
+    );
+  }
+
   function renderDailyNewsSectionHtml() {
     const news = state.dailyNews;
-    if (!news || !Array.isArray(news.items) || !news.items.length) return '';
-    const primary = news.items[0];
-    const activeItem = state.activeNewsVideoId
-      ? (news.items.find((x) => x.videoId === state.activeNewsVideoId) || primary)
-      : null;
+    if (!news) return '';
+    const tabs = Array.isArray(news.tabs) && news.tabs.length
+      ? news.tabs
+      : (Array.isArray(news.items) && news.items.length
+        ? [{ id: 'sl-ta', label: 'Sri Lanka தமிழ்', videos: news.items, headlines: [] }]
+        : []);
+    if (!tabs.length) return '';
 
-    const pillsHtml = news.items.map((item, idx) => {
-      const isPlaying = state.activeNewsVideoId === item.videoId;
-      const lbl = idx === 0 ? 'Night News · 8 PM' : (item.title.toLowerCase().includes('lunch') ? 'Lunch News' : 'Latest Bulletin');
-      return (
-        '<button type="button" class="vp-routine-chip' + (isPlaying ? ' is-active' : '') + '" data-news-play="' + esc(item.videoId) + '">' +
-          esc(lbl) +
-        '</button>'
-      );
-    }).join('');
+    const activeTab = tabs.find((t) => t.id === state.newsTab) || tabs[0];
+    const videos = activeTab.videos || [];
+    const headlines = activeTab.headlines || [];
+    const mode = state.newsMode === 'read' ? 'read' : 'watch';
+    const curVid = videos.length ? videos[state.newsVideoIdx % videos.length] : null;
 
-    const playerHtml = activeItem
-      ? '<div class="vp-news-player-wrap">' +
-          '<div class="vp-news-player-head">' +
-            '<span>' + esc(activeItem.title) + '</span>' +
-            '<div class="vp-news-player-actions">' +
-              '<a class="vp-action-btn" href="' + esc(activeItem.watchUrl) + '" target="_blank" rel="noopener">YouTube &nearr;</a>' +
-              '<button type="button" class="vp-action-btn" id="vpNewsCloseBtn">Close</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="vp-news-iframe-box">' +
-            '<iframe src="' + esc(activeItem.embedUrl) + '" title="' + esc(activeItem.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>' +
-          '</div>' +
-        '</div>'
-      : '';
+    const tabBtnsHtml = tabs.map((t) =>
+      '<button type="button" class="vp-pill vp-pill--sm' + (t.id === activeTab.id ? ' is-active' : '') + '" data-news-tab="' + esc(t.id) + '">' + esc(t.label) + '</button>'
+    ).join('');
 
-    return (
-      '<section class="vp-home-section" id="vpDailyNewsSection" aria-label="Daily Sri Lanka Tamil News">' +
-        '<div class="vp-home-sec-head">' +
-          '<div>' +
-            '<span class="vp-kicker">Auto-Updated Daily &middot; ' + esc(news.channelName || 'Shakthi TV · News 1st Tamil') + '</span>' +
-            '<h2 class="vp-home-heading">Sri Lanka Tamil News</h2>' +
-          '</div>' +
-          '<a class="vp-action-btn" href="' + esc(primary.watchUrl) + '" target="_blank" rel="noopener">YouTube &nearr;</a>' +
-        '</div>' +
-        '<article class="vp-news-card">' +
-          '<div class="vp-news-row">' +
-            '<img class="vp-news-thumb" src="' + esc(primary.thumbnail) + '" alt="" loading="lazy" />' +
-            '<div class="vp-news-copy">' +
-              '<span class="vp-news-badge">Today&rsquo;s Bulletin &middot; தமிழ்</span>' +
-              '<h3 class="vp-news-title">' + esc(primary.title) + '</h3>' +
-              '<div class="vp-news-controls">' +
-                '<button type="button" class="vp-routine-start" data-news-play="' + esc(primary.videoId) + '">' +
-                  ICONS.play + '<span>Watch Today&rsquo;s News</span>' +
-                '</button>' +
-                '<div class="vp-news-pills">' + pillsHtml + '</div>' +
+    const modeBtnsHtml =
+      '<div class="vp-news-mode-toggle" role="group" aria-label="Watch or Read news">' +
+        '<button type="button" class="vp-pill vp-pill--sm' + (mode === 'watch' ? ' is-active' : '') + '" data-news-mode="watch">Watch / Live</button>' +
+        '<button type="button" class="vp-pill vp-pill--sm' + (mode === 'read' ? ' is-active' : '') + '" data-news-mode="read">Read</button>' +
+      '</div>';
+
+    let bodyHtml = '';
+    if (mode === 'watch' && curVid) {
+      const thumbHtml = curVid.thumbnail
+        ? '<img class="vp-news-thumb" src="' + esc(curVid.thumbnail) + '" alt="" loading="lazy" decoding="async" />'
+        : '<div class="vp-news-live-poster"><span>24/7 LIVE</span><strong>' + esc(curVid.channelName || activeTab.label) + '</strong></div>';
+
+      const facadeOrPlayer = state.newsPlayerOpen
+        ? '<div class="vp-news-player-wrap">' +
+            '<div class="vp-news-player-head">' +
+              '<span>' + esc(curVid.channelName || curVid.title) + '</span>' +
+              '<div class="vp-news-player-actions">' +
+                (videos.length > 1 ? '<button type="button" class="vp-action-btn" id="vpNewsSwitchBtn">Switch Channel</button>' : '') +
+                '<button type="button" class="vp-action-btn" id="vpNewsCloseBtn">Close</button>' +
               '</div>' +
             '</div>' +
-          '</div>' +
-          playerHtml +
+            '<div class="vp-news-iframe-box">' +
+              '<iframe src="' + esc(curVid.embedUrl) + '" title="' + esc(curVid.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+            '</div>' +
+          '</div>'
+        : '<div class="vp-news-row">' +
+            thumbHtml +
+            '<div class="vp-news-copy">' +
+              '<span class="vp-news-badge">' + esc(curVid.label || 'Broadcast') + ' &middot; ' + esc(curVid.channelName || activeTab.label) + '</span>' +
+              '<h3 class="vp-news-title">' + esc(curVid.title) + '</h3>' +
+              '<div class="vp-news-controls">' +
+                '<button type="button" class="vp-routine-start" id="vpNewsPlayFacadeBtn">' +
+                  ICONS.play + '<span>' + (curVid.mode === 'live' ? 'Watch Live' : 'Watch Bulletin') + '</span>' +
+                '</button>' +
+                (videos.length > 1 ? '<button type="button" class="vp-action-btn" id="vpNewsSwitchBtn">Switch Channel (' + ((state.newsVideoIdx % videos.length) + 1) + '/' + videos.length + ')</button>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      bodyHtml = facadeOrPlayer;
+    } else {
+      bodyHtml = headlines.length
+        ? '<div class="vp-news-headlines">' + headlines.slice(0, 6).map((h) =>
+            '<a class="vp-headline-card" href="' + esc(h.url) + '" target="_blank" rel="noopener">' +
+              '<div class="vp-headline-meta">' +
+                '<span>' + esc(h.source || activeTab.label) + '</span>' +
+                (h.publishedAt ? '<span>' + esc(fmtRelativeTime(h.publishedAt)) + '</span>' : '') +
+              '</div>' +
+              '<strong class="vp-headline-title">' + esc(h.title) + '</strong>' +
+              (h.summary ? '<p class="vp-headline-sum">' + esc(h.summary) + '</p>' : '') +
+            '</a>'
+          ).join('') + '</div>'
+        : '<p class="vp-sotd-sub">No headlines available right now.</p>';
+    }
+
+    return (
+      '<section class="vp-home-section" id="vpDailyNewsSection" aria-label="News Hub">' +
+        '<div class="vp-home-sec-head">' +
+          '<h2 class="vp-home-heading">News</h2>' +
+          modeBtnsHtml +
+        '</div>' +
+        '<article class="vp-news-card">' +
+          '<div class="vp-filters" role="tablist" aria-label="News region tabs">' + tabBtnsHtml + '</div>' +
+          bodyHtml +
         '</article>' +
       '</section>'
     );
@@ -3353,9 +3438,8 @@
     const song = getSongOfTheDay();
     if (!song) return '';
     const isPlaying = state.currentTrack && state.currentTrack.id === song.id && !audioEl.paused;
-    const tags = [song.composer, song.year ? String(song.year) : '', song.mood].filter(Boolean);
     const cleanArt = cleanArtistName(song.artist || '');
-    const subLine = [cleanArt, song.album || ''].filter(Boolean).join(' · ');
+    const metaLine = [cleanArt, song.year ? String(song.year) : ''].filter(Boolean).join(' · ');
     const coverHtml = song.coverUrl
       ? '<img class="vp-sotd-cover" src="' + esc(song.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
       : '<span class="vp-sotd-cover vp-sotd-cover--fallback">' + ICONS.music + '</span>';
@@ -3365,12 +3449,9 @@
         '<article class="vp-sotd-card" data-sotd-id="' + esc(song.id) + '">' +
           coverHtml +
           '<div class="vp-sotd-body">' +
-            '<span class="vp-kicker">Song of the Day</span>' +
+            '<span class="vp-sotd-label">Song of the Day</span>' +
             '<h3 class="vp-sotd-title">' + esc(song.title) + '</h3>' +
-            (subLine ? '<p class="vp-sotd-sub">' + esc(subLine) + '</p>' : '') +
-            (tags.length
-              ? '<div class="vp-sotd-tags">' + tags.map((t) => '<span class="vp-sotd-tag">' + esc(t) + '</span>').join('') + '</div>'
-              : '') +
+            (metaLine ? '<p class="vp-sotd-sub">' + esc(metaLine) + '</p>' : '') +
           '</div>' +
           '<div class="vp-sotd-actions">' +
             '<button type="button" class="vp-play-all-btn vp-sotd-play" data-routine-track="' + esc(song.id) + '">' +
@@ -3385,49 +3466,46 @@
   }
 
   /* =========================
-     HOME SCREEN: ROUTINE CARDS & LISTENING HISTORY
+     HOME SCREEN: TIME-AWARE HERO ROUTINE, SONG OF THE DAY, NEWS HUB & LISTENING HISTORY
      ========================= */
+  const CALM_ROUTINE_SUBS = {
+    'routine-morning': 'Clear vocal breathwork to awaken',
+    'routine-daily': 'Midday nervous system reset',
+    'routine-evening': 'Slow exhale and restful stillness'
+  };
+
   function renderHomeView(stage) {
     const routines = state.catalog?.routines || [];
     const history = readHistory();
     const progressMap = readAllProgress();
     const counts = computeSectionCounts();
 
-    const greetingName = state.user?.name ? ('Welcome back, ' + esc(state.user.name)) : 'Your Daily Sanctuary';
+    const activeIdx = state.activeRoutineOverride != null && routines[state.activeRoutineOverride]
+      ? state.activeRoutineOverride
+      : getDefaultRoutineIndex(routines);
+    const activeRoutine = routines[activeIdx] || routines[0];
 
-    const routineCardsHtml = routines.map((r) => {
-      const shortcutsHtml = (r.shortcuts || []).map((sc) => {
-        if (sc.trackId) {
-          return '<button type="button" class="vp-routine-chip" data-routine-track="' + esc(sc.trackId) + '">' + esc(sc.label) + '</button>';
-        }
-        if (sc.scripture) {
-          return '<button type="button" class="vp-routine-chip" data-routine-scripture="' + esc(sc.scripture) + '">' + esc(sc.label) + '</button>';
-        }
-        if (sc.nav) {
-          return '<button type="button" class="vp-routine-chip" data-routine-nav="' + esc(sc.nav) + '" data-routine-filter="' + esc(sc.filter || '') + '">' + esc(sc.label) + '</button>';
-        }
-        return '';
-      }).join('');
-
-      return (
-        '<article class="vp-routine-card" data-routine-id="' + esc(r.id) + '">' +
-          '<div class="vp-routine-head">' +
-            '<span class="vp-routine-period">' + esc(r.period) + '</span>' +
-            '<button type="button" class="vp-routine-play" data-routine-track="' + esc(r.primaryTrackId) + '" aria-label="Play ' + esc(r.primaryLabel) + '">' +
-              ICONS.play +
-            '</button>' +
+    const heroRoutineHtml = activeRoutine
+      ? '<article class="vp-routine-card vp-routine-card--hero" data-routine-id="' + esc(activeRoutine.id) + '">' +
+          '<div class="vp-routine-hero-copy">' +
+            '<span class="vp-routine-period">' + esc(activeRoutine.period) + '</span>' +
+            '<h2 class="vp-routine-title">' + esc(activeRoutine.title) + '</h2>' +
+            '<p class="vp-routine-sub">' + esc(CALM_ROUTINE_SUBS[activeRoutine.id] || activeRoutine.subtitle) + '</p>' +
           '</div>' +
-          '<h3 class="vp-routine-title">' + esc(r.title) + '</h3>' +
-          '<p class="vp-routine-sub">' + esc(r.subtitle) + '</p>' +
-          '<div class="vp-routine-primary">' +
-            '<button type="button" class="vp-routine-start" data-routine-track="' + esc(r.primaryTrackId) + '">' +
-              ICONS.play + '<span>' + esc(r.primaryLabel) + '</span>' +
-            '</button>' +
-          '</div>' +
-          '<div class="vp-routine-chips">' + shortcutsHtml + '</div>' +
+          '<button type="button" class="vp-routine-start" data-routine-track="' + esc(activeRoutine.primaryTrackId) + '">' +
+            ICONS.play + '<span>' + esc(activeRoutine.primaryLabel) + '</span>' +
+          '</button>' +
         '</article>'
-      );
-    }).join('');
+      : '';
+
+    const otherPillsHtml = routines.length > 1
+      ? '<div class="vp-routine-switchers" role="group" aria-label="Switch daily routine">' +
+          routines.map((r, i) => {
+            if (i === activeIdx) return '';
+            return '<button type="button" class="vp-pill vp-pill--sm vp-routine-switcher-pill" data-switch-routine="' + i + '">' + esc(r.title) + '</button>';
+          }).join('') +
+        '</div>'
+      : '';
 
     const historyItemsHtml = history.length
       ? history.slice(0, 8).map((h) => {
@@ -3456,48 +3534,37 @@
             '</div>'
           );
         }).join('')
-      : '<div class="vp-history-empty">Play any breathing session, VaultPlay track, scripture, or audiobook chapter and your exact resume point will appear here.</div>';
+      : '<div class="vp-history-empty">Play any session, track, scripture, or audiobook and your resume point will appear here.</div>';
 
     stage.innerHTML =
+      renderHomeGreetingHtml() +
+      '<section class="vp-home-section vp-hero-routine-section" aria-label="Active Daily Practice">' +
+        heroRoutineHtml +
+        otherPillsHtml +
+      '</section>' +
+      renderSongOfTheDayHtml() +
       renderConsciousInsightHtml() +
       renderLivingQueueAndFlightPackHtml() +
-      renderSongOfTheDayHtml() +
-      '<section class="vp-home-section" aria-label="Daily Practice Routines">' +
-        '<div class="vp-home-sec-head">' +
-          '<div>' +
-            '<span class="vp-kicker">' + greetingName + '</span>' +
-            '<h2 class="vp-home-heading">Daily Routines</h2>' +
-          '</div>' +
-          '<button type="button" class="vp-action-btn" data-routine-nav="breathwork" data-routine-filter="sessions">Breathing Sessions 1–10</button>' +
-        '</div>' +
-        '<div class="vp-routines-grid">' + routineCardsHtml + '</div>' +
-      '</section>' +
       renderDailyNewsSectionHtml() +
       '<section class="vp-home-section" id="vpListeningHistory" aria-label="Listening History">' +
         '<div class="vp-home-sec-head">' +
-          '<div>' +
-            '<span class="vp-kicker">Saved Locally on Device</span>' +
-            '<h2 class="vp-home-heading">Listening History</h2>' +
-          '</div>' +
+          '<h2 class="vp-home-heading">Listening History</h2>' +
           (history.length ? '<button type="button" id="vpClearHistoryBtn" class="vp-action-btn">Clear</button>' : '') +
         '</div>' +
         '<div class="vp-history-list">' + historyItemsHtml + '</div>' +
       '</section>' +
       '<section class="vp-home-section" aria-label="Explore Audio Sanctuary">' +
         '<div class="vp-home-sec-head">' +
-          '<div>' +
-            '<span class="vp-kicker">Unified Audio-Only Library</span>' +
-            '<h2 class="vp-home-heading">Explore Collections</h2>' +
-          '</div>' +
+          '<h2 class="vp-home-heading">Explore</h2>' +
         '</div>' +
         '<div class="vp-quick-grid">' +
           '<button type="button" class="vp-quick-card" data-routine-nav="breathwork">' +
             '<span class="vp-row-icon vp-row-icon--breath">' + ICONS.breath + '</span>' +
-            '<div><strong>Breathwork &amp; Sound Lab</strong><small>Sessions 1–10 · 12 Nature &amp; Ambient · ' + (counts.breathwork || 41) + ' tracks</small></div>' +
+            '<div><strong>Breathwork</strong><small>Sessions 1–10 &amp; Guided · ' + (counts.breathwork || 47) + ' tracks</small></div>' +
           '</button>' +
           '<button type="button" class="vp-quick-card" data-routine-nav="music">' +
             '<span class="vp-row-icon vp-row-icon--music">' + ICONS.music + '</span>' +
-            '<div><strong>VaultPlay Music</strong><small>Tamil, Hindi, English &amp; Playlists · ' + (counts.music || 640) + ' songs</small></div>' +
+            '<div><strong>VaultPlay Music</strong><small>Tamil, Hindi, English · ' + (counts.music || 640) + ' songs</small></div>' +
           '</button>' +
           '<button type="button" class="vp-quick-card" data-routine-nav="scriptures">' +
             '<span class="vp-row-icon">' + ICONS.scripture + '</span>' +
@@ -3505,12 +3572,54 @@
           '</button>' +
           '<button type="button" class="vp-quick-card" data-routine-nav="audiobooks">' +
             '<span class="vp-row-icon">' + ICONS.headphones + '</span>' +
-            '<div><strong>Audiobooks</strong><small>Human (28 ch) &amp; Shadows of Truth (120 ch)</small></div>' +
+            '<div><strong>Audiobooks</strong><small>Human (28 ch) &amp; Shadows of Truth</small></div>' +
           '</button>' +
         '</div>' +
       '</section>';
 
     // Wire Home events
+    stage.querySelectorAll('[data-switch-routine]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeRoutineOverride = Number(btn.dataset.switchRoutine);
+        renderCurrentView();
+      });
+    });
+
+    stage.querySelectorAll('[data-news-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.newsTab = btn.dataset.newsTab || 'sl-ta';
+        state.newsVideoIdx = 0;
+        state.newsPlayerOpen = false;
+        try { localStorage.setItem(NEWS_TAB_KEY, state.newsTab); } catch (_) {}
+        renderCurrentView();
+      });
+    });
+
+    stage.querySelectorAll('[data-news-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.newsMode = btn.dataset.newsMode === 'read' ? 'read' : 'watch';
+        state.newsPlayerOpen = false;
+        try { localStorage.setItem(NEWS_MODE_KEY, state.newsMode); } catch (_) {}
+        renderCurrentView();
+      });
+    });
+
+    stage.querySelector('#vpNewsPlayFacadeBtn')?.addEventListener('click', () => {
+      pauseAllExcept(null);
+      updatePlayerUI();
+      state.newsPlayerOpen = true;
+      renderCurrentView();
+    });
+
+    stage.querySelector('#vpNewsSwitchBtn')?.addEventListener('click', () => {
+      state.newsVideoIdx = (state.newsVideoIdx || 0) + 1;
+      renderCurrentView();
+    });
+
+    stage.querySelector('#vpNewsCloseBtn')?.addEventListener('click', () => {
+      state.newsPlayerOpen = false;
+      renderCurrentView();
+    });
     stage.querySelectorAll('[data-routine-track]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = state.allItems.find((it) => it.id === btn.dataset.routineTrack);
@@ -3652,7 +3761,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v349</strong><small>Cache: heartclear-v349-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v350</strong><small>Cache: heartclear-v350-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -5797,6 +5906,10 @@
       if (savedXf === '0') state.crossfadeEnabled = false;
       const savedFp = JSON.parse(localStorage.getItem(FLIGHT_PACK_KEY) || 'null');
       if (savedFp && savedFp.ready) state.flightPackReady = true;
+      const savedNt = localStorage.getItem(NEWS_TAB_KEY);
+      if (savedNt) state.newsTab = savedNt;
+      const savedNm = localStorage.getItem(NEWS_MODE_KEY);
+      if (savedNm === 'read' || savedNm === 'watch') state.newsMode = savedNm;
     } catch (_) {}
     loadAtmospherePrefs();
     applyNatureAtmosphere();
