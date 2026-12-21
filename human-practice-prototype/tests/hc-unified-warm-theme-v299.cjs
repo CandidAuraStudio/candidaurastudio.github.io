@@ -93,15 +93,15 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v338 auto-update contract (Reels privacy-quarantined on public Pages)
-assert.match(html, /href="\.\/hc-app\.css\?v=338"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=338"/);
+// 6. Consolidated runtime & Service Worker v339 auto-update contract (Bilingual EN + Tamil Vetted Reels Live)
+assert.match(html, /href="\.\/hc-app\.css\?v=339"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=339"/);
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.match(html, /href="\.\.\/launcher\.html"/);
 assert.doesNotMatch(js, /\bowner\b.*\bplay\b/i, 'No secondary owner/play Music login gate may exist');
 assert.match(html, /id="vpLoginGate"/, 'Single unified login screen must exist');
-assert.match(html, /id="vpPortalOverlay"/, 'In-app Portal overlay must exist');
+assert.match(html, /id="vpPortalOverlay"/, 'In-app 3-Bubble Portal overlay must exist');
 assert.match(html, /id="vpPortalOpenBtn"/, 'Persistent Portal button must exist in top header');
 assert.match(html, /id="vpQuickSwitchBtn"/, 'Persistent 1-click Switch pill must exist in top header');
 assert.match(html, /id="vpTopLogoutBtn"/, 'Clear Log Out button must exist in top header');
@@ -115,25 +115,24 @@ assert.match(js, /navigator\.mediaSession/, 'Media Session API must be wired for
 assert.match(js, /new MediaMetadata\(/, 'MediaMetadata must be updated on track play');
 assert.match(js, /nexttrack:/, 'nexttrack Media Session handler must be registered');
 assert.match(js, /previoustrack:/, 'previoustrack Media Session handler must be registered');
-assert.match(js, /function isReelsLocallyEnabled\(/, 'Reels must be gated behind local-only preview flag');
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '338', 'App shell version must be 338');
+assert.equal(shell[1], '339', 'App shell version must be 339');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v338/);
-assert.match(sw, /const APP_CACHE='heartclear-v338-vaultplay'/);
+assert.match(html, /HeartClear · HC v339/);
+assert.match(sw, /const APP_CACHE='heartclear-v339-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=338'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=338'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=338'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=338'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=338'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=338'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=339'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=339'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=339'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=339'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=339'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=339'/);
 
-// 6a. Reels privacy quarantine & strict manifest validator (fails on duplicate URLs or quarantined filenames)
+// 6a. Strict Reels manifest validator (zero duplicates, zero quarantined/personal clips, both EN and Tamil present)
 const reelsFallback = JSON.parse(read('hc-reels-direct-sources-v1.json'));
 const QUARANTINED_REEL_RE = /(?:^|\/)(?:reel-0(?:0[1-9]|[12]\d|3[0-2])(?:\.mp4)?|01_reel_10_car|white[-_\s]?shirt|VID[-_ ]202608(?:19|20)|lv[-_ ]0[-_ ]20260822|my-talks\/)/i;
 function assertCleanReelsList(items, label) {
@@ -151,8 +150,9 @@ function assertCleanReelsList(items, label) {
     seenUrls.add(url);
   }
 }
-assert.equal(reelsFallback.quarantined, true, 'Public reels fallback manifest must remain quarantined until manual approval');
-assert.equal(reelsFallback.items.length, 0, 'Public reels fallback manifest must contain 0 unvetted reels');
+assert.ok(reelsFallback.items.length >= 15, 'Live reels manifest must contain at least 15 vetted bilingual reels');
+assert.ok(reelsFallback.items.some((r) => r.language === 'en'), 'Live reels manifest must include English reels');
+assert.ok(reelsFallback.items.some((r) => r.language === 'ta'), 'Live reels manifest must include Tamil reels');
 assertCleanReelsList(reelsFallback.items, 'hc-reels-direct-sources-v1.json');
 
 const discoveredReels = JSON.parse(read('scripts/discovered-reels.json'));

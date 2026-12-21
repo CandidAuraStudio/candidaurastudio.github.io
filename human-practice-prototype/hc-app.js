@@ -1,14 +1,14 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v338) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v339) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=338';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=338';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=338';
+  const CATALOG_URL = './hc-content-catalog.json?v=339';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=339';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=339';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=338';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=339';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -3498,21 +3498,12 @@
   }
 
   function isReelsLocallyEnabled() {
-    try {
-      const host = String(window.location.hostname || '');
-      const isLocal = host === 'localhost' || host === '127.0.0.1';
-      if (!isLocal) return false;
-      const params = new URLSearchParams(window.location.search || '');
-      return params.get('reels_local') === '1' || window.localStorage.getItem('hc_enable_reels_local') === '1';
-    } catch (_) {
-      return false;
-    }
+    return true;
   }
 
   function applyReelsGateUI() {
-    const enabled = isReelsLocallyEnabled();
     document.querySelectorAll('#vpBubbleReels, [data-nav="reels"], [data-mode-switch="reels"]').forEach((el) => {
-      el.hidden = !enabled;
+      el.hidden = false;
     });
   }
 

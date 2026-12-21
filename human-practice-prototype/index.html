@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="HeartClear" />
   <meta name="description" content="HeartClear · Music · Reels — Unified conscious sanctuary for Breathwork, VaultPlay Music, Conscious Reels, Scriptures, Audiobooks &amp; Reading." />
   <title>HeartClear · VaultPlay</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=338" />
+  <link rel="manifest" href="./manifest.webmanifest?v=339" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=297" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=295" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=330" />
@@ -67,7 +67,7 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=338"
+    href="./hc-app.css?v=339"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -121,7 +121,7 @@
         <span class="vp-bubble-label">Music</span>
         <span class="vp-bubble-sub">VaultPlay &middot; Songs</span>
       </button>
-      <button type="button" id="vpBubbleReels" class="vp-bubble vp-bubble--reels" aria-label="Open Conscious Reels" hidden>
+      <button type="button" id="vpBubbleReels" class="vp-bubble vp-bubble--reels" aria-label="Open Conscious Reels">
         <svg class="vp-bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="4" y="3" width="16" height="18" rx="3" />
           <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none" />
@@ -190,7 +190,7 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v338">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v339">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
@@ -203,11 +203,11 @@
         </div>
       </div>
 
-      <!-- Smooth Unified HeartClear | Music Mode Switcher (Reels gated to local-only preview) -->
-      <div class="vp-portal-switch" role="group" aria-label="Switch between HeartClear and Music">
+      <!-- Smooth Unified HeartClear | Music | Reels Mode Switcher -->
+      <div class="vp-portal-switch" role="group" aria-label="Switch between HeartClear, Music and Reels">
         <button type="button" class="vp-switch-pill is-active" data-mode-switch="heartclear">HeartClear</button>
         <button type="button" class="vp-switch-pill" data-mode-switch="vaultplay">Music</button>
-        <button type="button" class="vp-switch-pill" data-mode-switch="reels" hidden>Reels</button>
+        <button type="button" class="vp-switch-pill" data-mode-switch="reels">Reels</button>
       </div>
 
       <nav class="vp-nav" aria-label="Library sections">
@@ -230,7 +230,7 @@
           <span class="vp-nav-label">VaultPlay</span>
           <span class="vp-nav-count" data-count-for="music"></span>
         </button>
-        <button type="button" class="vp-nav-item" data-nav="reels" hidden>
+        <button type="button" class="vp-nav-item" data-nav="reels">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>
           <span class="vp-nav-label">Reels</span>
           <span class="vp-nav-count" data-count-for="reels"></span>
@@ -270,7 +270,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v338</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v339</div>
       </div>
     </aside>
 
@@ -297,7 +297,7 @@
               <span id="vpQuickSwitchIcon" aria-hidden="true"></span>
               <span id="vpQuickSwitchLabel">Music</span>
             </button>
-            <button type="button" id="vpQuickReelsBtn" class="vp-icon-pill vp-quick-reels-btn" data-nav="reels" aria-label="Open Conscious Reels" title="Conscious Reels" hidden>
+            <button type="button" id="vpQuickReelsBtn" class="vp-icon-pill vp-quick-reels-btn" data-nav="reels" aria-label="Open Conscious Reels" title="Conscious Reels">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="4" y="3" width="16" height="18" rx="3" />
                 <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none" />
@@ -345,7 +345,7 @@
         <button type="button" class="vp-mob-chip is-active" data-nav="home">Home</button>
         <button type="button" class="vp-mob-chip" data-nav="breathwork">Breathwork <span data-count-for="breathwork"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="music">VaultPlay <span data-count-for="music"></span></button>
-        <button type="button" class="vp-mob-chip" data-nav="reels" hidden>Reels <span data-count-for="reels"></span></button>
+        <button type="button" class="vp-mob-chip" data-nav="reels">Reels <span data-count-for="reels"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="scriptures">Scriptures <span data-count-for="scriptures"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="audiobooks">Audiobooks <span data-count-for="audiobooks"></span></button>
         <button type="button" class="vp-mob-chip" data-nav="read">Read <span data-count-for="read"></span></button>
@@ -440,13 +440,13 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <span>Music</span>
     </button>
+    <button type="button" class="vp-mob-tab" data-nav="reels">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>
+      <span>Reels</span>
+    </button>
     <button type="button" class="vp-mob-tab" data-nav="scriptures">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
       <span>Scriptures</span>
-    </button>
-    <button type="button" class="vp-mob-tab" data-nav="audiobooks">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-      <span>Books</span>
     </button>
   </nav>
 
@@ -454,12 +454,12 @@
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./hc-app.js?v=338" defer></script>
+  <script src="./hc-app.js?v=339" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
       var reloading = false;
-      var reloadGuardKey = 'hc_sw_reloaded_v338';
+      var reloadGuardKey = 'hc_sw_reloaded_v339';
 
       function isMediaActive() {
         try {
@@ -484,7 +484,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=338', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=339', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }
