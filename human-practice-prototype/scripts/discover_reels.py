@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-HeartClear Conscious Reels — Bilingual (English + Tamil) HD High-View Discovery & Curator
-Discovers 60-80 FRESH, watermark-free, most-viewed YouTube Shorts (excluding already-chosen
-reels and excluding Chopra) in BOTH English (en) and Tamil (ta) across:
-  - Human & Mind (meditation / consciousness / awareness / life)
-  - Nature (HD wildlife, waterfalls, calm scenery)
-  - Learning: Cooking, Small Daily Habits & Innovation (life)
-All approved downloads are encoded by upload_reels_r2.py at crisp 720p H.264 + 128k AAC audio.
+HeartClear Reels Curator — Parent-Friendly High-Craft HD Discovery (EN + தமிழ்)
+Discovers crisp, visual, non-promotional Shorts across:
+  1. Backyard DIY & Building (Kerala/tropical backyard builds, ponds, outdoor craft)
+  2. Planting, Gardening & Indoor Plants (English & Tamil terrace/home gardening)
+  3. Ancient Wonders & Hidden History (ancient temples, Chola engineering, lost history)
+Strictly excludes ads, podcast trailers, sponsored promos, and clickbait.
 """
 
 import html
@@ -21,79 +20,42 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 APP_DIR = os.path.dirname(SCRIPT_DIR)
 R2_MANIFEST_URL = "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json"
 LOCAL_FALLBACK_MANIFEST = os.path.join(APP_DIR, "hc-reels-direct-sources-v1.json")
-APPROVED_TXT = os.path.join(SCRIPT_DIR, "approved-reels.txt")
 OUT_JSON = os.path.join(SCRIPT_DIR, "discovered-reels.json")
 OUT_HTML = os.path.join(SCRIPT_DIR, "reels-curator.html")
 
 CATEGORIES = ["meditation", "consciousness", "awareness", "life", "nature"]
 
-# (source_label, subtag, default_category, default_lang, shorts_url_or_query)
-# Sorted & curated for HD/720p clear audio, high views, zero Chopra, rich Tamil + English mix.
+# (source_label, subtag, default_category, default_lang, query_or_url)
 SOURCES = [
-    # --- TAMIL (தமிழ்) — Mind, Awareness, Cooking, Innovation & Nature ---
-    ("Sadhguru Tamil", "Awareness & Mind", "consciousness", "ta", "https://www.youtube.com/@SadhguruTamil/shorts"),
-    ("Village Cooking Channel", "Cooking", "life", "ta", "https://www.youtube.com/@VillageCookingChannel/shorts"),
-    ("HomeCooking Tamil", "Cooking", "life", "ta", "https://www.youtube.com/@HomeCookingTamil/shorts"),
-    ("Madras Samayal", "Cooking", "life", "ta", "https://www.youtube.com/@MadrasSamayal/shorts"),
-    ("Madan Gowri", "Human & Innovation", "life", "ta", "https://www.youtube.com/@madangowri/shorts"),
-    ("A2D Channel", "Innovation & Learning", "life", "ta", "https://www.youtube.com/@A2DChannel/shorts"),
-    ("Tamil Meditation & Peace", "Meditation", "meditation", "ta", "ytsearch12:Sadhguru Tamil meditation peace mind shorts"),
-    ("Tamil Nature Calm", "Nature", "nature", "ta", "ytsearch12:Tamil nature waterfall mountain calm peaceful shorts"),
-    # --- ENGLISH TRENDING — Human & Mind, Awareness, Nature, Cooking, Small Habits & Innovation ---
-    ("Huberman Lab", "Human & Habits", "life", "en", "https://www.youtube.com/@hubermanlab/shorts"),
-    ("Ali Abdaal", "Small Habits", "life", "en", "https://www.youtube.com/@aliabdaal/shorts"),
-    ("Eckhart Tolle", "Awareness", "awareness", "en", "https://www.youtube.com/@EckhartTolle/shorts"),
-    ("Mooji", "Consciousness", "consciousness", "en", "https://www.youtube.com/@Moojiji/shorts"),
-    ("Sadhguru", "Human & Mind", "consciousness", "en", "https://www.youtube.com/@sadhguru/shorts"),
-    ("Rupert Spira", "Awareness", "awareness", "en", "https://www.youtube.com/@RupertSpira/shorts"),
-    ("Adyashanti", "Meditation", "meditation", "en", "https://www.youtube.com/@Adyashanti/shorts"),
-    ("BBC Earth", "Nature", "nature", "en", "https://www.youtube.com/@bbcearth/shorts"),
-    ("National Geographic", "Nature", "nature", "en", "https://www.youtube.com/@NatGeo/shorts"),
-    ("Nick DiGiovanni", "Cooking", "life", "en", "https://www.youtube.com/@NickDiGiovanni/shorts"),
-    ("Veritasium", "Innovation & Learning", "life", "en", "https://www.youtube.com/@veritasium/shorts"),
-    ("TED-Ed", "Human & Learning", "life", "en", "https://www.youtube.com/@TEDEd/shorts"),
-    ("MKBHD", "Innovation", "life", "en", "https://www.youtube.com/@mkbhd/shorts"),
+    # --- 1. BACKYARD DIY, BUILDING & NATURAL PONDS ---
+    ("M4 Tech (Kerala DIY)", "Backyard DIY", "life", "en", "https://www.youtube.com/@M4Tech/shorts"),
+    ("SerpaDesign (Ponds & Plants)", "Backyard DIY", "nature", "en", "https://www.youtube.com/@SerpaDesign/shorts"),
+    ("Self Sufficient Me", "Backyard DIY", "life", "en", "https://www.youtube.com/@SelfSufficientMe/shorts"),
+    # --- 2. PLANTING, GARDENING & INDOOR PLANTS (ENGLISH) ---
+    ("Epic Gardening", "Gardening & Plants", "nature", "en", "https://www.youtube.com/@epicgardening/shorts"),
+    ("Creative Explained (Plants)", "Indoor Plants", "nature", "en", "https://www.youtube.com/@creative_explained/shorts"),
+    ("Tanner The Planter", "Indoor Plants", "nature", "en", "https://www.youtube.com/@TannerThePlanter/shorts"),
+    ("GrowVeg", "Gardening & Plants", "nature", "en", "https://www.youtube.com/@growveg/shorts"),
+    # --- 3. TAMIL GARDENING & ORGANIC FARMING ---
+    ("Pasumai Vikatan (Tamil Farming)", "Tamil Gardening", "nature", "ta", "https://www.youtube.com/@PasumaiVikatan/shorts"),
+    ("Village Cooking & Farming", "Tamil Backyard", "life", "ta", "https://www.youtube.com/@VillageCookingChannel/shorts"),
+    # --- 4. ANCIENT WONDERS, TEMPLES & HIDDEN HISTORY (ENGLISH & TAMIL) ---
+    ("Praveen Mohan (Ancient Temples)", "Ancient Wonders", "consciousness", "en", "https://www.youtube.com/@PraveenMohan/shorts"),
+    ("Praveen Mohan Tamil (Ancient Temples)", "Tamil Ancient History", "consciousness", "ta", "https://www.youtube.com/@PraveenMohanTamil/shorts"),
+    ("Bright Insight (Ancient History)", "Ancient Wonders", "awareness", "en", "https://www.youtube.com/@BrightInsight/shorts"),
+    ("Weird History", "Ancient Wonders", "awareness", "en", "https://www.youtube.com/@WeirdHistory/shorts"),
 ]
 
-SPAM_OR_EXCLUDED_RE = re.compile(
-    r"(chopra|shocking|must watch|prank|roast|exposed|100%\s*real|omg|unbelievable|"
-    r"don't miss|clickbait|subscribe now|viral video|crazy reaction|secret trick|"
-    r"earn money|lottery|giveaway|!!!|\?\?\?)",
+PROMO_OR_SPAM_RE = re.compile(
+    r"(chopra|sponsored|paid promotion|podcast|trailer|episode|full video|link in bio|"
+    r"buy now|discount|coupon|use code|merch|course|masterclass|subscribe now|"
+    r"shocking|prank|roast|exposed|100%\s*real|omg|clickbait|giveaway|lottery|"
+    r"earn money|unboxing|review|ad\b|promo|!!!|\?\?\?)",
     re.IGNORECASE,
 )
 
-PER_SOURCE_CAP = 5
-TARGET_MAX = 80
-
-
-def extract_yt_id(url):
-    m = re.search(r"(?:/shorts/|v=)([A-Za-z0-9_-]{11})", str(url or ""))
-    return m.group(1) if m else ""
-
-
-def load_already_chosen_ids():
-    excluded = set()
-    # 1. Live / local fallback manifest
-    for src_path in [LOCAL_FALLBACK_MANIFEST]:
-        if os.path.isfile(src_path):
-            try:
-                d = json.load(open(src_path, encoding="utf-8"))
-                for it in d.get("items") or []:
-                    vid = extract_yt_id(it.get("sourceUrl") or it.get("url"))
-                    if vid:
-                        excluded.add(vid)
-            except Exception:
-                pass
-    # 2. Previously approved list
-    if os.path.isfile(APPROVED_TXT):
-        try:
-            for line in open(APPROVED_TXT, encoding="utf-8"):
-                vid = extract_yt_id(line)
-                if vid:
-                    excluded.add(vid)
-        except Exception:
-            pass
-    return excluded
+PER_SOURCE_CAP = 6
+TARGET_MAX = 65
 
 
 def fetch_r2_count():
@@ -104,12 +66,7 @@ def fetch_r2_count():
         items = data.get("items") or data.get("reels") or (data if isinstance(data, list) else [])
         return len(items)
     except Exception:
-        try:
-            with open(LOCAL_FALLBACK_MANIFEST, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            return len(data.get("items") or [])
-        except Exception:
-            return 0
+        return 0
 
 
 def format_views(v):
@@ -122,38 +79,16 @@ def format_views(v):
     return f"{v} views"
 
 
-def is_excluded_or_spam(title, channel):
+def is_promo_or_low_quality(title, channel):
     combined = f"{title} {channel}"
-    if SPAM_OR_EXCLUDED_RE.search(combined):
+    if PROMO_OR_SPAM_RE.search(combined):
         return True
     latin_letters = [c for c in title if "A" <= c <= "Z" or "a" <= c <= "z"]
     if len(latin_letters) >= 18:
         upper_ratio = sum(1 for c in latin_letters if "A" <= c <= "Z") / len(latin_letters)
-        if upper_ratio > 0.85:
+        if upper_ratio > 0.82:
             return True
     return False
-
-
-def infer_category(title, default_cat):
-    t = title.lower()
-    if any(k in t for k in ["meditat", "breath", "stillness", "silence", "தியானம்", "மூச்சு", "அமைதி"]):
-        return "meditation"
-    if any(k in t for k in ["nature", "forest", "ocean", "rain", "waterfall", "wildlife", "animal", "இயற்கை", "மழை", "காடு"]):
-        return "nature"
-    if any(k in t for k in ["aware", "present", "presence", "mindful", "விழிப்புணர்வு", "தற்போது"]):
-        return "awareness"
-    if any(k in t for k in ["conscious", "awakening", "soul", "ego", "ஆன்மீகம்", "உணர்வு"]):
-        return "consciousness"
-    return default_cat if default_cat in CATEGORIES else "life"
-
-
-def infer_language(title, channel, default_lang):
-    text = f"{title} {channel}"
-    if default_lang == "ta":
-        return "ta"
-    if re.search(r"[\u0B80-\u0BFF]", text) or "tamil" in text.lower():
-        return "ta"
-    return "en"
 
 
 def run_yt_search(query):
@@ -161,7 +96,7 @@ def run_yt_search(query):
         "yt-dlp",
         "--flat-playlist",
         "--playlist-end",
-        "18",
+        "20",
         "--dump-json",
         "--no-warnings",
         "--ignore-errors",
@@ -181,9 +116,7 @@ def run_yt_search(query):
 
 
 def discover_candidates():
-    already_chosen = load_already_chosen_ids()
-    print(f"Excluding {len(already_chosen)} already-chosen/live reel IDs so all results are 100% NEW.", flush=True)
-    seen_ids = set(already_chosen)
+    seen_ids = set()
     candidates = []
 
     for label, subtag, default_cat, default_lang, query in SOURCES:
@@ -194,7 +127,7 @@ def discover_candidates():
             print(f"  warning: search failed for {label}: {exc}", flush=True)
             continue
 
-        # Sort by view_count descending so most-viewed, high-signal Shorts rise to the top!
+        # Sort by view_count descending so only proven, high-view, clear clips surface!
         rows.sort(key=lambda r: int(r.get("view_count") or 0), reverse=True)
 
         added = 0
@@ -213,20 +146,23 @@ def discover_candidates():
                 except (TypeError, ValueError):
                     dur_sec = None
 
-            if dur_sec is not None and (dur_sec < 10 or dur_sec > 70):
+            # Keep true short-form vertical videos (12s–68s)
+            if dur_sec is not None and (dur_sec < 12 or dur_sec > 68):
                 continue
             if dur_sec is None and not is_short_url:
                 continue
 
             title = str(row.get("title") or "").strip()
             channel = str(row.get("channel") or row.get("uploader") or label).strip()
-            if not title or "[Deleted" in title or "[Private" in title or is_excluded_or_spam(title, channel):
+            if not title or "[Deleted" in title or "[Private" in title or is_promo_or_low_quality(title, channel):
                 continue
 
             views = int(row.get("view_count") or 0)
-            lang = infer_language(title, channel, default_lang)
-            cat = infer_category(title, default_cat)
+            # Require at least 5,000 views when view_count is reported so low-quality uploads are filtered out
+            if views > 0 and views < 5000:
+                continue
 
+            lang = "ta" if (default_lang == "ta" or re.search(r"[\u0B80-\u0BFF]", f"{title} {channel}")) else "en"
             canonical_url = (
                 f"https://www.youtube.com/shorts/{vid}"
                 if is_short_url
@@ -243,7 +179,7 @@ def discover_candidates():
                     "durationLabel": f"{dur_sec // 60}:{dur_sec % 60:02d}" if dur_sec else "Short",
                     "views": views,
                     "viewsLabel": format_views(views),
-                    "category": cat,
+                    "category": default_cat,
                     "subtag": subtag,
                     "language": lang,
                     "source": label,
@@ -257,12 +193,11 @@ def discover_candidates():
             if added >= PER_SOURCE_CAP or len(candidates) >= TARGET_MAX:
                 break
 
-        print(f"  found {added} new high-view shorts (total: {len(candidates)})", flush=True)
+        print(f"  found {added} high-view visual shorts (total: {len(candidates)})", flush=True)
         if len(candidates) >= TARGET_MAX:
             break
 
-    # Sort overall by language balance then view_count descending
-    candidates.sort(key=lambda c: (-int(c.get("views") or 0), c["language"], c["category"]))
+    candidates.sort(key=lambda c: (-int(c.get("views") or 0), c["subtag"], c["language"]))
     return candidates[:TARGET_MAX]
 
 
@@ -270,7 +205,9 @@ def build_curator_html(candidates, r2_count):
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     en_count = sum(1 for c in candidates if c["language"] == "en")
     ta_count = sum(1 for c in candidates if c["language"] == "ta")
+    subtags = sorted(list({c["subtag"] for c in candidates}))
     data_json = json.dumps(candidates, ensure_ascii=False).replace("</", "<\\/")
+    subtags_json = json.dumps(subtags, ensure_ascii=False)
     upload_cmd = (
         f"python3 {os.path.join(SCRIPT_DIR, 'upload_reels_r2.py')} ~/Downloads/approved-reels.txt"
     )
@@ -280,7 +217,7 @@ def build_curator_html(candidates, r2_count):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HeartClear · Fresh HD Reels Curator (EN + தமிழ்)</title>
+  <title>HeartClear · Backyard DIY, Gardening &amp; Ancient Wonders Curator</title>
   <style>
     :root {{
       --bg: #0A0C0E;
@@ -474,18 +411,6 @@ def build_curator_html(candidates, r2_count):
       font-size: 11px;
       font-weight: 700;
     }}
-    .hd-badge {{
-      position: absolute;
-      right: 10px;
-      top: 10px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(29, 185, 84, 0.22);
-      border: 1px solid rgba(29, 185, 84, 0.55);
-      color: #6EE7B7;
-      font-size: 10.5px;
-      font-weight: 700;
-    }}
     .body {{ padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }}
     .title {{
       margin: 0;
@@ -538,14 +463,13 @@ def build_curator_html(candidates, r2_count):
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>HeartClear · Fresh HD Reels Curator (EN + தமிழ்)</h1>
-      <p>100% NEW high-view Shorts (Zero Chopra, Zero already-live duplicates) &middot; Human &amp; Mind, Nature, Awareness, Cooking, Habits &amp; Innovation &middot; {html.escape(generated_at)}</p>
+      <h1>HeartClear · Backyard DIY, Gardening &amp; Ancient Wonders</h1>
+      <p>Inspiring visual Shorts for parents (Zero ads/promos) &middot; Preview inline &amp; approve only what you love &middot; {html.escape(generated_at)}</p>
     </div>
     <div class="stats">
       <span class="stat-pill">Live in R2: <strong>{r2_count} reels</strong></span>
-      <span class="stat-pill">New Choices: <strong>{len(candidates)}</strong> ({en_count} EN · {ta_count} தமிழ்)</span>
+      <span class="stat-pill">Fresh Choices: <strong>{len(candidates)}</strong> ({en_count} EN · {ta_count} தமிழ்)</span>
       <span class="stat-pill stat-pill--accent">Approved: <strong id="approvedCount">0</strong></span>
-      <button type="button" class="btn" id="selectVisibleBtn">Approve Visible</button>
       <button type="button" class="btn" id="clearAllBtn">Clear</button>
       <button type="button" class="btn btn--primary" id="exportBtn">Export Approved List</button>
     </div>
@@ -554,7 +478,7 @@ def build_curator_html(candidates, r2_count):
   <main class="wrap">
     <div class="filter-row" id="filterBar"></div>
     <div class="cmd-box">
-      <span>Tick your favorites and click <strong>Export Approved List</strong> (downloads <code>approved-reels.txt</code>), then run:</span>
+      <span>Preview any clip, tick <strong>Approve</strong>, then click <strong>Export Approved List</strong> (downloads <code>approved-reels.txt</code>) and run:</span>
       <code>{html.escape(upload_cmd)}</code>
     </div>
     <div class="grid" id="grid"></div>
@@ -562,20 +486,21 @@ def build_curator_html(candidates, r2_count):
 
   <script>
     const CANDIDATES = {data_json};
+    const SUBTAGS = {subtags_json};
     const CATEGORIES = ['meditation', 'consciousness', 'awareness', 'life', 'nature'];
     const CAT_LABELS = {{
       meditation: 'Meditation',
       consciousness: 'Consciousness',
       awareness: 'Awareness',
-      life: 'Human · Cooking · Habits · Innovation',
-      nature: 'Nature'
+      life: 'Life & DIY',
+      nature: 'Nature & Garden'
     }};
-    const STORAGE_KEY = 'hc_curator_approved_v3';
-    const SKIP_KEY = 'hc_curator_skipped_v3';
-    const OVERRIDES_KEY = 'hc_curator_overrides_v3';
+    const STORAGE_KEY = 'hc_curator_approved_v4';
+    const SKIP_KEY = 'hc_curator_skipped_v4';
+    const OVERRIDES_KEY = 'hc_curator_overrides_v4';
 
     let activeLang = 'all';
-    let activeCat = 'all';
+    let activeSub = 'all';
     const approved = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
     const skipped = new Set(JSON.parse(localStorage.getItem(SKIP_KEY) || '[]'));
     const overrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{{}}');
@@ -597,7 +522,7 @@ def build_curator_html(candidates, r2_count):
     function visibleItems() {{
       return CANDIDATES.filter(c => {{
         if (activeLang !== 'all' && getLang(c) !== activeLang) return false;
-        if (activeCat !== 'all' && getCat(c) !== activeCat) return false;
+        if (activeSub !== 'all' && c.subtag !== activeSub) return false;
         return true;
       }});
     }}
@@ -614,20 +539,20 @@ def build_curator_html(candidates, r2_count):
         return `<button type="button" class="chip ${{activeLang === l.id ? 'is-active' : ''}}" data-lang="${{l.id}}">${{esc(l.label)}} (${{count}})</button>`;
       }}).join('');
 
-      const cats = [{{ id: 'all', label: 'All Topics' }}, ...CATEGORIES.map(id => ({{ id, label: CAT_LABELS[id] }}))];
-      const catHtml = cats.map(ct => {{
-        const count = ct.id === 'all'
+      const subs = ['all', ...SUBTAGS];
+      const subHtml = subs.map(st => {{
+        const count = st === 'all'
           ? CANDIDATES.filter(c => activeLang === 'all' || getLang(c) === activeLang).length
-          : CANDIDATES.filter(c => (activeLang === 'all' || getLang(c) === activeLang) && getCat(c) === ct.id).length;
-        return `<button type="button" class="chip ${{activeCat === ct.id ? 'is-active' : ''}}" data-cat="${{ct.id}}">${{esc(ct.label)}} (${{count}})</button>`;
+          : CANDIDATES.filter(c => (activeLang === 'all' || getLang(c) === activeLang) && c.subtag === st).length;
+        return `<button type="button" class="chip ${{activeSub === st ? 'is-active' : ''}}" data-sub="${{esc(st)}}">${{st === 'all' ? 'All Themes' : esc(st)}} (${{count}})</button>`;
       }}).join('');
 
-      bar.innerHTML = langHtml + '<span class="filter-sep"></span>' + catHtml;
+      bar.innerHTML = langHtml + '<span class="filter-sep"></span>' + subHtml;
       bar.querySelectorAll('[data-lang]').forEach(btn => {{
         btn.addEventListener('click', () => {{ activeLang = btn.dataset.lang; renderFilters(); renderGrid(); }});
       }});
-      bar.querySelectorAll('[data-cat]').forEach(btn => {{
-        btn.addEventListener('click', () => {{ activeCat = btn.dataset.cat; renderFilters(); renderGrid(); }});
+      bar.querySelectorAll('[data-sub]').forEach(btn => {{
+        btn.addEventListener('click', () => {{ activeSub = btn.dataset.sub; renderFilters(); renderGrid(); }});
       }});
     }}
 
@@ -648,8 +573,7 @@ def build_curator_html(candidates, r2_count):
                 <span class="play-circle">&#9654;</span>
                 <span>Preview Short</span>
               </button>
-              <span class="lang-badge">${{curLang === 'ta' ? 'தமிழ்' : 'EN'}} &middot; ${{esc(c.subtag || curCat)}}</span>
-              <span class="hd-badge">720p HD</span>
+              <span class="lang-badge">${{curLang === 'ta' ? 'தமிழ்' : 'EN'}} &middot; ${{esc(c.subtag)}}</span>
               ${{c.viewsLabel ? `<span class="views-badge">${{esc(c.viewsLabel)}}</span>` : ''}}
               <span class="dur-badge">${{esc(c.durationLabel)}}</span>
             </div>
@@ -692,7 +616,6 @@ def build_curator_html(candidates, r2_count):
           const id = sel.dataset.editCat;
           overrides[id] = {{ ...(overrides[id] || {{}}), category: sel.value }};
           persist();
-          renderFilters();
         }});
       }});
       grid.querySelectorAll('[data-edit-lang]').forEach(sel => {{
@@ -724,11 +647,6 @@ def build_curator_html(candidates, r2_count):
       }});
     }}
 
-    document.getElementById('selectVisibleBtn').addEventListener('click', () => {{
-      visibleItems().forEach(c => {{ approved.add(c.id); skipped.delete(c.id); }});
-      persist();
-      renderGrid();
-    }});
     document.getElementById('clearAllBtn').addEventListener('click', () => {{
       approved.clear(); skipped.clear(); persist(); renderGrid();
     }});
@@ -736,7 +654,7 @@ def build_curator_html(candidates, r2_count):
       const chosen = CANDIDATES.filter(c => approved.has(c.id));
       if (!chosen.length) {{ alert('Tick at least one reel to Approve before exporting.'); return; }}
       const lines = [
-        '# HeartClear Approved Conscious Reels (Fresh HD Batch)',
+        '# HeartClear Approved Parent-Friendly Reels',
         '# Format: URL | Title | category | language',
         ...chosen.map(c => `${{c.url}} | ${{c.title.replace(/\\|/g, '-')}} | ${{getCat(c)}} | ${{getLang(c)}}`)
       ];
@@ -780,7 +698,7 @@ def main():
     page = build_curator_html(candidates, r2_count)
     with open(OUT_HTML, "w", encoding="utf-8") as f:
         f.write(page)
-    print(f"Saved {len(candidates)} NEW candidates ({en_n} EN, {ta_n} TA) -> {OUT_JSON}")
+    print(f"Saved {len(candidates)} curated candidates ({en_n} EN, {ta_n} TA) -> {OUT_JSON}")
     print(f"Generated review page -> {OUT_HTML}")
 
 
