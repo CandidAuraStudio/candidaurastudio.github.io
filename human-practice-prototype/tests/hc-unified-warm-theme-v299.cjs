@@ -133,10 +133,31 @@ assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=338'/);
 assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=338'/);
 assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=338'/);
 
-// 6a. Reels privacy quarantine: public fallback manifest must be empty (0 unvetted personal reels)
+// 6a. Reels privacy quarantine & strict manifest validator (fails on duplicate URLs or quarantined filenames)
 const reelsFallback = JSON.parse(read('hc-reels-direct-sources-v1.json'));
-assert.equal(reelsFallback.quarantined, true, 'Public reels fallback manifest must be marked quarantined');
+const QUARANTINED_REEL_RE = /(?:^|\/)(?:reel-0(?:0[1-9]|[12]\d|3[0-2])(?:\.mp4)?|01_reel_10_car|white[-_\s]?shirt|VID[-_ ]202608(?:19|20)|lv[-_ ]0[-_ ]20260822|my-talks\/)/i;
+function assertCleanReelsList(items, label) {
+  const seenUrls = new Set();
+  const seenIds = new Set();
+  for (const r of items) {
+    const id = String(r.id || '');
+    const url = String(r.url || '');
+    const title = String(r.title || '');
+    assert.ok(id && url, `${label}: entry missing id or url`);
+    assert.equal(seenIds.has(id), false, `${label}: duplicate reel id ${id}`);
+    assert.equal(seenUrls.has(url), false, `${label}: duplicate reel url ${url}`);
+    assert.equal(QUARANTINED_REEL_RE.test(id) || QUARANTINED_REEL_RE.test(url) || QUARANTINED_REEL_RE.test(title), false, `${label}: quarantined/personal clip detected (${id} / ${url})`);
+    seenIds.add(id);
+    seenUrls.add(url);
+  }
+}
+assert.equal(reelsFallback.quarantined, true, 'Public reels fallback manifest must remain quarantined until manual approval');
 assert.equal(reelsFallback.items.length, 0, 'Public reels fallback manifest must contain 0 unvetted reels');
+assertCleanReelsList(reelsFallback.items, 'hc-reels-direct-sources-v1.json');
+
+const discoveredReels = JSON.parse(read('scripts/discovered-reels.json'));
+assert.ok(Array.isArray(discoveredReels.candidates) && discoveredReels.candidates.length >= 30, 'discovered-reels.json must contain vetted non-personal candidates');
+assertCleanReelsList(discoveredReels.candidates, 'scripts/discovered-reels.json');
 
 // 6b. R2 640-track music manifest (v2 with languages + real cover thumbnails) & 2 Awakening MP3 extracts + 7 normalized breathwork R2 URLs
 const r2Manifest = JSON.parse(read('hc-r2-music-manifest.json'));

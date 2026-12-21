@@ -118,8 +118,33 @@ def fetch_existing_manifest():
         return list(data.get("items") or [])
 
 
+QUARANTINED_REEL_RE = re.compile(
+    r"(?:^|/)(?:reel-0(?:0[1-9]|[12]\d|3[0-2])(?:\.mp4)?|01_reel_10_car|white[-_\s]?shirt|VID[-_ ]202608(?:19|20)|lv[-_ ]0[-_ ]20260822|my-talks/)",
+    re.IGNORECASE,
+)
+
+
+def validate_manifest_items(items):
+    seen_urls = set()
+    seen_ids = set()
+    for it in items:
+        rid = str(it.get("id") or "").strip()
+        url = str(it.get("url") or "").strip()
+        title = str(it.get("title") or "").strip()
+        if not rid or not url:
+            raise ValueError(f"Manifest entry missing id or url: {it}")
+        if rid in seen_ids:
+            raise ValueError(f"Duplicate reel id detected: {rid}")
+        if url in seen_urls:
+            raise ValueError(f"Duplicate reel url detected: {url}")
+        if QUARANTINED_REEL_RE.search(rid) or QUARANTINED_REEL_RE.search(url) or QUARANTINED_REEL_RE.search(title):
+            raise ValueError(f"Quarantined/personal reel blocked from manifest: {rid} ({url})")
+        seen_ids.add(rid)
+        seen_urls.add(url)
+
+
 def next_reel_number(items):
-    max_num = 0
+    max_num = 100
     for it in items:
         m = re.search(r"reel-(\d+)", str(it.get("id") or ""))
         if m:
@@ -251,9 +276,11 @@ def main():
             print("No new reels were uploaded; manifest unchanged.")
             return
 
+        validate_manifest_items(items)
         manifest_payload = {
             "schema": 3,
             "externalManifestUrl": R2_MANIFEST_URL,
+            "quarantined": False,
             "categories": ["meditation", "consciousness", "awareness", "life", "nature"],
             "languages": ["en", "ta"],
             "maxItems": 200,

@@ -3049,21 +3049,31 @@
     return 'en';
   }
 
+  const QUARANTINED_REEL_RE = /(?:^|\/)(?:reel-0(?:0[1-9]|[12]\d|3[0-2])(?:\.mp4)?|01_reel_10_car|white[-_\s]?shirt|VID[-_ ]202608(?:19|20)|lv[-_ ]0[-_ ]20260822|my-talks\/)/i;
+
   function normalizeReelsList(raw) {
     const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.items) ? raw.items : (Array.isArray(raw?.reels) ? raw.reels : []));
-    return list
-      .filter((item) => item && item.url && /^https?:\/\//i.test(String(item.url)))
-      .map((item, idx) => {
-        const title = String(item.title || ('Conscious Reel ' + (idx + 1))).replace(/_/g, ' ').trim();
-        return {
-          id: String(item.id || ('reel-' + String(idx + 1).padStart(3, '0'))),
-          title,
-          category: normalizeReelCategory(item.category, title),
-          language: normalizeReelLanguage(item.language, title),
-          url: String(item.url),
-          type: String(item.type || 'video/mp4')
-        };
+    const seenUrls = new Set();
+    const out = [];
+    for (let idx = 0; idx < list.length; idx += 1) {
+      const item = list[idx];
+      if (!item || !item.url || !/^https?:\/\//i.test(String(item.url))) continue;
+      const url = String(item.url).trim();
+      const id = String(item.id || ('reel-' + String(idx + 101).padStart(3, '0'))).trim();
+      const title = String(item.title || ('Conscious Reel ' + (idx + 1))).replace(/_/g, ' ').trim();
+      if (seenUrls.has(url)) continue;
+      if (QUARANTINED_REEL_RE.test(id) || QUARANTINED_REEL_RE.test(url) || QUARANTINED_REEL_RE.test(title)) continue;
+      seenUrls.add(url);
+      out.push({
+        id,
+        title,
+        category: normalizeReelCategory(item.category, title),
+        language: normalizeReelLanguage(item.language, title),
+        url,
+        type: String(item.type || 'video/mp4')
       });
+    }
+    return out;
   }
 
   function syncReelsFilterPills() {
