@@ -190,7 +190,7 @@ def compress_video(src_path, dst_path):
         "-preset",
         "medium",
         "-crf",
-        "24",
+        "26",
         "-pix_fmt",
         "yuv420p",
         "-c:a",

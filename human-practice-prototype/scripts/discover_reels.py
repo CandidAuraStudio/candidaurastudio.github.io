@@ -45,10 +45,12 @@ SOURCES = [
     ("Eckhart Tolle", "Mindful Philosophy", "meditation", "en", "https://www.youtube.com/@EckhartTolle/shorts"),
     ("The School of Life", "Mindful Philosophy", "awareness", "en", "https://www.youtube.com/@theschooloflifetv/shorts"),
     ("Sadhguru Tamil", "Mindful Philosophy", "meditation", "ta", "https://www.youtube.com/@SadhguruTamil/shorts"),
-    # --- 5. TAMIL HERITAGE ---
-    ("Praveen Mohan Tamil (Ancient Temples)", "Tamil Heritage", "consciousness", "ta", "https://www.youtube.com/@PraveenMohanTamil/shorts"),
-    ("Tamil Pokkisham (Heritage)", "Tamil Heritage", "awareness", "ta", "https://www.youtube.com/@TamilPokkisham/shorts"),
-    ("Village Cooking & Tamil Roots", "Tamil Heritage", "life", "ta", "https://www.youtube.com/@VillageCookingChannel/shorts"),
+    # --- 5. TAMIL HERITAGE & MUSIC ---
+    ("Praveen Mohan Tamil (Ancient Temples)", "Tamil Heritage & Music", "consciousness", "ta", "https://www.youtube.com/@PraveenMohanTamil/shorts"),
+    ("Tamil Pokkisham (Heritage)", "Tamil Heritage & Music", "awareness", "ta", "https://www.youtube.com/@TamilPokkisham/shorts"),
+    ("Village Cooking & Tamil Roots", "Tamil Heritage & Music", "life", "ta", "https://www.youtube.com/@VillageCookingChannel/shorts"),
+    ("Sony Music South (Tamil Classics)", "Tamil Heritage & Music", "life", "ta", "https://www.youtube.com/@SonyMusicSouth/shorts"),
+    ("Think Music India (Tamil)", "Tamil Heritage & Music", "life", "ta", "https://www.youtube.com/@ThinkMusicIndia/shorts"),
 ]
 
 PROMO_OR_SPAM_RE = re.compile(
@@ -59,7 +61,8 @@ PROMO_OR_SPAM_RE = re.compile(
     re.IGNORECASE,
 )
 
-PER_SOURCE_CAP = 7
+PILLAR_CAP = 20
+PER_SOURCE_CAP = 10
 TARGET_MAX = 100
 
 
@@ -123,8 +126,11 @@ def run_yt_search(query):
 def discover_candidates():
     seen_ids = set()
     candidates = []
+    pillar_counts = {}
 
     for label, subtag, default_cat, default_lang, query in SOURCES:
+        if pillar_counts.get(subtag, 0) >= PILLAR_CAP:
+            continue
         print(f"Searching [{default_lang.upper()} · {subtag}] {label}...", flush=True)
         try:
             rows = run_yt_search(query)
@@ -195,7 +201,8 @@ def discover_candidates():
                 }
             )
             added += 1
-            if added >= PER_SOURCE_CAP or len(candidates) >= TARGET_MAX:
+            pillar_counts[subtag] = pillar_counts.get(subtag, 0) + 1
+            if added >= PER_SOURCE_CAP or pillar_counts[subtag] >= PILLAR_CAP or len(candidates) >= TARGET_MAX:
                 break
 
         print(f"  found {added} high-view visual shorts (total: {len(candidates)})", flush=True)
