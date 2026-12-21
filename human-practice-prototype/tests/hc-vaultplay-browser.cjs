@@ -81,13 +81,13 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       // Verify 3 Home Screen Routine Cards (Morning / Daily / Evening)
       assert.equal(await page.locator('.vp-routine-card').count(), 3, 'Home must display 3 routine cards');
 
-      // Wait for full hydration (640 R2 Music + Scriptures + Shadows + 28-chapter Human)
+      // Wait for full hydration (640 R2 Music + HeartClear Sound Lab/Breathwork + Scriptures + Shadows + 28-chapter Human)
       await page.waitForFunction(() => {
         const allEl = document.querySelector('.vp-sidebar [data-count-for="all"]');
         const musEl = document.querySelector('.vp-sidebar [data-count-for="music"]');
         const abEl = document.querySelector('.vp-sidebar [data-count-for="audiobooks"]');
         const scrEl = document.querySelector('.vp-sidebar [data-count-for="scriptures"]');
-        return allEl && Number(allEl.textContent.trim()) >= 1000 && musEl && Number(musEl.textContent.trim()) >= 660 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 182;
+        return allEl && Number(allEl.textContent.trim()) >= 1000 && musEl && Number(musEl.textContent.trim()) === 640 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 182;
       });
 
       // Launch Morning Practice primary routine card -> updates bottom player & Listening History
@@ -103,13 +103,44 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('#vpPortalOverlay').waitFor({ state: 'hidden' });
 
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
+      assert.equal(await page.locator('#vpSectionSubtitle').innerText(), '640 songs · Language & Playlist Library');
       assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'HeartClear', 'Switch pill must say HeartClear when inside Music');
       assert.equal(await page.locator('#vpLoginGate').isVisible(), false, 'VaultPlay must never prompt a second login');
-      assert.ok((await page.locator('.vp-tr').count()) >= 21, 'VaultPlay must list all 21 worldwide HTTPS tracks');
 
-      // Filter Nature sounds (all 12), play a local track, and verify audio keeps playing seamlessly across 1-click Switch AND 2-Bubble Portal!
-      await page.locator('[data-filter-type="music"][data-filter-val="nature"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 12, 'Nature filter must show all 12 CC0 nature sounds');
+      // Verify ZERO Ambient/Flute/Nature/432Hz pills in Music, Latest active by default, and real cover image at row #1
+      const musicPillsText = await page.locator('.vp-music-toolbar .vp-filters').innerText();
+      assert.equal(/Ambient|Flute|Nature|432Hz/i.test(musicPillsText), false, 'Music tab must NOT show Ambient/Flute/Nature/432Hz pills: ' + musicPillsText);
+      assert.match(musicPillsText, /Latest/);
+      assert.match(musicPillsText, /Tamil \(242\)/);
+      assert.match(musicPillsText, /Hindi \(64\)/);
+      assert.match(musicPillsText, /English \(78\)/);
+      assert.equal(
+        await page.locator('[data-filter-type="music"][data-filter-val="latest"]').evaluate((el) => el.classList.contains('is-active')),
+        true,
+        'Music tab must default to Latest active'
+      );
+      const row1CoverSrc = await page.locator('.vp-tr').first().locator('img.vp-row-cover').getAttribute('src');
+      assert.match(row1CoverSrc || '', /music-covers\/.+\.jpg$/, 'Row #1 in Music must display real embedded cover thumbnail');
+
+      // Verify Log Out button in top-right header is NEVER clipped on desktop (1280x800)
+      const deskLogoutRect = await page.evaluate(() => {
+        const r = document.getElementById('vpTopLogoutBtn').getBoundingClientRect();
+        return { right: r.right, left: r.left, width: r.width, innerWidth: window.innerWidth };
+      });
+      assert.ok(deskLogoutRect.width > 40 && deskLogoutRect.right <= deskLogoutRect.innerWidth - 2, 'Desktop Log Out clipped: ' + JSON.stringify(deskLogoutRect));
+
+      // Verify Tamil language pill filters cleanly to 242 Tamil songs
+      await page.locator('[data-filter-type="music"][data-filter-val="lang:Tamil"]').click();
+      assert.match(await page.locator('#vpSectionSubtitle').innerText(), /^242 songs/);
+      await page.locator('[data-filter-type="music"][data-filter-val="latest"]').click();
+
+      // Verify "Add My Own Songs" local phone import into IndexedDB -> play it & test uninterrupted audio across 1-click Switch & 2-Bubble Portal!
+      const pathMod = require('node:path');
+      const sampleMp3 = pathMod.resolve(__dirname, '../media/HeartClear_DeepSleep_Stillness_2min_PREVIEW.mp3');
+      await page.locator('#vpAddSongsInput').setInputFiles(sampleMp3);
+      await page.waitForFunction(() => window.hcApp.getState().userSongs.length === 1);
+      assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Imported local song must appear in My Songs');
+
       await page.locator('.vp-tr').first().click();
       await page.waitForFunction(() => Boolean(window.hcApp.audioEl.src) && !window.hcApp.audioEl.paused);
       const playingSrcBeforeSwitch = await page.evaluate(() => window.hcApp.audioEl.src);
@@ -133,29 +164,12 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('#vpPortalOverlay').waitFor({ state: 'hidden' });
       assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Returning from Portal must keep audio playing');
 
-      // Save a track to offline media cache (IndexedDB + heartclear-media-v1) & add to My Playlist
-      await page.locator('[data-filter-type="music"][data-filter-val="nature"]').click();
+      // Verify + Playlist on an R2 song & Unified Search (R2 catalog first + Live Free Audius results below with Play, + Playlist, Save Offline)
+      await page.locator('[data-filter-type="music"][data-filter-val="latest"]').click();
       const firstPlBtn = page.locator('.vp-tr .vp-pl-btn').first();
       await firstPlBtn.click();
       assert.equal(await firstPlBtn.evaluate((el) => el.classList.contains('is-saved')), true, '+ Playlist must add track');
 
-      const firstSaveBtn = page.locator('.vp-tr .vp-save-btn').first();
-      await firstSaveBtn.click();
-      await page.waitForFunction(() => document.querySelector('.vp-tr .vp-save-btn')?.classList.contains('is-saved'));
-      const offlineCounts = await page.evaluate(async () => {
-        const c = await caches.open('heartclear-media-v1');
-        return { cacheKeys: (await c.keys()).length, idbSaved: window.hcApp.getState().offlineIdbMap.size };
-      });
-      assert.ok(offlineCounts.cacheKeys >= 1 && offlineCounts.idbSaved >= 1, 'Offline save must persist track in Cache API and IndexedDB');
-
-      // Verify "Add My Own Songs" local phone import into IndexedDB
-      const pathMod = require('node:path');
-      const sampleMp3 = pathMod.resolve(__dirname, '../media/HeartClear_DeepSleep_Stillness_2min_PREVIEW.mp3');
-      await page.locator('#vpAddSongsInput').setInputFiles(sampleMp3);
-      await page.waitForFunction(() => window.hcApp.getState().userSongs.length === 1);
-      assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Imported local song must appear in My Songs');
-
-      // Verify Unified Search: R2 catalog first + Live Free Audius results below with Play, + Playlist, Save Offline
       await page.locator('#vpSearchInput').fill('rahman');
       assert.ok((await page.locator('.vp-tr[data-row-idx]').count()) >= 1, 'Search must match R2 AR Rahman tracks');
       await page.locator('#vpAudiusSection [data-audius-idx="0"]').waitFor({ state: 'visible' });
@@ -165,8 +179,21 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.waitForFunction(() => window.hcApp.getState().offlineIdbMap.has('audius-audiusMock01'));
       await page.locator('#vpSearchClear').click();
 
-      // Switch back to HeartClear via sidebar switcher
-      await page.locator('.vp-sidebar [data-mode-switch="heartclear"]').click();
+      // Switch back to HeartClear -> verify 12 Nature sounds live inside Breathwork/Sound Lab & Save Offline persists to Cache API + IndexedDB
+      await page.locator('.vp-sidebar [data-nav="breathwork"]').click();
+      await page.locator('[data-filter-type="med"][data-filter-val="nature"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 12, 'All 12 Nature sounds must live inside HeartClear Breathwork -> Nature');
+      const firstSaveBtn = page.locator('.vp-tr .vp-save-btn').first();
+      await firstSaveBtn.click();
+      await page.waitForFunction(() => document.querySelector('.vp-tr .vp-save-btn')?.classList.contains('is-saved'));
+      const offlineCounts = await page.evaluate(async () => {
+        const c = await caches.open('heartclear-media-v1');
+        return { cacheKeys: (await c.keys()).length, idbSaved: window.hcApp.getState().offlineIdbMap.size };
+      });
+      assert.ok(offlineCounts.cacheKeys >= 1 && offlineCounts.idbSaved >= 1, 'Offline save must persist track in Cache API and IndexedDB');
+
+      // Switch back to Home via sidebar
+      await page.locator('.vp-sidebar [data-nav="home"]').click();
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
 
       // Breathwork: verify Breathing Sessions 1-10 filter
@@ -329,19 +356,29 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.equal(await page.locator('.vp-routine-card').count(), 3);
       assert.equal(await page.locator('video').count(), 0);
 
-      // Mobile: tap 1-click Switch pill -> Music, play a local track, switch back to HeartClear & open 2-Bubble Portal (audio keeps playing!)
+      // Mobile: tap 1-click Switch pill -> Music (640 real songs, real cover at row #1, Log Out never clipped)
       assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'Music');
       await page.locator('#vpQuickSwitchBtn').click();
+      await page.waitForFunction(() => document.querySelectorAll('.vp-tr').length >= 100);
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
       assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'HeartClear');
-      assert.ok((await page.locator('.vp-tr').count()) >= 21);
+      const mobCoverSrc = await page.locator('.vp-tr').first().locator('img.vp-row-cover').getAttribute('src');
+      assert.match(mobCoverSrc || '', /music-covers\/.+\.jpg$/, 'Mobile row #1 must display real cover thumbnail');
 
-      await page.locator('[data-filter-type="music"][data-filter-val="nature"]').click();
+      const mobLogoutRect = await page.evaluate(() => {
+        const r = document.getElementById('vpTopLogoutBtn').getBoundingClientRect();
+        return { right: r.right, width: r.width, innerWidth: window.innerWidth };
+      });
+      assert.ok(mobLogoutRect.width >= 24 && mobLogoutRect.right <= mobLogoutRect.innerWidth - 2, 'Mobile Log Out clipped: ' + JSON.stringify(mobLogoutRect));
+
+      // Play a local HeartClear Nature track via Breathwork -> switch to Music & open 2-Bubble Portal (audio keeps playing!)
+      await page.locator('.vp-mobile-nav [data-nav="breathwork"]').click();
+      await page.locator('[data-filter-type="med"][data-filter-val="nature"]').click();
       await page.locator('.vp-tr').first().click();
       await page.waitForFunction(() => Boolean(window.hcApp.audioEl.src) && !window.hcApp.audioEl.paused);
 
       await page.locator('#vpQuickSwitchBtn').click();
-      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home');
+      assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
       assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Mobile 1-click switch must keep audio playing');
 
       await page.locator('#vpPortalOpenBtn').click();

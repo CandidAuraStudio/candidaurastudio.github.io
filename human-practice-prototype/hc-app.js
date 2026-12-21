@@ -4,9 +4,9 @@
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=333';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=333';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=333';
+  const CATALOG_URL = './hc-content-catalog.json?v=334';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=334';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=334';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
   const IDB_NAME = 'heartclear-offline-music-v1';
@@ -39,22 +39,23 @@
 
   const SECTION_META = {
     home: { title: 'Home', desc: 'Daily routines & listening history' },
-    all: { title: 'All Library', desc: 'audio tracks, scriptures & books' },
-    breathwork: { title: 'Breathwork', desc: 'clean vocal sessions 1–10 & guided audio' },
-    music: { title: 'VaultPlay', desc: 'ambient, flute, 12 nature sounds & 432Hz' },
+    all: { title: 'All Library', desc: 'songs, breathwork, scriptures & books' },
+    breathwork: { title: 'Breathwork', desc: 'clean vocal sessions 1–10, Sound Lab & nature' },
+    music: { title: 'VaultPlay', desc: 'songs · Language & Playlist Library' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible & Bhagavad Gita' },
     audiobooks: { title: 'Audiobooks', desc: 'Human (28 ch) & Shadows of Truth (120 ch)' },
     read: { title: 'Read', desc: 'interactive books & letters' },
     settings: { title: 'Settings', desc: 'Account, offline media & app preferences' }
   };
 
-  const MUSIC_GROUP_LABELS = {
-    'r2-library': 'R2 Library',
+  const SOUNDLAB_GROUP_LABELS = {
     ambient: 'Ambient',
     flute: 'Flute',
     nature: 'Nature',
     om: '432Hz Om'
   };
+
+  const MUSIC_LANGUAGES = ['Tamil', 'Hindi', 'English', 'Soundtracks'];
 
   const state = {
     catalog: null,
@@ -69,7 +70,7 @@
     portalOpen: false,
     allFilter: 'all',
     medFilter: 'all',
-    musicFilter: 'all',
+    musicFilter: 'latest',
     musicPlaylistFilter: 'all',
     musicDisplayLimit: 120,
     scriptureFilter: 'all',
@@ -1615,54 +1616,58 @@
       });
     }
 
-    // 2. VaultPlay Music & 12 Nature Soundscapes (100% worldwide HTTPS, zero second login)
+    // 1b. HeartClear Sound Lab & 12 Nature Soundscapes (kept strictly in HeartClear, never in Music/VaultPlay)
     for (const t of (cat.music || [])) {
-      const grpLabel = MUSIC_GROUP_LABELS[t.group] || 'VaultPlay';
+      const grpLabel = SOUNDLAB_GROUP_LABELS[t.group] || 'Sound Lab';
       const sub = cleanMetaSubtitle(t.subtitle, t.durationLabel);
       items.push({
         id: t.id,
-        section: 'music',
+        section: 'breathwork',
         kind: 'audio',
-        subGroup: t.group || 'ambient',
+        subGroup: 'soundlab',
+        soundLabGroup: t.group || 'ambient',
         source: t.source || 'local',
         title: t.title,
         artist: grpLabel,
-        subtitle: sub || (grpLabel + ' · VaultPlay'),
-        categoryLabel: 'VaultPlay · ' + grpLabel,
-        icon: 'music',
+        subtitle: sub || (grpLabel + ' · HeartClear Sound Lab'),
+        categoryLabel: 'Sound Lab · ' + grpLabel,
+        icon: 'breath',
         duration: t.duration || 0,
         durationLabel: t.durationLabel || fmtTime(t.duration),
         url: t.url,
         coverUrl: t.coverUrl || '',
-        searchText: [t.title, t.subtitle, t.group, grpLabel, t.source, 'vaultplay music soundscape nature'].join(' ').toLowerCase()
+        searchText: [t.title, t.subtitle, t.group, grpLabel, t.source, 'heartclear sound lab meditation nature ambient flute 432hz'].join(' ').toLowerCase()
       });
     }
 
-    // 2b. Cloudflare R2 640-Track VaultPlay Music Library
+    // 2. Cloudflare R2 640-Song VaultPlay Music Library (Latest order, Language & Playlist tagged, real cover art)
     if (state.r2Music && Array.isArray(state.r2Music.tracks)) {
-      for (const rt of state.r2Music.tracks) {
+      state.r2Music.tracks.forEach((rt, idx) => {
         const plList = Array.isArray(rt.playlists) ? rt.playlists : [];
-        const primaryPl = plList[0] || 'R2 Library';
+        const primaryPl = plList[0] || 'VaultPlay';
+        const lang = rt.language || 'English';
         items.push({
           id: rt.id,
           section: 'music',
           kind: 'audio',
-          subGroup: 'r2-library',
+          subGroup: 'r2-song',
           source: 'r2',
+          language: lang,
+          latestOrder: idx,
           playlists: plList,
           title: rt.title,
           artist: rt.artist || 'VaultPlay',
           album: rt.album || '',
           subtitle: (rt.artist || 'VaultPlay') + (rt.album ? ' · ' + rt.album : ''),
-          categoryLabel: primaryPl,
+          categoryLabel: lang + ' · ' + primaryPl,
           icon: 'music',
           duration: rt.duration || 0,
           durationLabel: rt.durationLabel || fmtTime(rt.duration || 0),
           url: rt.url,
           coverUrl: rt.coverUrl || '',
-          searchText: [rt.title, rt.artist, rt.album, plList.join(' '), 'r2 music vaultplay'].join(' ').toLowerCase()
+          searchText: [rt.title, rt.artist, rt.album, lang, plList.join(' '), 'r2 music vaultplay song'].join(' ').toLowerCase()
         });
-      }
+      });
     }
 
     // 2c. User Imported Local Songs ("Add My Own Songs" in IndexedDB)
@@ -1851,9 +1856,9 @@
   function computeSectionCounts() {
     const cat = state.catalog;
     if (!cat) return {};
-    const breathCount = (cat.meditations || []).length;
+    const breathCount = (cat.meditations || []).length + (cat.music || []).length;
     const r2MusicCount = state.r2Music?.tracks?.length || cat.counts?.r2Music || 0;
-    const musicCount = (cat.music || []).length + r2MusicCount + (state.userSongs?.length || 0);
+    const musicCount = r2MusicCount + (state.userSongs?.length || 0);
     const readCount = (cat.books || []).length;
     const scriptureCount = state.scripturesData
       ? (state.scripturesData.quran?.surahs?.length || 0) +
@@ -1990,11 +1995,11 @@
         '<div class="vp-quick-grid">' +
           '<button type="button" class="vp-quick-card" data-routine-nav="breathwork">' +
             '<span class="vp-row-icon vp-row-icon--breath">' + ICONS.breath + '</span>' +
-            '<div><strong>Breathwork</strong><small>Sessions 1–10 · Clean vocal · ' + (counts.breathwork || 18) + ' tracks</small></div>' +
+            '<div><strong>Breathwork &amp; Sound Lab</strong><small>Sessions 1–10 · 12 Nature &amp; Ambient · ' + (counts.breathwork || 41) + ' tracks</small></div>' +
           '</button>' +
           '<button type="button" class="vp-quick-card" data-routine-nav="music">' +
             '<span class="vp-row-icon vp-row-icon--music">' + ICONS.music + '</span>' +
-            '<div><strong>VaultPlay Music</strong><small>Ambient, Flute &amp; 12 Nature Sounds · ' + (counts.music || 21) + ' tracks</small></div>' +
+            '<div><strong>VaultPlay Music</strong><small>Tamil, Hindi, English &amp; Playlists · ' + (counts.music || 640) + ' songs</small></div>' +
           '</button>' +
           '<button type="button" class="vp-quick-card" data-routine-nav="scriptures">' +
             '<span class="vp-row-icon">' + ICONS.scripture + '</span>' +
@@ -2091,7 +2096,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; App</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v333</strong><small>Cache: heartclear-v333-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v334</strong><small>Cache: heartclear-v334-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>Exact chapter &amp; timestamp resume saved locally</small></div>' +
           '</div>' +
@@ -2132,6 +2137,10 @@
     } else if (state.view === 'breathwork' && state.medFilter !== 'all') {
       if (state.medFilter === 'sessions') {
         list = list.filter((m) => Boolean(m.sessionNumber));
+      } else if (state.medFilter === 'soundlab') {
+        list = list.filter((m) => m.subGroup === 'soundlab');
+      } else if (state.medFilter === 'nature') {
+        list = list.filter((m) => m.soundLabGroup === 'nature');
       } else {
         list = list.filter((m) => {
           const d = m.duration || 0;
@@ -2167,10 +2176,9 @@
       }
       if (state.musicFilter === 'offline') {
         const offlineList = list.filter((t) => isSavedOffline(t.url, t.id));
-        // Also include offline-saved Audius tracks stored in IndexedDB
         const existingIds = new Set(offlineList.map((x) => x.id));
         for (const rec of state.offlineIdbMap.values()) {
-          if (!existingIds.has(rec.id)) {
+          if (!existingIds.has(rec.id) && rec.section === 'music') {
             offlineList.push({
               id: rec.id,
               section: 'music',
@@ -2194,8 +2202,18 @@
       }
       if (state.musicFilter === 'user-songs') {
         list = list.filter((t) => t.subGroup === 'user-songs');
-      } else if (state.musicFilter !== 'all') {
-        list = list.filter((t) => t.subGroup === state.musicFilter);
+      } else if (state.musicFilter.startsWith('lang:')) {
+        const targetLang = state.musicFilter.slice(5);
+        list = list.filter((t) => t.language === targetLang);
+      } else if (state.musicFilter === 'all') {
+        list = list.slice().sort((a, b) => a.title.localeCompare(b.title));
+      } else if (state.musicFilter === 'latest') {
+        // Default: newest-first (R2 songs ordered by created_at DESC, user local songs at top)
+        list = list.slice().sort((a, b) => {
+          if (a.isUserLocal && !b.isUserLocal) return -1;
+          if (!a.isUserLocal && b.isUserLocal) return 1;
+          return (a.latestOrder ?? 999999) - (b.latestOrder ?? 999999);
+        });
       }
       if (state.musicPlaylistFilter !== 'all') {
         list = list.filter((t) => Array.isArray(t.playlists) && t.playlists.includes(state.musicPlaylistFilter));
@@ -2244,15 +2262,19 @@
     }
 
     if (state.view === 'breathwork') {
+      const soundLabCount = state.allItems.filter((it) => it.section === 'breathwork' && it.subGroup === 'soundlab').length;
+      const natureCount = state.allItems.filter((it) => it.section === 'breathwork' && it.soundLabGroup === 'nature').length;
       const pills = [
         ['all', 'All'],
         ['sessions', 'Sessions 1–10 (Clean Vocal)'],
+        ['soundlab', 'Sound Lab (' + soundLabCount + ')'],
+        ['nature', 'Nature (' + natureCount + ')'],
         ['quick', '≤15m'],
         ['mid', '16–30m'],
         ['deep', '60m+']
       ];
       return (
-        '<div class="vp-filters" role="group" aria-label="Filter breathwork sessions">' +
+        '<div class="vp-filters" role="group" aria-label="Filter breathwork and sound lab">' +
           pills.map(([k, lbl]) =>
             '<button type="button" class="vp-pill' + (state.medFilter === k ? ' is-active' : '') + '" data-filter-type="med" data-filter-val="' + k + '">' + lbl + '</button>'
           ).join('') +
@@ -2262,14 +2284,19 @@
 
     if (state.view === 'music') {
       const musicItems = state.allItems.filter((it) => it.section === 'music');
+      const r2Songs = musicItems.filter((m) => m.subGroup === 'r2-song');
       const savedCount = musicItems.filter((m) => isSavedOffline(m.url, m.id)).length +
-        Array.from(state.offlineIdbMap.values()).filter((r) => !musicItems.some((m) => m.id === r.id)).length;
+        Array.from(state.offlineIdbMap.values()).filter((r) => r.section === 'music' && !musicItems.some((m) => m.id === r.id)).length;
       const mySongsCount = state.userSongs.length;
       const myPlCount = state.myPlaylist.length;
-      const pills = [['all', 'All (' + musicItems.length + ')']];
-      for (const [k, label] of Object.entries(MUSIC_GROUP_LABELS)) {
-        const count = musicItems.filter((m) => m.subGroup === k).length;
-        if (count > 0) pills.push([k, label + ' (' + count + ')']);
+
+      const pills = [
+        ['latest', 'Latest'],
+        ['all', 'All Songs (' + musicItems.length + ')']
+      ];
+      for (const lang of MUSIC_LANGUAGES) {
+        const count = r2Songs.filter((m) => m.language === lang).length;
+        if (count > 0) pills.push(['lang:' + lang, lang + ' (' + count + ')']);
       }
       pills.push(['playlist', 'My Playlist (' + myPlCount + ')']);
       pills.push(['user-songs', 'My Songs (' + mySongsCount + ')']);
@@ -2277,8 +2304,8 @@
 
       const r2Playlists = state.r2Music?.playlists || [];
       const plSelectHtml = r2Playlists.length
-        ? '<select id="vpMusicPlaylistSelect" class="vp-select" aria-label="Filter by R2 playlist">' +
-            '<option value="all"' + (state.musicPlaylistFilter === 'all' ? ' selected' : '') + '>All 11 R2 Playlists</option>' +
+        ? '<select id="vpMusicPlaylistSelect" class="vp-select" aria-label="Filter by playlist">' +
+            '<option value="all"' + (state.musicPlaylistFilter === 'all' ? ' selected' : '') + '>All ' + r2Playlists.length + ' Playlists</option>' +
             r2Playlists.map((pl) =>
               '<option value="' + esc(pl.name) + '"' + (state.musicPlaylistFilter === pl.name ? ' selected' : '') + '>' + esc(pl.name) + ' (' + pl.count + ')</option>'
             ).join('') +
@@ -2287,7 +2314,7 @@
 
       return (
         '<div class="vp-music-toolbar">' +
-          '<div class="vp-filters" role="group" aria-label="Filter VaultPlay library">' +
+          '<div class="vp-filters" role="group" aria-label="Filter Music by latest, language, or playlist">' +
             pills.map(([k, lbl]) =>
               '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
             ).join('') +
@@ -2695,7 +2722,7 @@
         else if (type === 'med') state.medFilter = val;
         else if (type === 'music') {
           state.musicFilter = val;
-          if (val !== 'r2-library' && val !== 'all') state.musicPlaylistFilter = 'all';
+          if (val !== 'latest' && val !== 'all') state.musicPlaylistFilter = 'all';
         }
         else if (type === 'scripture') state.scriptureFilter = val;
         else if (type === 'audiobook') state.audiobookFilter = val;
@@ -2707,7 +2734,7 @@
     if (plSelect) {
       plSelect.addEventListener('change', () => {
         state.musicPlaylistFilter = plSelect.value || 'all';
-        if (state.musicPlaylistFilter !== 'all') state.musicFilter = 'all';
+        if (state.musicPlaylistFilter !== 'all') state.musicFilter = 'latest';
         state.musicDisplayLimit = 250;
         renderCurrentView();
       });

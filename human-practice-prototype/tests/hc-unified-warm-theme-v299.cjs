@@ -79,9 +79,9 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v333 auto-update contract
-assert.match(html, /href="\.\/hc-app\.css\?v=333"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=333"/);
+// 6. Consolidated runtime & Service Worker v334 auto-update contract
+assert.match(html, /href="\.\/hc-app\.css\?v=334"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=334"/);
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.match(html, /href="\.\.\/launcher\.html"/);
@@ -100,23 +100,25 @@ assert.match(js, /heartclear-offline-music-v1/, 'IndexedDB offline music store m
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '333', 'App shell version must be 333');
+assert.equal(shell[1], '334', 'App shell version must be 334');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v333/);
-assert.match(sw, /const APP_CACHE='heartclear-v333-vaultplay'/);
+assert.match(html, /HeartClear · HC v334/);
+assert.match(sw, /const APP_CACHE='heartclear-v334-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=333'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=333'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=333'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=333'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=333'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=334'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=334'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=334'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=334'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=334'/);
 
-// 6b. R2 640-track music manifest & 2 Awakening MP3 extracts + 7 normalized breathwork R2 URLs
+// 6b. R2 640-track music manifest (v2 with languages + real cover thumbnails) & 2 Awakening MP3 extracts + 7 normalized breathwork R2 URLs
 const r2Manifest = JSON.parse(read('hc-r2-music-manifest.json'));
 assert.equal(r2Manifest.totalTracks, 640, 'R2 music manifest must contain all 640 VaultPlay tracks');
 assert.equal(r2Manifest.tracks.length, 640);
+assert.ok(r2Manifest.tracks.every((t) => Boolean(t.coverUrl) && Boolean(t.language)), 'Every R2 song must have coverUrl and language');
+assert.ok(Array.isArray(r2Manifest.languages) && r2Manifest.languages.length >= 3, 'R2 manifest must include language groups');
 assert.ok(r2Manifest.playlists.length >= 10, 'R2 music manifest must include VaultPlay playlists');
 assert.ok(catalog.meditations.some((m) => m.id === 'med-awakening-part-1' && m.url.endsWith('/awakening-videos/awakening-mind-part-1.mp3')));
 assert.ok(catalog.meditations.some((m) => m.id === 'med-awakening-long-98' && m.url.endsWith('/awakening-videos/awakening-long-session-98min.mp3')));

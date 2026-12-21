@@ -709,8 +709,10 @@ html.hc-booting .hc-boot-screen {
 .vp-header-nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
+  gap: 6px;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  margin-left: auto;
 }
 
 .vp-icon-pill {
@@ -1011,11 +1013,12 @@ html.hc-booting .hc-boot-screen {
   top: 0;
   z-index: 30;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 18px 0 16px;
-  background: rgba(10, 12, 14, 0.90);
+  gap: 12px 16px;
+  padding: 16px 0 14px;
+  background: rgba(10, 12, 14, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--vp-player-border);
@@ -1025,9 +1028,9 @@ html.hc-booting .hc-boot-screen {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
-  flex: 1 1 auto;
+  flex: 1 1 380px;
 }
 
 .vp-mobile-portal {
@@ -1039,6 +1042,7 @@ html.hc-booting .hc-boot-screen {
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  flex: 1 1 150px;
 }
 
 .vp-topbar-heading h1 {
@@ -1065,7 +1069,8 @@ html.hc-booting .hc-boot-screen {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 0 1 460px;
+  flex: 1 1 300px;
+  max-width: 440px;
   justify-content: flex-end;
   min-width: 0;
 }
@@ -2600,8 +2605,20 @@ html.hc-booting .hc-boot-screen {
     padding: 12px 0;
   }
 
+  .vp-topbar-left {
+    width: 100%;
+    flex: none;
+    gap: 8px;
+  }
+
+  .vp-topbar-heading {
+    flex: 1 1 100px;
+    min-width: 0;
+  }
+
   .vp-header-nav-actions {
-    gap: 6px;
+    gap: 5px;
+    flex-shrink: 0;
   }
 
   .vp-icon-pill {
