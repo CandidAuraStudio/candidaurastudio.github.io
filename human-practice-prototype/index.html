@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="HeartClear" />
   <meta name="description" content="HeartClear · Music · Reels — Unified conscious sanctuary for Breathwork, VaultPlay Music, Conscious Reels, Scriptures, Audiobooks &amp; Reading." />
   <title>HeartClear · VaultPlay</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=348" />
+  <link rel="manifest" href="./manifest.webmanifest?v=349" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=297" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=295" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=330" />
@@ -67,7 +67,7 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=348"
+    href="./hc-app.css?v=349"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -201,7 +201,7 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v348">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v349">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
@@ -286,7 +286,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v348</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v349</div>
       </div>
     </aside>
 
@@ -581,29 +581,30 @@
     </button>
   </nav>
 
-  <!-- Dual Clean Cinema Theater Modal (Zero iframe/video mounted on page load) -->
+  <!-- Minimalist Full-Bleed Cinema Theater Modal (Zero extra text/cards while playing; auto-hiding minimal HUD) -->
   <div id="vpCinemaModal" class="vp-cinema-modal" role="dialog" aria-modal="true" aria-label="Legal HD Cinema Theater" hidden>
-    <div class="vp-cinema-dialog">
-      <div class="vp-cinema-dialog-head">
-        <div class="vp-cinema-dialog-meta">
-          <span id="vpCinemaModalGroup" class="vp-kicker">Legal HD Cinema</span>
-          <h3 id="vpCinemaModalTitle" class="vp-drawer-title">Film</h3>
-          <small id="vpCinemaModalSub" class="vp-drawer-sub"></small>
-        </div>
-        <div class="vp-cinema-dialog-btns">
-          <button type="button" id="vpCinemaFullscreenBtn" class="vp-action-btn" aria-label="Toggle fullscreen">Fullscreen</button>
-          <button type="button" id="vpCinemaCloseBtn" class="vp-action-btn" aria-label="Close cinema theater">Close &times;</button>
-        </div>
-      </div>
+    <div id="vpCinemaDialog" class="vp-cinema-dialog vp-cinema-dialog--minimal">
       <div id="vpCinemaStage" class="vp-cinema-stage-16x9"></div>
-      <div class="vp-cinema-dialog-foot">
-        <div class="vp-cinema-state-actions">
-          <button type="button" id="vpCinemaWatchlistBtn" class="vp-action-btn">+ Watchlist</button>
-          <button type="button" id="vpCinemaWatchedBtn" class="vp-action-btn">Mark Watched</button>
+      <div id="vpCinemaHud" class="vp-cinema-hud" role="toolbar" aria-label="Cinema controls">
+        <div class="vp-cinema-hud-left">
+          <button type="button" id="vpCinemaPlayToggleBtn" class="vp-cinema-hud-btn" aria-label="Play or pause film" title="Play / Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zm7 0h4v14h-4z"/></svg>
+          </button>
+          <button type="button" id="vpCinemaPrevPartBtn" class="vp-cinema-hud-btn" aria-label="Previous part in series" title="Previous Part" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button type="button" id="vpCinemaNextPartBtn" class="vp-cinema-hud-btn" aria-label="Next part in series" title="Next Part" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+          </button>
         </div>
-        <div class="vp-cinema-note-row">
-          <input id="vpCinemaNoteInput" class="vp-pin-input" type="text" maxlength="160" placeholder="Private 1-line note on this film (device only)..." />
-          <button type="button" id="vpCinemaNoteSaveBtn" class="vp-play-all-btn">Save Note</button>
+        <div class="vp-cinema-hud-right">
+          <button type="button" id="vpCinemaWatchlistBtn" class="vp-cinema-hud-btn" aria-label="Toggle Watchlist bookmark" title="Bookmark to Watchlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button type="button" id="vpCinemaFullscreenBtn" class="vp-cinema-hud-btn" aria-label="Toggle fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <button type="button" id="vpCinemaCloseBtn" class="vp-cinema-hud-btn vp-cinema-hud-close" aria-label="Close cinema theater" title="Close">&times;</button>
         </div>
       </div>
     </div>
@@ -613,12 +614,12 @@
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./hc-app.js?v=348" defer></script>
+  <script src="./hc-app.js?v=349" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
       var reloading = false;
-      var reloadGuardKey = 'hc_sw_reloaded_v348';
+      var reloadGuardKey = 'hc_sw_reloaded_v349';
 
       function isMediaActive() {
         try {
@@ -643,7 +644,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=348', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=349', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }

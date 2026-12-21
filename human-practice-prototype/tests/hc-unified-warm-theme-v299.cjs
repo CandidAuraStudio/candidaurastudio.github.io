@@ -93,9 +93,10 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v348 auto-update contract (Strict Metadata Accuracy Audit)
-assert.match(html, /href="\.\/hc-app\.css\?v=348"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=348"/);
+// 6. Consolidated runtime & Service Worker v349 auto-update contract (Zero-Storage Reels Hub + Minimalist Cinema Player)
+assert.match(html, /href="\.\/hc-app\.css\?v=349"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=349"/);
+assert.match(html, /id="vpCinemaHud"/);
 assert.match(html, /id="vpBubbleCinema"/);
 assert.match(html, /id="vpCinemaModal"/);
 assert.match(js, /hc_cinema_state_v1/);
@@ -138,21 +139,29 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '348', 'App shell version must be 348');
+assert.equal(shell[1], '349', 'App shell version must be 349');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v348/);
-assert.match(sw, /const APP_CACHE='heartclear-v348-vaultplay'/);
+assert.match(html, /HeartClear · HC v349/);
+assert.match(sw, /const APP_CACHE='heartclear-v349-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=348'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=348'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=348'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=348'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=348'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=348'/);
-assert.match(sw, /'\.\/cinema-catalog\.json\?v=348'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=348'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=349'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=349'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=349'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=349'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=349'/);
+assert.match(sw, /'\.\/reels-catalog\.json\?v=349'/);
+assert.match(sw, /'\.\/reels-sources\.json\?v=349'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=349'/);
+assert.match(sw, /'\.\/cinema-catalog\.json\?v=349'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=349'/);
+
+// 6a-2. Zero-storage RSS Reels Hub catalog verification (balanced EN+TA, 0 MB R2)
+const reelsHub = JSON.parse(read('reels-catalog.json'));
+assert.ok(Array.isArray(reelsHub.items) && reelsHub.items.length >= 100, 'reels-catalog.json must have >= 100 zero-storage reels');
+assert.equal(reelsHub.storageMbOnR2, 0, 'reels-catalog.json must use 0 MB R2');
+assert.ok(reelsHub.items.some((r) => r.language === 'en') && reelsHub.items.some((r) => r.language === 'ta'), 'reels-catalog.json must include both EN and TA');
 
 // 6a. Strict Reels manifest validator (zero duplicates, zero quarantined/personal clips, reels-v2/ allowed)
 const reelsFallback = JSON.parse(read('hc-reels-direct-sources-v1.json'));

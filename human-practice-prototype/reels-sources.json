@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T16:54:55.378335Z",
+  "storageMbOnR2": 0,
+  "topics": [
+    {
+      "id": "consciousness",
+      "label": "Consciousness & Science",
+      "fullLabel": "Human Consciousness, Love & Science"
+    },
+    {
+      "id": "wisdom",
+      "label": "Soulful Wisdom",
+      "fullLabel": "Universal Soulful Wisdom"
+    },
+    {
+      "id": "gardening",
+      "label": "Gardening & DIY",
+      "fullLabel": "Backyard Gardening & Practical DIY"
+    },
+    {
+      "id": "cooking",
+      "label": "1-Min Cooking",
+      "fullLabel": "1-Minute Practical Cooking"
+    },
+    {
+      "id": "nature",
+      "label": "Nature & Wonders",
+      "fullLabel": "Nature & Ancient Wonders"
+    }
+  ],
+  "channels": [
+    {
+      "name": "The School of Life",
+      "handle": "@theschooloflifetv",
+      "channelId": "UC7IcJI8PUf5Z3zKxnZvTBog",
+      "shortsPlaylistId": "UUSH7IcJI8PUf5Z3zKxnZvTBog",
+      "topic": "consciousness",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "JcOjFeHWM7E",
+          "title": "How to Know Yourself #theschooloflife",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "UeBUkDmgCns",
+          "title": "Why do we keep buying things in the hope they’ll fix how we feel? #theschooloflife",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Einzelgänger",
+      "handle": "@Einzelganger",
+      "channelId": "UCybBViio_TH_uiFFDJuz5tg",
+      "shortsPlaylistId": "UUSHybBViio_TH_uiFFDJuz5tg",
+      "topic": "consciousness",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "itjAAF1w-yU",
+          "title": "When to Walk Away (Stoic Wisdom)",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "F-pfwEELFDI",
+          "title": "Why the world seems to fall apart",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Dr. Julie Smith",
+      "handle": "@DrJulie",
+      "channelId": "UCl8TEoIOnMq_5ntJOYMq-Zg",
+      "shortsPlaylistId": "UUSHl8TEoIOnMq_5ntJOYMq-Zg",
+      "topic": "consciousness",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "ZZKfQi59mMw",
+          "title": "If You Go Quiet Around Certain People? Watch This!",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "1ARGMSTCVQY",
+          "title": "Life Changing Tip From A Psychologist",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Madan Gowri (Explainers)",
+      "handle": "@MadanGowri",
+      "channelId": "UCY6KjrDBN_tIRFT_QNqQbRQ",
+      "shortsPlaylistId": "UUSHY6KjrDBN_tIRFT_QNqQbRQ",
+      "topic": "consciousness",
+      "language": "ta",
+      "sampleShorts": [
+        {
+          "youtubeId": "pYHHN5apFtU",
+          "title": "வண்டலூர் Zoo-வில் 5 நாட்களில் 2 புலிகள் இறப்பு! என்ன நடந்தது? 😱 | Madan Gowri 🖖🏻",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "hSduFIPlLIg",
+          "title": "முதல் முறையாக கேமராவில் சிக்கிய Baby colossal squid ! 😱 | Madan Gowri 🖖🏻",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "LMES Academy (Tamil Science)",
+      "handle": "@LMES",
+      "channelId": "UCP8nzhGMAUQ1G7NvNwaYLFw",
+      "shortsPlaylistId": "UUSHP8nzhGMAUQ1G7NvNwaYLFw",
+      "topic": "consciousness",
+      "language": "ta",
+      "sampleShorts": [
+        {
+          "youtubeId": "6e7gdwPjgoQ",
+          "title": "IS500 チタンセンターマフラー&リヤピース 近接排気騒音 音量テスト",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "DHuabTGjmhg",
+          "title": "IS500 icode×LEMSチタンマフラーリヤピース #is500 #exhaust #exhaustpipe #muffler",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Eckhart Tolle",
+      "handle": "@EckhartTolle",
+      "channelId": "UCj9fPezLH1HUh7mSo-tB1Mg",
+      "shortsPlaylistId": "UUSHj9fPezLH1HUh7mSo-tB1Mg",
+      "topic": "wisdom",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "sioAZCrUDsA",
+          "title": "One Word Changed Everything for Oprah",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "DBcepBLgHeE",
+          "title": "It Lets Go of You",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Awaken The World",
+      "handle": "@AwakenTheWorldFilm",
+      "channelId": "UCmzsYSXn3zdCsLS063oCt8w",
+      "shortsPlaylistId": "UUSHmzsYSXn3zdCsLS063oCt8w",
+      "topic": "wisdom",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "39LGUAiO3Yo",
+          "title": "Ocean and Wave Analogy - Excerpt From Samadhi Part 4 \"Sadhana\"",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "arYbXk6WU88",
+          "title": "You must be burning with a desire to find out what is true, otherwise you will only play with words",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Sadhguru Tamil",
+      "handle": "@SadhguruTamil",
+      "channelId": "UCsVCyZFXPPL_iYD8-O2UvrQ",
+      "shortsPlaylistId": "UUSHsVCyZFXPPL_iYD8-O2UvrQ",
+      "topic": "wisdom",
+      "language": "ta",
+      "sampleShorts": [
+        {
+          "youtubeId": "UrGX0xbkXAc",
+          "title": "போதைக்கு அடிமையானவரை மீட்க முடியுமா?  | How To Get Rid Of Addiction?",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "GiRRQxwIAdU",
+          "title": "கர்மாவை கரைக்க வேகமான வழி என்ன? | How to Fast Forward Your Karma?",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Tamil Pokkisham (Wisdom & Heritage)",
+      "handle": "@TamilPokkisham",
+      "channelId": "UCS84kz7Fs8bzRs6xcPY9lQQ",
+      "shortsPlaylistId": "UUSHS84kz7Fs8bzRs6xcPY9lQQ",
+      "topic": "wisdom",
+      "language": "ta",
+      "sampleShorts": [
+        {
+          "youtubeId": "YCuuTvy__Z0",
+          "title": "தமிழகத்தில் தண்ணீர் தட்டுப்பாடு | விவசாயிகளுக்கு இழப்பீடு வழங்க கோரிக்கை | Tamil Pokkisham",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "VzuFZQaTnt8",
+          "title": "Afghanistan-ஐ வெளியேற்றும் Pakistan | இரு நாடுகளையும் பிரித்த Durand Line! | Tamil Pokkisham",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Epic Gardening",
+      "handle": "@epicgardening",
+      "channelId": "UCSbyncU597LMwb3HhnAI_4w",
+      "shortsPlaylistId": "UUSHSbyncU597LMwb3HhnAI_4w",
+      "topic": "gardening",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "HOmLetFWzPM",
+          "title": "I found a way to save nursery carrots...",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "cvlsnVf8Omc",
+          "title": "I saved my peppers from winter...",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Self Sufficient Me",
+      "handle": "@SelfSufficientMe",
+      "channelId": "UCJZTjBlrnDHYmf0F-eYXA3Q",
+      "shortsPlaylistId": "UUSHJZTjBlrnDHYmf0F-eYXA3Q",
+      "topic": "gardening",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "Z6GGVBeUKG0",
+          "title": "Why Peaches Don't Taste Like They Used To?",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "LYi32sXsEsc",
+          "title": "Biggest Mistake When Watering Tomatoes",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "GrowVeg",
+      "handle": "@growveg",
+      "channelId": "UC9r61qohBg1qgGty4_WzojA",
+      "shortsPlaylistId": "UUSH9r61qohBg1qgGty4_WzojA",
+      "topic": "gardening",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "1UAWCxWfj-I",
+          "title": "The Easiest Way to Grow Onions",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "xocZeuBcu9U",
+          "title": "Sow These Seeds in April",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Creative Explained (Plants)",
+      "handle": "@creative_explained",
+      "channelId": "UC1gUkqb3oV__jVRY53lpZrg",
+      "shortsPlaylistId": "UUSH1gUkqb3oV__jVRY53lpZrg",
+      "topic": "gardening",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "cSYghU4gVvo",
+          "title": "How to fix carpet and mattress stains with 3 ingredients | creative explained",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "W6QCjvMzMtc",
+          "title": "How to upcycle pine needles | creative explained",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Ethan Chlebowski",
+      "handle": "@EthanChlebowski",
+      "channelId": "UCDq5v10l4wkV5-ZBIJJFbzQ",
+      "shortsPlaylistId": "UUSHDq5v10l4wkV5-ZBIJJFbzQ",
+      "topic": "cooking",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "8q7hK8_s16k",
+          "title": "Why I stopped eating so much rice.",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "TfWKzr2wr-g",
+          "title": "Most people don’t realize this.",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Village Cooking Channel",
+      "handle": "@VillageCookingChannel",
+      "channelId": "UCk3JZr7eS3pg5AGEvBdEvFg",
+      "shortsPlaylistId": "UUSHk3JZr7eS3pg5AGEvBdEvFg",
+      "topic": "cooking",
+      "language": "ta",
+      "sampleShorts": [
+        {
+          "youtubeId": "UIbFUJfLPII",
+          "title": "DOSA | Traditional Ghee Dosa Recipe Cooking in Village | Village Cooking Channel #Shorts",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "HomeCookingShow (Tamil/EN)",
+      "handle": "@HomeCookingShow",
+      "channelId": "UCLu1jSLRGzVgOsViFic42Gg",
+      "shortsPlaylistId": "UUSHLu1jSLRGzVgOsViFic42Gg",
+      "topic": "cooking",
+      "language": "ta",
+      "sampleShorts": [
+        {
+          "youtubeId": "TWlFsQXvAZY",
+          "title": "Chocolate Truffles 4 Ways | Perfect Little Treats!",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "J31826vkT40",
+          "title": "Eggless Chocolate Brownie | Rich, Chocolatey & Delicious!",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "BBC Earth",
+      "handle": "@bbcearth",
+      "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+      "shortsPlaylistId": "UUSHwmZiChSryoWQCZMIQezgTg",
+      "topic": "nature",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "eYQqNGKv4Tc",
+          "title": "What happens when whales and humans compete for the same food? 🤔🐳 #BluePlanet3",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "hjRxVjVK6kI",
+          "title": "Surrounded by over 100 whales in some of the roughest oceans on Earth 🌊 🐋 #BluePlanetIII #Shorts",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "National Geographic",
+      "handle": "@NatGeo",
+      "channelId": "UCpVm7bg6pXKo1Pr6k5kxG9A",
+      "shortsPlaylistId": "UUSHpVm7bg6pXKo1Pr6k5kxG9A",
+      "topic": "nature",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "sxicv91axjg",
+          "title": "Paid content for @VisitQatar",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "5sI0GF9YvW4",
+          "title": "Scientists Found Fish Getting High At The Bottom of Antarctica. Ocean Unknown Ep 2 out now!",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Smithsonian Channel",
+      "handle": "@SmithsonianChannel",
+      "channelId": "UCWqPRUsJlZaDp-PVbqEch9g",
+      "shortsPlaylistId": "UUSHWqPRUsJlZaDp-PVbqEch9g",
+      "topic": "nature",
+      "language": "en",
+      "sampleShorts": [
+        {
+          "youtubeId": "ZmpTRVm7P0I",
+          "title": "Fast facts: What we know about Stonehenge | Smithsonian Channel #Shorts",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "gtSLh5HG6Hc",
+          "title": "Crime & punishment in Pompeii | Smithsonian Channel #Shorts",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    },
+    {
+      "name": "Praveen Mohan Tamil (Ancient Temples)",
+      "handle": "@PraveenMohanTamil",
+      "channelId": "UCJ0J7L71A3weQruJpv1J3QA",
+      "shortsPlaylistId": "UUSHJ0J7L71A3weQruJpv1J3QA",
+      "topic": "nature",
+      "language": "ta",
+      "sampleShorts": [
+        {
+          "youtubeId": "inGD0PGJlDI",
+          "title": "இங்கிலாந்தின் மறைக்கப்பட்ட மர்மங்கள்!",
+          "views": 0,
+          "durationSec": null
+        },
+        {
+          "youtubeId": "uv5tVnJQz2M",
+          "title": "உலகத்தையே குழப்புற இங்கிலாந்தின் மர்மம்! 😲",
+          "views": 0,
+          "durationSec": null
+        }
+      ]
+    }
+  ]
+}

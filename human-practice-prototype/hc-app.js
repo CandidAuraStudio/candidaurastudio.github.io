@@ -1,18 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v348) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v349) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=348';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=348';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=348';
-  const CINEMA_URL = './cinema-catalog.json?v=348';
+  const CATALOG_URL = './hc-content-catalog.json?v=349';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=349';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=349';
+  const CINEMA_URL = './cinema-catalog.json?v=349';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=348';
+  const NEWS_URL = './news-latest.json?v=349';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=349';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=348';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=349';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
+  const SAVED_REELS_KEY = 'hc:savedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
   const IDB_NAME = 'heartclear-offline-music-v1';
@@ -101,8 +103,12 @@
     flowRunning: false,
     cinemaItems: [],
     cinemaFilter: 'all',
+    cinemaLangFilter: 'all',
     cinemaState: { watchlist: {}, watched: {}, notes: {} },
     activeCinemaFilm: null,
+    cinemaPaused: false,
+    reelsTopics: [],
+    savedReels: {},
     scriptureFilter: 'all',
     quranAudioLang: 'ar',
     bibleAudioLang: 'en',
@@ -3646,7 +3652,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v348</strong><small>Cache: heartclear-v348-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v349</strong><small>Cache: heartclear-v349-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -4255,46 +4261,63 @@
     return state.cinemaItems;
   }
 
+  function getCinemaSeriesPeers(film) {
+    if (!film || !film.playlistGroup) return [];
+    const peers = (state.cinemaItems || []).filter((x) => x.playlistGroup === film.playlistGroup);
+    return peers.length > 1 ? peers : [];
+  }
+
+  let cinemaHudTimer = null;
+  function flashCinemaHud() {
+    const dlg = document.getElementById('vpCinemaDialog');
+    if (!dlg) return;
+    dlg.classList.add('is-hud-visible');
+    if (cinemaHudTimer) clearTimeout(cinemaHudTimer);
+    cinemaHudTimer = setTimeout(() => dlg.classList.remove('is-hud-visible'), 3200);
+  }
+
+  function postCinemaYtCommand(funcName) {
+    const iframe = document.querySelector('#vpCinemaStage iframe');
+    if (!iframe || !iframe.contentWindow) return;
+    try {
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: funcName, args: '' }), '*');
+    } catch (_) {}
+  }
+
   function updateCinemaModalStateUI() {
     const film = state.activeCinemaFilm;
     if (!film) return;
     const wlBtn = document.getElementById('vpCinemaWatchlistBtn');
-    const wdBtn = document.getElementById('vpCinemaWatchedBtn');
-    const noteIn = document.getElementById('vpCinemaNoteInput');
+    const playBtn = document.getElementById('vpCinemaPlayToggleBtn');
+    const prevBtn = document.getElementById('vpCinemaPrevPartBtn');
+    const nextBtn = document.getElementById('vpCinemaNextPartBtn');
     const inWl = Boolean(state.cinemaState.watchlist[film.id]);
-    const isWd = Boolean(state.cinemaState.watched[film.id]);
     if (wlBtn) {
-      wlBtn.textContent = inWl ? 'In Watchlist ✓' : '+ Watchlist';
-      wlBtn.classList.toggle('is-saved', inWl);
+      wlBtn.classList.toggle('is-active', inWl);
+      wlBtn.setAttribute('aria-pressed', inWl ? 'true' : 'false');
     }
-    if (wdBtn) {
-      wdBtn.textContent = isWd ? 'Watched ✓' : 'Mark Watched';
-      wdBtn.classList.toggle('is-saved', isWd);
+    if (playBtn) {
+      playBtn.innerHTML = state.cinemaPaused ? ICONS.play : ICONS.pause;
     }
-    if (noteIn) noteIn.value = state.cinemaState.notes[film.id] || '';
+    const peers = getCinemaSeriesPeers(film);
+    const pIdx = peers.findIndex((x) => x.id === film.id);
+    if (prevBtn) prevBtn.hidden = !(peers.length > 1 && pIdx > 0);
+    if (nextBtn) nextBtn.hidden = !(peers.length > 1 && pIdx >= 0 && pIdx < peers.length - 1);
   }
 
   function openCinemaTheater(film) {
     if (!film) return;
     const modal = document.getElementById('vpCinemaModal');
     const stageEl = document.getElementById('vpCinemaStage');
-    const titleEl = document.getElementById('vpCinemaModalTitle');
-    const subEl = document.getElementById('vpCinemaModalSub');
-    const grpEl = document.getElementById('vpCinemaModalGroup');
     if (!modal || !stageEl) return;
 
-    // Pause HeartClear/Music audio cleanly before opening Cinema theater
     pauseAllExcept(null);
     updatePlayerUI();
 
     state.activeCinemaFilm = film;
-    if (grpEl) grpEl.textContent = (film.playlistGroup || 'Legal HD Cinema') + ' · ' + (film.resolution || 'HD');
-    if (titleEl) titleEl.textContent = film.title || 'Film';
-    if (subEl) {
-      subEl.textContent = [film.tamilTitle, film.channel, film.year, film.durationMin ? (film.durationMin + ' min') : ''].filter(Boolean).join(' · ');
-    }
+    state.cinemaPaused = false;
 
-    // Mount clean player ONLY on user click (Facade Pattern)
+    // Mount clean full-bleed player ONLY on user click (Facade Pattern, zero text clutter)
     stageEl.innerHTML = '';
     if (film.sourceType === 'mp4' && film.mp4Url) {
       const vid = document.createElement('video');
@@ -4305,7 +4328,10 @@
       stageEl.appendChild(vid);
     } else if (film.youtubeId) {
       const iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(film.youtubeId) + '?rel=0&playsinline=1&autoplay=1';
+      const originParam = (window.location && window.location.origin && window.location.origin.startsWith('http'))
+        ? ('&origin=' + encodeURIComponent(window.location.origin))
+        : '';
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(film.youtubeId) + '?rel=0&playsinline=1&autoplay=1&enablejsapi=1' + originParam;
       iframe.title = film.title || 'Legal HD Cinema';
       iframe.allow = 'autoplay; fullscreen; picture-in-picture';
       iframe.allowFullscreen = true;
@@ -4315,11 +4341,13 @@
 
     updateCinemaModalStateUI();
     modal.hidden = false;
+    flashCinemaHud();
   }
 
   function closeCinemaTheater() {
     const modal = document.getElementById('vpCinemaModal');
     const stageEl = document.getElementById('vpCinemaStage');
+    if (cinemaHudTimer) { clearTimeout(cinemaHudTimer); cinemaHudTimer = null; }
     if (stageEl) {
       stageEl.querySelectorAll('video').forEach((v) => { try { v.pause(); v.src = ''; } catch (_) {} });
       stageEl.innerHTML = '';
@@ -4334,15 +4362,23 @@
     const q = state.searchQuery.trim().toLowerCase();
     const wlCount = items.filter((f) => state.cinemaState.watchlist[f.id]).length;
 
-    const tabs = [
+    const langTabs = [
+      ['all', 'All Languages'],
+      ['en', 'English'],
+      ['ta', 'தமிழ்']
+    ];
+    const catTabs = [
       ['all', 'All (' + items.length + ')'],
-      ['english-consciousness', 'English Consciousness'],
+      ['english-consciousness', 'Consciousness'],
       ['classic-tamil', 'Classic Tamil'],
       ['mindful-doc', 'Mindful Docs'],
       ['watchlist', 'My Watchlist (' + wlCount + ')']
     ];
 
     let filtered = items.slice();
+    if (state.cinemaLangFilter !== 'all') {
+      filtered = filtered.filter((f) => f.language === state.cinemaLangFilter);
+    }
     if (state.cinemaFilter === 'watchlist') {
       filtered = filtered.filter((f) => Boolean(state.cinemaState.watchlist[f.id]));
     } else if (state.cinemaFilter !== 'all') {
@@ -4355,10 +4391,17 @@
     }
 
     const tabsHtml =
-      '<div class="vp-filters" role="group" aria-label="Filter Legal HD Cinema">' +
-        tabs.map(([k, lbl]) =>
-          '<button type="button" class="vp-pill' + (state.cinemaFilter === k ? ' is-active' : '') + '" data-cinema-filter="' + k + '">' + esc(lbl) + '</button>'
-        ).join('') +
+      '<div class="vp-cinema-filter-stack">' +
+        '<div class="vp-filters" role="group" aria-label="Filter Cinema by language">' +
+          langTabs.map(([k, lbl]) =>
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.cinemaLangFilter === k ? ' is-active' : '') + '" data-cinema-lang="' + k + '">' + esc(lbl) + '</button>'
+          ).join('') +
+        '</div>' +
+        '<div class="vp-filters" role="group" aria-label="Filter Cinema by topic">' +
+          catTabs.map(([k, lbl]) =>
+            '<button type="button" class="vp-pill' + (state.cinemaFilter === k ? ' is-active' : '') + '" data-cinema-filter="' + k + '">' + esc(lbl) + '</button>'
+          ).join('') +
+        '</div>' +
       '</div>';
 
     const cardsHtml = filtered.length
@@ -4368,7 +4411,6 @@
             : '';
           const inWl = Boolean(state.cinemaState.watchlist[f.id]);
           const isWd = Boolean(state.cinemaState.watched[f.id]);
-          const note = state.cinemaState.notes[f.id] || '';
           const langLabel = f.language === 'ta' ? 'தமிழ்' : 'EN';
 
           return (
@@ -4387,7 +4429,6 @@
                 '<h3 class="vp-cinema-title">' + esc(f.title) + '</h3>' +
                 (f.tamilTitle ? '<div class="vp-cinema-ta">' + esc(f.tamilTitle) + '</div>' : '') +
                 '<div class="vp-cinema-meta">' + esc([f.channel, f.year, f.durationMin ? (f.durationMin + 'm') : ''].filter(Boolean).join(' · ')) + '</div>' +
-                (note ? '<span class="vp-pin-note">' + esc(note) + '</span>' : '') +
                 '<div class="vp-cinema-card-actions">' +
                   '<button type="button" class="vp-action-btn" data-cinema-play="' + esc(f.id) + '">Watch HD</button>' +
                   '<button type="button" class="vp-action-btn' + (inWl ? ' is-saved' : '') + '" data-cinema-wl="' + esc(f.id) + '">' + (inWl ? 'Watchlist ✓' : '+ Watchlist') + '</button>' +
@@ -4396,15 +4437,37 @@
             '</article>'
           );
         }).join('') + '</div>'
-      : '<div class="vp-empty">' + (state.cinemaFilter === 'watchlist' ? 'Your Watchlist is empty. Tap "+ Watchlist" on any HD film to save it here.' : 'No HD films match this filter.') + '</div>';
+      : '<div class="vp-empty">' +
+          '<p>No HD films match this filter combination.</p>' +
+          '<button type="button" id="vpCinemaResetBtn" class="vp-play-all-btn" style="margin-top:10px;">Reset Filters</button>' +
+        '</div>';
 
     stage.innerHTML = tabsHtml + cardsHtml;
 
-    stage.querySelectorAll('[data-cinema-filter]').forEach((btn) => {
+    stage.querySelectorAll('[data-cinema-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.cinemaFilter = btn.dataset.cinemaFilter || 'all';
+        const nextLang = btn.dataset.cinemaLang || 'all';
+        state.cinemaLangFilter = nextLang;
+        // Auto-reset conflicting topic filter
+        if (nextLang === 'en' && state.cinemaFilter === 'classic-tamil') state.cinemaFilter = 'all';
+        if (nextLang === 'ta' && (state.cinemaFilter === 'english-consciousness' || state.cinemaFilter === 'mindful-doc')) state.cinemaFilter = 'all';
         renderCurrentView();
       });
+    });
+    stage.querySelectorAll('[data-cinema-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextCat = btn.dataset.cinemaFilter || 'all';
+        state.cinemaFilter = nextCat;
+        // Auto-reset conflicting language filter
+        if (nextCat === 'classic-tamil' && state.cinemaLangFilter === 'en') state.cinemaLangFilter = 'all';
+        if ((nextCat === 'english-consciousness' || nextCat === 'mindful-doc') && state.cinemaLangFilter === 'ta') state.cinemaLangFilter = 'all';
+        renderCurrentView();
+      });
+    });
+    stage.querySelector('#vpCinemaResetBtn')?.addEventListener('click', () => {
+      state.cinemaLangFilter = 'all';
+      state.cinemaFilter = 'all';
+      renderCurrentView();
     });
     stage.querySelectorAll('[data-cinema-play]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -4839,20 +4902,77 @@
     });
   }
 
+  function loadSavedReels() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SAVED_REELS_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (_) { return {}; }
+  }
+  function saveSavedReels() {
+    try { localStorage.setItem(SAVED_REELS_KEY, JSON.stringify(state.savedReels || {})); } catch (_) {}
+  }
+
+  function postReelYtCommand(slideEl, funcName) {
+    const iframe = slideEl?.querySelector('iframe');
+    if (!iframe || !iframe.contentWindow) return;
+    try {
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: funcName, args: '' }), '*');
+    } catch (_) {}
+  }
+
+  function renderReelsDynamicFilterBar() {
+    const bar = document.getElementById('vpReelsFilterBar');
+    if (!bar || !state.reelsTopics.length) return;
+    const langHtml =
+      '<button type="button" class="vp-reels-filter-pill' + (state.reelsLangFilter === 'all' ? ' is-active' : '') + '" data-reels-lang="all">All</button>' +
+      '<button type="button" class="vp-reels-filter-pill' + (state.reelsLangFilter === 'en' ? ' is-active' : '') + '" data-reels-lang="en">English</button>' +
+      '<button type="button" class="vp-reels-filter-pill' + (state.reelsLangFilter === 'ta' ? ' is-active' : '') + '" data-reels-lang="ta">தமிழ்</button>' +
+      '<span class="vp-reels-filter-sep" aria-hidden="true"></span>';
+    const topicHtml =
+      '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === 'all' ? ' is-active' : '') + '" data-reels-cat="all">All Topics</button>' +
+      state.reelsTopics.map((t) =>
+        '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === t.id ? ' is-active' : '') + '" data-reels-cat="' + esc(t.id) + '">' + esc(t.label) + '</button>'
+      ).join('');
+    bar.innerHTML = langHtml + topicHtml;
+    bar.querySelectorAll('[data-reels-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.reelsLangFilter = btn.dataset.reelsLang || 'all';
+        renderReelsFeed();
+      });
+    });
+    bar.querySelectorAll('[data-reels-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.reelsCatFilter = btn.dataset.reelsCat || 'all';
+        renderReelsFeed();
+      });
+    });
+  }
+
   async function ensureReelsLoaded() {
     if (state.reelsLoaded && state.reelsCatalog.length) return state.reelsCatalog;
     let items = [];
+    // 1. Primary: Zero-Storage Auto-Refreshing RSS Reels Hub (reels-catalog.json, 0 MB R2)
     try {
-      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
-      const res = await fetch(REELS_MANIFEST_URL, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined });
-      if (timer) clearTimeout(timer);
+      const res = await fetch(REELS_CATALOG_URL, { cache: 'no-cache' });
       if (res.ok) {
-        const json = await res.json();
-        items = normalizeReelsList(json);
+        const data = await res.json();
+        if (Array.isArray(data?.topics) && data.topics.length) state.reelsTopics = data.topics;
+        if (Array.isArray(data?.items) && data.items.length) {
+          items = data.items.map((r) => ({
+            id: r.id || ('yt-reel-' + r.youtubeId),
+            youtubeId: r.youtubeId || '',
+            title: r.title || 'Conscious Short',
+            channel: r.channel || '',
+            category: r.topic || r.category || 'consciousness',
+            language: r.language === 'ta' ? 'ta' : 'en',
+            thumbnail: r.thumbnail || ('https://i.ytimg.com/vi/' + r.youtubeId + '/hqdefault.jpg'),
+            sourceType: 'youtube'
+          })).filter((r) => r.youtubeId);
+        }
       }
     } catch (_) {}
 
+    // 2. Fallback: R2 / local direct manifest if reels-catalog.json unavailable
     if (!items.length) {
       try {
         const fbRes = await fetch(REELS_FALLBACK_URL, { cache: 'no-cache' });
@@ -4865,6 +4985,7 @@
 
     state.reelsCatalog = items;
     state.reelsLoaded = true;
+    renderReelsDynamicFilterBar();
     updateSidebarCounts();
     return items;
   }
@@ -4886,6 +5007,9 @@
     if (feed) {
       feed.querySelectorAll('video').forEach((v) => {
         try { v.pause(); } catch (_) {}
+      });
+      feed.querySelectorAll('.vp-reel-iframe-slot').forEach((slot) => {
+        slot.innerHTML = '';
       });
     }
   }
@@ -4944,50 +5068,62 @@
     state.reelsActiveIdx = Number.isFinite(idx) ? idx : total;
     updateReelsCounter(state.reelsActiveIdx, total);
 
-    // Pause all other slides
+    // Destroy ALL off-screen iframes & pause off-screen videos immediately (Facade Pattern)
     feed.querySelectorAll('.vp-reel-slide').forEach((other) => {
       if (other === slideEl) return;
       const ov = other.querySelector('video');
-      if (ov && !ov.paused) {
-        try { ov.pause(); } catch (_) {}
-      }
+      if (ov && !ov.paused) { try { ov.pause(); } catch (_) {} }
+      const oslot = other.querySelector('.vp-reel-iframe-slot');
+      if (oslot && oslot.firstChild) oslot.innerHTML = '';
       other.classList.remove('is-paused');
     });
 
     if (slideEl.dataset.caughtUp === '1') return;
 
-    const video = slideEl.querySelector('video');
     const reelId = slideEl.dataset.reelId || '';
-    if (!video) return;
+    const ytId = slideEl.dataset.ytId || '';
+    const slot = slideEl.querySelector('.vp-reel-iframe-slot');
 
-    // Attach source to active slide and preload next slide
-    attachReelSrc(video, 'auto');
-    const nextSlide = feed.querySelector('.vp-reel-slide[data-reel-idx="' + (idx + 1) + '"]');
-    if (nextSlide) {
-      attachReelSrc(nextSlide.querySelector('video'), 'auto');
+    if (ytId && slot) {
+      if (!slot.querySelector('iframe')) {
+        const originParam = (window.location && window.location.origin && window.location.origin.startsWith('http'))
+          ? ('&origin=' + encodeURIComponent(window.location.origin))
+          : '';
+        const iframe = document.createElement('iframe');
+        iframe.className = 'vp-reel-iframe';
+        iframe.src =
+          'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) +
+          '?autoplay=1&mute=' + (state.reelsMuted ? '1' : '0') +
+          '&playsinline=1&controls=0&rel=0&iv_load_policy=3&loop=1&playlist=' + encodeURIComponent(ytId) +
+          '&enablejsapi=1' + originParam;
+        iframe.title = slideEl.dataset.reelTitle || 'Conscious Short';
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        slot.appendChild(iframe);
+      }
+      state.reelsWatchTimer = setTimeout(() => {
+        if (state.view === 'reels') markReelWatched(reelId);
+      }, 3000);
+      return;
     }
 
+    const video = slideEl.querySelector('video');
+    if (!video) return;
+    attachReelSrc(video, 'auto');
     video.muted = state.reelsMuted;
     slideEl.classList.remove('is-paused');
-
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Autoplay with sound blocked by browser: retry muted so video plays seamlessly
         state.reelsMuted = true;
         video.muted = true;
         syncReelMuteButtons();
-        video.play().catch(() => {
-          slideEl.classList.add('is-paused');
-        });
+        video.play().catch(() => slideEl.classList.add('is-paused'));
       });
     }
-
-    // Mark watched after 3 seconds of active viewing
     state.reelsWatchTimer = setTimeout(() => {
-      if (state.view === 'reels' && !video.paused) {
-        markReelWatched(reelId);
-      }
+      if (state.view === 'reels' && !video.paused) markReelWatched(reelId);
     }, 3000);
   }
 
@@ -5060,24 +5196,39 @@
     state.reelsQueue = shuffleArray(unwatched);
     state.reelsActiveIdx = 0;
 
+    renderReelsDynamicFilterBar();
     const slidesHtml = state.reelsQueue.map((reel, idx) => {
-      const eagerSrc = idx <= 1 ? ' src="' + esc(reel.url) + '" preload="' + (idx === 0 ? 'auto' : 'metadata') + '"' : ' preload="none"';
-      const catLabel = REEL_CAT_LABELS[reel.category] || reel.category || 'Consciousness';
+      const topicObj = state.reelsTopics.find((t) => t.id === reel.category);
+      const catLabel = topicObj ? topicObj.label : (REEL_CAT_LABELS[reel.category] || reel.category || 'Consciousness');
       const langLabel = reel.language === 'ta' ? 'தமிழ்' : 'EN';
+      const isSaved = Boolean(state.savedReels[reel.id]);
+      const mediaHtml = reel.youtubeId
+        ? '<img class="vp-reel-thumb" src="' + esc(reel.thumbnail || ('https://i.ytimg.com/vi/' + reel.youtubeId + '/hqdefault.jpg')) + '" alt="" loading="lazy" decoding="async" />' +
+          '<div class="vp-reel-iframe-slot"></div>'
+        : '<video class="vp-reel-video" data-src="' + esc(reel.url) + '" preload="none" playsinline webkit-playsinline loop></video>';
       return (
-        '<article class="vp-reel-slide" data-reel-idx="' + idx + '" data-reel-id="' + esc(reel.id) + '">' +
+        '<article class="vp-reel-slide" data-reel-idx="' + idx + '" data-reel-id="' + esc(reel.id) + '" data-yt-id="' + esc(reel.youtubeId || '') + '" data-reel-title="' + esc(reel.title) + '">' +
           '<div class="vp-reel-stage">' +
-            '<video class="vp-reel-video" data-src="' + esc(reel.url) + '"' + eagerSrc + ' playsinline webkit-playsinline loop></video>' +
+            mediaHtml +
             '<div class="vp-reel-scrim" aria-hidden="true"></div>' +
-            '<div class="vp-reel-pause-badge" aria-hidden="true">' + ICONS.play + '</div>' +
             '<div class="vp-reel-rail">' +
+              '<button type="button" class="vp-reel-rail-btn vp-reel-play-btn" aria-label="Play or pause reel">' +
+                '<span class="vp-reel-rail-icon">' + ICONS.pause + '</span>' +
+                '<span class="vp-reel-rail-label">Pause</span>' +
+              '</button>' +
               '<button type="button" class="vp-reel-rail-btn vp-reel-mute-btn' + (state.reelsMuted ? '' : ' is-active') + '" aria-label="' + (state.reelsMuted ? 'Unmute reel' : 'Mute reel') + '">' +
                 '<span class="vp-reel-rail-icon">' + (state.reelsMuted ? ICONS.volMute : ICONS.volHigh) + '</span>' +
                 '<span class="vp-reel-rail-label">' + (state.reelsMuted ? 'Muted' : 'Sound') + '</span>' +
               '</button>' +
-              '<button type="button" class="vp-reel-rail-btn vp-reel-replay-btn" aria-label="Replay reel">' +
-                '<span class="vp-reel-rail-icon">' + ICONS.replay + '</span>' +
-                '<span class="vp-reel-rail-label">Replay</span>' +
+              '<button type="button" class="vp-reel-rail-btn vp-reel-save-btn' + (isSaved ? ' is-active' : '') + '" aria-label="Save reel">' +
+                '<span class="vp-reel-rail-icon">' + ICONS.open + '</span>' +
+                '<span class="vp-reel-rail-label">' + (isSaved ? 'Saved' : 'Save') + '</span>' +
+              '</button>' +
+              '<button type="button" class="vp-reel-rail-btn vp-reel-prev-btn" aria-label="Previous reel">' +
+                '<span class="vp-reel-rail-label">Prev</span>' +
+              '</button>' +
+              '<button type="button" class="vp-reel-rail-btn vp-reel-next-btn" aria-label="Next reel">' +
+                '<span class="vp-reel-rail-label">Next</span>' +
               '</button>' +
             '</div>' +
             '<div class="vp-reel-bottom">' +
@@ -5086,7 +5237,7 @@
                 '<span class="vp-reel-lang-badge">' + esc(langLabel) + '</span>' +
               '</div>' +
               '<h2 class="vp-reel-title">' + esc(reel.title) + '</h2>' +
-              '<p class="vp-reel-sub">Swipe up for next &middot; Tap video to pause</p>' +
+              (reel.channel ? '<p class="vp-reel-sub">' + esc(reel.channel) + '</p>' : '') +
             '</div>' +
           '</div>' +
         '</article>'
@@ -5135,18 +5286,52 @@
         });
       }
 
+      slideEl.querySelector('.vp-reel-play-btn')?.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const isPaused = slideEl.classList.toggle('is-paused');
+        const btn = ev.currentTarget;
+        const iconEl = btn.querySelector('.vp-reel-rail-icon');
+        const lblEl = btn.querySelector('.vp-reel-rail-label');
+        if (iconEl) iconEl.innerHTML = isPaused ? ICONS.play : ICONS.pause;
+        if (lblEl) lblEl.textContent = isPaused ? 'Play' : 'Pause';
+        if (video) {
+          if (isPaused) video.pause();
+          else video.play().catch(() => {});
+        } else {
+          postReelYtCommand(slideEl, isPaused ? 'pauseVideo' : 'playVideo');
+        }
+      });
+
       slideEl.querySelector('.vp-reel-mute-btn')?.addEventListener('click', (ev) => {
         ev.stopPropagation();
         state.reelsMuted = !state.reelsMuted;
         syncReelMuteButtons();
+        postReelYtCommand(slideEl, state.reelsMuted ? 'mute' : 'unMute');
       });
 
-      slideEl.querySelector('.vp-reel-replay-btn')?.addEventListener('click', (ev) => {
+      slideEl.querySelector('.vp-reel-save-btn')?.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        if (!video) return;
-        attachReelSrc(video, 'auto');
-        video.currentTime = 0;
-        video.play().then(() => slideEl.classList.remove('is-paused')).catch(() => {});
+        if (state.savedReels[reelId]) delete state.savedReels[reelId];
+        else state.savedReels[reelId] = true;
+        saveSavedReels();
+        const saved = Boolean(state.savedReels[reelId]);
+        ev.currentTarget.classList.toggle('is-active', saved);
+        const lblEl = ev.currentTarget.querySelector('.vp-reel-rail-label');
+        if (lblEl) lblEl.textContent = saved ? 'Saved' : 'Save';
+      });
+
+      slideEl.querySelector('.vp-reel-prev-btn')?.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const idx = Number(slideEl.dataset.reelIdx) - 1;
+        const prev = feed.querySelector('.vp-reel-slide[data-reel-idx="' + idx + '"]');
+        if (prev) prev.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      slideEl.querySelector('.vp-reel-next-btn')?.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const idx = Number(slideEl.dataset.reelIdx) + 1;
+        const next = feed.querySelector('.vp-reel-slide[data-reel-idx="' + idx + '"]');
+        if (next) next.scrollIntoView({ behavior: 'smooth' });
       });
     });
 
@@ -5330,10 +5515,34 @@
     document.getElementById('vpBubbleReels')?.addEventListener('click', () => navigate('reels'));
     document.getElementById('vpBubbleCinema')?.addEventListener('click', () => navigate('cinema'));
 
-    // Cinema Theater Modal controls
+    // Minimalist Cinema Theater HUD controls
     document.getElementById('vpCinemaCloseBtn')?.addEventListener('click', closeCinemaTheater);
     document.getElementById('vpCinemaModal')?.addEventListener('click', (ev) => {
       if (ev.target === ev.currentTarget) closeCinemaTheater();
+    });
+    document.getElementById('vpCinemaDialog')?.addEventListener('mousemove', flashCinemaHud);
+    document.getElementById('vpCinemaDialog')?.addEventListener('touchstart', flashCinemaHud, { passive: true });
+    document.getElementById('vpCinemaPlayToggleBtn')?.addEventListener('click', () => {
+      state.cinemaPaused = !state.cinemaPaused;
+      const vid = document.querySelector('#vpCinemaStage video');
+      if (vid) {
+        if (state.cinemaPaused) vid.pause();
+        else vid.play().catch(() => {});
+      } else {
+        postCinemaYtCommand(state.cinemaPaused ? 'pauseVideo' : 'playVideo');
+      }
+      updateCinemaModalStateUI();
+      flashCinemaHud();
+    });
+    document.getElementById('vpCinemaPrevPartBtn')?.addEventListener('click', () => {
+      const peers = getCinemaSeriesPeers(state.activeCinemaFilm);
+      const i = peers.findIndex((x) => x.id === state.activeCinemaFilm?.id);
+      if (i > 0) openCinemaTheater(peers[i - 1]);
+    });
+    document.getElementById('vpCinemaNextPartBtn')?.addEventListener('click', () => {
+      const peers = getCinemaSeriesPeers(state.activeCinemaFilm);
+      const i = peers.findIndex((x) => x.id === state.activeCinemaFilm?.id);
+      if (i >= 0 && i < peers.length - 1) openCinemaTheater(peers[i + 1]);
     });
     document.getElementById('vpCinemaFullscreenBtn')?.addEventListener('click', () => {
       const stageEl = document.getElementById('vpCinemaStage');
@@ -5351,23 +5560,7 @@
       else state.cinemaState.watchlist[f.id] = true;
       saveCinemaState();
       updateCinemaModalStateUI();
-    });
-    document.getElementById('vpCinemaWatchedBtn')?.addEventListener('click', () => {
-      const f = state.activeCinemaFilm;
-      if (!f) return;
-      if (state.cinemaState.watched[f.id]) delete state.cinemaState.watched[f.id];
-      else state.cinemaState.watched[f.id] = true;
-      saveCinemaState();
-      updateCinemaModalStateUI();
-    });
-    document.getElementById('vpCinemaNoteSaveBtn')?.addEventListener('click', () => {
-      const f = state.activeCinemaFilm;
-      if (!f) return;
-      const val = (document.getElementById('vpCinemaNoteInput')?.value || '').trim().slice(0, 160);
-      if (val) state.cinemaState.notes[f.id] = val;
-      else delete state.cinemaState.notes[f.id];
-      saveCinemaState();
-      updateCinemaModalStateUI();
+      flashCinemaHud();
     });
 
     // Conscious Reels topbar & category/language filter controls
@@ -5596,6 +5789,7 @@
     state.memoryPins = loadMemoryPins();
     state.lyricsCache = loadLyricsCache();
     state.cinemaState = readCinemaState();
+    state.savedReels = loadSavedReels();
     try {
       const savedEq = localStorage.getItem(EQ_PRESET_KEY);
       if (savedEq && EQ_PRESETS[savedEq]) state.eqPreset = savedEq;
