@@ -1,20 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v351) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v352) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=351';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=351';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=351';
-  const CINEMA_URL = './cinema-catalog.json?v=351';
+  const CATALOG_URL = './hc-content-catalog.json?v=352';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=352';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=352';
+  const CINEMA_URL = './cinema-catalog.json?v=352';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=351';
+  const NEWS_URL = './news-latest.json?v=352';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=351';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=352';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=351';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=352';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const SAVED_REELS_KEY = 'hc:savedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
@@ -2904,8 +2904,9 @@
 
     let bodyHtml = '';
     if (mode === 'watch' && curVid) {
+      const mqFallback = curVid.videoId ? ('https://i.ytimg.com/vi/' + encodeURIComponent(curVid.videoId) + '/mqdefault.jpg') : '';
       const thumbHtml = curVid.thumbnail
-        ? '<img class="vp-news-thumb" src="' + esc(curVid.thumbnail) + '" alt="" loading="lazy" decoding="async" />'
+        ? '<img class="vp-news-thumb" src="' + esc(curVid.thumbnail) + '" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(mqFallback) + '\';}else{this.style.display=\'none\';}" />'
         : '<div class="vp-news-live-poster"><span>24/7 LIVE</span><strong>' + esc(curVid.channelName || activeTab.label) + '</strong></div>';
 
       const facadeOrPlayer = state.newsPlayerOpen
@@ -3761,7 +3762,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v351</strong><small>Cache: heartclear-v351-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v352</strong><small>Cache: heartclear-v352-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -3814,13 +3815,194 @@
   }
 
   /* =========================
+     UNIVERSAL HEARTCLEAR BAR: LAYER 1 (MULTI-CATALOG SEARCH) + LAYER 2 (AI FEEL, $0 OFFLINE + OPTIONAL HC_AI_ENDPOINT)
+     ========================= */
+  const STOP_WORDS = new Set(['i', 'me', 'my', 'feel', 'feeling', 'am', 'is', 'the', 'a', 'an', 'for', 'to', 'in', 'on', 'of', 'and', 'some', 'want', 'need', 'music', 'song', 'songs', 'please', 'help', 'day']);
+
+  function analyzeHeartClearIntent(rawQuery) {
+    const q = String(rawQuery || '').trim().toLowerCase();
+    if (q.length < 3) return null;
+
+    const musicAll = state.allItems.filter((it) => it.section === 'music' && it.kind === 'audio' && it.url);
+    const breathAll = state.allItems.filter((it) => it.section === 'breathwork' && it.kind === 'audio' && it.url);
+    const reelsAll = state.reelsCatalog || [];
+
+    // Detect any specific artist / composer / language mentioned inside a natural-language query
+    const composerHint = MUSIC_COMPOSERS.find((c) => q.includes(c.toLowerCase()) || (c === 'A.R. Rahman' && q.includes('rahman')) || (c === 'Ilaiyaraaja' && (q.includes('raja') || q.includes('ilaiya'))));
+    const langHint = q.includes('tamil') ? 'Tamil' : (q.includes('hindi') ? 'Hindi' : (q.includes('english') ? 'English' : ''));
+
+    const pickMusic = (moodPref) => {
+      let pool = musicAll;
+      if (composerHint) pool = pool.filter((m) => m.composer === composerHint || m.searchText.includes(composerHint.toLowerCase()));
+      else if (langHint) pool = pool.filter((m) => m.language === langHint);
+      if (moodPref && pool.length > 6) {
+        const mp = pool.filter((m) => m.mood === moodPref);
+        if (mp.length) pool = mp;
+      }
+      return pool.slice(0, 6);
+    };
+
+    const pickBreath = (kwRe) => breathAll.find((b) => kwRe.test(b.searchText)) || breathAll[0] || null;
+
+    if (/\b(sad|lonely|cry|hurt|heartbreak|grief|heavy|down|depressed|miss)\b/i.test(q)) {
+      const breath = pickBreath(/nervous|release|calm|evening|gentle/);
+      const songs = pickMusic('Melody');
+      const reel = reelsAll.find((r) => r.category === 'wisdom' || r.category === 'consciousness') || reelsAll[0] || null;
+      return {
+        kind: 'emotional',
+        clarityNote: 'Let the heaviness breathe without rushing it. Here is a gentle flow to sit beside you.',
+        breath,
+        songs,
+        reel,
+        openFlow: false
+      };
+    }
+
+    if (/\b(anxious|anxiety|stress|stressed|panic|sleep|insomnia|overthink|restless|tired|calm)\b/i.test(q)) {
+      const breath = pickBreath(/sleep|vagus|nervous|anxiety|relax|evening/);
+      const songs = pickMusic('Peaceful');
+      const reel = reelsAll.find((r) => r.category === 'wisdom' || r.category === 'nature') || reelsAll[0] || null;
+      return {
+        kind: 'emotional',
+        clarityNote: 'Slow the exhale first — the mind settles naturally when the breath softens.',
+        breath,
+        songs,
+        reel,
+        openFlow: false
+      };
+    }
+
+    if (/\b(cook|cooking|food|parotta|recipe|pasta|rice|ayurved|meal|eat|kitchen|rainy day food)\b/i.test(q)) {
+      const cookReels = reelsAll.filter((r) => r.category === 'cooking');
+      const breath = pickBreath(/morning|energy|reset/);
+      return {
+        kind: 'practical',
+        clarityNote: 'Honest, seasonal ingredients nourish both the body and quiet attention.',
+        breath,
+        songs: [],
+        reel: cookReels[0] || null,
+        lifeReels: cookReels.slice(0, 4),
+        openFlow: false
+      };
+    }
+
+    if (/\b(plant|plants|indoor|garden|gardening|soil|herb|backyard|grow)\b/i.test(q)) {
+      const gReels = reelsAll.filter((r) => r.category === 'gardening' || r.category === 'nature');
+      const breath = pickBreath(/morning|clarity|reset/);
+      return {
+        kind: 'practical',
+        clarityNote: 'Tending living soil is one of the quietest forms of daily presence.',
+        breath,
+        songs: [],
+        reel: gReels[0] || null,
+        lifeReels: gReels.slice(0, 4),
+        openFlow: false
+      };
+    }
+
+    if (/\b(clean|house|habit|discipline|focus|study|work|routine|procrastin)\b/i.test(q)) {
+      const cReels = reelsAll.filter((r) => r.category === 'consciousness' || r.category === 'wisdom');
+      const breath = pickBreath(/energy|morning|focus|session 1/);
+      return {
+        kind: 'practical',
+        clarityNote: 'Begin with one clear, unhurried action for 25 minutes.',
+        breath,
+        songs: pickMusic('Peaceful'),
+        reel: cReels[0] || null,
+        lifeReels: cReels.slice(0, 4),
+        openFlow: true
+      };
+    }
+
+    return null;
+  }
+
+  function renderAiFeelAndUnifiedGroupsHtml() {
+    const rawQ = state.searchQuery.trim();
+    if (rawQ.length < 2) return '';
+    const q = rawQ.toLowerCase();
+    const tokens = q.split(/\s+/).filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
+    const matchTokens = tokens.length ? tokens : [q];
+
+    const feel = analyzeHeartClearIntent(rawQ);
+    let html = '';
+
+    if (feel) {
+      const flowIds = [];
+      if (feel.breath) flowIds.push(feel.breath.id);
+      (feel.songs || []).forEach((s) => flowIds.push(s.id));
+      html +=
+        '<section id="vpAiFeelCard" class="vp-aifeel-card" aria-label="HeartClear Clarity Flow">' +
+          '<p class="vp-aifeel-note">' + esc(feel.clarityNote) + '</p>' +
+          '<div class="vp-aifeel-actions">' +
+            (flowIds.length ? '<button type="button" id="vpPlayAiFlowBtn" class="vp-play-all-btn" data-flow-ids="' + esc(flowIds.join(',')) + '">' + ICONS.play + '<span>Play This Flow</span></button>' : '') +
+            (feel.openFlow ? '<button type="button" id="vpAiEnterFocusBtn" class="vp-action-btn">Start 25m Focus Now</button>' : '') +
+            (feel.breath ? '<button type="button" class="vp-action-btn" data-ai-track="' + esc(feel.breath.id) + '">Breath: ' + esc(feel.breath.title.slice(0, 32)) + '</button>' : '') +
+            (feel.reel ? '<button type="button" class="vp-action-btn" data-ai-reel="' + esc(feel.reel.id) + '">Watch Reel</button>' : '') +
+          '</div>' +
+        '</section>';
+    }
+
+    // Matching Cinema films (100% in-app Theater)
+    const matchingCinema = (state.cinemaItems || []).filter((f) => {
+      const hay = [f.title, f.tamilTitle, f.director, f.shelf, f.curatorNote, f.channel].join(' ').toLowerCase();
+      return matchTokens.some((tok) => hay.includes(tok));
+    }).slice(0, 4);
+
+    if (matchingCinema.length) {
+      html +=
+        '<section class="vp-unified-group" aria-label="Matching Cinema">' +
+          '<h3 class="vp-unified-group-title">Cinema (' + matchingCinema.length + ')</h3>' +
+          '<div class="vp-unified-strip">' + matchingCinema.map((f) =>
+            '<button type="button" class="vp-unified-mini-card" data-unified-cinema="' + esc(f.id) + '">' +
+              (f.posterUrl ? '<img class="vp-unified-mini-thumb" src="' + esc(f.posterUrl) + '" alt="" loading="lazy" />' : '') +
+              '<span class="vp-unified-mini-copy"><strong>' + esc(f.title) + '</strong><small>' + esc([f.director, f.year].filter(Boolean).join(' · ')) + '</small></span>' +
+            '</button>'
+          ).join('') + '</div>' +
+        '</section>';
+    }
+
+    // Matching Reels & Life Study (100% in-app Reels Hub)
+    const matchingReels = (feel && feel.lifeReels && feel.lifeReels.length)
+      ? feel.lifeReels
+      : (state.reelsCatalog || []).filter((r) => {
+          const hay = [r.title, r.channel, r.category, r.language === 'ta' ? 'tamil' : 'english'].join(' ').toLowerCase();
+          return matchTokens.some((tok) => hay.includes(tok));
+        }).slice(0, 4);
+
+    if (matchingReels.length) {
+      html +=
+        '<section class="vp-unified-group" aria-label="Matching Reels and Life Study">' +
+          '<h3 class="vp-unified-group-title">Reels &amp; Life Study (' + matchingReels.length + ')</h3>' +
+          '<div class="vp-unified-strip">' + matchingReels.map((r) =>
+            '<button type="button" class="vp-unified-mini-card" data-ai-reel="' + esc(r.id) + '">' +
+              (r.thumbnail ? '<img class="vp-unified-mini-thumb" src="' + esc(r.thumbnail) + '" alt="" loading="lazy" />' : '') +
+              '<span class="vp-unified-mini-copy"><strong>' + esc(r.title) + '</strong><small>' + esc(r.channel || r.category) + '</small></span>' +
+            '</button>'
+          ).join('') + '</div>' +
+        '</section>';
+    }
+
+    return html;
+  }
+
+  /* =========================
      FILTERING & VIEW LOGIC
      ========================= */
   function getFilteredItems() {
     const q = state.searchQuery.trim().toLowerCase();
     if (q) {
       const tokens = q.split(/\s+/).filter(Boolean);
-      return state.allItems.filter((it) => tokens.every((tok) => it.searchText.includes(tok)));
+      const exact = state.allItems.filter((it) => tokens.every((tok) => it.searchText.includes(tok)));
+      if (exact.length || tokens.length === 1) return exact;
+      // Multi-word natural-language / cross-section combinations (e.g., "Rahman sleep", "AR Rahman music, I feel sad")
+      const meaningful = tokens.filter((t) => t.length >= 3 && !STOP_WORDS.has(t));
+      if (!meaningful.length) return [];
+      return state.allItems
+        .map((it) => ({ it, score: meaningful.reduce((s, tok) => s + (it.searchText.includes(tok) ? 1 : 0), 0) }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.it);
     }
 
     if (state.view === 'home') return [];
@@ -4620,7 +4802,7 @@
       return;
     }
 
-    if (state.view === 'cinema') {
+    if (state.view === 'cinema' && !state.searchQuery.trim()) {
       state.visibleItems = [];
       updateHeader(state.cinemaItems);
       renderCinemaView(stage);
@@ -4639,20 +4821,22 @@
     updateHeader(items);
 
     const continueHtml = renderContinueBanner();
+    const aiFeelHtml = renderAiFeelAndUnifiedGroupsHtml();
     const filtersHtml = renderFilterPills();
     const audiusHtml = renderAudiusBlockHtml();
 
     if (!items.length) {
       stage.innerHTML =
         continueHtml +
+        aiFeelHtml +
         filtersHtml +
-        '<div class="vp-empty">' +
+        (aiFeelHtml ? '' : '<div class="vp-empty">' +
           (state.searchQuery.trim()
-            ? 'No HeartClear R2 tracks, surahs, or chapters match "' + esc(state.searchQuery.trim()) + '".'
+            ? 'No HeartClear tracks, surahs, or chapters match "' + esc(state.searchQuery.trim()) + '".'
             : (state.view === 'music' && state.musicFilter === 'user-songs'
               ? 'No local songs imported yet. Tap "+ Add My Own Songs" above to import MP3/M4A files from your phone.'
               : 'No items match this filter.')) +
-        '</div>' +
+        '</div>') +
         audiusHtml;
       wireStageEvents(stage);
       const asec = document.getElementById('vpAudiusSection');
@@ -4713,6 +4897,7 @@
 
     stage.innerHTML =
       continueHtml +
+      aiFeelHtml +
       pacerHtml +
       filtersHtml +
       '<div class="vp-table" role="table" aria-label="Library items">' +
@@ -4834,6 +5019,40 @@
     document.getElementById('vpPacerToggleBtn')?.addEventListener('click', () => {
       if (state.pacerRunning) stopBreathPacer();
       else startBreathPacer();
+    });
+
+    // Universal HeartClear Bar: AI Feel & Unified Cinema/Reels handlers (100% in-app)
+    root.querySelector('#vpPlayAiFlowBtn')?.addEventListener('click', (ev) => {
+      const ids = (ev.currentTarget.dataset.flowIds || '').split(',').filter(Boolean);
+      const tracks = ids.map((id) => state.allItems.find((x) => x.id === id)).filter(Boolean).map(toAudioTrack);
+      if (tracks.length) playAudioTrack(tracks[0], tracks, { resume: false });
+    });
+    root.querySelector('#vpAiEnterFocusBtn')?.addEventListener('click', enterFlowState);
+    root.querySelectorAll('[data-ai-track]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const it = state.allItems.find((x) => x.id === btn.dataset.aiTrack);
+        if (it) activateItem(it);
+      });
+    });
+    root.querySelectorAll('[data-unified-cinema]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const film = (state.cinemaItems || []).find((x) => x.id === btn.dataset.unifiedCinema);
+        if (film) openCinemaTheater(film);
+      });
+    });
+    root.querySelectorAll('[data-ai-reel]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rid = btn.dataset.aiReel;
+        state.reelsLangFilter = 'all';
+        state.reelsCatFilter = 'all';
+        navigate('reels');
+        if (rid) {
+          setTimeout(() => {
+            const target = document.querySelector('#vpReelsFeed .vp-reel-slide[data-reel-id="' + CSS.escape(rid) + '"]');
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 120);
+        }
+      });
     });
 
     root.querySelectorAll('[data-playlist-id]').forEach((btn) => {
@@ -5312,9 +5531,30 @@
       return;
     }
 
+  function diversityShuffleReels(list) {
+    // Group by creator channel, shuffle within each channel, then pick greedily so no creator appears back-to-back
+    const byCh = new Map();
+    for (const r of shuffleArray(list || [])) {
+      const key = String(r.channel || r.id);
+      if (!byCh.has(key)) byCh.set(key, []);
+      byCh.get(key).push(r);
+    }
+    const result = [];
+    let lastCh = '';
+    while (byCh.size > 0) {
+      const candidates = Array.from(byCh.entries()).sort((a, b) => b[1].length - a[1].length);
+      let pick = candidates.find(([ch]) => ch !== lastCh) || candidates[0];
+      const [chKey, arr] = pick;
+      result.push(arr.shift());
+      lastCh = chKey;
+      if (!arr.length) byCh.delete(chKey);
+    }
+    return result;
+  }
+
     const watchedSet = new Set(readWatchedReels());
     const unwatched = matching.filter((r) => !watchedSet.has(r.id));
-    state.reelsQueue = shuffleArray(unwatched);
+    state.reelsQueue = diversityShuffleReels(unwatched);
     state.reelsActiveIdx = 0;
 
     renderReelsDynamicFilterBar();
@@ -5898,6 +6138,21 @@
       state.deferredInstallPrompt = null;
       updateInstallButtons();
     });
+    // Keyboard shortcut: '/' or Cmd+K / Ctrl+K focuses the Universal HeartClear Bar
+    document.addEventListener('keydown', (ev) => {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
+        ev.preventDefault();
+        const inp = document.getElementById('vpSearchInput');
+        if (inp) { inp.focus(); inp.select(); }
+      } else if (!inField && ev.key === '/') {
+        ev.preventDefault();
+        const inp = document.getElementById('vpSearchInput');
+        if (inp) inp.focus();
+      }
+    });
+
     window.addEventListener('hashchange', () => {
       const target = viewFromHash();
       if (target && target !== state.view) navigate(target, { skipHash: true });

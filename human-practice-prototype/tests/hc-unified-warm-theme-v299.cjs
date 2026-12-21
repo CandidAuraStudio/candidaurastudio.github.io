@@ -93,9 +93,12 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v351 auto-update contract (Click-to-Play Free Conscious Cinema, Ad-Free First)
-assert.match(html, /href="\.\/hc-app\.css\?v=351"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=351"/);
+// 6. Consolidated runtime & Service Worker v352 auto-update contract (Universal HeartClear Bar + AI Feel + News Fixes + Diverse Reels)
+assert.match(html, /href="\.\/hc-app\.css\?v=352"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=352"/);
+assert.match(html, /Search music, breathwork, cinema, reels — or tell me how you feel/);
+assert.match(js, /analyzeHeartClearIntent/);
+assert.match(js, /diversityShuffleReels/);
 assert.match(html, /id="vpCinemaHud"/);
 assert.match(html, /id="vpBubbleCinema"/);
 assert.match(html, /id="vpCinemaModal"/);
@@ -139,30 +142,39 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '351', 'App shell version must be 351');
+assert.equal(shell[1], '352', 'App shell version must be 352');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v351/);
-assert.match(sw, /const APP_CACHE='heartclear-v351-vaultplay'/);
+assert.match(html, /HeartClear · HC v352/);
+assert.match(sw, /const APP_CACHE='heartclear-v352-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=351'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=351'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=351'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=351'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=351'/);
-assert.match(sw, /'\.\/reels-catalog\.json\?v=351'/);
-assert.match(sw, /'\.\/reels-sources\.json\?v=351'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=351'/);
-assert.match(sw, /'\.\/cinema-catalog\.json\?v=351'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=351'/);
-assert.match(sw, /'\.\/news-sources\.json\?v=351'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=352'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=352'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=352'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=352'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=352'/);
+assert.match(sw, /'\.\/reels-catalog\.json\?v=352'/);
+assert.match(sw, /'\.\/reels-sources\.json\?v=352'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=352'/);
+assert.match(sw, /'\.\/cinema-catalog\.json\?v=352'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=352'/);
+assert.match(sw, /'\.\/news-sources\.json\?v=352'/);
 
-// 6a-2. Zero-storage RSS Reels Hub catalog verification (balanced EN+TA, 0 MB R2)
+// 6a-2. Zero-storage RSS Reels Hub catalog verification (balanced EN+TA, <=3 per channel, 0 blocked/diet, 0 MB R2)
 const reelsHub = JSON.parse(read('reels-catalog.json'));
-assert.ok(Array.isArray(reelsHub.items) && reelsHub.items.length >= 100, 'reels-catalog.json must have >= 100 zero-storage reels');
+assert.ok(Array.isArray(reelsHub.items) && reelsHub.items.length >= 60, 'reels-catalog.json must have >= 60 diverse zero-storage reels');
 assert.equal(reelsHub.storageMbOnR2, 0, 'reels-catalog.json must use 0 MB R2');
 assert.ok(reelsHub.items.some((r) => r.language === 'en') && reelsHub.items.some((r) => r.language === 'ta'), 'reels-catalog.json must include both EN and TA');
+const reelChCounts = {};
+for (const r of reelsHub.items) {
+  reelChCounts[r.channel] = (reelChCounts[r.channel] || 0) + 1;
+  assert.ok(reelChCounts[r.channel] <= 3, `Channel ${r.channel} exceeds max 3 reels cap`);
+  assert.equal(/madan\s*gowri|jay\s*shetty|mufti\s*menk|zakir\s*naik|high\s*protein|keto/i.test(`${r.title} ${r.channel}`), false, `Blocked creator or fitness-diet reel found: ${r.title}`);
+}
+const newsData = JSON.parse(read('news-latest.json'));
+const slEnTab = (newsData.tabs || []).find((t) => t.id === 'sl-en');
+assert.ok(slEnTab && slEnTab.videos.every((v) => !/[\u0D80-\u0DFF]|sinhala|sirasa|6\.55/i.test(v.title)), 'Sri Lanka English News must contain 0 Sinhala items');
 
 // 6a. Strict Reels manifest validator (zero duplicates, zero quarantined/personal clips, reels-v2/ allowed)
 const reelsFallback = JSON.parse(read('hc-reels-direct-sources-v1.json'));

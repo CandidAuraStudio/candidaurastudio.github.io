@@ -23,11 +23,15 @@ APP_DIR = os.path.dirname(SCRIPT_DIR)
 SOURCES_PATH = os.path.join(APP_DIR, "reels-sources.json")
 CATALOG_PATH = os.path.join(APP_DIR, "reels-catalog.json")
 
-MAX_ITEMS = 150
-PER_CHANNEL_LIMIT = 10
+MAX_ITEMS = 120
+PER_CHANNEL_LIMIT = 3
 
 REJECT_RE = re.compile(
-    r"(mufti\s*menk|zakir\s*naik|hellfire|haram\s*police|sectarian|fatwa|debate\s*destroyed|"
+    r"(madan\s*gowri|jay\s*shetty|mufti\s*menk|zakir\s*naik|"
+    r"hellfire|haram\s*police|sectarian|fatwa|debate\s*destroyed|"
+    r"idol\s*worship|statue\s*worship|cow\s*politics|temple\s*rule|beef\s*ban|caste\s*war|"
+    r"high\s*protein|protein\s*shake|protein\s*powder|muscle\s*gain|keto\b|lactose[- ]free|"
+    r"zero\s*diet|weight\s*loss\s*shake|fat\s*loss|bulking|cutting|macros?\b|low\s*calorie|"
     r"prank|roast|troll|meme|gossip|drama|reaction|fail|giveaway|crypto|betting|"
     r"politics|breaking\s*news|clickbait|sponsored|paid\s*promotion|unboxing|lottery|"
     r"100%\s*real|shocking|exposed|chopra|ai\s*slop|!!!|\?\?\?)",
@@ -96,10 +100,12 @@ def main():
             existing_items = []
 
     by_id = {}
-    # Seed from existing items first so transient RSS errors never wipe working reels
+    # Fresh per-channel cap so no channel ever exceeds PER_CHANNEL_LIMIT (3) and blocked creators are purged
+    allowed_cids = {str(c.get("channelId") or "").strip() for c in channels}
     for it in existing_items:
         vid = str(it.get("youtubeId") or "").strip()
-        if vid and len(vid) == 11 and not REJECT_RE.search(f"{it.get('title','')} {it.get('channel','')}"):
+        cid = str(it.get("channelId") or "").strip()
+        if vid and len(vid) == 11 and cid in allowed_cids and not REJECT_RE.search(f"{it.get('title','')} {it.get('channel','')}"):
             by_id[vid] = it
 
     fetched_count = 0
@@ -143,10 +149,19 @@ def main():
 
         print(f"  [{lang.upper()} · {topic:<13}] {name:<36} -> {added_here:2d} reels", flush=True)
 
-    # Sort newest-first and balance EN + TA up to MAX_ITEMS
-    all_items = sorted(by_id.values(), key=lambda x: x.get("published", ""), reverse=True)
-    en_items = [x for x in all_items if x.get("language") == "en"]
-    ta_items = [x for x in all_items if x.get("language") == "ta"]
+    # Sort newest-first, enforce strict max 3 per channel across final catalog, and balance EN + TA
+    all_sorted = sorted(by_id.values(), key=lambda x: x.get("published", ""), reverse=True)
+    capped = []
+    ch_counts = {}
+    for x in all_sorted:
+        ck = x.get("channelId") or x.get("channel") or ""
+        if ch_counts.get(ck, 0) >= PER_CHANNEL_LIMIT:
+            continue
+        ch_counts[ck] = ch_counts.get(ck, 0) + 1
+        capped.append(x)
+
+    en_items = [x for x in capped if x.get("language") == "en"]
+    ta_items = [x for x in capped if x.get("language") == "ta"]
 
     # Interleave EN & TA evenly so both languages are richly represented within MAX_ITEMS
     balanced = []

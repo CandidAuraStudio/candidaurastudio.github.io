@@ -1,25 +1,11 @@
 {
-  "schema": 2,
-  "updatedAt": "2026-12-21T17:11:27.737973Z",
+  "schema": 3,
+  "updatedAt": "2026-12-21T17:36:36.621143Z",
   "tabs": [
     {
       "id": "sl-ta",
       "label": "Sri Lanka தமிழ்",
       "videos": [
-        {
-          "id": "news-7nDeGUik9eg",
-          "mode": "video",
-          "videoId": "7nDeGUik9eg",
-          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-          "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "News 1st: Prime Time Tamil News - 8 PM | (21-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/7nDeGUik9eg?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=7nDeGUik9eg",
-          "thumbnail": "https://i.ytimg.com/vi/7nDeGUik9eg/hqdefault.jpg",
-          "publishedAt": "2026-12-21T14:07:26+00:00"
-        },
         {
           "id": "news-m6qGgbUwMQo",
           "mode": "video",
@@ -49,18 +35,32 @@
           "publishedAt": "2026-12-21T16:55:32+00:00"
         },
         {
-          "id": "news-R32ZDcvslas",
+          "id": "news-7nDeGUik9eg",
           "mode": "video",
-          "videoId": "R32ZDcvslas",
+          "videoId": "7nDeGUik9eg",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "பெல்மடுல்ல கல்பொத்தாவல ரஜமஹா விகாரையில் ஜனாதிபதிக்கு கிடைத்தமக்கள் ஆதரவு #adamspeak #CGL",
+          "title": "News 1st: Prime Time Tamil News - 8 PM | (21-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7nDeGUik9eg?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=7nDeGUik9eg",
+          "thumbnail": "https://i.ytimg.com/vi/7nDeGUik9eg/hqdefault.jpg",
+          "publishedAt": "2026-12-21T14:07:26+00:00"
+        },
+        {
+          "id": "news-YrRB9RKRDAQ",
+          "mode": "video",
+          "videoId": "YrRB9RKRDAQ",
+          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+          "channelName": "Shakthi TV · News 1st Tamil",
+          "title": "Fox Resorts நிறுவனத்தின் புதிய சுற்றுலா விடுதி Fox Prana Yala #CMG #FoxResorts #foxpranayala",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/R32ZDcvslas?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=R32ZDcvslas",
-          "thumbnail": "https://i.ytimg.com/vi/R32ZDcvslas/hqdefault.jpg",
-          "publishedAt": "2026-12-21T12:27:23+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/YrRB9RKRDAQ?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=YrRB9RKRDAQ",
+          "thumbnail": "https://i.ytimg.com/vi/YrRB9RKRDAQ/hqdefault.jpg",
+          "publishedAt": "2026-12-21T17:25:22+00:00"
         }
       ],
       "headlines": [
@@ -113,20 +113,6 @@
       "label": "Sri Lanka English",
       "videos": [
         {
-          "id": "news-tXpwnn1N5wo",
-          "mode": "video",
-          "videoId": "tXpwnn1N5wo",
-          "channelId": "UCgnFSj7jQffD5V5m05j4dPw",
-          "channelName": "News 1st English",
-          "title": "🔴 LIVE  :  News 1st: Prime Time Sinhala News  |  7 PM (21.12.2026)රාත්‍රී 7.00 ප්‍රධාන ප්‍රවෘත්ති",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/tXpwnn1N5wo?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=tXpwnn1N5wo",
-          "thumbnail": "https://i.ytimg.com/vi/tXpwnn1N5wo/hqdefault.jpg",
-          "publishedAt": "2026-12-21T14:05:30+00:00"
-        },
-        {
           "id": "news-Q3NUBbpSEBI",
           "mode": "video",
           "videoId": "Q3NUBbpSEBI",
@@ -141,88 +127,32 @@
           "publishedAt": "2026-12-21T15:23:39+00:00"
         },
         {
-          "id": "news-L6aOZpmQttI",
+          "id": "news-5dqgHZJTrSo",
           "mode": "video",
-          "videoId": "L6aOZpmQttI",
-          "channelId": "UCgnFSj7jQffD5V5m05j4dPw",
-          "channelName": "News 1st English",
-          "title": "🔴 LIVE  :  News 1st: Prime Time Sinhala News  |  10 PM (21.12.2026)රාත්‍රී 10.00 ප්‍රධාන ප්‍රවෘත්ති",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/L6aOZpmQttI?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=L6aOZpmQttI",
-          "thumbnail": "https://i.ytimg.com/vi/L6aOZpmQttI/hqdefault.jpg",
-          "publishedAt": "2026-12-21T16:17:42+00:00"
-        },
-        {
-          "id": "news-VyFz_B-1R4Y",
-          "mode": "video",
-          "videoId": "VyFz_B-1R4Y",
-          "channelId": "UCgnFSj7jQffD5V5m05j4dPw",
-          "channelName": "News 1st English",
-          "title": "🔺බලය කා වෙනුවෙන්ද? | දවස | Dawasa | 21-12-2026",
+          "videoId": "5dqgHZJTrSo",
+          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
+          "channelName": "Ada Derana English",
+          "title": "“We must embrace AI to promote Buddhism” | PM stresses need to preserve Sri Lankan Identity",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/VyFz_B-1R4Y?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=VyFz_B-1R4Y",
-          "thumbnail": "https://i.ytimg.com/vi/VyFz_B-1R4Y/hqdefault.jpg",
-          "publishedAt": "2026-12-21T12:42:35+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5dqgHZJTrSo?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=5dqgHZJTrSo",
+          "thumbnail": "https://i.ytimg.com/vi/5dqgHZJTrSo/hqdefault.jpg",
+          "publishedAt": "2026-12-21T16:30:05+00:00"
         },
         {
-          "id": "news-8q3euGPSN00",
+          "id": "news-cgKhDnSYqLA",
           "mode": "video",
-          "videoId": "8q3euGPSN00",
+          "videoId": "cgKhDnSYqLA",
           "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
           "channelName": "Ada Derana English",
-          "title": "අද දෙරණ 6.55 ප්‍රධාන පුවත් විකාශය - 2026.12.21 | Ada Derana Prime Time News Bulletin",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/8q3euGPSN00?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=8q3euGPSN00",
-          "thumbnail": "https://i.ytimg.com/vi/8q3euGPSN00/hqdefault.jpg",
-          "publishedAt": "2026-12-21T14:09:43+00:00"
-        },
-        {
-          "id": "news-mK5Kd-abPsg",
-          "mode": "video",
-          "videoId": "mK5Kd-abPsg",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "අද දෙරණ රාත්‍රී 10.00 පුවත් විකාශය - 2026.12.21 | Ada Derana Late Night News Bulletin",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/mK5Kd-abPsg?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=mK5Kd-abPsg",
-          "thumbnail": "https://i.ytimg.com/vi/mK5Kd-abPsg/hqdefault.jpg",
-          "publishedAt": "2026-12-21T15:37:28+00:00"
-        },
-        {
-          "id": "news-b8eZnNBZx5o",
-          "mode": "video",
-          "videoId": "b8eZnNBZx5o",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "සජිත් සිංගප්පූරුවේ සංචාරයක...| Ada Derana",
+          "title": "President visits Galpoththawela Rajamaha Viharaya ahead of Sri Pada Pilgrimage season",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/b8eZnNBZx5o?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=b8eZnNBZx5o",
-          "thumbnail": "https://i.ytimg.com/vi/b8eZnNBZx5o/hqdefault.jpg",
-          "publishedAt": "2026-12-21T12:27:48+00:00"
-        },
-        {
-          "id": "news-EHUAG1Mjumo",
-          "mode": "video",
-          "videoId": "EHUAG1Mjumo",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "6.55 අද දෙරණ ප්‍රධාන පුවත් විකාශයේ සිරස්තල | 2026.12.21 | Ada Derana",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/EHUAG1Mjumo?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=EHUAG1Mjumo",
-          "thumbnail": "https://i.ytimg.com/vi/EHUAG1Mjumo/hqdefault.jpg",
-          "publishedAt": "2026-12-21T12:58:55+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/cgKhDnSYqLA?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=cgKhDnSYqLA",
+          "thumbnail": "https://i.ytimg.com/vi/cgKhDnSYqLA/hqdefault.jpg",
+          "publishedAt": "2026-12-21T16:27:44+00:00"
         }
       ],
       "headlines": [
@@ -275,52 +205,56 @@
       "label": "World English",
       "videos": [
         {
-          "id": "live-UCknLrEdhRCp1aegoMqRaCZg",
+          "id": "live-LuKwFajn37U",
           "mode": "live",
+          "videoId": "LuKwFajn37U",
           "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
           "channelName": "DW News Live (24/7)",
           "title": "DW News Live (24/7) — Live Broadcast",
           "label": "24/7 Live",
-          "embedUrl": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCknLrEdhRCp1aegoMqRaCZg&autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/channel/UCknLrEdhRCp1aegoMqRaCZg/live",
-          "thumbnail": "",
-          "publishedAt": "2026-12-21T17:11:26.722479Z"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/LuKwFajn37U?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=LuKwFajn37U",
+          "thumbnail": "https://i.ytimg.com/vi/LuKwFajn37U/hqdefault.jpg",
+          "publishedAt": "2026-12-21T17:36:21.189651Z"
         },
         {
-          "id": "live-UCQfwfsi5VrQ8yKZ-UWmAEFg",
+          "id": "live-HvZt-nh9sGg",
           "mode": "live",
+          "videoId": "HvZt-nh9sGg",
           "channelId": "UCQfwfsi5VrQ8yKZ-UWmAEFg",
           "channelName": "France 24 English (24/7)",
           "title": "France 24 English (24/7) — Live Broadcast",
           "label": "24/7 Live",
-          "embedUrl": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCQfwfsi5VrQ8yKZ-UWmAEFg&autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/channel/UCQfwfsi5VrQ8yKZ-UWmAEFg/live",
-          "thumbnail": "",
-          "publishedAt": "2026-12-21T17:11:26.724197Z"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HvZt-nh9sGg?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
+          "thumbnail": "https://i.ytimg.com/vi/HvZt-nh9sGg/hqdefault.jpg",
+          "publishedAt": "2026-12-21T17:36:27.662205Z"
         },
         {
-          "id": "live-UCNye-wNBqNL5ZzHSJj3l8Bg",
+          "id": "live-gCNeDWCI0vo",
           "mode": "live",
+          "videoId": "gCNeDWCI0vo",
           "channelId": "UCNye-wNBqNL5ZzHSJj3l8Bg",
           "channelName": "Al Jazeera English (24/7)",
           "title": "Al Jazeera English (24/7) — Live Broadcast",
           "label": "24/7 Live",
-          "embedUrl": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCNye-wNBqNL5ZzHSJj3l8Bg&autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/channel/UCNye-wNBqNL5ZzHSJj3l8Bg/live",
-          "thumbnail": "",
-          "publishedAt": "2026-12-21T17:11:26.724205Z"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/gCNeDWCI0vo?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
+          "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hqdefault.jpg",
+          "publishedAt": "2026-12-21T17:36:33.204607Z"
         },
         {
-          "id": "live-UCSrZ3UV4jOidv8ppoVuvW9Q",
+          "id": "live-pykpO5kQJ98",
           "mode": "live",
+          "videoId": "pykpO5kQJ98",
           "channelId": "UCSrZ3UV4jOidv8ppoVuvW9Q",
           "channelName": "Euronews Live (24/7)",
           "title": "Euronews Live (24/7) — Live Broadcast",
           "label": "24/7 Live",
-          "embedUrl": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCSrZ3UV4jOidv8ppoVuvW9Q&autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/channel/UCSrZ3UV4jOidv8ppoVuvW9Q/live",
-          "thumbnail": "",
-          "publishedAt": "2026-12-21T17:11:26.724209Z"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/pykpO5kQJ98?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=pykpO5kQJ98",
+          "thumbnail": "https://i.ytimg.com/vi/pykpO5kQJ98/hqdefault.jpg",
+          "publishedAt": "2026-12-21T17:36:35.650544Z"
         }
       ],
       "headlines": [
@@ -371,20 +305,6 @@
   ],
   "items": [
     {
-      "id": "news-7nDeGUik9eg",
-      "mode": "video",
-      "videoId": "7nDeGUik9eg",
-      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-      "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "News 1st: Prime Time Tamil News - 8 PM | (21-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
-      "label": "Prime Bulletin",
-      "isMain": true,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/7nDeGUik9eg?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=7nDeGUik9eg",
-      "thumbnail": "https://i.ytimg.com/vi/7nDeGUik9eg/hqdefault.jpg",
-      "publishedAt": "2026-12-21T14:07:26+00:00"
-    },
-    {
       "id": "news-m6qGgbUwMQo",
       "mode": "video",
       "videoId": "m6qGgbUwMQo",
@@ -413,18 +333,32 @@
       "publishedAt": "2026-12-21T16:55:32+00:00"
     },
     {
-      "id": "news-R32ZDcvslas",
+      "id": "news-7nDeGUik9eg",
       "mode": "video",
-      "videoId": "R32ZDcvslas",
+      "videoId": "7nDeGUik9eg",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "பெல்மடுல்ல கல்பொத்தாவல ரஜமஹா விகாரையில் ஜனாதிபதிக்கு கிடைத்தமக்கள் ஆதரவு #adamspeak #CGL",
+      "title": "News 1st: Prime Time Tamil News - 8 PM | (21-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/7nDeGUik9eg?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=7nDeGUik9eg",
+      "thumbnail": "https://i.ytimg.com/vi/7nDeGUik9eg/hqdefault.jpg",
+      "publishedAt": "2026-12-21T14:07:26+00:00"
+    },
+    {
+      "id": "news-YrRB9RKRDAQ",
+      "mode": "video",
+      "videoId": "YrRB9RKRDAQ",
+      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+      "channelName": "Shakthi TV · News 1st Tamil",
+      "title": "Fox Resorts நிறுவனத்தின் புதிய சுற்றுலா விடுதி Fox Prana Yala #CMG #FoxResorts #foxpranayala",
       "label": "Latest Update",
       "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/R32ZDcvslas?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=R32ZDcvslas",
-      "thumbnail": "https://i.ytimg.com/vi/R32ZDcvslas/hqdefault.jpg",
-      "publishedAt": "2026-12-21T12:27:23+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/YrRB9RKRDAQ?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=YrRB9RKRDAQ",
+      "thumbnail": "https://i.ytimg.com/vi/YrRB9RKRDAQ/hqdefault.jpg",
+      "publishedAt": "2026-12-21T17:25:22+00:00"
     }
   ]
 }

@@ -234,6 +234,13 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('#vpAudiusSection [data-audius-pl="0"]').click();
       await page.locator('#vpAudiusSection [data-audius-save="0"]').click();
       await page.waitForFunction(() => window.hcApp.getState().offlineIdbMap.has('audius-audiusMock01'));
+
+      // Prompt #23: Universal HeartClear Bar AI Feel ("I feel sad", "cooking") & zero external Google redirect links
+      await page.locator('#vpSearchInput').fill('AR Rahman music, I feel sad');
+      await page.locator('#vpAiFeelCard').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('a[href*="google.com"]').count(), 0, 'Must never render Search Google or external redirect links');
+      await page.locator('#vpSearchInput').fill('cooking');
+      await page.locator('#vpAiFeelCard').waitFor({ state: 'visible' });
       await page.locator('#vpSearchClear').click();
 
       // Switch back to HeartClear -> verify 12 Nature sounds live inside Breathwork/Sound Lab & Save Offline persists to Cache API + IndexedDB

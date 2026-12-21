@@ -66,7 +66,11 @@ CANDIDATE_CHANNELS = [
 
 # HARD REJECT dogmatic/preachy religious lecture styles & social-media junk
 REJECT_RE = re.compile(
-    r"(mufti\s*menk|zakir\s*naik|hellfire|haram\s*police|sectarian|fatwa|debate\s*destroyed|"
+    r"(madan\s*gowri|jay\s*shetty|mufti\s*menk|zakir\s*naik|"
+    r"hellfire|haram\s*police|sectarian|fatwa|debate\s*destroyed|"
+    r"idol\s*worship|statue\s*worship|cow\s*politics|temple\s*rule|beef\s*ban|caste\s*war|"
+    r"high\s*protein|protein\s*shake|protein\s*powder|muscle\s*gain|keto\b|lactose[- ]free|"
+    r"zero\s*diet|weight\s*loss\s*shake|fat\s*loss|bulking|cutting|macros?\b|low\s*calorie|"
     r"prank|roast|troll|meme|gossip|drama|reaction|fail|giveaway|crypto|betting|"
     r"politics|breaking\s*news|clickbait|sponsored|paid\s*promotion|unboxing|lottery|"
     r"100%\s*real|shocking|exposed|chopra|ai\s*slop|!!!|\?\?\?)",
