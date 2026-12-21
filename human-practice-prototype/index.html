@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="HeartClear" />
   <meta name="description" content="HeartClear · Music · Reels — Unified conscious sanctuary for Breathwork, VaultPlay Music, Conscious Reels, Scriptures, Audiobooks &amp; Reading." />
   <title>HeartClear · VaultPlay</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=344" />
+  <link rel="manifest" href="./manifest.webmanifest?v=345" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=297" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=295" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=330" />
@@ -67,7 +67,7 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=344"
+    href="./hc-app.css?v=345"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -193,7 +193,7 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v344">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v345">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
@@ -273,7 +273,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v344</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v345</div>
       </div>
     </aside>
 
@@ -418,6 +418,8 @@
     </div>
 
     <div class="vp-player-right">
+      <button type="button" id="vpLyricsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open lyrics and meaning" title="Tamil Lyrics &amp; Meaning">Lyrics</button>
+      <button type="button" id="vpAudioToolsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open EQ, Crossfade and Sleep Timer" title="EQ · Crossfade · Sleep">EQ</button>
       <button type="button" id="vpBtnSaveOffline" class="vp-save-btn" aria-label="Save current track offline" title="Save offline" hidden>Save</button>
       <button type="button" id="vpBtnSpeed" class="vp-speed-btn" aria-label="Playback speed" title="Playback speed">1.0x</button>
       <div class="vp-volume-wrap">
@@ -428,6 +430,118 @@
       </div>
     </div>
   </aside>
+
+  <!-- Floating Instant "Flow State" Mode Button -->
+  <button type="button" id="vpFocusNowBtn" class="vp-focus-fab" aria-label="Enter 25-minute Flow State focus mode" title="Focus Now (25m Flow State)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>Focus Now</span>
+  </button>
+
+  <!-- Flow State Active Overlay Bar -->
+  <section id="vpFlowOverlay" class="vp-flow-overlay" aria-label="Flow State Focus Mode" hidden>
+    <div class="vp-flow-card">
+      <span class="vp-kicker">Flow State · Deep Focus Sanctuary</span>
+      <div id="vpFlowTimer" class="vp-flow-timer">25:00</div>
+      <p id="vpFlowTrackMeta" class="vp-flow-track">Calm instrumental sanctuary active</p>
+      <div class="vp-flow-actions">
+        <button type="button" id="vpFlowToggleBtn" class="vp-play-all-btn">Pause Timer</button>
+        <button type="button" id="vpFlowResetBtn" class="vp-action-btn">Reset 25m</button>
+        <button type="button" id="vpFlowExitBtn" class="vp-action-btn vp-flow-exit">Exit Flow State</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offline Cached Lyrics + Meaning Drawer -->
+  <div id="vpLyricsDrawer" class="vp-drawer-backdrop" role="dialog" aria-modal="true" aria-label="Tamil Lyrics and English Meaning" hidden>
+    <div class="vp-drawer-panel">
+      <div class="vp-drawer-head">
+        <div>
+          <span class="vp-kicker">Offline Cached Lyrics &amp; Meaning</span>
+          <h3 id="vpLyricsTitle" class="vp-drawer-title">Select a song</h3>
+          <small id="vpLyricsSub" class="vp-drawer-sub">Saved locally for airplane-mode reading</small>
+        </div>
+        <button type="button" id="vpLyricsCloseBtn" class="vp-action-btn" aria-label="Close lyrics drawer">&times;</button>
+      </div>
+      <div id="vpLyricsView" class="vp-lyrics-body"></div>
+      <div class="vp-lyrics-editor">
+        <label class="vp-lyrics-field">
+          <span>Tamil / Original Lyrics (saved locally on device)</span>
+          <textarea id="vpLyricsTaInput" rows="4" placeholder="Paste Tamil or original lyrics here..."></textarea>
+        </label>
+        <label class="vp-lyrics-field">
+          <span>English Meaning / Reflection</span>
+          <textarea id="vpLyricsEnInput" rows="3" placeholder="Paste English meaning or personal reflection..."></textarea>
+        </label>
+        <div class="vp-drawer-foot">
+          <span id="vpLyricsStatus" class="vp-lyrics-status" aria-live="polite"></span>
+          <button type="button" id="vpLyricsSaveBtn" class="vp-play-all-btn">Save Offline</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audiophile Web Audio EQ, Crossfade & Sleep Drift Timer Modal -->
+  <div id="vpAudioToolsModal" class="vp-drawer-backdrop" role="dialog" aria-modal="true" aria-label="Audiophile EQ, Crossfade and Sleep Timer" hidden>
+    <div class="vp-drawer-panel vp-drawer-panel--sm">
+      <div class="vp-drawer-head">
+        <div>
+          <span class="vp-kicker">Native Web Audio Engine</span>
+          <h3 class="vp-drawer-title">EQ · Crossfade · Sleep Drift</h3>
+          <small class="vp-drawer-sub">Single lazy AudioContext · Zero external libs</small>
+        </div>
+        <button type="button" id="vpAudioToolsCloseBtn" class="vp-action-btn" aria-label="Close audio tools">&times;</button>
+      </div>
+      <div class="vp-tools-section">
+        <span class="vp-tools-label">Mood EQ Preset (BiquadFilterNode)</span>
+        <div class="vp-tools-grid" id="vpEqPresetGrid">
+          <button type="button" class="vp-pill" data-eq-preset="flat">Flat</button>
+          <button type="button" class="vp-pill" data-eq-preset="warm80s">Warm 80s Vintage</button>
+          <button type="button" class="vp-pill" data-eq-preset="latenight">Late-Night Soft</button>
+          <button type="button" class="vp-pill" data-eq-preset="crispvoice">Crisp Voice</button>
+        </div>
+      </div>
+      <div class="vp-tools-section">
+        <span class="vp-tools-label">Music Crossfade (Auto-OFF for Breathwork)</span>
+        <label class="vp-toggle-row">
+          <input type="checkbox" id="vpCrossfadeToggle" checked />
+          <span>Smooth 3-second crossfade between Music tracks</span>
+        </label>
+      </div>
+      <div class="vp-tools-section">
+        <span class="vp-tools-label">Gentle Sleep Drift Timer (2-min gain fade-out)</span>
+        <div class="vp-tools-grid" id="vpSleepTimerGrid">
+          <button type="button" class="vp-pill" data-sleep-min="0">Off</button>
+          <button type="button" class="vp-pill" data-sleep-min="15">15m</button>
+          <button type="button" class="vp-pill" data-sleep-min="30">30m</button>
+          <button type="button" class="vp-pill" data-sleep-min="45">45m</button>
+          <button type="button" class="vp-pill" data-sleep-min="60">60m</button>
+        </div>
+        <div id="vpSleepStatus" class="vp-lyrics-status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Private Memory Pin Modal (localStorage only, never synced to git/R2) -->
+  <div id="vpPinModal" class="vp-drawer-backdrop" role="dialog" aria-modal="true" aria-label="Private Memory Pin" hidden>
+    <div class="vp-drawer-panel vp-drawer-panel--sm">
+      <div class="vp-drawer-head">
+        <div>
+          <span class="vp-kicker">Private Memory Pin · Device Only</span>
+          <h3 id="vpPinTrackTitle" class="vp-drawer-title">Attach Memory Note</h3>
+          <small class="vp-drawer-sub">Stored strictly in browser localStorage</small>
+        </div>
+        <button type="button" id="vpPinCloseBtn" class="vp-action-btn" aria-label="Close pin editor">&times;</button>
+      </div>
+      <label class="vp-lyrics-field">
+        <span>1-line personal memory</span>
+        <input id="vpPinInput" class="vp-pin-input" type="text" maxlength="160" placeholder="e.g. Rainy drive home with family..." />
+      </label>
+      <div class="vp-drawer-foot">
+        <button type="button" id="vpPinDeleteBtn" class="vp-action-btn">Remove Pin</button>
+        <button type="button" id="vpPinSaveBtn" class="vp-play-all-btn">Save Pin</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Compact Mobile Bottom Nav -->
   <nav class="vp-mobile-nav" aria-label="Mobile navigation">
@@ -457,12 +571,12 @@
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./hc-app.js?v=344" defer></script>
+  <script src="./hc-app.js?v=345" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
       var reloading = false;
-      var reloadGuardKey = 'hc_sw_reloaded_v344';
+      var reloadGuardKey = 'hc_sw_reloaded_v345';
 
       function isMediaActive() {
         try {
@@ -487,7 +601,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=344', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=345', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }

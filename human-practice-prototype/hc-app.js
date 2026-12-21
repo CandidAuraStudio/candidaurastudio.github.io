@@ -1,15 +1,15 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v344) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v345) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=344';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=344';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=344';
-  const NEWS_URL = './news-latest.json?v=344';
+  const CATALOG_URL = './hc-content-catalog.json?v=345';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=345';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=345';
+  const NEWS_URL = './news-latest.json?v=345';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=344';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=345';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -82,7 +82,20 @@
     musicComposerFilter: 'all',
     musicEraFilter: 'all',
     musicMoodFilter: 'all',
-    musicDisplayLimit: 120,
+    musicDisplayLimit: 50,
+    eqPreset: 'flat',
+    crossfadeEnabled: true,
+    sleepEndsAt: 0,
+    sleepTotalSec: 0,
+    memoryPins: {},
+    lyricsCache: {},
+    flightPackStatus: '',
+    flightPackReady: false,
+    pacerMode: '478',
+    pacerRunning: false,
+    flowActive: false,
+    flowRemainingSec: 1500,
+    flowRunning: false,
     scriptureFilter: 'all',
     quranAudioLang: 'ar',
     bibleAudioLang: 'en',
@@ -930,10 +943,267 @@
   }, true);
 
   /* =========================
+     AUDIOPHILE WEB AUDIO ENGINE (SINGLE LAZY AudioContext: EQ + CROSSFADE + SLEEP DRIFT)
+     ========================= */
+  const EQ_PRESET_KEY = 'hc:eqPreset:v1';
+  const CROSSFADE_KEY = 'hc:crossfade:v1';
+  const MEMORY_PINS_KEY = 'hc:memoryPins:v1';
+  const LYRICS_CACHE_KEY = 'hc:lyricsCache:v1';
+  const FLIGHT_PACK_KEY = 'hc:flightPackReady:v1';
+  const MUSIC_BATCH_SIZE = 50;
+
+  const EQ_PRESETS = {
+    flat:       { label: 'Flat',            low: 0,    mid: 0,    midFreq: 1000, high: 0,    highFreq: 6000 },
+    warm80s:    { label: 'Warm 80s Vintage', low: 3.5,  mid: 1.5,  midFreq: 800,  high: -1.5, highFreq: 6500 },
+    latenight:  { label: 'Late-Night Soft', low: 1.5,  mid: -1.0, midFreq: 1500, high: -5.5, highFreq: 4500 },
+    crispvoice: { label: 'Crisp Voice',     low: -3.0, mid: 3.5,  midFreq: 2800, high: 1.5,  highFreq: 8000 }
+  };
+
+  // Secondary audio element for 3-second smooth crossfade between Music tracks ONLY
+  const xfadeEl = new Audio();
+  xfadeEl.preload = 'metadata';
+  try {
+    audioEl.crossOrigin = 'anonymous';
+    xfadeEl.crossOrigin = 'anonymous';
+  } catch (_) {}
+
+  const audioGraph = {
+    ctx: null,
+    mainSrc: null,
+    xfadeSrc: null,
+    mainGain: null,
+    xfadeGain: null,
+    lowFilter: null,
+    midFilter: null,
+    highFilter: null,
+    masterGain: null,
+    ready: false,
+    failed: false,
+    xfadeInProgress: false,
+    sleepInterval: null
+  };
+
+  function ensureAudioGraph() {
+    if (audioGraph.ready) {
+      if (audioGraph.ctx && audioGraph.ctx.state === 'suspended') {
+        audioGraph.ctx.resume().catch(() => {});
+      }
+      return true;
+    }
+    if (audioGraph.failed) return false;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      audioGraph.failed = true;
+      return false;
+    }
+    try {
+      const ctx = new AudioCtx();
+      const mainSrc = ctx.createMediaElementSource(audioEl);
+      const xfadeSrc = ctx.createMediaElementSource(xfadeEl);
+      const mainGain = ctx.createGain();
+      const xfadeGain = ctx.createGain();
+      mainGain.gain.value = 1;
+      xfadeGain.gain.value = 0;
+
+      const lowFilter = ctx.createBiquadFilter();
+      lowFilter.type = 'lowshelf';
+      lowFilter.frequency.value = 140;
+
+      const midFilter = ctx.createBiquadFilter();
+      midFilter.type = 'peaking';
+      midFilter.frequency.value = 1000;
+      midFilter.Q.value = 1.0;
+
+      const highFilter = ctx.createBiquadFilter();
+      highFilter.type = 'highshelf';
+      highFilter.frequency.value = 6000;
+
+      const masterGain = ctx.createGain();
+      masterGain.gain.value = 1;
+
+      mainSrc.connect(mainGain);
+      xfadeSrc.connect(xfadeGain);
+      mainGain.connect(lowFilter);
+      xfadeGain.connect(lowFilter);
+      lowFilter.connect(midFilter);
+      midFilter.connect(highFilter);
+      highFilter.connect(masterGain);
+      masterGain.connect(ctx.destination);
+
+      audioGraph.ctx = ctx;
+      audioGraph.mainSrc = mainSrc;
+      audioGraph.xfadeSrc = xfadeSrc;
+      audioGraph.mainGain = mainGain;
+      audioGraph.xfadeGain = xfadeGain;
+      audioGraph.lowFilter = lowFilter;
+      audioGraph.midFilter = midFilter;
+      audioGraph.highFilter = highFilter;
+      audioGraph.masterGain = masterGain;
+      audioGraph.ready = true;
+
+      applyEqPreset(state.eqPreset, false);
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return true;
+    } catch (_) {
+      audioGraph.failed = true;
+      return false;
+    }
+  }
+
+  function applyEqPreset(presetKey, persist) {
+    const key = EQ_PRESETS[presetKey] ? presetKey : 'flat';
+    state.eqPreset = key;
+    if (persist !== false) {
+      try { localStorage.setItem(EQ_PRESET_KEY, key); } catch (_) {}
+    }
+    const p = EQ_PRESETS[key];
+    if (audioGraph.ready && audioGraph.ctx) {
+      const now = audioGraph.ctx.currentTime;
+      audioGraph.lowFilter.gain.setTargetAtTime(p.low, now, 0.04);
+      audioGraph.midFilter.frequency.setTargetAtTime(p.midFreq, now, 0.04);
+      audioGraph.midFilter.gain.setTargetAtTime(p.mid, now, 0.04);
+      audioGraph.highFilter.frequency.setTargetAtTime(p.highFreq, now, 0.04);
+      audioGraph.highFilter.gain.setTargetAtTime(p.high, now, 0.04);
+    }
+    updateAudioToolsUI();
+  }
+
+  function restoreMasterGain() {
+    if (audioGraph.ready && audioGraph.ctx && audioGraph.masterGain) {
+      const now = audioGraph.ctx.currentTime;
+      audioGraph.masterGain.gain.cancelScheduledValues(now);
+      audioGraph.masterGain.gain.setValueAtTime(1.0, now);
+    }
+    audioEl.volume = state.volume;
+  }
+
+  function setSleepTimerMinutes(mins) {
+    const m = Math.max(0, Number(mins) || 0);
+    if (audioGraph.sleepInterval) {
+      clearInterval(audioGraph.sleepInterval);
+      audioGraph.sleepInterval = null;
+    }
+    if (!m) {
+      state.sleepEndsAt = 0;
+      state.sleepTotalSec = 0;
+      restoreMasterGain();
+      updateAudioToolsUI();
+      return;
+    }
+    ensureAudioGraph();
+    restoreMasterGain();
+    state.sleepTotalSec = m * 60;
+    state.sleepEndsAt = Date.now() + state.sleepTotalSec * 1000;
+    audioGraph.sleepInterval = setInterval(tickSleepTimer, 1000);
+    tickSleepTimer();
+  }
+
+  function tickSleepTimer() {
+    if (!state.sleepEndsAt) return;
+    const remMs = state.sleepEndsAt - Date.now();
+    const remSec = Math.max(0, Math.ceil(remMs / 1000));
+    const fadeWindowSec = Math.min(120, state.sleepTotalSec || 120);
+
+    if (remSec <= 0) {
+      if (audioGraph.sleepInterval) {
+        clearInterval(audioGraph.sleepInterval);
+        audioGraph.sleepInterval = null;
+      }
+      state.sleepEndsAt = 0;
+      state.sleepTotalSec = 0;
+      try { audioEl.pause(); } catch (_) {}
+      restoreMasterGain();
+      updatePlayerUI();
+      updateAudioToolsUI();
+      return;
+    }
+
+    if (remSec <= fadeWindowSec && fadeWindowSec > 0) {
+      const ratio = Math.max(0.0001, remSec / fadeWindowSec);
+      if (audioGraph.ready && audioGraph.ctx && audioGraph.masterGain) {
+        const now = audioGraph.ctx.currentTime;
+        audioGraph.masterGain.gain.cancelScheduledValues(now);
+        audioGraph.masterGain.gain.linearRampToValueAtTime(ratio, now + 0.95);
+      } else {
+        audioEl.volume = Math.max(0, state.volume * ratio);
+      }
+    }
+    updateAudioToolsUI();
+  }
+
+  function maybeTriggerMusicCrossfade() {
+    if (!state.crossfadeEnabled || audioGraph.xfadeInProgress) return;
+    const cur = state.currentTrack;
+    // Strictly Music-only crossfade: NEVER crossfade Breathwork, Meditation, Scriptures, or Audiobooks
+    if (!cur || cur.section !== 'music') return;
+    if (!state.queue.length || state.queueIndex < 0 || state.queueIndex + 1 >= state.queue.length) return;
+    const next = state.queue[state.queueIndex + 1];
+    if (!next || next.section !== 'music' || (!next.url && !next.localBlobUrl)) return;
+    const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+    const pos = audioEl.currentTime || 0;
+    if (dur < 15 || (dur - pos) > 3.1 || (dur - pos) < 0.4) return;
+    if (!ensureAudioGraph() || !audioGraph.ctx) return;
+
+    audioGraph.xfadeInProgress = true;
+    const offlineRec = state.offlineIdbMap.get(next.id);
+    const nextSrc = next.localBlobUrl || offlineRec?.audioBlobUrl || next.url;
+    try {
+      xfadeEl.src = nextSrc;
+      xfadeEl.playbackRate = SPEEDS[state.speedIndex];
+      xfadeEl.currentTime = 0;
+      const now = audioGraph.ctx.currentTime;
+      audioGraph.xfadeGain.gain.cancelScheduledValues(now);
+      audioGraph.mainGain.gain.cancelScheduledValues(now);
+      audioGraph.xfadeGain.gain.setValueAtTime(0.0001, now);
+      audioGraph.mainGain.gain.setValueAtTime(1.0, now);
+      audioGraph.xfadeGain.gain.linearRampToValueAtTime(1.0, now + 3.0);
+      audioGraph.mainGain.gain.linearRampToValueAtTime(0.0001, now + 3.0);
+      xfadeEl.play().catch(() => { audioGraph.xfadeInProgress = false; });
+
+      setTimeout(() => {
+        if (!audioGraph.xfadeInProgress) return;
+        const handoffTime = xfadeEl.currentTime || 3;
+        try { xfadeEl.pause(); } catch (_) {}
+        const tNow = audioGraph.ctx ? audioGraph.ctx.currentTime : 0;
+        if (audioGraph.ctx) {
+          audioGraph.xfadeGain.gain.setValueAtTime(0, tNow);
+          audioGraph.mainGain.gain.setValueAtTime(1.0, tNow);
+        }
+        audioGraph.xfadeInProgress = false;
+        playAudioTrack(next, state.queue, { resume: false, seekTo: handoffTime });
+      }, 2950);
+    } catch (_) {
+      audioGraph.xfadeInProgress = false;
+    }
+  }
+
+  function updateAudioToolsUI() {
+    const btn = document.getElementById('vpAudioToolsBtn');
+    const remSec = state.sleepEndsAt ? Math.max(0, Math.ceil((state.sleepEndsAt - Date.now()) / 1000)) : 0;
+    if (btn) {
+      btn.textContent = remSec > 0 ? ('Sleep ' + fmtTime(remSec)) : (state.eqPreset !== 'flat' ? ('EQ · ' + state.eqPreset.slice(0, 4)) : 'EQ');
+      btn.classList.toggle('is-saved', remSec > 0 || state.eqPreset !== 'flat');
+    }
+    document.querySelectorAll('[data-eq-preset]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.eqPreset === state.eqPreset);
+    });
+    const xfToggle = document.getElementById('vpCrossfadeToggle');
+    if (xfToggle) xfToggle.checked = Boolean(state.crossfadeEnabled);
+    const sleepEl = document.getElementById('vpSleepStatus');
+    if (sleepEl) {
+      sleepEl.textContent = remSec > 0
+        ? ('Gentle drift active: ' + fmtTime(remSec) + ' left (2-min fade-out at end)')
+        : 'Sleep timer off';
+    }
+  }
+
+  /* =========================
      AUDIO PLAYER ENGINE
      ========================= */
   function playAudioTrack(track, queueList, opts) {
     if (!track || (!track.url && !track.localBlobUrl)) return;
+    ensureAudioGraph();
+    if (!state.sleepEndsAt) restoreMasterGain();
     if (state.currentTrack && state.currentTrack.id !== track.id) {
       saveTrackProgress(true);
     }
@@ -1313,6 +1583,7 @@
 
   audioEl.addEventListener('timeupdate', () => {
     saveTrackProgress(false);
+    maybeTriggerMusicCrossfade();
     updatePlayerUI();
   });
   audioEl.addEventListener('loadedmetadata', () => {
@@ -2578,6 +2849,454 @@
     );
   }
 
+  /* =========================
+     WEATHER-SYNCED LIVING QUEUE, FLIGHT PACK, MEMORY PINS, LYRICS, BREATH PACER & FLOW STATE
+     ========================= */
+  function loadMemoryPins() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(MEMORY_PINS_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (_) { return {}; }
+  }
+  function saveMemoryPins() {
+    try { localStorage.setItem(MEMORY_PINS_KEY, JSON.stringify(state.memoryPins || {})); } catch (_) {}
+  }
+
+  function loadLyricsCache() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LYRICS_CACHE_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (_) { return {}; }
+  }
+  function saveLyricsCache() {
+    try { localStorage.setItem(LYRICS_CACHE_KEY, JSON.stringify(state.lyricsCache || {})); } catch (_) {}
+  }
+
+  const BUILTIN_LYRICS = [
+    {
+      match: /munbe vaa|முன்பே வா/i,
+      ta: 'முன்பே வா என் அன்பே வா\nஊனே வா உயிரே வா\nநான் நானா கேட்டேன் என்னை நானே\nநான் நீயா நெஞ்சம் சொன்னதே',
+      en: 'Come before me, my love; come into my breath and life.\nI asked myself if I am still me — my heart answered that I have become you.'
+    },
+    {
+      match: /pachai nirame|பச்சை நிறமே/i,
+      ta: 'பச்சை நிறமே பச்சை நிறமே\nஇச்சை மூட்டும் பச்சை நிறமே\nபுல்லின் சிரிப்பும் பச்சை நிறமே\nஎனக்கு சம்மதம் தரும் நிறமே',
+      en: 'Oh colour of emerald green, the quiet smile of grass and leaves —\nthe colour of nature that grants consent to joy and stillness.'
+    },
+    {
+      match: /kun faya|குன் பயா/i,
+      ta: 'குன் பயா குன் (ஆகுக எனில் ஆகும்)\nஉலகம் எங்கும் ஒளி நிறைந்த இறைவா\nஎன் உள்ளத்தின் இருளை நீக்கி\nஅமைதியின் பாதையில் வழிநடத்துவாய்',
+      en: '“Be, and it is.” When the heart feels empty or lost in the world,\nreturn to the Source where light removes every shadow.'
+    },
+    {
+      match: /uyire|உயிரே|poongatrile/i,
+      ta: 'உயிரே உயிரே வந்து என்னோடு கலந்துவிடு\nபூங்காற்றிலே உன் சுவாசத்தை\nதனியாகத் தேடிப் பார்த்தேன்',
+      en: 'O life of my life, come merge with my being;\nI searched for the trace of your breath inside the gentle breeze.'
+    }
+  ];
+
+  function getLyricsForTrack(track) {
+    if (!track) return { ta: '', en: '', cached: false };
+    const stored = state.lyricsCache[track.id];
+    if (stored && (stored.ta || stored.en)) return { ta: stored.ta || '', en: stored.en || '', cached: true };
+    const titleStr = String(track.title || '');
+    const preset = BUILTIN_LYRICS.find((b) => b.match.test(titleStr));
+    if (preset) {
+      state.lyricsCache[track.id] = { ta: preset.ta, en: preset.en, savedAt: Date.now() };
+      saveLyricsCache();
+      cacheLyricsInStorage(track.id, state.lyricsCache[track.id]);
+      return { ta: preset.ta, en: preset.en, cached: true };
+    }
+    return { ta: '', en: '', cached: false };
+  }
+
+  function cacheLyricsInStorage(trackId, payload) {
+    if (!('caches' in window)) return;
+    try {
+      const req = new Request('./offline-lyrics/' + encodeURIComponent(trackId) + '.json');
+      const res = new Response(JSON.stringify(payload), { headers: { 'Content-Type': 'application/json' } });
+      caches.open(MEDIA_CACHE_NAME).then((c) => c.put(req, res)).catch(() => {});
+    } catch (_) {}
+  }
+
+  let activeLyricsTrack = null;
+  function openLyricsDrawer(trackOpt) {
+    const tr = trackOpt || state.currentTrack;
+    const modal = document.getElementById('vpLyricsDrawer');
+    if (!modal) return;
+    activeLyricsTrack = tr;
+    const titleEl = document.getElementById('vpLyricsTitle');
+    const subEl = document.getElementById('vpLyricsSub');
+    const bodyEl = document.getElementById('vpLyricsView');
+    const taIn = document.getElementById('vpLyricsTaInput');
+    const enIn = document.getElementById('vpLyricsEnInput');
+    const statusEl = document.getElementById('vpLyricsStatus');
+
+    if (!tr) {
+      if (titleEl) titleEl.textContent = 'No track playing';
+      if (subEl) subEl.textContent = 'Play any song to read or save offline lyrics & meaning.';
+      if (bodyEl) bodyEl.innerHTML = '<p class="vp-lyrics-empty">Start playing a song first, then tap Lyrics to read or save Tamil lyrics &amp; English meaning offline.</p>';
+      if (taIn) taIn.value = '';
+      if (enIn) enIn.value = '';
+    } else {
+      const data = getLyricsForTrack(tr);
+      if (titleEl) titleEl.textContent = tr.title || 'Current Track';
+      if (subEl) subEl.textContent = (tr.artist || tr.badge || 'VaultPlay') + (data.cached ? ' · Cached Offline ✓' : ' · Paste & save for offline reading');
+      if (taIn) taIn.value = data.ta;
+      if (enIn) enIn.value = data.en;
+      if (bodyEl) {
+        if (data.ta || data.en) {
+          bodyEl.innerHTML =
+            (data.ta ? '<div class="vp-lyrics-block"><span class="vp-kicker">Tamil / Original</span><pre class="vp-lyrics-pre">' + esc(data.ta) + '</pre></div>' : '') +
+            (data.en ? '<div class="vp-lyrics-block"><span class="vp-kicker">English Meaning</span><pre class="vp-lyrics-pre vp-lyrics-pre--en">' + esc(data.en) + '</pre></div>' : '');
+        } else {
+          bodyEl.innerHTML = '<p class="vp-lyrics-empty">No offline lyrics cached yet for this track. Paste Tamil lyrics &amp; English meaning below to save them locally for airplane-mode reading.</p>';
+        }
+      }
+    }
+    if (statusEl) statusEl.textContent = '';
+    modal.hidden = false;
+  }
+
+  function saveLyricsFromDrawer() {
+    if (!activeLyricsTrack) return;
+    const ta = (document.getElementById('vpLyricsTaInput')?.value || '').trim();
+    const en = (document.getElementById('vpLyricsEnInput')?.value || '').trim();
+    const payload = { ta, en, savedAt: Date.now() };
+    state.lyricsCache[activeLyricsTrack.id] = payload;
+    saveLyricsCache();
+    cacheLyricsInStorage(activeLyricsTrack.id, payload);
+    openLyricsDrawer(activeLyricsTrack);
+    const statusEl = document.getElementById('vpLyricsStatus');
+    if (statusEl) statusEl.textContent = 'Saved offline on this device ✓';
+  }
+
+  let activePinTrack = null;
+  function openPinModal(item) {
+    if (!item) return;
+    activePinTrack = item;
+    const modal = document.getElementById('vpPinModal');
+    const titleEl = document.getElementById('vpPinTrackTitle');
+    const inputEl = document.getElementById('vpPinInput');
+    if (!modal || !inputEl) return;
+    if (titleEl) titleEl.textContent = item.title || 'Song Memory Pin';
+    inputEl.value = state.memoryPins[item.id] || '';
+    modal.hidden = false;
+    setTimeout(() => inputEl.focus(), 30);
+  }
+
+  function savePinFromModal() {
+    if (!activePinTrack) return;
+    const val = (document.getElementById('vpPinInput')?.value || '').trim();
+    if (val) state.memoryPins[activePinTrack.id] = val;
+    else delete state.memoryPins[activePinTrack.id];
+    saveMemoryPins();
+    const modal = document.getElementById('vpPinModal');
+    if (modal) modal.hidden = true;
+    renderCurrentView();
+  }
+
+  function deletePinFromModal() {
+    if (!activePinTrack) return;
+    delete state.memoryPins[activePinTrack.id];
+    saveMemoryPins();
+    const modal = document.getElementById('vpPinModal');
+    if (modal) modal.hidden = true;
+    renderCurrentView();
+  }
+
+  function buildLivingQueueProfile() {
+    const songs = state.allItems.filter((it) => it.section === 'music' && it.subGroup === 'r2-song' && it.url);
+    if (!songs.length) return null;
+    const weather = state.weatherCondition || 'sun';
+    const hour = new Date().getHours();
+    const isRainOrLate = weather === 'rain' || hour >= 22 || hour < 5;
+    const isMorning = !isRainOrLate && hour >= 5 && hour < 12;
+    const isEvening = !isRainOrLate && (weather === 'mist' || hour >= 18);
+
+    let title, subtitle, badge, pool;
+    if (isRainOrLate) {
+      title = 'Rainy Night Ilaiyaraaja & Rahman';
+      subtitle = (weather === 'rain' ? 'Live rain outside' : 'Late night stillness') + ' · Soulful melodies, nostalgia & soft acoustics';
+      badge = weather === 'rain' ? 'Rain Synced' : 'Late Night';
+      pool = songs.filter((s) => s.composer === 'Ilaiyaraaja' || s.composer === 'A.R. Rahman' || s.mood === 'Melody' || s.mood === 'Soulful' || s.mood === 'Nostalgic');
+    } else if (isMorning) {
+      title = 'Sunny Morning Uplifting Classics';
+      subtitle = 'Fresh morning light · Energizing classics & bright melodies';
+      badge = 'Morning Sun';
+      pool = songs.filter((s) => s.mood === 'Uplifting' || s.mood === 'Melody' || s.composer === 'A.R. Rahman' || s.era === '2000s' || s.era === '80s–90s');
+    } else if (isEvening) {
+      title = 'Golden Dusk & Peaceful Resonance';
+      subtitle = 'Winding down · Calm acoustics, devotional & ambient scores';
+      badge = weather === 'mist' ? 'Misty Dusk' : 'Evening Calm';
+      pool = songs.filter((s) => s.mood === 'Peaceful' || s.mood === 'Devotional' || s.mood === 'Soulful');
+    } else {
+      title = 'Daylight Flow & Timeless Melodies';
+      subtitle = 'Synced to your local sky · Balanced rhythm for the afternoon';
+      badge = 'Live Sky';
+      pool = songs.filter((s) => s.mood === 'Soulful' || s.mood === 'Melody' || s.mood === 'Uplifting');
+    }
+
+    const finalList = (pool.length >= 8 ? pool : songs).slice(0, 30);
+    return { title, subtitle, badge, tracks: finalList };
+  }
+
+  function renderLivingQueueAndFlightPackHtml() {
+    const lq = buildLivingQueueProfile();
+    const fpReady = state.flightPackReady;
+    const fpStatus = state.flightPackStatus;
+
+    const lqHtml = lq
+      ? '<article class="vp-sanctuary-card vp-living-card">' +
+          '<div class="vp-sanctuary-card-head">' +
+            '<span class="vp-kicker">Weather-Synced Living Queue</span>' +
+            '<span class="vp-weather-pill">' + esc(lq.badge) + '</span>' +
+          '</div>' +
+          '<h3 class="vp-sotd-title">' + esc(lq.title) + '</h3>' +
+          '<p class="vp-sotd-sub">' + esc(lq.subtitle) + ' · ' + lq.tracks.length + ' tracks</p>' +
+          '<div class="vp-sanctuary-card-actions">' +
+            '<button type="button" id="vpPlayLivingQueueBtn" class="vp-play-all-btn">' + ICONS.play + '<span>Play Living Queue</span></button>' +
+          '</div>' +
+        '</article>'
+      : '';
+
+    const fpHtml =
+      '<article class="vp-sanctuary-card vp-flight-card">' +
+        '<div class="vp-sanctuary-card-head">' +
+          '<span class="vp-kicker">Offline Commute / Flight Pack</span>' +
+          (fpReady ? '<span class="vp-offline-pill">Ready Offline ✓</span>' : '') +
+        '</div>' +
+        '<h3 class="vp-sotd-title">1-Tap Airplane Mode Bundle</h3>' +
+        '<p class="vp-sotd-sub">' + esc(fpStatus || 'Caches next 10 songs + 2 breathwork sessions + Tamil news into offline storage.') + '</p>' +
+        '<div class="vp-sanctuary-card-actions">' +
+          '<button type="button" id="vpFlightPackBtn" class="vp-add-songs-btn">' + (fpReady ? 'Refresh Offline Pack' : 'Download Flight Pack') + '</button>' +
+        '</div>' +
+      '</article>';
+
+    return '<section class="vp-home-section vp-sanctuary-grid" aria-label="Living Queue and Offline Flight Pack">' + lqHtml + fpHtml + '</section>';
+  }
+
+  async function runOfflineFlightPack() {
+    if (!('caches' in window)) {
+      state.flightPackStatus = 'Offline cache not supported in this browser.';
+      renderCurrentView();
+      return;
+    }
+    const nextMusic = (state.queue.length
+      ? state.queue.filter((t) => t.section === 'music' && t.url).slice(Math.max(0, state.queueIndex), Math.max(0, state.queueIndex) + 10)
+      : state.allItems.filter((it) => it.section === 'music' && it.subGroup === 'r2-song' && it.url).slice(0, 10)
+    );
+    const breath2 = state.allItems.filter((it) => it.section === 'breathwork' && it.kind === 'audio' && it.url).slice(0, 2);
+    const urls = [
+      ...nextMusic.map((x) => x.url),
+      ...breath2.map((x) => x.url),
+      NEWS_URL
+    ].filter(Boolean);
+
+    const total = urls.length;
+    if (!total) return;
+    state.flightPackReady = false;
+    state.flightPackStatus = 'Caching 0 / ' + total + ' items into heartclear-media-v1…';
+    renderCurrentView();
+
+    let done = 0;
+    try {
+      const cache = await caches.open(MEDIA_CACHE_NAME);
+      for (const u of urls) {
+        try {
+          const resp = await fetch(u, { mode: 'cors' });
+          if (resp.ok) {
+            await cache.put(u, resp.clone());
+            state.offlineUrls.add(u);
+          }
+        } catch (_) {}
+        done++;
+        state.flightPackStatus = 'Caching ' + done + ' / ' + total + ' items…';
+        const btn = document.getElementById('vpFlightPackBtn');
+        if (btn) btn.textContent = 'Caching ' + done + '/' + total + '…';
+      }
+      state.flightPackReady = true;
+      state.flightPackStatus = 'Ready Offline: ' + nextMusic.length + ' songs + ' + breath2.length + ' breathwork sessions + news cached.';
+      try { localStorage.setItem(FLIGHT_PACK_KEY, JSON.stringify({ ready: true, at: Date.now(), count: done })); } catch (_) {}
+    } catch (_) {
+      state.flightPackStatus = 'Flight Pack paused — check connection and retry.';
+    }
+    renderCurrentView();
+  }
+
+  /* =========================
+     SILENT VISUAL BREATH PACER (BREATHWORK SCREEN)
+     ========================= */
+  const PACER_PATTERNS = {
+    '478':      { label: '4-7-8 Calm',       phases: [{ name: 'Inhale', sec: 4, scale: 1.24 }, { name: 'Hold', sec: 7, scale: 1.24 }, { name: 'Exhale', sec: 8, scale: 0.78 }] },
+    'box':      { label: 'Box (4-4-4-4)',    phases: [{ name: 'Inhale', sec: 4, scale: 1.24 }, { name: 'Hold', sec: 4, scale: 1.24 }, { name: 'Exhale', sec: 4, scale: 0.78 }, { name: 'Hold', sec: 4, scale: 0.78 }] },
+    'coherent': { label: '5.5s Coherent',    phases: [{ name: 'Inhale', sec: 5.5, scale: 1.24 }, { name: 'Exhale', sec: 5.5, scale: 0.78 }] }
+  };
+  let pacerTimerId = null;
+  let pacerPhaseIdx = 0;
+  let pacerPhaseStart = 0;
+
+  function stopBreathPacer() {
+    state.pacerRunning = false;
+    if (pacerTimerId) {
+      clearInterval(pacerTimerId);
+      pacerTimerId = null;
+    }
+    updateBreathPacerDOM();
+  }
+
+  function startBreathPacer() {
+    state.pacerRunning = true;
+    pacerPhaseIdx = 0;
+    pacerPhaseStart = Date.now();
+    if (pacerTimerId) clearInterval(pacerTimerId);
+    pacerTimerId = setInterval(tickBreathPacer, 100);
+    tickBreathPacer();
+  }
+
+  function tickBreathPacer() {
+    if (!state.pacerRunning) return;
+    const pat = PACER_PATTERNS[state.pacerMode] || PACER_PATTERNS['478'];
+    const phase = pat.phases[pacerPhaseIdx % pat.phases.length];
+    const elapsed = (Date.now() - pacerPhaseStart) / 1000;
+    if (elapsed >= phase.sec) {
+      pacerPhaseIdx = (pacerPhaseIdx + 1) % pat.phases.length;
+      pacerPhaseStart = Date.now();
+    }
+    updateBreathPacerDOM();
+  }
+
+  function updateBreathPacerDOM() {
+    const ring = document.getElementById('vpPacerRing');
+    const phaseEl = document.getElementById('vpPacerPhase');
+    const countEl = document.getElementById('vpPacerCount');
+    const toggleBtn = document.getElementById('vpPacerToggleBtn');
+    if (!ring || !phaseEl) return;
+    const pat = PACER_PATTERNS[state.pacerMode] || PACER_PATTERNS['478'];
+    if (!state.pacerRunning) {
+      ring.style.transform = 'scale(0.88)';
+      ring.style.transitionDuration = '0.5s';
+      phaseEl.textContent = 'Ready';
+      if (countEl) countEl.textContent = pat.label;
+      if (toggleBtn) toggleBtn.textContent = 'Start Pacer';
+      return;
+    }
+    const phase = pat.phases[pacerPhaseIdx % pat.phases.length];
+    const elapsed = (Date.now() - pacerPhaseStart) / 1000;
+    const rem = Math.max(0.1, phase.sec - elapsed);
+    ring.style.transitionDuration = phase.sec + 's';
+    ring.style.transform = 'scale(' + phase.scale + ')';
+    phaseEl.textContent = phase.name;
+    if (countEl) countEl.textContent = rem.toFixed(1) + 's';
+    if (toggleBtn) toggleBtn.textContent = 'Pause';
+  }
+
+  function renderBreathPacerHtml() {
+    if (state.view !== 'breathwork' || state.searchQuery.trim()) return '';
+    const modeBtns = Object.entries(PACER_PATTERNS).map(([k, p]) =>
+      '<button type="button" class="vp-pill vp-pill--sm' + (state.pacerMode === k ? ' is-active' : '') + '" data-pacer-mode="' + k + '">' + esc(p.label) + '</button>'
+    ).join('');
+    return (
+      '<section id="vpBreathPacer" class="vp-pacer-card" aria-label="Silent Visual Breath Pacer">' +
+        '<div class="vp-pacer-visual">' +
+          '<div id="vpPacerRing" class="vp-pacer-ring">' +
+            '<span id="vpPacerPhase" class="vp-pacer-phase">Ready</span>' +
+            '<small id="vpPacerCount" class="vp-pacer-count">' + esc((PACER_PATTERNS[state.pacerMode] || PACER_PATTERNS['478']).label) + '</small>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vp-pacer-controls">' +
+          '<span class="vp-kicker">Silent Visual Breath Pacer · Zero Audio Needed</span>' +
+          '<h3 class="vp-sotd-title">Follow the Living Ring</h3>' +
+          '<p class="vp-sotd-sub">Colored by your live Nature Month Palette — inhale as it expands, exhale as it settles.</p>' +
+          '<div class="vp-filters">' + modeBtns + '</div>' +
+          '<div class="vp-sanctuary-card-actions">' +
+            '<button type="button" id="vpPacerToggleBtn" class="vp-play-all-btn">' + (state.pacerRunning ? 'Pause' : 'Start Pacer') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>'
+    );
+  }
+
+  /* =========================
+     INSTANT "FLOW STATE" MODE (25-MIN FOCUS SANCTUARY)
+     ========================= */
+  let flowTimerId = null;
+
+  function updateFlowOverlayUI() {
+    const overlay = document.getElementById('vpFlowOverlay');
+    const timerEl = document.getElementById('vpFlowTimer');
+    const metaEl = document.getElementById('vpFlowTrackMeta');
+    const toggleBtn = document.getElementById('vpFlowToggleBtn');
+    const fab = document.getElementById('vpFocusNowBtn');
+    document.body.classList.toggle('vp-flow-mode', state.flowActive);
+    if (overlay) overlay.hidden = !state.flowActive;
+    if (fab) fab.hidden = state.flowActive || state.portalOpen;
+    if (timerEl) timerEl.textContent = fmtTime(state.flowRemainingSec);
+    if (toggleBtn) toggleBtn.textContent = state.flowRunning ? 'Pause Timer' : 'Resume Timer';
+    if (metaEl) {
+      metaEl.textContent = state.currentTrack
+        ? ('Playing: ' + state.currentTrack.title)
+        : 'Calm instrumental sanctuary active';
+    }
+  }
+
+  function enterFlowState() {
+    state.flowActive = true;
+    state.flowRemainingSec = 1500;
+    state.flowRunning = true;
+    if (flowTimerId) clearInterval(flowTimerId);
+    flowTimerId = setInterval(() => {
+      if (!state.flowRunning) return;
+      state.flowRemainingSec = Math.max(0, state.flowRemainingSec - 1);
+      if (state.flowRemainingSec <= 0) {
+        state.flowRunning = false;
+        clearInterval(flowTimerId);
+        flowTimerId = null;
+        try { audioEl.pause(); } catch (_) {}
+      }
+      updateFlowOverlayUI();
+    }, 1000);
+
+    // Start a calm instrumental / peaceful playlist automatically if nothing is playing
+    if (audioEl.paused) {
+      const calmSongs = state.allItems.filter((it) =>
+        it.kind === 'audio' && it.url && (it.mood === 'Peaceful' || it.composer === 'Ludovico Einaudi' || it.subGroup === 'soundlab')
+      );
+      if (calmSongs.length) {
+        const q = getPlayableAudioQueue(calmSongs.slice(0, 25));
+        if (q.length) playAudioTrack(q[0], q, { resume: false });
+      }
+    }
+    updateFlowOverlayUI();
+  }
+
+  function exitFlowState() {
+    state.flowActive = false;
+    state.flowRunning = false;
+    if (flowTimerId) {
+      clearInterval(flowTimerId);
+      flowTimerId = null;
+    }
+    updateFlowOverlayUI();
+  }
+
+  let listBatchObserver = null;
+  function attachListBatchObserver(totalCount) {
+    if (listBatchObserver) {
+      listBatchObserver.disconnect();
+      listBatchObserver = null;
+    }
+    const sentinel = document.getElementById('vpListSentinel');
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+    listBatchObserver = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting) && state.musicDisplayLimit < totalCount) {
+        state.musicDisplayLimit += MUSIC_BATCH_SIZE;
+        renderCurrentView();
+      }
+    }, { rootMargin: '240px' });
+    listBatchObserver.observe(sentinel);
+  }
+
   const MUSIC_COMPOSERS = ['M.S.V.', 'Ilaiyaraaja', 'A.R. Rahman', 'Yuvan', 'Harris Jayaraj', 'Anirudh', 'Santhosh Narayanan'];
   const MUSIC_ERAS = ['Classic', '80s–90s', '2000s', '2010s', '2020s'];
   const MUSIC_MOODS = ['Soulful', 'Devotional', 'Peaceful', 'Uplifting', 'Nostalgic', 'Melody'];
@@ -2701,6 +3420,7 @@
 
     stage.innerHTML =
       renderConsciousInsightHtml() +
+      renderLivingQueueAndFlightPackHtml() +
       renderSongOfTheDayHtml() +
       '<section class="vp-home-section" aria-label="Daily Practice Routines">' +
         '<div class="vp-home-sec-head">' +
@@ -2760,6 +3480,18 @@
           renderCurrentView();
         }
       });
+    });
+
+    stage.querySelector('#vpPlayLivingQueueBtn')?.addEventListener('click', () => {
+      const lq = buildLivingQueueProfile();
+      if (lq && lq.tracks.length) {
+        const q = getPlayableAudioQueue(lq.tracks);
+        if (q.length) playAudioTrack(q[0], q, { resume: false });
+      }
+    });
+
+    stage.querySelector('#vpFlightPackBtn')?.addEventListener('click', () => {
+      runOfflineFlightPack();
     });
 
     stage.querySelector('#vpInsightNextBtn')?.addEventListener('click', () => {
@@ -2880,7 +3612,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v344</strong><small>Cache: heartclear-v344-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v345</strong><small>Cache: heartclear-v345-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -3016,7 +3748,9 @@
         }
         return offlineList;
       }
-      if (state.musicFilter === 'user-songs') {
+      if (state.musicFilter === 'pinned') {
+        list = list.filter((t) => Boolean(state.memoryPins[t.id]));
+      } else if (state.musicFilter === 'user-songs') {
         list = list.filter((t) => t.subGroup === 'user-songs');
       } else if (state.musicFilter.startsWith('lang:')) {
         const targetLang = state.musicFilter.slice(5);
@@ -3123,6 +3857,8 @@
         const count = r2Songs.filter((m) => m.language === lang).length;
         if (count > 0) pills.push(['lang:' + lang, lang + ' (' + count + ')']);
       }
+      const pinnedCount = musicItems.filter((m) => Boolean(state.memoryPins[m.id])).length;
+      pills.push(['pinned', 'Pinned (' + pinnedCount + ')']);
       pills.push(['playlist', 'My Playlist (' + myPlCount + ')']);
       pills.push(['user-songs', 'My Songs (' + mySongsCount + ')']);
       pills.push(['offline', 'Saved Offline (' + savedCount + ')']);
@@ -3293,6 +4029,10 @@
       );
     }
     if (item.kind === 'audio' && item.section === 'music') {
+      const hasPin = Boolean(state.memoryPins[item.id]);
+      parts.push(
+        '<button type="button" class="vp-action-btn vp-pin-btn' + (hasPin ? ' is-saved' : '') + '" data-pin-id="' + esc(item.id) + '" title="' + (hasPin ? 'Edit private memory pin' : 'Attach private memory pin') + '">' + (hasPin ? 'Pinned' : 'Pin') + '</button>'
+      );
       const inPl = isInMyPlaylist(item.id);
       parts.push(
         '<button type="button" class="vp-action-btn vp-pl-btn' + (inPl ? ' is-saved' : '') + '" data-playlist-id="' + esc(item.id) + '" aria-pressed="' + (inPl ? 'true' : 'false') + '">' + (inPl ? 'In Playlist ✓' : '+ Playlist') + '</button>'
@@ -3487,8 +4227,12 @@
         ? ' <span class="vp-offline-pill">Saved Offline</span>'
         : '';
       const coverHtml = item.coverUrl
-        ? '<img class="vp-row-cover" src="' + esc(item.coverUrl) + '" alt="" loading="lazy" />'
+        ? '<img class="vp-row-cover" src="' + esc(item.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
         : '<span class="vp-row-icon vp-row-icon--' + esc(item.icon) + '" aria-hidden="true">' + iconSvg + '</span>';
+      const pinNote = state.memoryPins[item.id];
+      const pinHtml = pinNote
+        ? '<span class="vp-pin-note" title="Private memory pin">' + esc(pinNote) + '</span>'
+        : '';
 
       return (
         '<div class="vp-tr" role="row" tabindex="0" data-row-id="' + esc(item.id) + '" data-row-idx="' + idx + '">' +
@@ -3502,6 +4246,7 @@
             '<div class="vp-row-text">' +
               '<span class="vp-row-title">' + esc(item.title) + resumeChip + offlineBadge + '</span>' +
               '<span class="vp-row-sub">' + esc(item.subtitle) + '</span>' +
+              pinHtml +
             '</div>' +
           '</div>' +
           '<div class="vp-td vp-td--cat" role="cell">' + esc(item.categoryLabel) + '</div>' +
@@ -3512,11 +4257,13 @@
     }).join('');
 
     const showMoreHtml = items.length > displayedItems.length
-      ? '<div class="vp-show-more-wrap"><button type="button" id="vpShowMoreBtn" class="vp-portal-btn">Show More Tracks (' + (items.length - displayedItems.length) + ' remaining)</button></div>'
+      ? '<div id="vpListSentinel" class="vp-show-more-wrap"><button type="button" id="vpShowMoreBtn" class="vp-portal-btn">Load Next ' + Math.min(MUSIC_BATCH_SIZE, items.length - displayedItems.length) + ' (' + (items.length - displayedItems.length) + ' remaining)</button></div>'
       : '';
+    const pacerHtml = renderBreathPacerHtml();
 
     stage.innerHTML =
       continueHtml +
+      pacerHtml +
       filtersHtml +
       '<div class="vp-table" role="table" aria-label="Library items">' +
         '<div class="vp-table-head" role="row">' +
@@ -3532,6 +4279,8 @@
       audiusHtml;
 
     wireStageEvents(stage);
+    attachListBatchObserver(items.length);
+    if (pacerHtml) updateBreathPacerDOM();
     const asec = document.getElementById('vpAudiusSection');
     if (asec) wireAudiusEvents(asec);
     highlightActiveRows();
@@ -3565,7 +4314,7 @@
       btn.addEventListener('click', () => {
         const type = btn.dataset.filterType;
         const val = btn.dataset.filterVal;
-        state.musicDisplayLimit = 120;
+        state.musicDisplayLimit = MUSIC_BATCH_SIZE;
         if (type === 'all') state.allFilter = val;
         else if (type === 'med') state.medFilter = val;
         else if (type === 'music') {
@@ -3611,8 +4360,30 @@
     });
 
     document.getElementById('vpShowMoreBtn')?.addEventListener('click', () => {
-      state.musicDisplayLimit += 200;
+      state.musicDisplayLimit += MUSIC_BATCH_SIZE;
       renderCurrentView();
+    });
+
+    root.querySelectorAll('[data-pin-id]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const item = state.visibleItems.find((x) => x.id === btn.dataset.pinId) || state.allItems.find((x) => x.id === btn.dataset.pinId);
+        if (item) openPinModal(item);
+      });
+    });
+
+    root.querySelectorAll('[data-pacer-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.pacerMode = btn.dataset.pacerMode || '478';
+        pacerPhaseIdx = 0;
+        pacerPhaseStart = Date.now();
+        renderCurrentView();
+      });
+    });
+
+    document.getElementById('vpPacerToggleBtn')?.addEventListener('click', () => {
+      if (state.pacerRunning) stopBreathPacer();
+      else startBreathPacer();
     });
 
     root.querySelectorAll('[data-playlist-id]').forEach((btn) => {
@@ -4427,6 +5198,68 @@
     // Profile & Install Controls
     document.getElementById('vpProfileBtn')?.addEventListener('click', openProfileModal);
     document.getElementById('vpMobileAvatar')?.addEventListener('click', openProfileModal);
+    document.getElementById('vpLyricsBtn')?.addEventListener('click', () => openLyricsDrawer());
+    document.getElementById('vpLyricsCloseBtn')?.addEventListener('click', () => {
+      const m = document.getElementById('vpLyricsDrawer');
+      if (m) m.hidden = true;
+    });
+    document.getElementById('vpLyricsDrawer')?.addEventListener('click', (ev) => {
+      if (ev.target === ev.currentTarget) ev.currentTarget.hidden = true;
+    });
+    document.getElementById('vpLyricsSaveBtn')?.addEventListener('click', saveLyricsFromDrawer);
+
+    document.getElementById('vpAudioToolsBtn')?.addEventListener('click', () => {
+      const m = document.getElementById('vpAudioToolsModal');
+      if (m) {
+        m.hidden = false;
+        updateAudioToolsUI();
+      }
+    });
+    document.getElementById('vpAudioToolsCloseBtn')?.addEventListener('click', () => {
+      const m = document.getElementById('vpAudioToolsModal');
+      if (m) m.hidden = true;
+    });
+    document.getElementById('vpAudioToolsModal')?.addEventListener('click', (ev) => {
+      if (ev.target === ev.currentTarget) ev.currentTarget.hidden = true;
+    });
+    document.querySelectorAll('[data-eq-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ensureAudioGraph();
+        applyEqPreset(btn.dataset.eqPreset, true);
+      });
+    });
+    document.getElementById('vpCrossfadeToggle')?.addEventListener('change', (ev) => {
+      state.crossfadeEnabled = Boolean(ev.target.checked);
+      try { localStorage.setItem(CROSSFADE_KEY, state.crossfadeEnabled ? '1' : '0'); } catch (_) {}
+    });
+    document.querySelectorAll('[data-sleep-min]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setSleepTimerMinutes(Number(btn.dataset.sleepMin || 0));
+      });
+    });
+
+    document.getElementById('vpPinCloseBtn')?.addEventListener('click', () => {
+      const m = document.getElementById('vpPinModal');
+      if (m) m.hidden = true;
+    });
+    document.getElementById('vpPinModal')?.addEventListener('click', (ev) => {
+      if (ev.target === ev.currentTarget) ev.currentTarget.hidden = true;
+    });
+    document.getElementById('vpPinSaveBtn')?.addEventListener('click', savePinFromModal);
+    document.getElementById('vpPinDeleteBtn')?.addEventListener('click', deletePinFromModal);
+
+    document.getElementById('vpFocusNowBtn')?.addEventListener('click', enterFlowState);
+    document.getElementById('vpFlowExitBtn')?.addEventListener('click', exitFlowState);
+    document.getElementById('vpFlowToggleBtn')?.addEventListener('click', () => {
+      state.flowRunning = !state.flowRunning;
+      updateFlowOverlayUI();
+    });
+    document.getElementById('vpFlowResetBtn')?.addEventListener('click', () => {
+      state.flowRemainingSec = 1500;
+      state.flowRunning = true;
+      updateFlowOverlayUI();
+    });
+
     document.getElementById('vpSheetClose')?.addEventListener('click', closeProfileModal);
     document.getElementById('vpProfileModal')?.addEventListener('click', (ev) => {
       if (ev.target === ev.currentTarget) closeProfileModal();
@@ -4453,8 +5286,19 @@
   async function init() {
     state.user = readUnifiedUser();
     state.myPlaylist = loadMyPlaylist();
+    state.memoryPins = loadMemoryPins();
+    state.lyricsCache = loadLyricsCache();
+    try {
+      const savedEq = localStorage.getItem(EQ_PRESET_KEY);
+      if (savedEq && EQ_PRESETS[savedEq]) state.eqPreset = savedEq;
+      const savedXf = localStorage.getItem(CROSSFADE_KEY);
+      if (savedXf === '0') state.crossfadeEnabled = false;
+      const savedFp = JSON.parse(localStorage.getItem(FLIGHT_PACK_KEY) || 'null');
+      if (savedFp && savedFp.ready) state.flightPackReady = true;
+    } catch (_) {}
     loadAtmospherePrefs();
     applyNatureAtmosphere();
+    updateAudioToolsUI();
     const initialHashView = viewFromHash();
     if (initialHashView) state.view = (initialHashView === 'reels' && !isReelsLocallyEnabled()) ? 'home' : initialHashView;
     applyReelsGateUI();

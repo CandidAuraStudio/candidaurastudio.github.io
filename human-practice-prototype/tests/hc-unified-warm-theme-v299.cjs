@@ -93,11 +93,17 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v344 auto-update contract (Composer/Era/Mood filters + Song of the Day + 100 Clean HD Shorts)
-assert.match(html, /href="\.\/hc-app\.css\?v=344"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=344"/);
+// 6. Consolidated runtime & Service Worker v345 auto-update contract (Sanctuary & Audiophile Upgrade)
+assert.match(html, /href="\.\/hc-app\.css\?v=345"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=345"/);
+assert.match(html, /id="vpLyricsDrawer"/);
+assert.match(html, /id="vpAudioToolsModal"/);
+assert.match(html, /id="vpFocusNowBtn"/);
 assert.match(js, /MUSIC_COMPOSERS/);
 assert.match(js, /vp-sotd-card/);
+assert.match(js, /MUSIC_BATCH_SIZE\s*=\s*50/);
+assert.match(js, /ensureAudioGraph/);
+assert.match(js, /vpBreathPacer/);
 assert.match(html, /id="vpSkyAmbient"/, 'Ambient weather sky layer must exist');
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
@@ -129,20 +135,20 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '344', 'App shell version must be 344');
+assert.equal(shell[1], '345', 'App shell version must be 345');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v344/);
-assert.match(sw, /const APP_CACHE='heartclear-v344-vaultplay'/);
+assert.match(html, /HeartClear · HC v345/);
+assert.match(sw, /const APP_CACHE='heartclear-v345-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=344'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=344'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=344'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=344'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=344'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=344'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=344'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=345'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=345'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=345'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=345'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=345'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=345'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=345'/);
 
 // 6a. Strict Reels manifest validator (zero duplicates, zero quarantined/personal clips, reels-v2/ allowed)
 const reelsFallback = JSON.parse(read('hc-reels-direct-sources-v1.json'));
