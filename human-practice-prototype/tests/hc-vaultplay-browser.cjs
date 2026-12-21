@@ -570,7 +570,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
         return route.fulfill({ status: 204, body: '' });
       });
 
-      await page.goto('http://127.0.0.1:8765/vaultplay/index.html', { waitUntil: 'domcontentloaded' });
+      await page.goto('http://127.0.0.1:8765/music/index.html', { waitUntil: 'domcontentloaded' });
       await page.locator('text=640 tracks in your private vault').waitFor({ state: 'visible' });
       await page.locator('button:has-text("Play All")').click();
       await page.waitForFunction(() => Boolean(navigator.mediaSession && navigator.mediaSession.metadata && navigator.mediaSession.metadata.title));
@@ -593,7 +593,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
 
       assert.deepEqual(errors, [], 'Cloud VaultPlay PWA must have zero errors: ' + errors.join('; '));
       await context.close();
-      console.log('PASS: Cloud VaultPlay PWA (/vaultplay/) R2 tracks.json + Media Session nexttrack');
+      console.log('PASS: Cloud VaultPlay PWA (/music/) R2 tracks.json + Media Session nexttrack');
     }
   } finally {
     await browser.close();
