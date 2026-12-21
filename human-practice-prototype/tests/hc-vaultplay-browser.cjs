@@ -88,8 +88,10 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.equal(await page.locator('#vpProfileAvatar').innerText(), 'AJ');
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Home', 'Default landing view must be Home');
 
-      // Verify 3 Home Screen Routine Cards (Morning / Daily / Evening)
+      // Verify 3 Home Screen Routine Cards (Morning / Daily / Evening) + Daily Shakthi TV Tamil News Card
       assert.equal(await page.locator('.vp-routine-card').count(), 3, 'Home must display 3 routine cards');
+      await page.locator('#vpDailyNewsSection').waitFor({ state: 'visible' });
+      assert.match(await page.locator('#vpDailyNewsSection').innerText(), /Sri Lanka Tamil News/i);
 
       // Wait for full hydration (640 R2 Music + HeartClear Sound Lab/Breathwork + Scriptures + Shadows + 28-chapter Human)
       await page.waitForFunction(() => {

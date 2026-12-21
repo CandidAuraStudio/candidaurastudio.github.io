@@ -1,14 +1,15 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v339) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v340) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=339';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=339';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=339';
+  const CATALOG_URL = './hc-content-catalog.json?v=340';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=340';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=340';
+  const NEWS_URL = './news-latest.json?v=340';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=339';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=340';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -116,7 +117,9 @@
     reelsCatFilter: 'all',
     reelsLoaded: false,
     reelsObserver: null,
-    reelsWatchTimer: null
+    reelsWatchTimer: null,
+    dailyNews: null,
+    activeNewsVideoId: ''
   };
 
   const audioEl = new Audio();
@@ -2043,6 +2046,83 @@
     });
   }
 
+  async function ensureDailyNewsLoaded() {
+    if (state.dailyNews) return state.dailyNews;
+    try {
+      const res = await fetch(NEWS_URL, { cache: 'no-cache' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.items) && data.items.length) {
+          state.dailyNews = data;
+          return data;
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function renderDailyNewsSectionHtml() {
+    const news = state.dailyNews;
+    if (!news || !Array.isArray(news.items) || !news.items.length) return '';
+    const primary = news.items[0];
+    const activeItem = state.activeNewsVideoId
+      ? (news.items.find((x) => x.videoId === state.activeNewsVideoId) || primary)
+      : null;
+
+    const pillsHtml = news.items.map((item, idx) => {
+      const isPlaying = state.activeNewsVideoId === item.videoId;
+      const lbl = idx === 0 ? 'Night News · 8 PM' : (item.title.toLowerCase().includes('lunch') ? 'Lunch News' : 'Latest Bulletin');
+      return (
+        '<button type="button" class="vp-routine-chip' + (isPlaying ? ' is-active' : '') + '" data-news-play="' + esc(item.videoId) + '">' +
+          esc(lbl) +
+        '</button>'
+      );
+    }).join('');
+
+    const playerHtml = activeItem
+      ? '<div class="vp-news-player-wrap">' +
+          '<div class="vp-news-player-head">' +
+            '<span>' + esc(activeItem.title) + '</span>' +
+            '<div class="vp-news-player-actions">' +
+              '<a class="vp-action-btn" href="' + esc(activeItem.watchUrl) + '" target="_blank" rel="noopener">YouTube &nearr;</a>' +
+              '<button type="button" class="vp-action-btn" id="vpNewsCloseBtn">Close</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="vp-news-iframe-box">' +
+            '<iframe src="' + esc(activeItem.embedUrl) + '" title="' + esc(activeItem.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>' +
+          '</div>' +
+        '</div>'
+      : '';
+
+    return (
+      '<section class="vp-home-section" id="vpDailyNewsSection" aria-label="Daily Sri Lanka Tamil News">' +
+        '<div class="vp-home-sec-head">' +
+          '<div>' +
+            '<span class="vp-kicker">Auto-Updated Daily &middot; ' + esc(news.channelName || 'Shakthi TV · News 1st Tamil') + '</span>' +
+            '<h2 class="vp-home-heading">Sri Lanka Tamil News</h2>' +
+          '</div>' +
+          '<a class="vp-action-btn" href="' + esc(primary.watchUrl) + '" target="_blank" rel="noopener">YouTube &nearr;</a>' +
+        '</div>' +
+        '<article class="vp-news-card">' +
+          '<div class="vp-news-row">' +
+            '<img class="vp-news-thumb" src="' + esc(primary.thumbnail) + '" alt="" loading="lazy" />' +
+            '<div class="vp-news-copy">' +
+              '<span class="vp-news-badge">Today&rsquo;s Bulletin &middot; தமிழ்</span>' +
+              '<h3 class="vp-news-title">' + esc(primary.title) + '</h3>' +
+              '<div class="vp-news-controls">' +
+                '<button type="button" class="vp-routine-start" data-news-play="' + esc(primary.videoId) + '">' +
+                  ICONS.play + '<span>Watch Today&rsquo;s News</span>' +
+                '</button>' +
+                '<div class="vp-news-pills">' + pillsHtml + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          playerHtml +
+        '</article>' +
+      '</section>'
+    );
+  }
+
   /* =========================
      HOME SCREEN: ROUTINE CARDS & LISTENING HISTORY
      ========================= */
@@ -2128,6 +2208,7 @@
         '</div>' +
         '<div class="vp-routines-grid">' + routineCardsHtml + '</div>' +
       '</section>' +
+      renderDailyNewsSectionHtml() +
       '<section class="vp-home-section" id="vpListeningHistory" aria-label="Listening History">' +
         '<div class="vp-home-sec-head">' +
           '<div>' +
@@ -2175,6 +2256,20 @@
           renderCurrentView();
         }
       });
+    });
+
+    stage.querySelectorAll('[data-news-play]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pauseAllExcept(null);
+        updatePlayerUI();
+        state.activeNewsVideoId = btn.dataset.newsPlay || '';
+        renderCurrentView();
+      });
+    });
+
+    stage.querySelector('#vpNewsCloseBtn')?.addEventListener('click', () => {
+      state.activeNewsVideoId = '';
+      renderCurrentView();
     });
 
     stage.querySelectorAll('[data-routine-scripture]').forEach((btn) => {
@@ -3775,8 +3870,8 @@
       updatePlayerUI();
       hydrateOfflineStores();
 
-      // Hydrate R2 640-track Music, Conscious Reels, Scriptures & Shadows EN/TA manifests in background
-      Promise.all([ensureR2MusicLoaded(), ensureReelsLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
+      // Hydrate R2 640-track Music, Conscious Reels, Daily Shakthi TV News, Scriptures & Shadows EN/TA manifests in background
+      Promise.all([ensureR2MusicLoaded(), ensureReelsLoaded(), ensureDailyNewsLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
         rebuildLibraryIndex();
         updateSidebarCounts();
         if (state.view !== 'reels') renderCurrentView();

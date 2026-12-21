@@ -1,0 +1,33 @@
+name: Update Daily Sri Lanka Tamil News (Shakthi TV)
+
+on:
+  schedule:
+    # Runs automatically every day at 15:30 UTC (9:00 PM Sri Lanka Time) & 17:00 UTC (10:30 PM SL Time)
+    - cron: '30 15 * * *'
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch latest Shakthi TV Tamil News bulletin
+        run: python3 human-practice-prototype/scripts/update_daily_news.py
+
+      - name: Commit & push if today's news changed
+        run: |
+          if git diff --quiet human-practice-prototype/news-latest.json; then
+            echo "No new Shakthi TV news bulletin yet."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add human-practice-prototype/news-latest.json
+          git commit -m "Auto-update daily Shakthi TV Tamil News"
+          git push origin main

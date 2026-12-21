@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-21T14:32:21.249946+00:00",
+  "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+  "channelName": "Shakthi TV · News 1st Tamil",
+  "channelUrl": "https://www.youtube.com/channel/UCJpM66ypgqDMT-buL1ALuLA",
+  "items": [
+    {
+      "id": "news-7nDeGUik9eg",
+      "videoId": "7nDeGUik9eg",
+      "title": "News 1st: Prime Time Tamil News - 8 PM | (21-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
+      "publishedAt": "2026-12-21T14:07:26+00:00",
+      "isNightNews": true,
+      "isBulletin": true,
+      "label": "Night News · 8 PM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/7nDeGUik9eg?autoplay=1&rel=0&modestbranding=1",
+      "watchUrl": "https://www.youtube.com/watch?v=7nDeGUik9eg",
+      "thumbnail": "https://i.ytimg.com/vi/7nDeGUik9eg/hqdefault.jpg"
+    },
+    {
+      "id": "news-kdgREFORcVI",
+      "videoId": "kdgREFORcVI",
+      "title": "News 1st: Lunch Time Tamil News | (21.12.2026) சக்தியின் நண்பகல் பிரதான செய்திகள்",
+      "publishedAt": "2026-12-21T08:10:16+00:00",
+      "isNightNews": true,
+      "isBulletin": true,
+      "label": "Night News · 8 PM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/kdgREFORcVI?autoplay=1&rel=0&modestbranding=1",
+      "watchUrl": "https://www.youtube.com/watch?v=kdgREFORcVI",
+      "thumbnail": "https://i.ytimg.com/vi/kdgREFORcVI/hqdefault.jpg"
+    }
+  ]
+}

@@ -3369,3 +3369,133 @@ html.hc-booting .hc-boot-screen {
     max-width: none;
   }
 }
+
+/* =========================
+   DAILY SRI LANKA TAMIL NEWS CARD (SHAKTHI TV / NEWS 1ST)
+   ========================= */
+.vp-news-card {
+  background: var(--vp-surface);
+  border: 1px solid var(--vp-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vp-news-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.vp-news-thumb {
+  width: 168px;
+  height: 95px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #050708;
+  border: 1px solid var(--vp-border);
+  flex-shrink: 0;
+}
+
+.vp-news-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vp-news-badge {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(29, 185, 84, 0.16);
+  border: 1px solid rgba(29, 185, 84, 0.42);
+  color: #6EE7B7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.vp-news-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--vp-text);
+}
+
+.vp-news-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vp-news-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vp-news-pills .vp-routine-chip.is-active {
+  background: rgba(29, 185, 84, 0.22);
+  border-color: rgba(29, 185, 84, 0.65);
+  color: #6EE7B7;
+}
+
+.vp-news-player-wrap {
+  border-top: 1px solid var(--vp-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vp-news-player-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-subtitle);
+}
+
+.vp-news-player-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vp-news-iframe-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #050708;
+  border: 1px solid var(--vp-border);
+}
+
+.vp-news-iframe-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .vp-news-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .vp-news-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
