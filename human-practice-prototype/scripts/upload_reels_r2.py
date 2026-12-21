@@ -119,9 +119,10 @@ def fetch_existing_manifest():
 
 
 QUARANTINED_REEL_RE = re.compile(
-    r"(?:^|/)(?:reel-0(?:0[1-9]|[12]\d|3[0-2])(?:\.mp4)?|01_reel_10_car|white[-_\s]?shirt|VID[-_ ]202608(?:19|20)|lv[-_ ]0[-_ ]20260822|my-talks/)",
+    r"(?:^|(?<!reels-v2)/)(?:reel-0(?:0[1-9]|[12]\d|3[0-2])(?:\.mp4)?$)|01_reel_10_car|white[-_\s]?shirt|VID[-_ ]202608(?:19|20)|lv[-_ ]0[-_ ]20260822|my-talks/",
     re.IGNORECASE,
 )
+R2_REELS_PREFIX = "reels-v2"
 
 
 def validate_manifest_items(items):
@@ -144,11 +145,15 @@ def validate_manifest_items(items):
 
 
 def next_reel_number(items):
-    max_num = 100
+    """Number newly approved reels starting at reel-002 under R2 prefix reels-v2/."""
+    max_num = 1
     for it in items:
-        m = re.search(r"reel-(\d+)", str(it.get("id") or ""))
-        if m:
-            max_num = max(max_num, int(m.group(1)))
+        url = str(it.get("url") or "")
+        rid = str(it.get("id") or "")
+        if f"{R2_REELS_PREFIX}/" in url or rid.startswith(f"{R2_REELS_PREFIX}-"):
+            m = re.search(r"reel-(\d+)", url) or re.search(r"reel-(\d+)", rid)
+            if m:
+                max_num = max(max_num, int(m.group(1)))
     return max_num + 1
 
 
@@ -239,11 +244,12 @@ def main():
                 print(f"[{idx}/{len(approved)}] Skipping duplicate: {entry['title']}")
                 continue
 
-            reel_id = f"reel-{next_num:03d}"
-            r2_key = f"{reel_id}.mp4"
-            item_dir = os.path.join(tmp, reel_id)
+            file_stem = f"reel-{next_num:03d}"
+            reel_id = f"{R2_REELS_PREFIX}-{file_stem}"
+            r2_key = f"{R2_REELS_PREFIX}/{file_stem}.mp4"
+            item_dir = os.path.join(tmp, file_stem)
             os.makedirs(item_dir, exist_ok=True)
-            final_mp4 = os.path.join(item_dir, r2_key)
+            final_mp4 = os.path.join(item_dir, f"{file_stem}.mp4")
 
             print(f"[{idx}/{len(approved)}] Downloading [{entry['language'].upper()} · {entry['category']}] {entry['title']}")
             try:

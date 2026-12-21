@@ -1,15 +1,15 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v343) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v344) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=343';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=343';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=343';
-  const NEWS_URL = './news-latest.json?v=343';
+  const CATALOG_URL = './hc-content-catalog.json?v=344';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=344';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=344';
+  const NEWS_URL = './news-latest.json?v=344';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=343';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=344';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -79,6 +79,9 @@
     medFilter: 'all',
     musicFilter: 'latest',
     musicPlaylistFilter: 'all',
+    musicComposerFilter: 'all',
+    musicEraFilter: 'all',
+    musicMoodFilter: 'all',
     musicDisplayLimit: 120,
     scriptureFilter: 'all',
     quranAudioLang: 'ar',
@@ -1804,12 +1807,16 @@
       });
     }
 
-    // 2. Cloudflare R2 640-Song VaultPlay Music Library (Latest order, Language & Playlist tagged, real cover art)
+    // 2. Cloudflare R2 640-Song VaultPlay Music Library (Latest order, Language, Composer, Era & Mood tagged)
     if (state.r2Music && Array.isArray(state.r2Music.tracks)) {
       state.r2Music.tracks.forEach((rt, idx) => {
         const plList = Array.isArray(rt.playlists) ? rt.playlists : [];
         const primaryPl = plList[0] || 'VaultPlay';
         const lang = rt.language || 'English';
+        const composer = rt.composer || '';
+        const era = rt.era || '';
+        const mood = rt.mood || '';
+        const tagParts = [composer, era, mood].filter(Boolean);
         items.push({
           id: rt.id,
           section: 'music',
@@ -1817,19 +1824,22 @@
           subGroup: 'r2-song',
           source: 'r2',
           language: lang,
+          composer: composer,
+          era: era,
+          mood: mood,
           latestOrder: idx,
           playlists: plList,
           title: rt.title,
           artist: rt.artist || 'VaultPlay',
           album: rt.album || '',
           subtitle: (rt.artist || 'VaultPlay') + (rt.album ? ' · ' + rt.album : ''),
-          categoryLabel: lang + ' · ' + primaryPl,
+          categoryLabel: tagParts.length ? tagParts.slice(0, 2).join(' · ') : (lang + ' · ' + primaryPl),
           icon: 'music',
           duration: rt.duration || 0,
           durationLabel: rt.durationLabel || fmtTime(rt.duration || 0),
           url: rt.url,
           coverUrl: rt.coverUrl || '',
-          searchText: [rt.title, rt.artist, rt.album, lang, plList.join(' '), 'r2 music vaultplay song'].join(' ').toLowerCase()
+          searchText: [rt.title, rt.artist, rt.album, lang, composer, era, mood, plList.join(' '), 'r2 music vaultplay song'].join(' ').toLowerCase()
         });
       });
     }
@@ -2568,6 +2578,53 @@
     );
   }
 
+  const MUSIC_COMPOSERS = ['M.S.V.', 'Ilaiyaraaja', 'A.R. Rahman', 'Yuvan', 'Harris Jayaraj', 'Anirudh', 'Santhosh Narayanan'];
+  const MUSIC_ERAS = ['Classic', '80s–90s', '2000s', '2010s', '2020s'];
+  const MUSIC_MOODS = ['Soulful', 'Devotional', 'Peaceful', 'Uplifting', 'Nostalgic', 'Melody'];
+
+  function getSongOfTheDay() {
+    const songs = state.allItems.filter((it) => it.section === 'music' && it.subGroup === 'r2-song' && it.url);
+    if (!songs.length) return null;
+    const curated = songs.filter((s) => s.coverUrl && s.composer);
+    const pool = curated.length >= 12 ? curated : songs;
+    const now = new Date();
+    const daySeed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    return pool[daySeed % pool.length];
+  }
+
+  function renderSongOfTheDayHtml() {
+    const song = getSongOfTheDay();
+    if (!song) return '';
+    const isPlaying = state.currentTrack && state.currentTrack.id === song.id && !els.audio.paused;
+    const tags = [song.composer, song.era, song.mood].filter(Boolean);
+    const coverHtml = song.coverUrl
+      ? '<img class="vp-sotd-cover" src="' + esc(song.coverUrl) + '" alt="" loading="lazy" />'
+      : '<span class="vp-sotd-cover vp-sotd-cover--fallback">' + ICONS.music + '</span>';
+
+    return (
+      '<section class="vp-home-section vp-sotd-section" aria-label="Song of the Day">' +
+        '<article class="vp-sotd-card" data-sotd-id="' + esc(song.id) + '">' +
+          coverHtml +
+          '<div class="vp-sotd-body">' +
+            '<span class="vp-kicker">Song of the Day</span>' +
+            '<h3 class="vp-sotd-title">' + esc(song.title) + '</h3>' +
+            '<p class="vp-sotd-sub">' + esc(song.artist || 'VaultPlay') + (song.album ? ' · ' + esc(song.album) : '') + '</p>' +
+            (tags.length
+              ? '<div class="vp-sotd-tags">' + tags.map((t) => '<span class="vp-sotd-tag">' + esc(t) + '</span>').join('') + '</div>'
+              : '') +
+          '</div>' +
+          '<div class="vp-sotd-actions">' +
+            '<button type="button" class="vp-play-all-btn vp-sotd-play" data-routine-track="' + esc(song.id) + '">' +
+              (isPlaying ? ICONS.pause : ICONS.play) +
+              '<span>' + (isPlaying ? 'Playing' : 'Play') + '</span>' +
+            '</button>' +
+            '<button type="button" class="vp-action-btn" data-routine-nav="music">All Music</button>' +
+          '</div>' +
+        '</article>' +
+      '</section>'
+    );
+  }
+
   /* =========================
      HOME SCREEN: ROUTINE CARDS & LISTENING HISTORY
      ========================= */
@@ -2644,6 +2701,7 @@
 
     stage.innerHTML =
       renderConsciousInsightHtml() +
+      renderSongOfTheDayHtml() +
       '<section class="vp-home-section" aria-label="Daily Practice Routines">' +
         '<div class="vp-home-sec-head">' +
           '<div>' +
@@ -2822,7 +2880,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v343</strong><small>Cache: heartclear-v343-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v344</strong><small>Cache: heartclear-v344-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -2976,6 +3034,15 @@
       if (state.musicPlaylistFilter !== 'all') {
         list = list.filter((t) => Array.isArray(t.playlists) && t.playlists.includes(state.musicPlaylistFilter));
       }
+      if (state.musicComposerFilter !== 'all') {
+        list = list.filter((t) => t.composer === state.musicComposerFilter);
+      }
+      if (state.musicEraFilter !== 'all') {
+        list = list.filter((t) => t.era === state.musicEraFilter);
+      }
+      if (state.musicMoodFilter !== 'all') {
+        list = list.filter((t) => t.mood === state.musicMoodFilter);
+      }
     } else if (state.view === 'scriptures' && state.scriptureFilter !== 'all') {
       list = list.filter((s) => s.subGroup === state.scriptureFilter);
     } else if (state.view === 'audiobooks' && state.audiobookFilter !== 'all') {
@@ -3070,6 +3137,27 @@
           '</select>'
         : '';
 
+      const composerPills = [
+        '<button type="button" class="vp-pill vp-pill--sm' + (state.musicComposerFilter === 'all' ? ' is-active' : '') + '" data-filter-type="composer" data-filter-val="all">All Composers</button>'
+      ].concat(MUSIC_COMPOSERS.map((comp) => {
+        const cnt = r2Songs.filter((m) => m.composer === comp).length;
+        return '<button type="button" class="vp-pill vp-pill--sm' + (state.musicComposerFilter === comp ? ' is-active' : '') + '" data-filter-type="composer" data-filter-val="' + esc(comp) + '">' + esc(comp) + (cnt ? ' (' + cnt + ')' : '') + '</button>';
+      })).join('');
+
+      const eraMoodPills = [
+        '<span class="vp-chip-group-label">Era</span>',
+        '<button type="button" class="vp-pill vp-pill--sm' + (state.musicEraFilter === 'all' ? ' is-active' : '') + '" data-filter-type="era" data-filter-val="all">All</button>'
+      ].concat(MUSIC_ERAS.map((era) => {
+        const cnt = r2Songs.filter((m) => m.era === era).length;
+        return '<button type="button" class="vp-pill vp-pill--sm' + (state.musicEraFilter === era ? ' is-active' : '') + '" data-filter-type="era" data-filter-val="' + esc(era) + '">' + esc(era) + (cnt ? ' (' + cnt + ')' : '') + '</button>';
+      })).concat([
+        '<span class="vp-chip-group-label">Mood</span>',
+        '<button type="button" class="vp-pill vp-pill--sm' + (state.musicMoodFilter === 'all' ? ' is-active' : '') + '" data-filter-type="mood" data-filter-val="all">All</button>'
+      ]).concat(MUSIC_MOODS.map((mood) => {
+        const cnt = r2Songs.filter((m) => m.mood === mood).length;
+        return '<button type="button" class="vp-pill vp-pill--sm' + (state.musicMoodFilter === mood ? ' is-active' : '') + '" data-filter-type="mood" data-filter-val="' + esc(mood) + '">' + esc(mood) + (cnt ? ' (' + cnt + ')' : '') + '</button>';
+      })).join('');
+
       return (
         '<div class="vp-music-toolbar">' +
           '<div class="vp-filters" role="group" aria-label="Filter Music by latest, language, or playlist">' +
@@ -3077,6 +3165,8 @@
               '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
             ).join('') +
           '</div>' +
+          '<div class="vp-music-chip-row" role="group" aria-label="Filter by composer">' + composerPills + '</div>' +
+          '<div class="vp-music-chip-row" role="group" aria-label="Filter by era and mood">' + eraMoodPills + '</div>' +
           '<div class="vp-music-toolbar-actions">' +
             plSelectHtml +
             '<button type="button" id="vpAddSongsBtn" class="vp-add-songs-btn">+ Add My Own Songs</button>' +
@@ -3482,6 +3572,24 @@
           state.musicFilter = val;
           if (val !== 'latest' && val !== 'all') state.musicPlaylistFilter = 'all';
         }
+        else if (type === 'composer') {
+          state.musicComposerFilter = val;
+          if (state.musicFilter === 'playlist' || state.musicFilter === 'offline' || state.musicFilter === 'user-songs') {
+            state.musicFilter = 'latest';
+          }
+        }
+        else if (type === 'era') {
+          state.musicEraFilter = val;
+          if (state.musicFilter === 'playlist' || state.musicFilter === 'offline' || state.musicFilter === 'user-songs') {
+            state.musicFilter = 'latest';
+          }
+        }
+        else if (type === 'mood') {
+          state.musicMoodFilter = val;
+          if (state.musicFilter === 'playlist' || state.musicFilter === 'offline' || state.musicFilter === 'user-songs') {
+            state.musicFilter = 'latest';
+          }
+        }
         else if (type === 'scripture') state.scriptureFilter = val;
         else if (type === 'audiobook') state.audiobookFilter = val;
         renderCurrentView();
@@ -3654,7 +3762,7 @@
     return 'en';
   }
 
-  const QUARANTINED_REEL_RE = /(?:^|\/)(?:reel-0(?:0[1-9]|[12]\d|3[0-2])(?:\.mp4)?|01_reel_10_car|white[-_\s]?shirt|VID[-_ ]202608(?:19|20)|lv[-_ ]0[-_ ]20260822|my-talks\/)/i;
+  const QUARANTINED_REEL_RE = /(?:^|(?<!reels-v2)\/)(?:reel-0(?:0[1-9]|[12]\d|3[0-2])(?:\.mp4)?$)|01_reel_10_car|white[-_\s]?shirt|VID[-_ ]202608(?:19|20)|lv[-_ ]0[-_ ]20260822|my-talks\//i;
 
   function normalizeReelsList(raw) {
     const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.items) ? raw.items : (Array.isArray(raw?.reels) ? raw.reels : []));

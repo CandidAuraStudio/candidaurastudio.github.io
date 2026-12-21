@@ -27,35 +27,40 @@ CATEGORIES = ["meditation", "consciousness", "awareness", "life", "nature"]
 
 # (source_label, subtag, default_category, default_lang, query_or_url)
 SOURCES = [
-    # --- 1. BACKYARD DIY, BUILDING & NATURAL PONDS ---
-    ("M4 Tech (Kerala DIY)", "Backyard DIY", "life", "en", "https://www.youtube.com/@M4Tech/shorts"),
-    ("SerpaDesign (Ponds & Plants)", "Backyard DIY", "nature", "en", "https://www.youtube.com/@SerpaDesign/shorts"),
-    ("Self Sufficient Me", "Backyard DIY", "life", "en", "https://www.youtube.com/@SelfSufficientMe/shorts"),
-    # --- 2. PLANTING, GARDENING & INDOOR PLANTS (ENGLISH) ---
-    ("Epic Gardening", "Gardening & Plants", "nature", "en", "https://www.youtube.com/@epicgardening/shorts"),
-    ("Creative Explained (Plants)", "Indoor Plants", "nature", "en", "https://www.youtube.com/@creative_explained/shorts"),
-    ("Tanner The Planter", "Indoor Plants", "nature", "en", "https://www.youtube.com/@TannerThePlanter/shorts"),
-    ("GrowVeg", "Gardening & Plants", "nature", "en", "https://www.youtube.com/@growveg/shorts"),
-    # --- 3. TAMIL GARDENING & ORGANIC FARMING ---
-    ("Pasumai Vikatan (Tamil Farming)", "Tamil Gardening", "nature", "ta", "https://www.youtube.com/@PasumaiVikatan/shorts"),
-    ("Village Cooking & Farming", "Tamil Backyard", "life", "ta", "https://www.youtube.com/@VillageCookingChannel/shorts"),
-    # --- 4. ANCIENT WONDERS, TEMPLES & HIDDEN HISTORY (ENGLISH & TAMIL) ---
-    ("Praveen Mohan (Ancient Temples)", "Ancient Wonders", "consciousness", "en", "https://www.youtube.com/@PraveenMohan/shorts"),
-    ("Praveen Mohan Tamil (Ancient Temples)", "Tamil Ancient History", "consciousness", "ta", "https://www.youtube.com/@PraveenMohanTamil/shorts"),
+    # --- 1. NATURE ---
+    ("BBC Earth", "Nature", "nature", "en", "https://www.youtube.com/@bbcearth/shorts"),
+    ("National Geographic", "Nature", "nature", "en", "https://www.youtube.com/@NatGeo/shorts"),
+    ("Discovery Nature", "Nature", "nature", "en", "https://www.youtube.com/@Discovery/shorts"),
+    # --- 2. ANCIENT WONDERS ---
+    ("Smithsonian Channel", "Ancient Wonders", "awareness", "en", "https://www.youtube.com/@SmithsonianChannel/shorts"),
     ("Bright Insight (Ancient History)", "Ancient Wonders", "awareness", "en", "https://www.youtube.com/@BrightInsight/shorts"),
-    ("Weird History", "Ancient Wonders", "awareness", "en", "https://www.youtube.com/@WeirdHistory/shorts"),
+    ("History Channel", "Ancient Wonders", "awareness", "en", "https://www.youtube.com/@HISTORY/shorts"),
+    # --- 3. BACKYARD DIY / GARDENING ---
+    ("Self Sufficient Me", "Backyard DIY & Gardening", "life", "en", "https://www.youtube.com/@SelfSufficientMe/shorts"),
+    ("Epic Gardening", "Backyard DIY & Gardening", "nature", "en", "https://www.youtube.com/@epicgardening/shorts"),
+    ("Creative Explained (Plants)", "Backyard DIY & Gardening", "nature", "en", "https://www.youtube.com/@creative_explained/shorts"),
+    ("GrowVeg", "Backyard DIY & Gardening", "nature", "en", "https://www.youtube.com/@growveg/shorts"),
+    # --- 4. MINDFUL PHILOSOPHY (EN + TAMIL) ---
+    ("Einzelgänger (Philosophy)", "Mindful Philosophy", "consciousness", "en", "https://www.youtube.com/@Einzelganger/shorts"),
+    ("Eckhart Tolle", "Mindful Philosophy", "meditation", "en", "https://www.youtube.com/@EckhartTolle/shorts"),
+    ("The School of Life", "Mindful Philosophy", "awareness", "en", "https://www.youtube.com/@theschooloflifetv/shorts"),
+    ("Sadhguru Tamil", "Mindful Philosophy", "meditation", "ta", "https://www.youtube.com/@SadhguruTamil/shorts"),
+    # --- 5. TAMIL HERITAGE ---
+    ("Praveen Mohan Tamil (Ancient Temples)", "Tamil Heritage", "consciousness", "ta", "https://www.youtube.com/@PraveenMohanTamil/shorts"),
+    ("Tamil Pokkisham (Heritage)", "Tamil Heritage", "awareness", "ta", "https://www.youtube.com/@TamilPokkisham/shorts"),
+    ("Village Cooking & Tamil Roots", "Tamil Heritage", "life", "ta", "https://www.youtube.com/@VillageCookingChannel/shorts"),
 ]
 
 PROMO_OR_SPAM_RE = re.compile(
     r"(chopra|sponsored|paid promotion|podcast|trailer|episode|full video|link in bio|"
     r"buy now|discount|coupon|use code|merch|course|masterclass|subscribe now|"
     r"shocking|prank|roast|exposed|100%\s*real|omg|clickbait|giveaway|lottery|"
-    r"earn money|unboxing|review|ad\b|promo|!!!|\?\?\?)",
+    r"earn money|unboxing|review|ad\b|promo|watermark|tiktok\s*comp|!!!|\?\?\?)",
     re.IGNORECASE,
 )
 
-PER_SOURCE_CAP = 6
-TARGET_MAX = 65
+PER_SOURCE_CAP = 7
+TARGET_MAX = 100
 
 
 def fetch_r2_count():
@@ -96,7 +101,7 @@ def run_yt_search(query):
         "yt-dlp",
         "--flat-playlist",
         "--playlist-end",
-        "20",
+        "28",
         "--dump-json",
         "--no-warnings",
         "--ignore-errors",
@@ -146,8 +151,8 @@ def discover_candidates():
                 except (TypeError, ValueError):
                     dur_sec = None
 
-            # Keep true short-form vertical videos (12s–68s)
-            if dur_sec is not None and (dur_sec < 12 or dur_sec > 68):
+            # Keep crisp vertical HD Shorts strictly between 15s and 45s
+            if dur_sec is not None and (dur_sec < 15 or dur_sec > 45):
                 continue
             if dur_sec is None and not is_short_url:
                 continue
