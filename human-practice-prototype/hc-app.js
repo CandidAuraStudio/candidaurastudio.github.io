@@ -1,20 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v350) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v351) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=350';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=350';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=350';
-  const CINEMA_URL = './cinema-catalog.json?v=350';
+  const CATALOG_URL = './hc-content-catalog.json?v=351';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=351';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=351';
+  const CINEMA_URL = './cinema-catalog.json?v=351';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=350';
+  const NEWS_URL = './news-latest.json?v=351';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=350';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=351';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=350';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=351';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const SAVED_REELS_KEY = 'hc:savedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
@@ -3761,7 +3761,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v350</strong><small>Cache: heartclear-v350-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v351</strong><small>Cache: heartclear-v351-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -4428,19 +4428,28 @@
 
     // Mount clean full-bleed player ONLY on user click (Facade Pattern, zero text clutter)
     stageEl.innerHTML = '';
-    if (film.sourceType === 'mp4' && film.mp4Url) {
+    const srcMp4 = film.streamUrl || film.mp4Url || '';
+    if (film.sourceType === 'mp4' && srcMp4) {
       const vid = document.createElement('video');
       vid.controls = true;
       vid.autoplay = true;
       vid.playsInline = true;
-      vid.src = film.mp4Url;
+      vid.src = srcMp4;
       stageEl.appendChild(vid);
+    } else if (film.sourceType === 'vimeo' && film.vimeoId) {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://player.vimeo.com/video/' + encodeURIComponent(film.vimeoId) + '?autoplay=1&dnt=1';
+      iframe.title = film.title || 'Ad-Free Conscious Cinema';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      stageEl.appendChild(iframe);
     } else if (film.youtubeId) {
       const iframe = document.createElement('iframe');
       const originParam = (window.location && window.location.origin && window.location.origin.startsWith('http'))
         ? ('&origin=' + encodeURIComponent(window.location.origin))
         : '';
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(film.youtubeId) + '?rel=0&playsinline=1&autoplay=1&enablejsapi=1' + originParam;
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(film.youtubeId) + '?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&enablejsapi=1' + originParam;
       iframe.title = film.title || 'Legal HD Cinema';
       iframe.allow = 'autoplay; fullscreen; picture-in-picture';
       iframe.allowFullscreen = true;
@@ -4470,17 +4479,20 @@
     const items = state.cinemaItems || [];
     const q = state.searchQuery.trim().toLowerCase();
     const wlCount = items.filter((f) => state.cinemaState.watchlist[f.id]).length;
+    const afCount = items.filter((f) => Boolean(f.adFree)).length;
 
     const langTabs = [
-      ['all', 'All Languages'],
+      ['all', 'All'],
       ['en', 'English'],
       ['ta', 'தமிழ்']
     ];
-    const catTabs = [
+    const shelfTabs = [
       ['all', 'All (' + items.length + ')'],
-      ['english-consciousness', 'Consciousness'],
-      ['classic-tamil', 'Classic Tamil'],
-      ['mindful-doc', 'Mindful Docs'],
+      ['ad-free', 'Ad-Free Only (' + afCount + ')'],
+      ['Society, Truth & Freedom', 'Society, Truth & Freedom'],
+      ['Identity & The Human Mind', 'Identity & The Human Mind'],
+      ['Deep Inquiry & Consciousness', 'Deep Inquiry & Consciousness'],
+      ['Time, Love & Human Stories', 'Time, Love & Human Stories'],
       ['watchlist', 'My Watchlist (' + wlCount + ')']
     ];
 
@@ -4490,12 +4502,14 @@
     }
     if (state.cinemaFilter === 'watchlist') {
       filtered = filtered.filter((f) => Boolean(state.cinemaState.watchlist[f.id]));
+    } else if (state.cinemaFilter === 'ad-free') {
+      filtered = filtered.filter((f) => Boolean(f.adFree));
     } else if (state.cinemaFilter !== 'all') {
-      filtered = filtered.filter((f) => f.category === state.cinemaFilter);
+      filtered = filtered.filter((f) => (f.shelf || f.category) === state.cinemaFilter);
     }
     if (q) {
       filtered = filtered.filter((f) =>
-        [f.title, f.tamilTitle, f.channel, f.playlistGroup, (f.tags || []).join(' ')].join(' ').toLowerCase().includes(q)
+        [f.title, f.tamilTitle, f.director, f.channel, f.shelf, f.curatorNote, f.playlistGroup].join(' ').toLowerCase().includes(q)
       );
     }
 
@@ -4503,43 +4517,45 @@
       '<div class="vp-cinema-filter-stack">' +
         '<div class="vp-filters" role="group" aria-label="Filter Cinema by language">' +
           langTabs.map(([k, lbl]) =>
-            '<button type="button" class="vp-pill vp-pill--sm' + (state.cinemaLangFilter === k ? ' is-active' : '') + '" data-cinema-lang="' + k + '">' + esc(lbl) + '</button>'
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.cinemaLangFilter === k ? ' is-active' : '') + '" data-cinema-lang="' + esc(k) + '">' + esc(lbl) + '</button>'
           ).join('') +
         '</div>' +
-        '<div class="vp-filters" role="group" aria-label="Filter Cinema by topic">' +
-          catTabs.map(([k, lbl]) =>
-            '<button type="button" class="vp-pill' + (state.cinemaFilter === k ? ' is-active' : '') + '" data-cinema-filter="' + k + '">' + esc(lbl) + '</button>'
+        '<div class="vp-filters" role="group" aria-label="Filter Cinema by shelf">' +
+          shelfTabs.map(([k, lbl]) =>
+            '<button type="button" class="vp-pill' + (state.cinemaFilter === k ? ' is-active' : '') + '" data-cinema-filter="' + esc(k) + '">' + esc(lbl) + '</button>'
           ).join('') +
         '</div>' +
       '</div>';
 
     const cardsHtml = filtered.length
       ? '<div class="vp-cinema-grid">' + filtered.map((f) => {
-          const posterUrl = f.sourceType === 'youtube' && f.youtubeId
+          const posterUrl = f.posterUrl || (f.sourceType === 'youtube' && f.youtubeId
             ? ('https://i.ytimg.com/vi/' + encodeURIComponent(f.youtubeId) + '/hqdefault.jpg')
-            : '';
+            : '');
           const inWl = Boolean(state.cinemaState.watchlist[f.id]);
-          const isWd = Boolean(state.cinemaState.watched[f.id]);
           const langLabel = f.language === 'ta' ? 'தமிழ்' : 'EN';
+          const metaLine = [f.director || f.channel, f.year ? String(f.year) : '', f.durationMin ? (f.durationMin + ' min') : ''].filter(Boolean).join(' · ');
 
           return (
             '<article class="vp-cinema-card" data-cinema-id="' + esc(f.id) + '">' +
               '<button type="button" class="vp-cinema-poster-btn" data-cinema-play="' + esc(f.id) + '" aria-label="Play ' + esc(f.title) + '">' +
                 (posterUrl ? '<img class="vp-cinema-poster" src="' + esc(posterUrl) + '" alt="" loading="lazy" decoding="async" />' : '') +
                 '<span class="vp-cinema-lang-pill">' + langLabel + '</span>' +
-                '<span class="vp-cinema-hd-pill">' + esc(f.resolution || 'HD') + '</span>' +
+                (f.adFree
+                  ? '<span class="vp-cinema-hd-pill vp-cinema-adfree-pill">Ad-Free</span>'
+                  : '<span class="vp-cinema-hd-pill">' + esc(f.resolution || 'HD') + '</span>') +
                 '<span class="vp-cinema-play-badge" aria-hidden="true"><span>' + ICONS.play + '</span></span>' +
               '</button>' +
               '<div class="vp-cinema-body">' +
                 '<div class="vp-cinema-group-row">' +
-                  '<span class="vp-cinema-group">' + esc(f.playlistGroup || 'Feature') + '</span>' +
-                  (isWd ? '<span class="vp-offline-pill">Watched ✓</span>' : '') +
+                  '<span class="vp-cinema-group">' + esc(f.shelf || f.playlistGroup || 'Cinema') + '</span>' +
                 '</div>' +
                 '<h3 class="vp-cinema-title">' + esc(f.title) + '</h3>' +
                 (f.tamilTitle ? '<div class="vp-cinema-ta">' + esc(f.tamilTitle) + '</div>' : '') +
-                '<div class="vp-cinema-meta">' + esc([f.channel, f.year, f.durationMin ? (f.durationMin + 'm') : ''].filter(Boolean).join(' · ')) + '</div>' +
+                (metaLine ? '<div class="vp-cinema-meta">' + esc(metaLine) + '</div>' : '') +
+                (f.curatorNote ? '<p class="vp-cinema-note">' + esc(f.curatorNote) + '</p>' : '') +
                 '<div class="vp-cinema-card-actions">' +
-                  '<button type="button" class="vp-action-btn" data-cinema-play="' + esc(f.id) + '">Watch HD</button>' +
+                  '<button type="button" class="vp-action-btn" data-cinema-play="' + esc(f.id) + '">Play Now</button>' +
                   '<button type="button" class="vp-action-btn' + (inWl ? ' is-saved' : '') + '" data-cinema-wl="' + esc(f.id) + '">' + (inWl ? 'Watchlist ✓' : '+ Watchlist') + '</button>' +
                 '</div>' +
               '</div>' +
@@ -4547,7 +4563,7 @@
           );
         }).join('') + '</div>'
       : '<div class="vp-empty">' +
-          '<p>No HD films match this filter combination.</p>' +
+          '<p>No films match this filter combination.</p>' +
           '<button type="button" id="vpCinemaResetBtn" class="vp-play-all-btn" style="margin-top:10px;">Reset Filters</button>' +
         '</div>';
 
@@ -4557,19 +4573,15 @@
       btn.addEventListener('click', () => {
         const nextLang = btn.dataset.cinemaLang || 'all';
         state.cinemaLangFilter = nextLang;
-        // Auto-reset conflicting topic filter
-        if (nextLang === 'en' && state.cinemaFilter === 'classic-tamil') state.cinemaFilter = 'all';
-        if (nextLang === 'ta' && (state.cinemaFilter === 'english-consciousness' || state.cinemaFilter === 'mindful-doc')) state.cinemaFilter = 'all';
+        if (nextLang === 'ta' && state.cinemaFilter === 'ad-free') state.cinemaFilter = 'all';
         renderCurrentView();
       });
     });
     stage.querySelectorAll('[data-cinema-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const nextCat = btn.dataset.cinemaFilter || 'all';
-        state.cinemaFilter = nextCat;
-        // Auto-reset conflicting language filter
-        if (nextCat === 'classic-tamil' && state.cinemaLangFilter === 'en') state.cinemaLangFilter = 'all';
-        if ((nextCat === 'english-consciousness' || nextCat === 'mindful-doc') && state.cinemaLangFilter === 'ta') state.cinemaLangFilter = 'all';
+        const nextShelf = btn.dataset.cinemaFilter || 'all';
+        state.cinemaFilter = nextShelf;
+        if (nextShelf === 'ad-free' && state.cinemaLangFilter === 'ta') state.cinemaLangFilter = 'all';
         renderCurrentView();
       });
     });

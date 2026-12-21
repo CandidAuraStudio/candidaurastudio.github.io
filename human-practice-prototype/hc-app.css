@@ -4748,3 +4748,20 @@ body.vp-flow-mode #vpStage {
     width: 100%;
   }
 }
+
+.vp-cinema-adfree-pill {
+  background: rgba(var(--vp-accent-rgb, 29, 185, 84), 0.92);
+  color: #06130A;
+  border-color: transparent;
+}
+
+.vp-cinema-note {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--vp-subtitle);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
