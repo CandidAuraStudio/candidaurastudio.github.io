@@ -2,7 +2,7 @@
   "version": 4,
   "generatedAt": "2026-12-21",
   "counts": {
-    "meditations": 20,
+    "meditations": 48,
     "music": 21,
     "scriptures": 3,
     "audiobooks": 2,
@@ -942,6 +942,22 @@
       "artist": "Breathe With Sandy",
       "source": "r2",
       "sourceUrl": "https://www.youtube.com/watch?v=-WE9bNeU38Q"
+    },
+    {
+      "id": "med-sandy-gj2ltxmzd4y",
+      "key": "sandy-do-this-every-morning-12-minute-guided-breathwork",
+      "title": "Do This Every Morning | 12 Minute Guided Breathwork for Energy and Gratitude",
+      "meta": "14:57 · Breathe With Sandy · Morning · Original audio (R2)",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/8e48130e-c571-47c4-84c6-158bf0a75c9a.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/8e48130e-c571-47c4-84c6-158bf0a75c9a.jpg",
+      "duration": 897,
+      "durationLabel": "14:57",
+      "lang": "en",
+      "category": "breathwork",
+      "tag": "Morning",
+      "artist": "Breathe With Sandy",
+      "source": "r2",
+      "sourceUrl": "https://www.youtube.com/watch?v=Gj2LTxMZd4Y"
     }
   ],
   "scriptures": [

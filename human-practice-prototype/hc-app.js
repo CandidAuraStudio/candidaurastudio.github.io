@@ -1,20 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v355) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v356) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=355';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=355';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=355';
-  const CINEMA_URL = './cinema-catalog.json?v=355';
+  const CATALOG_URL = './hc-content-catalog.json?v=356';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=356';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=356';
+  const CINEMA_URL = './cinema-catalog.json?v=356';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=355';
+  const NEWS_URL = './news-latest.json?v=356';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=355';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=356';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=355';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=356';
   const GUESTBOOK_KEY = 'hc:guestbook:v1';
   const HC_GRATITUDE_URL = String(window.HC_GRATITUDE_URL || '').trim();
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
@@ -2115,8 +2115,23 @@
     }
 
     // 2. Cloudflare R2 640-Song VaultPlay Music Library (Exact release year, clean artist names, zero fake moods)
+    state.externalReferenceTracks = [];
     if (state.r2Music && Array.isArray(state.r2Music.tracks)) {
       state.r2Music.tracks.forEach((rt, idx) => {
+        const playableUrl = String(rt.url || rt.audioUrl || '').trim();
+        const isRefOnly = Boolean(rt.referenceOnly) || !/^https?:\/\//i.test(playableUrl);
+        const tasteTag = String(rt.tasteTag || '').trim();
+        if (isRefOnly) {
+          state.externalReferenceTracks.push({
+            id: rt.id,
+            title: rt.title,
+            artist: cleanArtistName(rt.artist || ''),
+            album: rt.album || '',
+            tasteTag,
+            referenceOnly: true
+          });
+          return;
+        }
         const plList = Array.isArray(rt.playlists) ? rt.playlists : [];
         const lang = rt.language || '';
         const composer = rt.composer || '';
@@ -2136,6 +2151,7 @@
           year: year,
           era: era,
           mood: mood,
+          tasteTag: tasteTag,
           latestOrder: idx,
           playlists: plList,
           title: rt.title,
@@ -2146,11 +2162,14 @@
           icon: 'music',
           duration: rt.duration || 0,
           durationLabel: rt.durationLabel || fmtTime(rt.duration || 0),
-          url: rt.url,
+          url: playableUrl,
           coverUrl: rt.coverUrl || '',
-          searchText: [rt.title, cleanArt, rt.album, lang, composer, year ? String(year) : '', era, mood, plList.join(' '), 'r2 music vaultplay song'].join(' ').toLowerCase()
+          searchText: [rt.title, cleanArt, rt.album, lang, composer, year ? String(year) : '', era, mood, tasteTag, plList.join(' '), 'r2 music vaultplay song'].join(' ').toLowerCase()
         });
       });
+    }
+    for (const ref of (state.r2Music?.referenceOnlyTracks || [])) {
+      state.externalReferenceTracks.push(ref);
     }
 
     // 2c. User Imported Local Songs ("Add My Own Songs" in IndexedDB)
@@ -3801,7 +3820,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v355</strong><small>Cache: heartclear-v355-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v356</strong><small>Cache: heartclear-v356-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
