@@ -1,15 +1,15 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v345) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v346) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=345';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=345';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=345';
-  const NEWS_URL = './news-latest.json?v=345';
+  const CATALOG_URL = './hc-content-catalog.json?v=346';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=346';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=346';
+  const NEWS_URL = './news-latest.json?v=346';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=345';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=346';
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -2033,7 +2033,7 @@
     if (!cat) return [];
     const items = [];
 
-    // 1. Breathwork & Meditations (includes Clean Vocal Breathing Sessions 1–10 + R2 audio + Morning Adhkar)
+    // 1. Breathwork & Meditations (includes Clean Vocal Breathing Sessions 1–10 + Breathe With Sandy R2 + Morning Adhkar)
     for (const m of (cat.meditations || [])) {
       const sub = cleanMetaSubtitle(m.meta, m.durationLabel);
       items.push({
@@ -2043,14 +2043,17 @@
         subGroup: m.sessionNumber ? 'sessions' : 'guided',
         sessionNumber: m.sessionNumber || null,
         unadornedVocal: Boolean(m.unadornedVocal),
+        artist: m.artist || '',
+        tag: m.tag || '',
         title: m.title,
-        subtitle: sub || (m.source === 'r2' ? 'Awakening audio · R2' : 'Clean vocal breathwork'),
-        categoryLabel: m.sessionNumber ? ('Session ' + m.sessionNumber) : 'Breathwork',
+        subtitle: sub || (m.source === 'r2' ? 'Guided breathwork · R2' : 'Clean vocal breathwork'),
+        categoryLabel: m.sessionNumber ? ('Session ' + m.sessionNumber) : (m.tag || 'Breathwork'),
         icon: 'breath',
         duration: m.duration || 0,
         durationLabel: m.durationLabel || fmtTime(m.duration),
         url: m.url,
-        searchText: [m.title, m.meta, m.sessionLabel || '', m.lang, 'breathwork meditation breathing session', m.source].join(' ').toLowerCase()
+        coverUrl: m.coverUrl || '',
+        searchText: [m.title, m.meta, m.artist || '', m.tag || '', m.sessionLabel || '', m.lang, 'breathwork meditation breathing session', m.source].join(' ').toLowerCase()
       });
     }
 
@@ -3612,7 +3615,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v345</strong><small>Cache: heartclear-v345-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v346</strong><small>Cache: heartclear-v346-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
