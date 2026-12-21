@@ -34,6 +34,30 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.route('**/*', (route) => {
         const url = route.request().url();
         if (url.startsWith('http://127.0.0.1:8765/')) return route.continue();
+        if (url.startsWith('https://api.audius.co/v1/tracks/search')) {
+          return route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              data: [
+                {
+                  id: 'audiusMock01',
+                  title: 'Midnight Lofi Breeze',
+                  duration: 184,
+                  user: { name: 'Mock Audius Artist' },
+                  artwork: { '150x150': 'http://127.0.0.1:8765/human-practice-prototype/icon-192.png' }
+                }
+              ]
+            })
+          });
+        }
+        if (url.startsWith('https://api.audius.co/v1/tracks/audiusMock01/stream')) {
+          return route.fulfill({
+            status: 200,
+            contentType: 'audio/mpeg',
+            body: Buffer.from([0x49, 0x44, 0x33, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00])
+          });
+        }
         return route.fulfill({ status: 204, body: '' });
       });
 
@@ -57,12 +81,13 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       // Verify 3 Home Screen Routine Cards (Morning / Daily / Evening)
       assert.equal(await page.locator('.vp-routine-card').count(), 3, 'Home must display 3 routine cards');
 
-      // Wait for full hydration (Scriptures + Shadows + 28-chapter Human)
+      // Wait for full hydration (640 R2 Music + Scriptures + Shadows + 28-chapter Human)
       await page.waitForFunction(() => {
         const allEl = document.querySelector('.vp-sidebar [data-count-for="all"]');
+        const musEl = document.querySelector('.vp-sidebar [data-count-for="music"]');
         const abEl = document.querySelector('.vp-sidebar [data-count-for="audiobooks"]');
         const scrEl = document.querySelector('.vp-sidebar [data-count-for="scriptures"]');
-        return allEl && Number(allEl.textContent.trim()) >= 365 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 182;
+        return allEl && Number(allEl.textContent.trim()) >= 1000 && musEl && Number(musEl.textContent.trim()) >= 660 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 182;
       });
 
       // Launch Morning Practice primary routine card -> updates bottom player & Listening History
@@ -108,16 +133,37 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('#vpPortalOverlay').waitFor({ state: 'hidden' });
       assert.equal(await page.evaluate(() => window.hcApp.audioEl.paused), false, 'Returning from Portal must keep audio playing');
 
-      // Save a track to offline media cache (heartclear-media-v1)
+      // Save a track to offline media cache (IndexedDB + heartclear-media-v1) & add to My Playlist
       await page.locator('[data-filter-type="music"][data-filter-val="nature"]').click();
+      const firstPlBtn = page.locator('.vp-tr .vp-pl-btn').first();
+      await firstPlBtn.click();
+      assert.equal(await firstPlBtn.evaluate((el) => el.classList.contains('is-saved')), true, '+ Playlist must add track');
+
       const firstSaveBtn = page.locator('.vp-tr .vp-save-btn').first();
       await firstSaveBtn.click();
       await page.waitForFunction(() => document.querySelector('.vp-tr .vp-save-btn')?.classList.contains('is-saved'));
-      const cachedInMedia = await page.evaluate(async () => {
+      const offlineCounts = await page.evaluate(async () => {
         const c = await caches.open('heartclear-media-v1');
-        return (await c.keys()).length;
+        return { cacheKeys: (await c.keys()).length, idbSaved: window.hcApp.getState().offlineIdbMap.size };
       });
-      assert.ok(cachedInMedia >= 1, 'Offline save must persist track in heartclear-media-v1');
+      assert.ok(offlineCounts.cacheKeys >= 1 && offlineCounts.idbSaved >= 1, 'Offline save must persist track in Cache API and IndexedDB');
+
+      // Verify "Add My Own Songs" local phone import into IndexedDB
+      const pathMod = require('node:path');
+      const sampleMp3 = pathMod.resolve(__dirname, '../media/HeartClear_DeepSleep_Stillness_2min_PREVIEW.mp3');
+      await page.locator('#vpAddSongsInput').setInputFiles(sampleMp3);
+      await page.waitForFunction(() => window.hcApp.getState().userSongs.length === 1);
+      assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Imported local song must appear in My Songs');
+
+      // Verify Unified Search: R2 catalog first + Live Free Audius results below with Play, + Playlist, Save Offline
+      await page.locator('#vpSearchInput').fill('rahman');
+      assert.ok((await page.locator('.vp-tr[data-row-idx]').count()) >= 1, 'Search must match R2 AR Rahman tracks');
+      await page.locator('#vpAudiusSection [data-audius-idx="0"]').waitFor({ state: 'visible' });
+      assert.match(await page.locator('#vpAudiusSection').innerText(), /Midnight Lofi Breeze/);
+      await page.locator('#vpAudiusSection [data-audius-pl="0"]').click();
+      await page.locator('#vpAudiusSection [data-audius-save="0"]').click();
+      await page.waitForFunction(() => window.hcApp.getState().offlineIdbMap.has('audius-audiusMock01'));
+      await page.locator('#vpSearchClear').click();
 
       // Switch back to HeartClear via sidebar switcher
       await page.locator('.vp-sidebar [data-mode-switch="heartclear"]').click();
@@ -249,6 +295,30 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.route('**/*', (route) => {
         const url = route.request().url();
         if (url.startsWith('http://127.0.0.1:8765/')) return route.continue();
+        if (url.startsWith('https://api.audius.co/v1/tracks/search')) {
+          return route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              data: [
+                {
+                  id: 'audiusMock01',
+                  title: 'Midnight Lofi Breeze',
+                  duration: 184,
+                  user: { name: 'Mock Audius Artist' },
+                  artwork: { '150x150': 'http://127.0.0.1:8765/human-practice-prototype/icon-192.png' }
+                }
+              ]
+            })
+          });
+        }
+        if (url.startsWith('https://api.audius.co/v1/tracks/audiusMock01/stream')) {
+          return route.fulfill({
+            status: 200,
+            contentType: 'audio/mpeg',
+            body: Buffer.from([0x49, 0x44, 0x33, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00])
+          });
+        }
         return route.fulfill({ status: 204, body: '' });
       });
 

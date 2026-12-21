@@ -4,9 +4,15 @@
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=332';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=332';
+  const CATALOG_URL = './hc-content-catalog.json?v=333';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=333';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=333';
+  const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
+  const IDB_NAME = 'heartclear-offline-music-v1';
+  const IDB_STORE_OFFLINE = 'offlineTracks';
+  const IDB_STORE_USER = 'userSongs';
+  const MY_PLAYLIST_KEY = 'hc:myPlaylist:v1';
   const PORTAL_USER_KEY = 'hc_portal_user';
   const MEMBER_SESSION_KEY = 'hcMemberSessionV320';
   const SUPABASE_AUTH_KEY = 'sb-usowucqnxbzwleoyngty-auth-token';
@@ -43,6 +49,7 @@
   };
 
   const MUSIC_GROUP_LABELS = {
+    'r2-library': 'R2 Library',
     ambient: 'Ambient',
     flute: 'Flute',
     nature: 'Nature',
@@ -51,6 +58,7 @@
 
   const state = {
     catalog: null,
+    r2Music: null,
     scripturesData: null,
     shadowsEn: null,
     shadowsTa: null,
@@ -62,6 +70,8 @@
     allFilter: 'all',
     medFilter: 'all',
     musicFilter: 'all',
+    musicPlaylistFilter: 'all',
+    musicDisplayLimit: 120,
     scriptureFilter: 'all',
     quranAudioLang: 'ar',
     bibleAudioLang: 'en',
@@ -70,6 +80,11 @@
     readerCache: {},
     audiobookFilter: 'all',
     searchQuery: '',
+    audiusResults: [],
+    audiusLoading: false,
+    audiusError: '',
+    audiusLastQuery: '',
+    audiusTimer: null,
     currentTrack: null,
     pendingResumeSec: null,
     lastProgressSaveAt: 0,
@@ -82,7 +97,10 @@
     user: null,
     deferredInstallPrompt: null,
     savedOfflineUrls: new Set(),
-    savingUrls: new Set()
+    savingIds: new Set(),
+    offlineIdbMap: new Map(),
+    userSongs: [],
+    myPlaylist: []
   };
 
   const audioEl = new Audio();
@@ -416,76 +434,442 @@
   }
 
   /* =========================
-     OFFLINE MEDIA CACHE (heartclear-media-v1)
+     INDEXEDDB OFFLINE AUDIO + USER PLAYLIST + "ADD MY OWN SONGS"
      ========================= */
-  async function hydrateOfflineCacheUrls() {
-    if (typeof caches === 'undefined') return;
+  let idbPromise = null;
+
+  function openOfflineDb() {
+    if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+    if (idbPromise) return idbPromise;
+    idbPromise = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE_OFFLINE)) {
+            db.createObjectStore(IDB_STORE_OFFLINE, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(IDB_STORE_USER)) {
+            db.createObjectStore(IDB_STORE_USER, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) {
+        resolve(null);
+      }
+    });
+    return idbPromise;
+  }
+
+  async function idbGetAll(storeName) {
+    const db = await openOfflineDb();
+    if (!db) return [];
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => resolve([]);
+      } catch (_) {
+        resolve([]);
+      }
+    });
+  }
+
+  async function idbPut(storeName, record) {
+    const db = await openOfflineDb();
+    if (!db) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(record);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) {
+        resolve(false);
+      }
+    });
+  }
+
+  async function idbDelete(storeName, id) {
+    const db = await openOfflineDb();
+    if (!db) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) {
+        resolve(false);
+      }
+    });
+  }
+
+  function loadMyPlaylist() {
     try {
-      const cache = await caches.open(MEDIA_CACHE_NAME);
-      const keys = await cache.keys();
-      state.savedOfflineUrls = new Set(keys.map((req) => req.url));
-      updateOfflineUI();
+      const parsed = JSON.parse(window.localStorage.getItem(MY_PLAYLIST_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveMyPlaylist() {
+    try {
+      window.localStorage.setItem(MY_PLAYLIST_KEY, JSON.stringify(state.myPlaylist));
     } catch (_) {}
   }
 
-  function isSavedOffline(url) {
+  function isInMyPlaylist(trackId) {
+    return state.myPlaylist.some((t) => t.id === trackId);
+  }
+
+  function toggleMyPlaylist(trackObj) {
+    if (!trackObj || !trackObj.id) return false;
+    const exists = state.myPlaylist.findIndex((t) => t.id === trackObj.id);
+    if (exists >= 0) {
+      state.myPlaylist.splice(exists, 1);
+      saveMyPlaylist();
+      updatePlaylistButtons();
+      if (state.view === 'music' && state.musicFilter === 'playlist') renderCurrentView();
+      return false;
+    }
+    state.myPlaylist.unshift({
+      id: trackObj.id,
+      title: trackObj.title,
+      artist: trackObj.artist || trackObj.subtitle || 'VaultPlay',
+      subtitle: trackObj.subtitle || trackObj.artist || 'My Playlist',
+      duration: trackObj.duration || 0,
+      durationLabel: trackObj.durationLabel || fmtTime(trackObj.duration || 0),
+      url: trackObj.url,
+      coverUrl: trackObj.coverUrl || '',
+      source: trackObj.source || 'r2',
+      addedAt: Date.now()
+    });
+    saveMyPlaylist();
+    updatePlaylistButtons();
+    return true;
+  }
+
+  function updatePlaylistButtons() {
+    document.querySelectorAll('[data-playlist-id]').forEach((btn) => {
+      const inPl = isInMyPlaylist(btn.dataset.playlistId);
+      btn.classList.toggle('is-saved', inPl);
+      btn.textContent = inPl ? 'In Playlist ✓' : '+ Playlist';
+      btn.setAttribute('aria-pressed', inPl ? 'true' : 'false');
+    });
+  }
+
+  async function hydrateOfflineStores() {
+    // 1. Cache API (heartclear-media-v1)
+    if (typeof caches !== 'undefined') {
+      try {
+        const cache = await caches.open(MEDIA_CACHE_NAME);
+        const keys = await cache.keys();
+        state.savedOfflineUrls = new Set(keys.map((req) => req.url));
+      } catch (_) {}
+    }
+
+    // 2. IndexedDB offlineTracks (R2 + Audius + Breathwork audio & cover blobs)
+    try {
+      const offlineRows = await idbGetAll(IDB_STORE_OFFLINE);
+      for (const rec of offlineRows) {
+        if (!rec || !rec.id) continue;
+        const audioBlobUrl = rec.audioBlob instanceof Blob ? URL.createObjectURL(rec.audioBlob) : '';
+        const coverBlobUrl = rec.coverBlob instanceof Blob ? URL.createObjectURL(rec.coverBlob) : '';
+        state.offlineIdbMap.set(rec.id, {
+          ...rec,
+          audioBlobUrl,
+          coverBlobUrl
+        });
+      }
+    } catch (_) {}
+
+    // 3. IndexedDB userSongs ("Add My Own Songs" local phone imports)
+    try {
+      const userRows = await idbGetAll(IDB_STORE_USER);
+      state.userSongs = userRows
+        .filter((r) => r && r.id && r.audioBlob instanceof Blob)
+        .sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0))
+        .map((r) => ({
+          ...r,
+          audioBlobUrl: URL.createObjectURL(r.audioBlob),
+          coverBlobUrl: r.coverBlob instanceof Blob ? URL.createObjectURL(r.coverBlob) : ''
+        }));
+    } catch (_) {}
+
+    rebuildLibraryIndex();
+    updateSidebarCounts();
+    updateOfflineUI();
+    if (state.view === 'music' || state.view === 'settings') renderCurrentView();
+  }
+
+  function isSavedOffline(url, id) {
+    if (id && state.offlineIdbMap.has(id)) return true;
+    if (id && state.userSongs.some((u) => u.id === id)) return true;
     if (!url) return false;
     return state.savedOfflineUrls.has(absUrl(url));
   }
 
-  async function toggleSaveOffline(url) {
-    if (!url || typeof caches === 'undefined') return false;
-    const full = absUrl(url);
-    if (state.savingUrls.has(full)) return false;
+  async function toggleSaveOffline(urlOrTrack, maybeTrackObj) {
+    const trackObj = typeof urlOrTrack === 'object' && urlOrTrack !== null
+      ? urlOrTrack
+      : (maybeTrackObj || state.allItems.find((it) => it.url === urlOrTrack) || { id: absUrl(urlOrTrack), url: urlOrTrack, title: 'Audio Track' });
 
-    try {
-      const cache = await caches.open(MEDIA_CACHE_NAME);
-      if (state.savedOfflineUrls.has(full)) {
-        await cache.delete(full);
-        state.savedOfflineUrls.delete(full);
-        updateOfflineUI();
-        return false;
+    const id = trackObj.id || absUrl(trackObj.url);
+    const url = trackObj.url;
+    if (!url || !id) return false;
+    if (state.savingIds.has(id)) return false;
+
+    const full = absUrl(url);
+
+    // If already saved offline -> remove from both IndexedDB and Cache API
+    if (isSavedOffline(url, id)) {
+      const existing = state.offlineIdbMap.get(id);
+      if (existing?.audioBlobUrl) { try { URL.revokeObjectURL(existing.audioBlobUrl); } catch (_) {} }
+      if (existing?.coverBlobUrl) { try { URL.revokeObjectURL(existing.coverBlobUrl); } catch (_) {} }
+      state.offlineIdbMap.delete(id);
+      await idbDelete(IDB_STORE_OFFLINE, id);
+      if (typeof caches !== 'undefined') {
+        try {
+          const cache = await caches.open(MEDIA_CACHE_NAME);
+          await cache.delete(full);
+          state.savedOfflineUrls.delete(full);
+        } catch (_) {}
       }
-      state.savingUrls.add(full);
       updateOfflineUI();
+      if (state.view === 'music' && state.musicFilter === 'offline') renderCurrentView();
+      return false;
+    }
+
+    state.savingIds.add(id);
+    updateOfflineUI();
+    try {
       const res = await fetch(full, { cache: 'no-cache' });
-      if (res && (res.ok || res.type === 'opaque')) {
-        await cache.put(full, res.clone());
-        state.savedOfflineUrls.add(full);
+      if (res && res.ok) {
+        // Store in Cache API for SW range-request serving
+        if (typeof caches !== 'undefined') {
+          try {
+            const cache = await caches.open(MEDIA_CACHE_NAME);
+            await cache.put(full, res.clone());
+            state.savedOfflineUrls.add(full);
+          } catch (_) {}
+        }
+        // Store audio blob + optional cover art blob in IndexedDB for airplane-mode playback
+        const audioBlob = await res.blob();
+        let coverBlob = null;
+        if (trackObj.coverUrl) {
+          try {
+            const cres = await fetch(trackObj.coverUrl);
+            if (cres && cres.ok) coverBlob = await cres.blob();
+          } catch (_) {}
+        }
+        const rec = {
+          id,
+          title: trackObj.title || 'Saved Track',
+          artist: trackObj.artist || trackObj.subtitle || '',
+          subtitle: trackObj.subtitle || trackObj.artist || 'Saved Offline',
+          section: trackObj.section || 'music',
+          badge: trackObj.badge || trackObj.categoryLabel || 'Saved Offline',
+          duration: trackObj.duration || 0,
+          durationLabel: trackObj.durationLabel || fmtTime(trackObj.duration || 0),
+          url: full,
+          coverUrl: trackObj.coverUrl || '',
+          source: trackObj.source || 'offline',
+          audioBlob,
+          coverBlob,
+          savedAt: Date.now()
+        };
+        const stored = await idbPut(IDB_STORE_OFFLINE, rec);
+        if (stored) {
+          state.offlineIdbMap.set(id, {
+            ...rec,
+            audioBlobUrl: URL.createObjectURL(audioBlob),
+            coverBlobUrl: coverBlob ? URL.createObjectURL(coverBlob) : ''
+          });
+        }
       }
     } catch (_) {
-      // Network unavailable or CORS opaque — fail silently without breaking playback
+      // Network unavailable or CORS blocked — fail cleanly without crashing
     } finally {
-      state.savingUrls.delete(full);
+      state.savingIds.delete(id);
       updateOfflineUI();
     }
-    return state.savedOfflineUrls.has(full);
+    return isSavedOffline(url, id);
+  }
+
+  function probeAudioFileDuration(file) {
+    return new Promise((resolve) => {
+      try {
+        const tmpUrl = URL.createObjectURL(file);
+        const a = new Audio();
+        a.preload = 'metadata';
+        const done = (dur) => {
+          try { URL.revokeObjectURL(tmpUrl); } catch (_) {}
+          resolve(Number.isFinite(dur) && dur > 0 ? Math.round(dur) : 0);
+        };
+        a.onloadedmetadata = () => done(a.duration);
+        a.onerror = () => done(0);
+        setTimeout(() => done(0), 2500);
+        a.src = tmpUrl;
+      } catch (_) {
+        resolve(0);
+      }
+    });
+  }
+
+  async function importUserSongs(fileList) {
+    const files = Array.from(fileList || []).filter((f) => f && (f.type.startsWith('audio/') || /\.(mp3|m4a|wav|aac|ogg|flac|opus)$/i.test(f.name || '')));
+    if (!files.length) return 0;
+
+    let added = 0;
+    for (const file of files) {
+      const cleanName = String(file.name || 'My Song').replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').trim() || 'My Song';
+      const dur = await probeAudioFileDuration(file);
+      const id = 'user-song-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      const rec = {
+        id,
+        title: cleanName,
+        artist: 'My Device',
+        duration: dur,
+        durationLabel: dur > 0 ? fmtTime(dur) : 'Local',
+        mimeType: file.type || 'audio/mpeg',
+        audioBlob: file,
+        coverBlob: null,
+        addedAt: Date.now()
+      };
+      const ok = await idbPut(IDB_STORE_USER, rec);
+      if (ok) {
+        state.userSongs.unshift({
+          ...rec,
+          audioBlobUrl: URL.createObjectURL(file),
+          coverBlobUrl: ''
+        });
+        added++;
+      }
+    }
+
+    if (added > 0) {
+      rebuildLibraryIndex();
+      updateSidebarCounts();
+      if (state.view === 'music') {
+        state.musicFilter = 'user-songs';
+        renderCurrentView();
+      }
+    }
+    return added;
+  }
+
+  async function deleteUserSong(songId) {
+    const idx = state.userSongs.findIndex((s) => s.id === songId);
+    if (idx < 0) return;
+    const [removed] = state.userSongs.splice(idx, 1);
+    if (removed?.audioBlobUrl) { try { URL.revokeObjectURL(removed.audioBlobUrl); } catch (_) {} }
+    await idbDelete(IDB_STORE_USER, songId);
+    rebuildLibraryIndex();
+    updateSidebarCounts();
+    renderCurrentView();
   }
 
   function updateOfflineUI() {
-    document.querySelectorAll('[data-offline-url]').forEach((btn) => {
-      const full = absUrl(btn.dataset.offlineUrl);
-      const saving = state.savingUrls.has(full);
-      const saved = state.savedOfflineUrls.has(full);
+    document.querySelectorAll('[data-offline-id]').forEach((btn) => {
+      const id = btn.dataset.offlineId;
+      const url = btn.dataset.offlineUrl || '';
+      const saving = state.savingIds.has(id);
+      const saved = isSavedOffline(url, id);
       btn.classList.toggle('is-saved', saved);
       btn.disabled = saving;
-      btn.textContent = saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save';
+      btn.textContent = saving ? 'Saving…' : saved ? 'Saved Offline ✓' : 'Save Offline';
       btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
     });
 
     const playerSaveBtn = document.getElementById('vpBtnSaveOffline');
     if (playerSaveBtn) {
       const tr = state.currentTrack;
-      if (tr && tr.url && typeof caches !== 'undefined') {
-        const full = absUrl(tr.url);
-        const saving = state.savingUrls.has(full);
-        const saved = state.savedOfflineUrls.has(full);
+      if (tr && tr.url && !tr.isUserLocal) {
+        const saving = state.savingIds.has(tr.id);
+        const saved = isSavedOffline(tr.url, tr.id);
         playerSaveBtn.hidden = false;
         playerSaveBtn.classList.toggle('is-saved', saved);
         playerSaveBtn.disabled = saving;
-        playerSaveBtn.textContent = saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save';
+        playerSaveBtn.textContent = saving ? 'Saving…' : saved ? 'Saved Offline ✓' : 'Save Offline';
       } else {
         playerSaveBtn.hidden = true;
+      }
+    }
+  }
+
+  /* =========================
+     LIVE FREE AUDIUS PUBLIC REST API SEARCH
+     ========================= */
+  function mapAudiusTrack(raw) {
+    if (!raw || !raw.id) return null;
+    const dur = Math.round(Number(raw.duration) || 0);
+    const art = raw.artwork?.['150x150'] || raw.artwork?.['480x480'] || '';
+    const artist = raw.user?.name || raw.user?.handle || 'Audius Artist';
+    return {
+      id: 'audius-' + raw.id,
+      audiusId: raw.id,
+      section: 'music',
+      kind: 'audio',
+      subGroup: 'audius',
+      source: 'audius',
+      title: raw.title || 'Untitled',
+      artist,
+      subtitle: artist + ' · Audius Free Stream',
+      categoryLabel: 'Audius',
+      icon: 'music',
+      duration: dur,
+      durationLabel: fmtTime(dur),
+      url: AUDIUS_API_BASE + '/tracks/' + encodeURIComponent(raw.id) + '/stream?app_name=HeartClear',
+      coverUrl: art
+    };
+  }
+
+  function scheduleAudiusSearch(query) {
+    if (state.audiusTimer) {
+      clearTimeout(state.audiusTimer);
+      state.audiusTimer = null;
+    }
+    const clean = String(query || '').trim();
+    if (clean.length < 2) {
+      state.audiusResults = [];
+      state.audiusLoading = false;
+      state.audiusError = '';
+      state.audiusLastQuery = '';
+      return;
+    }
+    if (clean === state.audiusLastQuery && (state.audiusResults.length || state.audiusLoading)) return;
+    state.audiusLoading = true;
+    state.audiusError = '';
+    state.audiusLastQuery = clean;
+    state.audiusTimer = setTimeout(() => fetchAudiusResults(clean), 320);
+  }
+
+  async function fetchAudiusResults(query) {
+    try {
+      const url = AUDIUS_API_BASE + '/tracks/search?query=' + encodeURIComponent(query) + '&app_name=HeartClear&limit=12';
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (state.searchQuery.trim() !== query) return;
+      if (!res.ok) {
+        state.audiusResults = [];
+        state.audiusError = 'Live Audius search is temporarily unavailable offline.';
+      } else {
+        const json = await res.json();
+        const list = Array.isArray(json?.data) ? json.data : [];
+        state.audiusResults = list.map(mapAudiusTrack).filter(Boolean);
+        state.audiusError = '';
+      }
+    } catch (_) {
+      if (state.searchQuery.trim() !== query) return;
+      state.audiusResults = [];
+      state.audiusError = 'Connect to the internet for live Audius discovery.';
+    } finally {
+      if (state.searchQuery.trim() === query) {
+        state.audiusLoading = false;
+        renderAudiusSearchBlock();
       }
     }
   }
@@ -517,7 +901,7 @@
      AUDIO PLAYER ENGINE
      ========================= */
   function playAudioTrack(track, queueList, opts) {
-    if (!track || !track.url) return;
+    if (!track || (!track.url && !track.localBlobUrl)) return;
     if (state.currentTrack && state.currentTrack.id !== track.id) {
       saveTrackProgress(true);
     }
@@ -531,8 +915,13 @@
       state.queueIndex = 0;
     }
 
-    const sameSrc = state.currentTrack && state.currentTrack.url === track.url && state.currentTrack.id === track.id;
-    state.currentTrack = track;
+    // Prefer IndexedDB offline blob when available for 100% airplane-mode playback
+    const offlineRec = state.offlineIdbMap.get(track.id);
+    const playbackSrc = track.localBlobUrl || offlineRec?.audioBlobUrl || track.url;
+    const effectiveCover = offlineRec?.coverBlobUrl || track.coverUrl || '';
+
+    const sameSrc = state.currentTrack && state.currentTrack.id === track.id && audioEl.src === playbackSrc;
+    state.currentTrack = { ...track, coverUrl: effectiveCover };
 
     // Exact saved timestamp restore for audiobooks, scriptures & breathing sessions
     const savedProg = opts?.resume === false ? null : getTrackProgress(track.id);
@@ -542,7 +931,7 @@
 
     if (!sameSrc) {
       state.pendingResumeSec = Number.isFinite(resumeTarget) && resumeTarget > 0 ? resumeTarget : null;
-      audioEl.src = track.url;
+      audioEl.src = playbackSrc;
       audioEl.playbackRate = SPEEDS[state.speedIndex];
       audioEl.load();
     } else if (Number.isFinite(opts?.seekTo)) {
@@ -561,6 +950,7 @@
       title: track.title,
       subtitle: track.badge || track.categoryLabel || 'Audio',
       url: track.url,
+      coverUrl: track.coverUrl || '',
       badge: track.badge || track.categoryLabel || 'Audio',
       duration: track.duration || 0,
       currentTime: Number.isFinite(resumeTarget) ? Math.floor(resumeTarget) : 0
@@ -576,7 +966,13 @@
       id: item.id,
       section: item.section || 'all',
       title: item.title,
+      artist: item.artist || '',
+      subtitle: item.subtitle || '',
       url: item.url,
+      localBlobUrl: item.localBlobUrl || '',
+      isUserLocal: Boolean(item.isUserLocal),
+      coverUrl: item.coverUrl || '',
+      source: item.source || '',
       badge: item.categoryLabel || 'Audio',
       duration: item.duration || 0,
       quranVerse: item.quranVerse || null
@@ -708,7 +1104,18 @@
     if (catEl) catEl.textContent = tr ? (tr.badge || 'Audio') : 'HeartClear · VaultPlay';
 
     const playing = !audioEl.paused && !audioEl.ended && Boolean(audioEl.src);
-    if (iconEl) iconEl.classList.toggle('is-active', Boolean(tr));
+    if (iconEl) {
+      iconEl.classList.toggle('is-active', Boolean(tr));
+      if (tr && tr.coverUrl) {
+        if (iconEl.dataset.cover !== tr.coverUrl) {
+          iconEl.dataset.cover = tr.coverUrl;
+          iconEl.innerHTML = '<img class="vp-player-art" src="' + esc(tr.coverUrl) + '" alt="" />';
+        }
+      } else if (iconEl.dataset.cover) {
+        delete iconEl.dataset.cover;
+        iconEl.innerHTML = ICONS.music;
+      }
+    }
     playBtn.innerHTML = playing ? ICONS.pause : ICONS.play;
     playBtn.setAttribute('aria-label', playing ? 'Pause audio' : 'Play audio');
 
@@ -1135,6 +1542,21 @@
     return state.catalog;
   }
 
+  async function ensureR2MusicLoaded() {
+    if (state.r2Music) return state.r2Music;
+    try {
+      const res = await fetch(R2_MUSIC_URL);
+      if (res.ok) state.r2Music = await res.json();
+    } catch (_) {}
+    if (!state.r2Music && state.catalog?.r2MusicManifestRemote) {
+      try {
+        const res = await fetch(state.catalog.r2MusicManifestRemote);
+        if (res.ok) state.r2Music = await res.json();
+      } catch (_) {}
+    }
+    return state.r2Music;
+  }
+
   async function ensureScripturesLoaded() {
     if (state.scripturesData) return state.scripturesData;
     try {
@@ -1202,14 +1624,67 @@
         section: 'music',
         kind: 'audio',
         subGroup: t.group || 'ambient',
+        source: t.source || 'local',
         title: t.title,
+        artist: grpLabel,
         subtitle: sub || (grpLabel + ' · VaultPlay'),
         categoryLabel: 'VaultPlay · ' + grpLabel,
         icon: 'music',
         duration: t.duration || 0,
         durationLabel: t.durationLabel || fmtTime(t.duration),
         url: t.url,
+        coverUrl: t.coverUrl || '',
         searchText: [t.title, t.subtitle, t.group, grpLabel, t.source, 'vaultplay music soundscape nature'].join(' ').toLowerCase()
+      });
+    }
+
+    // 2b. Cloudflare R2 640-Track VaultPlay Music Library
+    if (state.r2Music && Array.isArray(state.r2Music.tracks)) {
+      for (const rt of state.r2Music.tracks) {
+        const plList = Array.isArray(rt.playlists) ? rt.playlists : [];
+        const primaryPl = plList[0] || 'R2 Library';
+        items.push({
+          id: rt.id,
+          section: 'music',
+          kind: 'audio',
+          subGroup: 'r2-library',
+          source: 'r2',
+          playlists: plList,
+          title: rt.title,
+          artist: rt.artist || 'VaultPlay',
+          album: rt.album || '',
+          subtitle: (rt.artist || 'VaultPlay') + (rt.album ? ' · ' + rt.album : ''),
+          categoryLabel: primaryPl,
+          icon: 'music',
+          duration: rt.duration || 0,
+          durationLabel: rt.durationLabel || fmtTime(rt.duration || 0),
+          url: rt.url,
+          coverUrl: rt.coverUrl || '',
+          searchText: [rt.title, rt.artist, rt.album, plList.join(' '), 'r2 music vaultplay'].join(' ').toLowerCase()
+        });
+      }
+    }
+
+    // 2c. User Imported Local Songs ("Add My Own Songs" in IndexedDB)
+    for (const us of (state.userSongs || [])) {
+      items.push({
+        id: us.id,
+        section: 'music',
+        kind: 'audio',
+        subGroup: 'user-songs',
+        source: 'user-local',
+        isUserLocal: true,
+        localBlobUrl: us.audioBlobUrl,
+        title: us.title,
+        artist: us.artist || 'My Device',
+        subtitle: 'My Device · Saved Offline in Browser',
+        categoryLabel: 'My Songs',
+        icon: 'music',
+        duration: us.duration || 0,
+        durationLabel: us.durationLabel || 'Local',
+        url: us.audioBlobUrl,
+        coverUrl: us.coverBlobUrl || '',
+        searchText: [us.title, us.artist, 'my songs local device offline'].join(' ').toLowerCase()
       });
     }
 
@@ -1377,7 +1852,8 @@
     const cat = state.catalog;
     if (!cat) return {};
     const breathCount = (cat.meditations || []).length;
-    const musicCount = (cat.music || []).length;
+    const r2MusicCount = state.r2Music?.tracks?.length || cat.counts?.r2Music || 0;
+    const musicCount = (cat.music || []).length + r2MusicCount + (state.userSongs?.length || 0);
     const readCount = (cat.books || []).length;
     const scriptureCount = state.scripturesData
       ? (state.scripturesData.quran?.surahs?.length || 0) +
@@ -1615,8 +2091,8 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; App</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v332</strong><small>Cache: heartclear-v332-vaultplay (Auto-update active)</small></div>' +
-            '<div><strong>' + savedCount + ' Offline Saved Track' + (savedCount === 1 ? '' : 's') + '</strong><small>Stored in heartclear-media-v1 (preserved across updates)</small></div>' +
+            '<div><strong>HeartClear · HC v333</strong><small>Cache: heartclear-v333-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>Exact chapter &amp; timestamp resume saved locally</small></div>' +
           '</div>' +
           '<div class="vp-settings-actions">' +
@@ -1652,7 +2128,7 @@
       : state.allItems.filter((it) => it.section === state.view);
 
     if (state.view === 'all' && state.allFilter === 'offline') {
-      list = list.filter((it) => it.kind === 'audio' && isSavedOffline(it.url));
+      list = list.filter((it) => it.kind === 'audio' && isSavedOffline(it.url, it.id));
     } else if (state.view === 'breathwork' && state.medFilter !== 'all') {
       if (state.medFilter === 'sessions') {
         list = list.filter((m) => Boolean(m.sessionNumber));
@@ -1665,11 +2141,64 @@
           return true;
         });
       }
-    } else if (state.view === 'music' && state.musicFilter !== 'all') {
+    } else if (state.view === 'music') {
+      if (state.musicFilter === 'playlist') {
+        return state.myPlaylist.map((p) => {
+          const live = state.allItems.find((x) => x.id === p.id);
+          if (live) return live;
+          return {
+            id: p.id,
+            section: 'music',
+            kind: 'audio',
+            subGroup: p.source || 'playlist',
+            source: p.source || 'audius',
+            title: p.title,
+            artist: p.artist || '',
+            subtitle: p.subtitle || p.artist || 'My Playlist',
+            categoryLabel: p.source === 'audius' ? 'Audius' : 'My Playlist',
+            icon: 'music',
+            duration: p.duration || 0,
+            durationLabel: p.durationLabel || fmtTime(p.duration || 0),
+            url: p.url,
+            coverUrl: p.coverUrl || '',
+            searchText: (p.title + ' ' + (p.artist || '')).toLowerCase()
+          };
+        });
+      }
       if (state.musicFilter === 'offline') {
-        list = list.filter((t) => isSavedOffline(t.url));
-      } else {
+        const offlineList = list.filter((t) => isSavedOffline(t.url, t.id));
+        // Also include offline-saved Audius tracks stored in IndexedDB
+        const existingIds = new Set(offlineList.map((x) => x.id));
+        for (const rec of state.offlineIdbMap.values()) {
+          if (!existingIds.has(rec.id)) {
+            offlineList.push({
+              id: rec.id,
+              section: 'music',
+              kind: 'audio',
+              subGroup: rec.source || 'offline',
+              source: rec.source || 'offline',
+              title: rec.title,
+              artist: rec.artist || '',
+              subtitle: rec.subtitle || 'Saved Offline',
+              categoryLabel: rec.badge || 'Saved Offline',
+              icon: 'music',
+              duration: rec.duration || 0,
+              durationLabel: rec.durationLabel || fmtTime(rec.duration || 0),
+              url: rec.url,
+              coverUrl: rec.coverBlobUrl || rec.coverUrl || '',
+              searchText: (rec.title + ' ' + (rec.artist || '')).toLowerCase()
+            });
+          }
+        }
+        return offlineList;
+      }
+      if (state.musicFilter === 'user-songs') {
+        list = list.filter((t) => t.subGroup === 'user-songs');
+      } else if (state.musicFilter !== 'all') {
         list = list.filter((t) => t.subGroup === state.musicFilter);
+      }
+      if (state.musicPlaylistFilter !== 'all') {
+        list = list.filter((t) => Array.isArray(t.playlists) && t.playlists.includes(state.musicPlaylistFilter));
       }
     } else if (state.view === 'scriptures' && state.scriptureFilter !== 'all') {
       list = list.filter((s) => s.subGroup === state.scriptureFilter);
@@ -1733,20 +2262,40 @@
 
     if (state.view === 'music') {
       const musicItems = state.allItems.filter((it) => it.section === 'music');
-      const savedCount = musicItems.filter((m) => isSavedOffline(m.url)).length;
+      const savedCount = musicItems.filter((m) => isSavedOffline(m.url, m.id)).length +
+        Array.from(state.offlineIdbMap.values()).filter((r) => !musicItems.some((m) => m.id === r.id)).length;
+      const mySongsCount = state.userSongs.length;
+      const myPlCount = state.myPlaylist.length;
       const pills = [['all', 'All (' + musicItems.length + ')']];
       for (const [k, label] of Object.entries(MUSIC_GROUP_LABELS)) {
         const count = musicItems.filter((m) => m.subGroup === k).length;
         if (count > 0) pills.push([k, label + ' (' + count + ')']);
       }
-      if (savedCount > 0 || state.musicFilter === 'offline') {
-        pills.push(['offline', 'Offline Saved (' + savedCount + ')']);
-      }
+      pills.push(['playlist', 'My Playlist (' + myPlCount + ')']);
+      pills.push(['user-songs', 'My Songs (' + mySongsCount + ')']);
+      pills.push(['offline', 'Saved Offline (' + savedCount + ')']);
+
+      const r2Playlists = state.r2Music?.playlists || [];
+      const plSelectHtml = r2Playlists.length
+        ? '<select id="vpMusicPlaylistSelect" class="vp-select" aria-label="Filter by R2 playlist">' +
+            '<option value="all"' + (state.musicPlaylistFilter === 'all' ? ' selected' : '') + '>All 11 R2 Playlists</option>' +
+            r2Playlists.map((pl) =>
+              '<option value="' + esc(pl.name) + '"' + (state.musicPlaylistFilter === pl.name ? ' selected' : '') + '>' + esc(pl.name) + ' (' + pl.count + ')</option>'
+            ).join('') +
+          '</select>'
+        : '';
+
       return (
-        '<div class="vp-filters" role="group" aria-label="Filter VaultPlay style">' +
-          pills.map(([k, lbl]) =>
-            '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
-          ).join('') +
+        '<div class="vp-music-toolbar">' +
+          '<div class="vp-filters" role="group" aria-label="Filter VaultPlay library">' +
+            pills.map(([k, lbl]) =>
+              '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
+            ).join('') +
+          '</div>' +
+          '<div class="vp-music-toolbar-actions">' +
+            plSelectHtml +
+            '<button type="button" id="vpAddSongsBtn" class="vp-add-songs-btn">+ Add My Own Songs</button>' +
+          '</div>' +
         '</div>'
       );
     }
@@ -1868,13 +2417,137 @@
         '<a class="vp-action-btn" href="' + esc(item.readUrl) + '" data-row-link="1">' + esc(item.readLabel || 'Read') + '</a>'
       );
     }
-    if (item.kind === 'audio' && item.url && typeof caches !== 'undefined') {
-      const saved = isSavedOffline(item.url);
+    if (item.kind === 'audio' && item.section === 'music') {
+      const inPl = isInMyPlaylist(item.id);
       parts.push(
-        '<button type="button" class="vp-action-btn vp-save-btn' + (saved ? ' is-saved' : '') + '" data-offline-url="' + esc(item.url) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? 'Saved ✓' : 'Save') + '</button>'
+        '<button type="button" class="vp-action-btn vp-pl-btn' + (inPl ? ' is-saved' : '') + '" data-playlist-id="' + esc(item.id) + '" aria-pressed="' + (inPl ? 'true' : 'false') + '">' + (inPl ? 'In Playlist ✓' : '+ Playlist') + '</button>'
+      );
+    }
+    if (item.isUserLocal) {
+      parts.push(
+        '<button type="button" class="vp-action-btn" data-delete-user-song="' + esc(item.id) + '" title="Remove local song">Remove</button>'
+      );
+    } else if (item.kind === 'audio' && item.url) {
+      const saved = isSavedOffline(item.url, item.id);
+      parts.push(
+        '<button type="button" class="vp-action-btn vp-save-btn' + (saved ? ' is-saved' : '') + '" data-offline-id="' + esc(item.id) + '" data-offline-url="' + esc(item.url) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? 'Saved Offline ✓' : 'Save Offline') + '</button>'
       );
     }
     return parts.join('');
+  }
+
+  function renderAudiusBlockHtml() {
+    const q = state.searchQuery.trim();
+    if (q.length < 2) return '';
+    if (state.audiusLoading) {
+      return (
+        '<section id="vpAudiusSection" class="vp-audius-section" aria-label="Discover Free on Audius">' +
+          '<div class="vp-home-sec-head"><div><span class="vp-kicker">Free Public API · No Key Needed</span><h2 class="vp-home-heading">Discover Free on Audius</h2></div></div>' +
+          '<div class="vp-reader-loading">Searching Audius for "' + esc(q) + '"…</div>' +
+        '</section>'
+      );
+    }
+    if (state.audiusError) {
+      return (
+        '<section id="vpAudiusSection" class="vp-audius-section" aria-label="Discover Free on Audius">' +
+          '<div class="vp-home-sec-head"><div><span class="vp-kicker">Free Public API</span><h2 class="vp-home-heading">Discover Free on Audius</h2></div></div>' +
+          '<div class="vp-history-empty">' + esc(state.audiusError) + '</div>' +
+        '</section>'
+      );
+    }
+    if (!state.audiusResults.length) return '';
+
+    const rowsHtml = state.audiusResults.map((tr, idx) => {
+      const saved = isSavedOffline(tr.url, tr.id);
+      const inPl = isInMyPlaylist(tr.id);
+      const thumbHtml = tr.coverUrl
+        ? '<img class="vp-row-cover" src="' + esc(tr.coverUrl) + '" alt="" loading="lazy" />'
+        : '<span class="vp-row-icon vp-row-icon--music" aria-hidden="true">' + ICONS.music + '</span>';
+      return (
+        '<div class="vp-tr" role="row" tabindex="0" data-row-id="' + esc(tr.id) + '" data-audius-idx="' + idx + '">' +
+          '<div class="vp-td vp-td--num" role="cell">' +
+            '<span class="vp-num-text">' + (idx + 1) + '</span>' +
+            '<span class="vp-num-hover" aria-hidden="true">' + ICONS.play + '</span>' +
+            '<span class="vp-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+          '</div>' +
+          '<div class="vp-td vp-td--title" role="cell">' +
+            thumbHtml +
+            '<div class="vp-row-text">' +
+              '<span class="vp-row-title">' + esc(tr.title) + (saved ? ' <span class="vp-resume-badge">Saved Offline</span>' : '') + '</span>' +
+              '<span class="vp-row-sub">' + esc(tr.subtitle) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="vp-td vp-td--cat" role="cell">Audius</div>' +
+          '<div class="vp-td vp-td--dur" role="cell">' + esc(tr.durationLabel) + '</div>' +
+          '<div class="vp-td vp-td--actions" role="cell">' +
+            '<button type="button" class="vp-action-btn" data-audius-play="' + idx + '">Play</button>' +
+            '<button type="button" class="vp-action-btn vp-pl-btn' + (inPl ? ' is-saved' : '') + '" data-playlist-id="' + esc(tr.id) + '" data-audius-pl="' + idx + '" aria-pressed="' + (inPl ? 'true' : 'false') + '">' + (inPl ? 'In Playlist ✓' : '+ Playlist') + '</button>' +
+            '<button type="button" class="vp-action-btn vp-save-btn' + (saved ? ' is-saved' : '') + '" data-offline-id="' + esc(tr.id) + '" data-offline-url="' + esc(tr.url) + '" data-audius-save="' + idx + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? 'Saved Offline ✓' : 'Save Offline') + '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    return (
+      '<section id="vpAudiusSection" class="vp-audius-section" aria-label="Discover Free on Audius">' +
+        '<div class="vp-home-sec-head"><div><span class="vp-kicker">Live Free Streaming · Audius Public API</span><h2 class="vp-home-heading">Discover Free on Audius (' + state.audiusResults.length + ')</h2></div></div>' +
+        '<div class="vp-table" role="table" aria-label="Audius free tracks">' +
+          '<div class="vp-table-body" role="rowgroup">' + rowsHtml + '</div>' +
+        '</div>' +
+      '</section>'
+    );
+  }
+
+  function renderAudiusSearchBlock() {
+    const stage = document.getElementById('vpStage');
+    if (!stage || state.searchQuery.trim().length < 2) return;
+    const existing = document.getElementById('vpAudiusSection');
+    const html = renderAudiusBlockHtml();
+    if (existing) {
+      if (html) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        existing.replaceWith(tmp.firstElementChild);
+      } else {
+        existing.remove();
+      }
+    } else if (html) {
+      stage.insertAdjacentHTML('beforeend', html);
+    }
+    const sec = document.getElementById('vpAudiusSection');
+    if (sec) wireAudiusEvents(sec);
+    highlightActiveRows();
+  }
+
+  function wireAudiusEvents(root) {
+    const audiusQueue = state.audiusResults.map(toAudioTrack);
+    root.querySelectorAll('[data-audius-idx]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const tr = state.audiusResults[Number(row.dataset.audiusIdx)];
+        if (tr) playAudioTrack(toAudioTrack(tr), audiusQueue);
+      });
+    });
+    root.querySelectorAll('[data-audius-play]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const tr = state.audiusResults[Number(btn.dataset.audiusPlay)];
+        if (tr) playAudioTrack(toAudioTrack(tr), audiusQueue);
+      });
+    });
+    root.querySelectorAll('[data-audius-pl]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const tr = state.audiusResults[Number(btn.dataset.audiusPl)];
+        if (tr) toggleMyPlaylist(tr);
+      });
+    });
+    root.querySelectorAll('[data-audius-save]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const tr = state.audiusResults[Number(btn.dataset.audiusSave)];
+        if (tr) toggleSaveOffline(tr);
+      });
+    });
   }
 
   function renderCurrentView() {
@@ -1902,6 +2575,7 @@
 
     const continueHtml = renderContinueBanner();
     const filtersHtml = renderFilterPills();
+    const audiusHtml = renderAudiusBlockHtml();
 
     if (!items.length) {
       stage.innerHTML =
@@ -1909,15 +2583,24 @@
         filtersHtml +
         '<div class="vp-empty">' +
           (state.searchQuery.trim()
-            ? 'No tracks, surahs, or chapters match "' + esc(state.searchQuery.trim()) + '".'
-            : 'No items match this filter.') +
-        '</div>';
+            ? 'No HeartClear R2 tracks, surahs, or chapters match "' + esc(state.searchQuery.trim()) + '".'
+            : (state.view === 'music' && state.musicFilter === 'user-songs'
+              ? 'No local songs imported yet. Tap "+ Add My Own Songs" above to import MP3/M4A files from your phone.'
+              : 'No items match this filter.')) +
+        '</div>' +
+        audiusHtml;
       wireStageEvents(stage);
+      const asec = document.getElementById('vpAudiusSection');
+      if (asec) wireAudiusEvents(asec);
       return;
     }
 
+    const limit = state.searchQuery.trim()
+      ? 200
+      : ((state.view === 'music' || state.view === 'all') ? state.musicDisplayLimit : 500);
+    const displayedItems = items.length > limit ? items.slice(0, limit) : items;
     const progressMap = readAllProgress();
-    const rowsHtml = items.map((item, idx) => {
+    const rowsHtml = displayedItems.map((item, idx) => {
       const iconSvg = ICONS[item.icon] || ICONS.headphones;
       const hoverGlyph = item.kind === 'book' ? ICONS.open : ICONS.play;
       const actionsHtml = renderRowActions(item);
@@ -1925,6 +2608,12 @@
       const resumeChip = (prog && prog.currentTime >= 5)
         ? (' <span class="vp-resume-badge">Resume ' + fmtTime(prog.currentTime) + '</span>')
         : '';
+      const offlineBadge = (item.isUserLocal || state.offlineIdbMap.has(item.id))
+        ? ' <span class="vp-offline-pill">Saved Offline</span>'
+        : '';
+      const coverHtml = item.coverUrl
+        ? '<img class="vp-row-cover" src="' + esc(item.coverUrl) + '" alt="" loading="lazy" />'
+        : '<span class="vp-row-icon vp-row-icon--' + esc(item.icon) + '" aria-hidden="true">' + iconSvg + '</span>';
 
       return (
         '<div class="vp-tr" role="row" tabindex="0" data-row-id="' + esc(item.id) + '" data-row-idx="' + idx + '">' +
@@ -1934,9 +2623,9 @@
             '<span class="vp-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
           '</div>' +
           '<div class="vp-td vp-td--title" role="cell">' +
-            '<span class="vp-row-icon vp-row-icon--' + esc(item.icon) + '" aria-hidden="true">' + iconSvg + '</span>' +
+            coverHtml +
             '<div class="vp-row-text">' +
-              '<span class="vp-row-title">' + esc(item.title) + resumeChip + '</span>' +
+              '<span class="vp-row-title">' + esc(item.title) + resumeChip + offlineBadge + '</span>' +
               '<span class="vp-row-sub">' + esc(item.subtitle) + '</span>' +
             '</div>' +
           '</div>' +
@@ -1946,6 +2635,10 @@
         '</div>'
       );
     }).join('');
+
+    const showMoreHtml = items.length > displayedItems.length
+      ? '<div class="vp-show-more-wrap"><button type="button" id="vpShowMoreBtn" class="vp-portal-btn">Show More Tracks (' + (items.length - displayedItems.length) + ' remaining)</button></div>'
+      : '';
 
     stage.innerHTML =
       continueHtml +
@@ -1959,9 +2652,13 @@
           '<div class="vp-th vp-th--actions" role="columnheader">Actions</div>' +
         '</div>' +
         '<div class="vp-table-body" role="rowgroup">' + rowsHtml + '</div>' +
-      '</div>';
+      '</div>' +
+      showMoreHtml +
+      audiusHtml;
 
     wireStageEvents(stage);
+    const asec = document.getElementById('vpAudiusSection');
+    if (asec) wireAudiusEvents(asec);
     highlightActiveRows();
   }
 
@@ -1993,12 +2690,51 @@
       btn.addEventListener('click', () => {
         const type = btn.dataset.filterType;
         const val = btn.dataset.filterVal;
+        state.musicDisplayLimit = 120;
         if (type === 'all') state.allFilter = val;
         else if (type === 'med') state.medFilter = val;
-        else if (type === 'music') state.musicFilter = val;
+        else if (type === 'music') {
+          state.musicFilter = val;
+          if (val !== 'r2-library' && val !== 'all') state.musicPlaylistFilter = 'all';
+        }
         else if (type === 'scripture') state.scriptureFilter = val;
         else if (type === 'audiobook') state.audiobookFilter = val;
         renderCurrentView();
+      });
+    });
+
+    const plSelect = document.getElementById('vpMusicPlaylistSelect');
+    if (plSelect) {
+      plSelect.addEventListener('change', () => {
+        state.musicPlaylistFilter = plSelect.value || 'all';
+        if (state.musicPlaylistFilter !== 'all') state.musicFilter = 'all';
+        state.musicDisplayLimit = 250;
+        renderCurrentView();
+      });
+    }
+
+    document.getElementById('vpAddSongsBtn')?.addEventListener('click', () => {
+      document.getElementById('vpAddSongsInput')?.click();
+    });
+
+    document.getElementById('vpShowMoreBtn')?.addEventListener('click', () => {
+      state.musicDisplayLimit += 200;
+      renderCurrentView();
+    });
+
+    root.querySelectorAll('[data-playlist-id]').forEach((btn) => {
+      if (btn.dataset.audiusPl != null) return;
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const item = state.visibleItems.find((x) => x.id === btn.dataset.playlistId) || state.allItems.find((x) => x.id === btn.dataset.playlistId);
+        if (item) toggleMyPlaylist(item);
+      });
+    });
+
+    root.querySelectorAll('[data-delete-user-song]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        deleteUserSong(btn.dataset.deleteUserSong);
       });
     });
 
@@ -2024,10 +2760,13 @@
       });
     });
 
-    root.querySelectorAll('[data-offline-url]').forEach((btn) => {
+    root.querySelectorAll('[data-offline-id]').forEach((btn) => {
+      if (btn.dataset.audiusSave != null) return;
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        toggleSaveOffline(btn.dataset.offlineUrl);
+        const id = btn.dataset.offlineId;
+        const item = state.visibleItems.find((x) => x.id === id) || state.allItems.find((x) => x.id === id);
+        toggleSaveOffline(item || btn.dataset.offlineUrl);
       });
     });
 
@@ -2170,16 +2909,30 @@
       searchInput.addEventListener('input', () => {
         state.searchQuery = searchInput.value || '';
         if (searchClear) searchClear.hidden = !state.searchQuery.length;
+        scheduleAudiusSearch(state.searchQuery);
         renderCurrentView();
       });
     }
     if (searchClear) {
       searchClear.addEventListener('click', () => {
         state.searchQuery = '';
+        state.audiusResults = [];
+        state.audiusLoading = false;
+        state.audiusError = '';
         if (searchInput) searchInput.value = '';
         searchClear.hidden = true;
         renderCurrentView();
         searchInput?.focus();
+      });
+    }
+
+    const addSongsInput = document.getElementById('vpAddSongsInput');
+    if (addSongsInput) {
+      addSongsInput.addEventListener('change', async () => {
+        if (addSongsInput.files && addSongsInput.files.length) {
+          await importUserSongs(addSongsInput.files);
+          addSongsInput.value = '';
+        }
       });
     }
 
@@ -2198,7 +2951,7 @@
     document.getElementById('vpPlayAllBtn')?.addEventListener('click', playAllCurrentView);
     document.getElementById('vpReaderCloseBtn')?.addEventListener('click', closeScriptureReader);
     document.getElementById('vpBtnSaveOffline')?.addEventListener('click', () => {
-      if (state.currentTrack?.url) toggleSaveOffline(state.currentTrack.url);
+      if (state.currentTrack) toggleSaveOffline(state.currentTrack);
     });
 
     document.getElementById('vpBtnPlay')?.addEventListener('click', togglePlayPause);
@@ -2281,6 +3034,7 @@
 
   async function init() {
     state.user = readUnifiedUser();
+    state.myPlaylist = loadMyPlaylist();
     const initialHashView = viewFromHash();
     if (initialHashView) state.view = initialHashView;
     wireShellControls();
@@ -2299,6 +3053,7 @@
           section: lastAudio.section || 'all',
           title: lastAudio.title,
           url: lastAudio.url,
+          coverUrl: lastAudio.coverUrl || '',
           badge: lastAudio.badge || 'Audio',
           duration: lastAudio.duration || 0
         };
@@ -2311,10 +3066,10 @@
       updateActiveNav();
       renderCurrentView();
       updatePlayerUI();
-      hydrateOfflineCacheUrls();
+      hydrateOfflineStores();
 
-      // Hydrate Scriptures & Shadows EN/TA manifests in background for instant offline search
-      Promise.all([ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
+      // Hydrate R2 640-track Music, Scriptures & Shadows EN/TA manifests in background for instant offline search
+      Promise.all([ensureR2MusicLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
         rebuildLibraryIndex();
         updateSidebarCounts();
         renderCurrentView();
@@ -2343,6 +3098,9 @@
     openScriptureReader,
     closeScriptureReader,
     toggleSaveOffline,
+    toggleMyPlaylist,
+    importUserSongs,
+    fetchAudiusResults,
     getTrackProgress,
     saveTrackProgress,
     pauseAllExcept,

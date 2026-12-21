@@ -79,9 +79,9 @@ assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskabl
 assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
-// 6. Consolidated runtime & Service Worker v332 auto-update contract
-assert.match(html, /href="\.\/hc-app\.css\?v=332"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=332"/);
+// 6. Consolidated runtime & Service Worker v333 auto-update contract
+assert.match(html, /href="\.\/hc-app\.css\?v=333"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=333"/);
 assert.doesNotMatch(html, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.doesNotMatch(sw, /hc-[a-z0-9-]+-v\d+\.(js|css)\b/i);
 assert.match(html, /href="\.\.\/launcher\.html"/);
@@ -91,22 +91,36 @@ assert.match(html, /id="vpPortalOverlay"/, 'In-app 2-Bubble Portal overlay must 
 assert.match(html, /id="vpPortalOpenBtn"/, 'Persistent Portal button must exist in top header');
 assert.match(html, /id="vpQuickSwitchBtn"/, 'Persistent 1-click Switch pill must exist in top header');
 assert.match(html, /id="vpTopLogoutBtn"/, 'Clear Log Out button must exist in top header');
+assert.match(html, /id="vpAddSongsInput"/, 'Add My Own Songs file input must exist');
+assert.match(html, /accept="audio\/\*"\s+multiple/, 'Add My Own Songs must accept audio/* multiple');
 assert.match(html, /data-nav="settings"/, 'Settings section with Log Out must exist');
 assert.match(html, /id="vpBtnSaveOffline"/, 'Bottom player must include Save Offline button');
+assert.match(js, /api\.audius\.co\/v1/, 'Audius public REST API must be wired');
+assert.match(js, /heartclear-offline-music-v1/, 'IndexedDB offline music store must be wired');
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '332', 'App shell version must be 332');
+assert.equal(shell[1], '333', 'App shell version must be 333');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v332/);
-assert.match(sw, /const APP_CACHE='heartclear-v332-vaultplay'/);
+assert.match(html, /HeartClear · HC v333/);
+assert.match(sw, /const APP_CACHE='heartclear-v333-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=332'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=332'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=332'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=332'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=333'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=333'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=333'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=333'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=333'/);
+
+// 6b. R2 640-track music manifest & 2 Awakening MP3 extracts + 7 normalized breathwork R2 URLs
+const r2Manifest = JSON.parse(read('hc-r2-music-manifest.json'));
+assert.equal(r2Manifest.totalTracks, 640, 'R2 music manifest must contain all 640 VaultPlay tracks');
+assert.equal(r2Manifest.tracks.length, 640);
+assert.ok(r2Manifest.playlists.length >= 10, 'R2 music manifest must include VaultPlay playlists');
+assert.ok(catalog.meditations.some((m) => m.id === 'med-awakening-part-1' && m.url.endsWith('/awakening-videos/awakening-mind-part-1.mp3')));
+assert.ok(catalog.meditations.some((m) => m.id === 'med-awakening-long-98' && m.url.endsWith('/awakening-videos/awakening-long-session-98min.mp3')));
+assert.equal(catalog.meditations.filter((m) => m.normalized === true && /\/breathwork\/edition-(09|10|11|12|13|14|15)-/.test(m.url)).length, 7, 'All 7 normalized breathwork files must point to R2');
 
 // 7. Full audio catalog: Routines, Breathing Sessions 1-10 (clean vocal), 28-chapter Human Audiobook, 12 Nature Sounds, Scriptures, zero Mac paths
 assert.equal(catalog.routines.length, 3, 'Catalog must include Morning, Daily & Evening routine cards');

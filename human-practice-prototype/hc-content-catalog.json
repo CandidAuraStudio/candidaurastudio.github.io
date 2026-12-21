@@ -1,13 +1,14 @@
 {
-  "version": 3,
+  "version": 4,
   "generatedAt": "2026-12-21",
   "counts": {
-    "meditations": 18,
+    "meditations": 20,
     "music": 21,
     "scriptures": 3,
     "audiobooks": 2,
     "humanChapters": 28,
-    "books": 5
+    "books": 5,
+    "r2Music": 640
   },
   "music": [
     {
@@ -243,112 +244,119 @@
       "key": "ed-ego-432",
       "title": "Session 2 · 15 Min Quiet the Ego Mind",
       "meta": "20:02 · Clean unadorned vocal guidance · 3 rounds",
-      "url": "./media/meditations/edition-09-quiet-ego-mind-432hz.mp3",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-09-quiet-ego-mind-432hz.mp3",
       "duration": 1202,
       "durationLabel": "20:02",
       "lang": "en",
       "category": "breathwork",
-      "source": "local",
+      "source": "r2",
       "sessionNumber": 2,
       "sessionLabel": "Breathing Session 2",
       "unadornedVocal": true,
-      "noBackgroundMusic": true
+      "noBackgroundMusic": true,
+      "normalized": true
     },
     {
       "id": "med-ed-retention-15",
       "key": "ed-retention-15",
       "title": "Session 3 · 15 Min Long Retention Breathwork",
       "meta": "26:29 · 3 rounds with extended breath holds · Clean vocal guidance",
-      "url": "./media/meditations/edition-10-long-retention-breathwork.mp3",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-10-long-retention-breathwork.mp3",
       "duration": 1589,
       "durationLabel": "26:29",
       "lang": "en",
       "category": "breathwork",
-      "source": "local",
+      "source": "r2",
       "sessionNumber": 3,
       "sessionLabel": "Breathing Session 3",
       "unadornedVocal": true,
-      "noBackgroundMusic": true
+      "noBackgroundMusic": true,
+      "normalized": true
     },
     {
       "id": "med-ed-dmt-15",
       "key": "ed-dmt-15",
       "title": "Session 4 · 15 Min Deep Release Breathwork",
       "meta": "18:55 · 3 rounds + retentions · Clean vocal guidance",
-      "url": "./media/meditations/edition-11-psychedelic-dmt-breathwork.mp3",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-11-psychedelic-dmt-breathwork.mp3",
       "duration": 1135,
       "durationLabel": "18:55",
       "lang": "en",
       "category": "breathwork",
-      "source": "local",
+      "source": "r2",
       "sessionNumber": 4,
       "sessionLabel": "Breathing Session 4",
       "unadornedVocal": true,
-      "noBackgroundMusic": true
+      "noBackgroundMusic": true,
+      "normalized": true
     },
     {
       "id": "med-ed-ancient-15",
       "key": "ed-ancient-15",
       "title": "Session 5 · 15 Min Ancient Technique Breathwork",
       "meta": "24:22 · 5 rounds shamanic breathing · Clean vocal guidance",
-      "url": "./media/meditations/edition-12-ancient-technique-breathwork.mp3",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-12-ancient-technique-breathwork.mp3",
       "duration": 1462,
       "durationLabel": "24:22",
       "lang": "en",
       "category": "breathwork",
-      "source": "local",
+      "source": "r2",
       "sessionNumber": 5,
       "sessionLabel": "Breathing Session 5",
       "unadornedVocal": true,
-      "noBackgroundMusic": true
+      "noBackgroundMusic": true,
+      "normalized": true
     },
     {
       "id": "med-ed-manifest-15",
       "key": "ed-manifest-15",
       "title": "Session 6 · 15 Min Heart-Centered Gratitude Breathwork",
       "meta": "16:10 · Heart-centered gratitude breathwork · Clean vocal guidance",
-      "url": "./media/meditations/edition-13-manifest-elevated-emotions.mp3",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-13-manifest-elevated-emotions.mp3",
       "duration": 970,
       "durationLabel": "16:10",
       "lang": "en",
       "category": "breathwork",
-      "source": "local",
+      "source": "r2",
       "sessionNumber": 6,
       "sessionLabel": "Breathing Session 6",
       "unadornedVocal": true,
-      "noBackgroundMusic": true
+      "noBackgroundMusic": true,
+      "normalized": true
     },
     {
       "id": "med-ed-gentle-20",
       "key": "ed-gentle-20",
       "title": "Session 7 · Evening Release Gentle Breathwork",
       "meta": "25:08 · Slow rhythmic nasal/mouth journey · Clean vocal guidance",
-      "url": "./media/meditations/edition-14-gentle-breathwork-journey.mp3",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-14-gentle-breathwork-journey.mp3",
       "duration": 1508,
       "durationLabel": "25:08",
       "lang": "en",
       "category": "breathwork",
-      "source": "local",
+      "source": "r2",
       "sessionNumber": 7,
       "sessionLabel": "Breathing Session 7",
       "unadornedVocal": true,
-      "noBackgroundMusic": true
+      "noBackgroundMusic": true,
+      "normalized": true
     },
     {
       "id": "med-ed-rewire-40",
       "key": "ed-rewire-40",
       "title": "Session 8 · Noon Reset Connected Breath Journey",
       "meta": "60:00 · Connected breath + affirmations · Clean vocal guidance",
-      "url": "./media/meditations/edition-15-rewire-subconscious-journey.mp3",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-15-rewire-subconscious-journey.mp3",
       "duration": 3600,
       "durationLabel": "60:00",
       "lang": "en",
       "category": "breathwork",
-      "source": "local",
+      "source": "r2",
       "sessionNumber": 8,
       "sessionLabel": "Breathing Session 8",
       "unadornedVocal": true,
-      "noBackgroundMusic": true
+      "noBackgroundMusic": true,
+      "normalized": true
     },
     {
       "id": "med-allahu-akmal",
@@ -478,6 +486,30 @@
       "category": "breathwork",
       "source": "cloudfront",
       "routine": "morning"
+    },
+    {
+      "id": "med-awakening-part-1",
+      "key": "awakening-part-1",
+      "title": "Awakening Mind — Part 1 (67 min)",
+      "meta": "67:15 · Awakening & Kundalini audio (R2)",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/awakening-mind-part-1.mp3",
+      "duration": 4035,
+      "durationLabel": "67:15",
+      "lang": "en",
+      "category": "breathwork",
+      "source": "r2"
+    },
+    {
+      "id": "med-awakening-long-98",
+      "key": "awakening-long-98",
+      "title": "Awakening Long Session (98 min)",
+      "meta": "98:27 · Extended Awakening session audio (R2)",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/awakening-long-session-98min.mp3",
+      "duration": 5907,
+      "durationLabel": "98:27",
+      "lang": "en",
+      "category": "breathwork",
+      "source": "r2"
     }
   ],
   "scriptures": [
@@ -1038,5 +1070,7 @@
         }
       ]
     }
-  ]
+  ],
+  "r2MusicManifest": "./hc-r2-music-manifest.json",
+  "r2MusicManifestRemote": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-manifest.json"
 }
