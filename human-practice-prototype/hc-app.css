@@ -2616,14 +2616,22 @@ html.hc-booting .hc-boot-screen {
 
   .vp-main {
     grid-column: 1;
-    padding: 0 14px calc(var(--vp-player-h) + var(--vp-mobile-nav-h) + 22px);
+    padding: 0 max(14px, env(safe-area-inset-right)) calc(var(--vp-player-h) + var(--vp-mobile-nav-h) + env(safe-area-inset-bottom) + 22px) max(14px, env(safe-area-inset-left));
   }
 
   .vp-topbar {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    padding: 12px 0;
+    gap: 12px;
+    padding: max(12px, env(safe-area-inset-top)) 0 14px;
+  }
+
+  @supports (padding-top: env(safe-area-inset-top)) {
+    @media (display-mode: standalone) {
+      .vp-topbar {
+        padding-top: max(16px, env(safe-area-inset-top));
+      }
+    }
   }
 
   .vp-topbar-left {
@@ -2635,6 +2643,7 @@ html.hc-booting .hc-boot-screen {
   .vp-topbar-heading {
     flex: 1 1 100px;
     min-width: 0;
+    gap: 4px;
   }
 
   .vp-header-nav-actions {
@@ -2831,12 +2840,12 @@ html.hc-booting .hc-boot-screen {
 
   /* Compact bottom player docked above mobile nav */
   .vp-player {
-    bottom: var(--vp-mobile-nav-h);
+    bottom: calc(var(--vp-mobile-nav-h) + env(safe-area-inset-bottom));
     height: var(--vp-player-h);
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
     gap: 4px 8px;
-    padding: 8px 12px 6px;
+    padding: 8px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
   }
 
   .vp-player-left {
@@ -2905,13 +2914,13 @@ html.hc-booting .hc-boot-screen {
     left: 0;
     right: 0;
     bottom: 0;
-    height: var(--vp-mobile-nav-h);
+    height: calc(var(--vp-mobile-nav-h) + env(safe-area-inset-bottom));
     z-index: 65;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     background: var(--vp-player-bg);
     border-top: 1px solid var(--vp-player-border);
-    padding-bottom: env(safe-area-inset-bottom);
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 
   .vp-mob-tab {
