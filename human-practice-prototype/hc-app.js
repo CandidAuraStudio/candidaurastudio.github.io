@@ -3859,18 +3859,6 @@
           '</div>' +
         '</section>' +
         '<section class="vp-settings-card">' +
-          '<span class="vp-kicker">Privacy-First Gratitude · Zero Pop-Ups</span>' +
-          '<div class="vp-settings-stats">' +
-            '<div><strong>Offer Gratitude</strong><small>HeartClear stays free for family and friends. குடும்பத்தினருக்கும் நண்பர்களுக்கும் HeartClear எப்போதும் இலவசமாகவே இருக்கும்.</small></div>' +
-            '<div><small>Anonymous, cookie-free analytics only (no names or personal tracking). Disabled until a Cloudflare token is configured.</small></div>' +
-          '</div>' +
-          '<div class="vp-settings-actions">' +
-            (HC_GRATITUDE_URL
-              ? '<a href="' + esc(HC_GRATITUDE_URL) + '" target="_blank" rel="noopener noreferrer" class="vp-portal-btn" id="vpOfferGratitudeLink">Offer Gratitude</a>'
-              : '<span class="vp-insight-status" id="vpOfferGratitudeNote">Set <code>window.HC_GRATITUDE_URL</code> (Revolut.me / Ko-fi) to enable the quiet link.</span>') +
-          '</div>' +
-        '</section>' +
-        '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Say Hello (Optional)</span>' +
           '<div class="vp-settings-stats">' +
             '<div><small>Leave an optional note stored strictly on this device (or connected form endpoint when enabled).</small></div>' +
