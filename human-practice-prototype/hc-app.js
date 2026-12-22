@@ -1,20 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v357) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v358) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=357';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=357';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=357';
-  const CINEMA_URL = './cinema-catalog.json?v=357';
+  const CATALOG_URL = './hc-content-catalog.json?v=358';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=358';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=358';
+  const CINEMA_URL = './cinema-catalog.json?v=358';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=357';
+  const NEWS_URL = './news-latest.json?v=358';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=357';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=358';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=357';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=358';
   const GUESTBOOK_KEY = 'hc:guestbook:v1';
   const HC_GRATITUDE_URL = String(window.HC_GRATITUDE_URL || '').trim();
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
@@ -91,7 +91,7 @@
     musicComposerFilter: 'all',
     musicEraFilter: 'all',
     musicMoodFilter: 'all',
-    musicDisplayLimit: 50,
+    musicDisplayLimit: 1000,
     eqPreset: 'flat',
     crossfadeEnabled: true,
     sleepEndsAt: 0,
@@ -4971,8 +4971,8 @@
     }
 
     const limit = state.searchQuery.trim()
-      ? 200
-      : ((state.view === 'music' || state.view === 'all') ? state.musicDisplayLimit : 500);
+      ? 1000
+      : ((state.view === 'music' || state.view === 'all') ? Math.max(state.musicDisplayLimit, 1000) : 1000);
     const displayedItems = items.length > limit ? items.slice(0, limit) : items;
     const progressMap = readAllProgress();
     const rowsHtml = displayedItems.map((item, idx) => {
@@ -5512,11 +5512,12 @@
     const el = document.getElementById('vpReelsCounter');
     if (!el) return;
     if (!total) {
-      el.textContent = 'All caught up';
+      el.textContent = 'Shuffle · 0';
     } else if (index >= total) {
-      el.textContent = 'All caught up · ' + total;
+      el.textContent = 'Shuffle · Reshuffling ' + total;
     } else {
-      el.textContent = (index + 1) + ' / ' + total;
+      const remaining = Math.max(0, total - index);
+      el.textContent = 'Shuffle · ' + (index + 1) + ' / ' + total + ' (' + remaining + ' unseen)';
     }
   }
 
@@ -5596,6 +5597,14 @@
     state.reelsWatchTimer = setTimeout(() => {
       if (state.view === 'reels' && !video.paused) markReelWatched(reelId);
     }, 3000);
+
+    // Preload next 2 video reels so auto-advance and swiping never stall
+    const curIdx = Number(slideEl.dataset.reelIdx);
+    for (let offset = 1; offset <= 2; offset++) {
+      const nextSlide = feed.querySelector('.vp-reel-slide[data-reel-idx="' + (curIdx + offset) + '"]');
+      const nextVid = nextSlide?.querySelector('.vp-reel-video');
+      if (nextVid) attachReelSrc(nextVid, offset === 1 ? 'auto' : 'metadata');
+    }
   }
 
   function renderReelsFeed() {
@@ -5686,7 +5695,11 @@
   }
 
     const watchedSet = new Set(readWatchedReels());
-    const unwatched = matching.filter((r) => !watchedSet.has(r.id));
+    let unwatched = matching.filter((r) => !watchedSet.has(r.id));
+    if (!unwatched.length && matching.length) {
+      clearWatchedReels();
+      unwatched = matching.slice();
+    }
     state.reelsQueue = diversityShuffleReels(unwatched);
     state.reelsActiveIdx = 0;
 
@@ -5699,7 +5712,7 @@
       const mediaHtml = reel.youtubeId
         ? '<img class="vp-reel-thumb" src="' + esc(reel.thumbnail || ('https://i.ytimg.com/vi/' + reel.youtubeId + '/hqdefault.jpg')) + '" alt="" loading="lazy" decoding="async" />' +
           '<div class="vp-reel-iframe-slot"></div>'
-        : '<video class="vp-reel-video" data-src="' + esc(reel.url) + '" preload="none" playsinline webkit-playsinline loop></video>';
+        : '<video class="vp-reel-video" data-src="' + esc(reel.url) + '" preload="metadata" playsinline webkit-playsinline></video>';
       return (
         '<article class="vp-reel-slide" data-reel-idx="' + idx + '" data-reel-id="' + esc(reel.id) + '" data-yt-id="' + esc(reel.youtubeId || '') + '" data-reel-title="' + esc(reel.title) + '">' +
           '<div class="vp-reel-stage">' +
@@ -5780,6 +5793,14 @@
         });
         video.addEventListener('ended', () => {
           markReelWatched(reelId);
+          const nextIdx = Number(slideEl.dataset.reelIdx) + 1;
+          if (nextIdx < state.reelsQueue.length) {
+            const nextSlide = feed.querySelector('.vp-reel-slide[data-reel-idx="' + nextIdx + '"]');
+            if (nextSlide) nextSlide.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            clearWatchedReels();
+            renderReelsFeed();
+          }
         });
       }
 
