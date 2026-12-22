@@ -1,9 +1,9 @@
-const APP_CACHE='heartclear-v358-vaultplay';
+const APP_CACHE='heartclear-v359-vaultplay';
 const MEDIA_CACHE='heartclear-media-v1';
 
 const PRECACHE_ASSETS=[
-  './hc-app.css?v=358',
-  './hc-app.js?v=358',
+  './hc-app.css?v=359',
+  './hc-app.js?v=359',
   './hc-content-catalog.json?v=358',
   './hc-r2-music-manifest.json?v=358',
   './hc-reels-direct-sources-v1.json?v=358',

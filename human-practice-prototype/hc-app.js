@@ -5674,22 +5674,28 @@
     }
 
   function diversityShuffleReels(list) {
-    // Group by creator channel, shuffle within each channel, then pick greedily so no creator appears back-to-back
-    const byCh = new Map();
+    // Category-interleaved Fisher-Yates shuffle: mix different topics/aspects and channels so similar clips never repeat back-to-back
+    const byCat = new Map();
     for (const r of shuffleArray(list || [])) {
-      const key = String(r.channel || r.id);
-      if (!byCh.has(key)) byCh.set(key, []);
-      byCh.get(key).push(r);
+      const cat = String(r.category || r.topic || 'general').toLowerCase();
+      if (!byCat.has(cat)) byCat.set(cat, []);
+      byCat.get(cat).push(r);
     }
     const result = [];
+    let lastCat = '';
     let lastCh = '';
-    while (byCh.size > 0) {
-      const candidates = Array.from(byCh.entries()).sort((a, b) => b[1].length - a[1].length);
-      let pick = candidates.find(([ch]) => ch !== lastCh) || candidates[0];
-      const [chKey, arr] = pick;
-      result.push(arr.shift());
-      lastCh = chKey;
-      if (!arr.length) byCh.delete(chKey);
+    while (byCat.size > 0) {
+      const candidates = Array.from(byCat.entries()).sort((a, b) => b[1].length - a[1].length);
+      let pick =
+        candidates.find(([cat, items]) => cat !== lastCat && String(items[0].channel || '') !== lastCh) ||
+        candidates.find(([cat]) => cat !== lastCat) ||
+        candidates[0];
+      const [catKey, arr] = pick;
+      const item = arr.shift();
+      result.push(item);
+      lastCat = catKey;
+      lastCh = String(item.channel || '');
+      if (!arr.length) byCat.delete(catKey);
     }
     return result;
   }
