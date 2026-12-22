@@ -5372,14 +5372,144 @@
     });
   }
 
+  const FAV_TOPICS_KEY = 'hc_fav_topics';
+  const SAVED_REELS_META_KEY = 'hc_saved_reels';
+
+  function loadFavTopics() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(FAV_TOPICS_KEY) || '[]');
+      return Array.isArray(arr) ? arr.map((s) => String(s || '').trim()).filter(Boolean) : [];
+    } catch (_) { return []; }
+  }
+  function saveFavTopics(arr) {
+    try { localStorage.setItem(FAV_TOPICS_KEY, JSON.stringify(Array.from(new Set(arr)))); } catch (_) {}
+  }
+  function loadSavedReelsMeta() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SAVED_REELS_META_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (_) { return {}; }
+  }
+  function saveSavedReelsMeta(map) {
+    try { localStorage.setItem(SAVED_REELS_META_KEY, JSON.stringify(map || {})); } catch (_) {}
+  }
+
   function loadSavedReels() {
     try {
       const raw = JSON.parse(localStorage.getItem(SAVED_REELS_KEY) || '{}');
-      return raw && typeof raw === 'object' ? raw : {};
+      const base = raw && typeof raw === 'object' ? raw : {};
+      const meta = loadSavedReelsMeta();
+      for (const k of Object.keys(meta)) base[k] = true;
+      return base;
     } catch (_) { return {}; }
   }
   function saveSavedReels() {
     try { localStorage.setItem(SAVED_REELS_KEY, JSON.stringify(state.savedReels || {})); } catch (_) {}
+  }
+
+  async function runLiveShortsSearch(query) {
+    const q = String(query || '').trim();
+    state.reelsSearchQuery = q;
+    state.reelsLiveResults = [];
+    if (!q) {
+      renderReelsFeed();
+      return;
+    }
+    state.reelsSearchLoading = true;
+    renderReelsDynamicFilterBar();
+    const bases = ['http://100.101.165.101:3001', 'http://localhost:3001'];
+    let fetched = [];
+    for (const base of bases) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 12000);
+        const res = await fetch(base + '/api/shorts/search?q=' + encodeURIComponent(q), { signal: ctrl.signal });
+        clearTimeout(t);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.shorts)) {
+            fetched = data.shorts.map((s) => ({
+              id: 'yt-search-' + s.id,
+              youtubeId: s.id,
+              title: s.title || 'Short',
+              channel: s.channel || 'YouTube',
+              category: 'search',
+              topic: q,
+              language: state.reelsLangFilter === 'ta' ? 'ta' : 'en',
+              thumbnail: s.thumbnail || '',
+              uploadDate: s.uploadDate || '',
+              watchUrl: s.watchUrl || ('https://www.youtube.com/shorts/' + s.id),
+            }));
+            break;
+          }
+        }
+      } catch (_) {}
+    }
+    state.reelsSearchLoading = false;
+    state.reelsLiveResults = fetched;
+    renderReelsFeed();
+  }
+
+  function ensureReelsSearchRow(bar) {
+    let row = document.getElementById('vpReelsSearchRow');
+    if (!row) {
+      row = document.createElement('div');
+      row.id = 'vpReelsSearchRow';
+      row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:0 12px 6px;width:100%;max-width:520px;';
+      row.innerHTML =
+        '<div style="flex:1;display:flex;align-items:center;background:rgba(20,22,26,.88);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;gap:6px;">' +
+          '<input id="vpReelsSearchInput" type="search" placeholder="Search Shorts..." autocomplete="off" style="flex:1;background:transparent;border:0;outline:0;color:#f3f4f6;font-size:13px;min-width:0;" />' +
+          '<button type="button" id="vpReelsSearchClear" aria-label="Clear search" style="display:none;background:transparent;border:0;color:#9ca3af;cursor:pointer;font-size:13px;padding:0 4px;">✕</button>' +
+          '<button type="button" id="vpReelsSearchGo" aria-label="Search live Shorts" style="background:#10b981;color:#04120c;border:0;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;">Search</button>' +
+        '</div>' +
+        '<button type="button" id="vpReelsPinBtn" style="display:none;background:rgba(16,185,129,.18);color:#10b981;border:1px solid rgba(16,185,129,.45);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">+ Pin</button>';
+      bar.parentNode.insertBefore(row, bar);
+      const inp = document.getElementById('vpReelsSearchInput');
+      const clr = document.getElementById('vpReelsSearchClear');
+      const go = document.getElementById('vpReelsSearchGo');
+      const pin = document.getElementById('vpReelsPinBtn');
+      inp.addEventListener('input', () => {
+        state.reelsSearchQuery = inp.value.trim();
+        state.reelsLiveResults = [];
+        clr.style.display = state.reelsSearchQuery ? 'inline-block' : 'none';
+        pin.style.display = state.reelsSearchQuery ? 'inline-block' : 'none';
+        renderReelsFeed();
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          runLiveShortsSearch(inp.value);
+        }
+      });
+      go.addEventListener('click', () => runLiveShortsSearch(inp.value));
+      clr.addEventListener('click', () => {
+        inp.value = '';
+        state.reelsSearchQuery = '';
+        state.reelsLiveResults = [];
+        clr.style.display = 'none';
+        pin.style.display = 'none';
+        renderReelsFeed();
+      });
+      pin.addEventListener('click', () => {
+        const q = (state.reelsSearchQuery || inp.value || '').trim();
+        if (!q) return;
+        const favs = loadFavTopics();
+        if (!favs.includes(q)) {
+          favs.unshift(q);
+          saveFavTopics(favs);
+        }
+        renderReelsDynamicFilterBar();
+      });
+    }
+    const inp = document.getElementById('vpReelsSearchInput');
+    const clr = document.getElementById('vpReelsSearchClear');
+    const go = document.getElementById('vpReelsSearchGo');
+    const pin = document.getElementById('vpReelsPinBtn');
+    const q = state.reelsSearchQuery || '';
+    if (inp && document.activeElement !== inp && inp.value !== q) inp.value = q;
+    if (clr) clr.style.display = q ? 'inline-block' : 'none';
+    if (pin) pin.style.display = q ? 'inline-block' : 'none';
+    if (go) go.textContent = state.reelsSearchLoading ? '...' : 'Search';
   }
 
   function postReelYtCommand(slideEl, funcName) {
@@ -5393,14 +5523,21 @@
   function renderReelsDynamicFilterBar() {
     const bar = document.getElementById('vpReelsFilterBar');
     if (!bar || !state.reelsTopics.length) return;
+    ensureReelsSearchRow(bar);
+    const favs = loadFavTopics();
     const langHtml =
       '<button type="button" class="vp-reels-filter-pill' + (state.reelsLangFilter === 'all' ? ' is-active' : '') + '" data-reels-lang="all">All</button>' +
       '<button type="button" class="vp-reels-filter-pill' + (state.reelsLangFilter === 'en' ? ' is-active' : '') + '" data-reels-lang="en">English</button>' +
       '<button type="button" class="vp-reels-filter-pill' + (state.reelsLangFilter === 'ta' ? ' is-active' : '') + '" data-reels-lang="ta">தமிழ்</button>' +
+      '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === 'saved' ? ' is-active' : '') + '" data-reels-cat="saved">★ Saved</button>' +
       '<span class="vp-reels-filter-sep" aria-hidden="true"></span>';
+    const favHtml = favs.map((term) =>
+      '<button type="button" class="vp-reels-filter-pill' + ((state.reelsSearchQuery || '').toLowerCase() === term.toLowerCase() ? ' is-active' : '') + '" data-fav-topic="' + esc(term) + '">📌 ' + esc(term) + ' <span data-unpin-topic="' + esc(term) + '" style="margin-left:4px;opacity:.7">×</span></button>'
+    ).join('');
     const isTa = state.reelsLangFilter === 'ta';
     const topicHtml =
-      '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === 'all' ? ' is-active' : '') + '" data-reels-cat="all">' + (isTa ? 'அனைத்தும்' : 'All Topics') + '</button>' +
+      '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === 'all' && !state.reelsSearchQuery ? ' is-active' : '') + '" data-reels-cat="all">' + (isTa ? 'அனைத்தும்' : 'All Topics') + '</button>' +
+      favHtml +
       state.reelsTopics.map((t) =>
         '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === t.id ? ' is-active' : '') + '" data-reels-cat="' + esc(t.id) + '">' + esc(isTa && t.tamilLabel ? t.tamilLabel : t.label) + '</button>'
       ).join('');
@@ -5414,7 +5551,24 @@
     bar.querySelectorAll('[data-reels-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.reelsCatFilter = btn.dataset.reelsCat || 'all';
+        state.reelsSearchQuery = '';
+        state.reelsLiveResults = [];
         renderReelsFeed();
+      });
+    });
+    bar.querySelectorAll('[data-unpin-topic]').forEach((xBtn) => {
+      xBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const term = xBtn.dataset.unpinTopic;
+        saveFavTopics(loadFavTopics().filter((t) => t !== term));
+        renderReelsDynamicFilterBar();
+      });
+    });
+    bar.querySelectorAll('[data-fav-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const term = btn.dataset.favTopic || '';
+        state.reelsCatFilter = 'all';
+        runLiveShortsSearch(term);
       });
     });
   }
@@ -5639,11 +5793,43 @@
 
     renderReelsDynamicFilterBar();
 
-    const matching = catalog.filter((r) => {
-      if (state.reelsLangFilter !== 'all' && r.language !== state.reelsLangFilter) return false;
-      if (state.reelsCatFilter !== 'all' && r.category !== state.reelsCatFilter) return false;
-      return true;
-    });
+    const savedMetaMap = loadSavedReelsMeta();
+    const searchQ = String(state.reelsSearchQuery || '').trim().toLowerCase();
+    let matching = [];
+    if (state.reelsCatFilter === 'saved') {
+      const seenSaved = new Set();
+      for (const r of catalog) {
+        if (state.savedReels[r.id] && !seenSaved.has(r.id)) {
+          seenSaved.add(r.id);
+          matching.push(r);
+        }
+      }
+      for (const [sid, meta] of Object.entries(savedMetaMap)) {
+        if (state.savedReels[sid] && !seenSaved.has(sid) && meta && typeof meta === 'object') {
+          seenSaved.add(sid);
+          matching.push(meta);
+        }
+      }
+    } else if (searchQ) {
+      const localHits = catalog.filter((r) => {
+        if (state.reelsLangFilter !== 'all' && r.language !== state.reelsLangFilter) return false;
+        const blob = [r.title, r.channel, r.category, r.topic, r.language].join(' ').toLowerCase();
+        return blob.includes(searchQ);
+      });
+      const seenSearch = new Set();
+      for (const item of [...(state.reelsLiveResults || []), ...localHits]) {
+        const k = item.youtubeId || item.id;
+        if (!k || seenSearch.has(k)) continue;
+        seenSearch.add(k);
+        matching.push(item);
+      }
+    } else {
+      matching = catalog.filter((r) => {
+        if (state.reelsLangFilter !== 'all' && r.language !== state.reelsLangFilter) return false;
+        if (state.reelsCatFilter !== 'all' && r.category !== state.reelsCatFilter) return false;
+        return true;
+      });
+    }
 
     if (!matching.length) {
       state.reelsQueue = [];
@@ -5835,9 +6021,17 @@
 
       slideEl.querySelector('.vp-reel-save-btn')?.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        if (state.savedReels[reelId]) delete state.savedReels[reelId];
-        else state.savedReels[reelId] = true;
+        const metaMap = loadSavedReelsMeta();
+        if (state.savedReels[reelId]) {
+          delete state.savedReels[reelId];
+          delete metaMap[reelId];
+        } else {
+          state.savedReels[reelId] = true;
+          const fullReel = state.reelsQueue.find((x) => x.id === reelId);
+          if (fullReel) metaMap[reelId] = fullReel;
+        }
         saveSavedReels();
+        saveSavedReelsMeta(metaMap);
         const saved = Boolean(state.savedReels[reelId]);
         ev.currentTarget.classList.toggle('is-active', saved);
         const lblEl = ev.currentTarget.querySelector('.vp-reel-rail-label');
