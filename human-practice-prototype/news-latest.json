@@ -1,11 +1,25 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-21T23:23:20.130239Z",
+  "updatedAt": "2026-12-22T09:59:12.987826Z",
   "tabs": [
     {
       "id": "sl-ta",
       "label": "Sri Lanka தமிழ்",
       "videos": [
+        {
+          "id": "news-WzUQGk4XGgE",
+          "mode": "video",
+          "videoId": "WzUQGk4XGgE",
+          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+          "channelName": "Shakthi TV · News 1st Tamil",
+          "title": "News 1st: Lunch Time Tamil News | (22.12.2026) சக்தியின் நண்பகல் பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/WzUQGk4XGgE?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=WzUQGk4XGgE",
+          "thumbnail": "https://i.ytimg.com/vi/WzUQGk4XGgE/hqdefault.jpg",
+          "publishedAt": "2026-12-22T08:00:36+00:00"
+        },
         {
           "id": "news-m6qGgbUwMQo",
           "mode": "video",
@@ -18,93 +32,79 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/m6qGgbUwMQo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=m6qGgbUwMQo",
           "thumbnail": "https://i.ytimg.com/vi/m6qGgbUwMQo/hqdefault.jpg",
-          "publishedAt": "2026-12-21T16:09:27+00:00"
+          "publishedAt": "2026-12-22T05:24:09+00:00"
         },
         {
-          "id": "news-Cp_ceEaR0Zs",
+          "id": "news-DE3oDA-rswE",
           "mode": "video",
-          "videoId": "Cp_ceEaR0Zs",
+          "videoId": "DE3oDA-rswE",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "News 1st: Breakfast News Tamil | (21-12-2026) சக்தியின் காலைநேர பிரதான செய்திகள்",
+          "title": "News 1st: Breakfast News Tamil | (22-12-2026) சக்தியின் காலைநேர பிரதான செய்திகள்",
           "label": "Prime Bulletin",
           "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/Cp_ceEaR0Zs?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=Cp_ceEaR0Zs",
-          "thumbnail": "https://i.ytimg.com/vi/Cp_ceEaR0Zs/hqdefault.jpg",
-          "publishedAt": "2026-12-21T16:55:32+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/DE3oDA-rswE?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=DE3oDA-rswE",
+          "thumbnail": "https://i.ytimg.com/vi/DE3oDA-rswE/hqdefault.jpg",
+          "publishedAt": "2026-12-22T03:28:21+00:00"
         },
         {
-          "id": "news-ko-eu10Ioi4",
+          "id": "news-NnBucfyF6O0",
           "mode": "video",
-          "videoId": "ko-eu10Ioi4",
+          "videoId": "NnBucfyF6O0",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "News Top Ten | 21.12.2026",
+          "title": "கம்மெத்தவின் அர்த்தமுள்ள நத்தார் விழா இன்று சிலாபம் முகத்துவாரம் பகுதியில் இடம்பெறவுள்ளது.",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/ko-eu10Ioi4?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=ko-eu10Ioi4",
-          "thumbnail": "https://i.ytimg.com/vi/ko-eu10Ioi4/hqdefault.jpg",
-          "publishedAt": "2026-12-21T20:30:10+00:00"
-        },
-        {
-          "id": "news-YrRB9RKRDAQ",
-          "mode": "video",
-          "videoId": "YrRB9RKRDAQ",
-          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-          "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "Fox Resorts நிறுவனத்தின் புதிய சுற்றுலா விடுதி Fox Prana Yala #CMG #FoxResorts #foxpranayala",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/YrRB9RKRDAQ?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=YrRB9RKRDAQ",
-          "thumbnail": "https://i.ytimg.com/vi/YrRB9RKRDAQ/hqdefault.jpg",
-          "publishedAt": "2026-12-21T17:25:22+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/NnBucfyF6O0?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=NnBucfyF6O0",
+          "thumbnail": "https://i.ytimg.com/vi/NnBucfyF6O0/hqdefault.jpg",
+          "publishedAt": "2026-12-22T09:04:30+00:00"
         }
       ],
       "headlines": [
+        {
+          "title": "காணொளி: கொளத்தூரில் இடிக்கப்படும் வீடுகள் - மாற்று இடத்துக்கு செல்ல மறுக்கும் மக்கள்",
+          "source": "BBC தமிழ்",
+          "summary": "சென்னை கொளத்தூரில் தனியார் நிலத்தை ஆக்கிரமித்துக் கட்டப்பட்டுள்ள வீடுகளை அடுத்த ஆண்டு ஜனவரி 4ஆம் தேதிக்குள் அகற்ற சென்னை உயர்நீதிமன்றம் உத்தரவிட்டு…",
+          "url": "https://www.bbc.com/tamil/watch/c63rrlw9wgd3o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-22T07:28:58Z"
+        },
+        {
+          "title": "'சராசரி 90.28 ரன்': கோலியை 'சேஸ் மாஸ்டராக' மாற்றிய 3 முக்கிய விஷயங்கள்",
+          "source": "BBC தமிழ்",
+          "summary": "விராட் கோலி ஒருநாள் கிரிக்கெட்டின் தலைசிறந்த சேஸ் மாஸ்டராக உருவெடுத்ததற்குப் பின்னால் சிறுவயதிலிருந்தே இருந்த வெற்றி வேட்கை, ஆட்டத்தைப் புரிந்துகொள…",
+          "url": "https://www.bbc.com/tamil/articles/cm6223dx3lw6o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-22T09:23:29Z"
+        },
+        {
+          "title": "பாகிஸ்தானில் இருந்து டிரோன்களில் வரும் ஹெராயின் - இந்திய எல்லையில் கள நிலவரம் என்ன?",
+          "source": "BBC தமிழ்",
+          "summary": "பாகிஸ்தானைச் சேர்ந்த கடத்தல்காரர்கள், எல்லை வேலிக்கு மேலாக டிரோன் ஒன்றைப் பறக்கவிட்டு, ஒரு பொட்டலத்தை இந்தியப் பகுதியில் உள்ள வயலில் வீசியிருந்தனர்…",
+          "url": "https://www.bbc.com/tamil/articles/c3y00r10lxpno?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-22T04:16:13Z"
+        },
+        {
+          "title": "கனடாவில் பணத்தை கையில் ரொக்கமாக வைத்திருக்க மக்களுக்கு அரசு அறிவுறுத்தல் ஏன்?",
+          "source": "BBC தமிழ்",
+          "summary": "சைபர் தாக்குதல்கள் மற்றும் டிஜிட்டல் சேவை முடக்கங்களால் பணப் பரிவர்த்தனைகள் பாதிக்கப்படலாம் என்பதால், அவசரத் தேவைக்காகக் கையில் சிறிதளவு ரொக்கப் பண…",
+          "url": "https://www.bbc.com/tamil/articles/cmwyyv4d76y4o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-22T09:50:04Z"
+        },
+        {
+          "title": "'திருமணத்திற்கு' திட்டம்போட்ட ஏஐ - கண்டுபிடித்து நிறுத்திய ஓபன்ஏஐ நிறுவனம்",
+          "source": "BBC தமிழ்",
+          "summary": "ஏஐ ஏஜென்ட்கள் குழுவாகத் திருமணம் நடத்துவதற்காக ஒரு மெய்நிகர் உலகத்தை உருவாக்கியதுடன், நிஜ உலகில் பணிபுரியும் நிறுவன ஊழியர் ஒருவருக்கும் திருமணத்துக…",
+          "url": "https://www.bbc.com/tamil/articles/cm899lxvg281o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-22T06:55:26Z"
+        },
         {
           "title": "கீர்த்தனாவின் ஆடை பற்றிய செல்லூர் ராஜூ விமர்சனத்தால் எழும் விவாதம்",
           "source": "BBC தமிழ்",
           "summary": "தமிழ்நாட்டில் அமைச்சர் கீர்த்தனாவின் உடை குறித்து முன்னாள் அமைச்சர் செல்லூர் ராஜூ பேசியது சர்ச்சையாகியுள்ளது. பொது வாழ்க்கையில், ஆளுநர் பதவி வரை அல…",
           "url": "https://www.bbc.com/tamil/articles/cmvggrzq54d7o?at_medium=RSS&at_campaign=rss",
           "publishedAt": "2026-12-21T13:23:16Z"
-        },
-        {
-          "title": "திருப்பூர்: நகை, பணத்திற்காக பல ஆண்களை திருமணம் செய்து ஏமாற்றியதாக பெண் கைது",
-          "source": "BBC தமிழ்",
-          "summary": "தாராபுரத்தைச் சேர்ந்த விவசாயி ஒருவரை திருமணம் செய்து மோசடி செய்ததாக பெண் ஒருவர் கைது செய்யப்பட்டுள்ளது. அடுத்த திருமணத்துக்குத் தயாராகிக் கொண்டிர…",
-          "url": "https://www.bbc.com/tamil/articles/c5m223jpr4eeo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-21T15:55:15Z"
-        },
-        {
-          "title": "பெண் மற்றும் வாழிடம் தேடி 800 கிமீ கடந்தும் பயணத்தை தொடரும் ஆண் புலி",
-          "source": "BBC தமிழ்",
-          "summary": "ஆந்திர பிரதேசத்தில் சுமார் 11 மாதங்களாகச் சுற்றித் திரிந்த புலி ஒன்று, ஒரு வாரத்திற்கு முன்பு தெலங்கானா மாநிலம் நாகர்கர்னூல் மாவட்டத்தில் உள்ள அம்ர…",
-          "url": "https://www.bbc.com/tamil/articles/c6z7738e48njo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-21T11:30:07Z"
-        },
-        {
-          "title": "'சச்சினை அவுட்டாக்கியதும் அஞ்சினேன்': சச்சின் சாதனையை கோலி சமன் செய்ய விரும்பும் அக்தர்",
-          "source": "BBC தமிழ்",
-          "summary": "பாகிஸ்தான் முன்னாள் வேகப்பந்து வீச்சாளர் ஷோயப் அக்தர், இந்திய கிரிக்கெட் வீரர் விராட் கோலி மீண்டும் டெஸ்ட் கிரிக்கெட்டுக்குத் திரும்ப வேண்டும் என்ற…",
-          "url": "https://www.bbc.com/tamil/articles/cw333n8yz4xro?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-21T09:33:29Z"
-        },
-        {
-          "title": "'ரூ.60 லட்சம் இன்சூரன்ஸ் பணத்திற்காக கொலை': ஒரு செல்போன் அழைப்பால் வழக்கு விசாரணையில் திருப்பம்",
-          "source": "BBC தமிழ்",
-          "summary": "கணவரின் பெயரில் எடுக்கப்பட்ட ரூ.60 லட்சம் மதிப்பிலான காப்பீட்டுத் தொகையைப் பெறுவதற்காக, மனைவி தனது காதலருடன் சேர்ந்து இந்தக் கொலையைத் திட்டமிட்டதாக…",
-          "url": "https://www.bbc.com/tamil/articles/cwlyynx8evl6o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-21T16:45:01Z"
-        },
-        {
-          "title": "198 ஆலைகளை மூட உத்தரவால் சுமார் 50 ஆயிரம் பேர் தவிப்பு - தமிழகத்தின் 3 மாவட்டங்களில் என்ன நடக்கிறது? களஆய்வு",
-          "source": "BBC தமிழ்",
-          "summary": "வேலூர், திருப்பத்தூர், ராணிப்பேட்டை ஆகிய மாவட்டங்களில் விதிகளை மீறியதாகக் கண்டறியப்பட்ட 198 தோல் பதனிடும் ஆலைகளை உடனடியாக மூடுமாறும் உச்ச நீதிமன்றம…",
-          "url": "https://www.bbc.com/tamil/articles/crd616lnyvezo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-21T11:54:21Z"
         }
       ]
     },
@@ -157,46 +157,46 @@
       ],
       "headlines": [
         {
-          "title": "Parents urged to ensure children's safety during upcoming holiday season",
-          "source": "Ada Derana",
-          "summary": "",
-          "url": "https://adaderana.lk/news/253713",
-          "publishedAt": "2026-12-21T17:01:31Z"
+          "title": "Images of rally calling for Sri Lankan political scion's release are AI manipulations - Yahoo",
+          "source": "Sri Lanka News",
+          "summary": "Images of rally calling for Sri Lankan political scion's release are AI manipulations Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVGRCX3dOc0RNS3ZzUHVFd01vUG95VnVaNm81bkNGczlWZUxIM2xEcWxnYkdSb3pvMkpfcDJ5d0tXMzVJSEVkeFRXSlBTTEhzbm1hM2dWWmozNE13Z3R2ZlZkM2M3cUpiM2xGa3luNjhwRjVHQlI2YjFiRGtOTS1nRGNsU19nYU04M0o4QmM4VlZGZw?oc=5",
+          "publishedAt": "2026-12-22T08:16:42Z"
         },
         {
-          "title": "2026 A/L Exam results released; 62.68% qualify for university admission",
-          "source": "Ada Derana",
-          "summary": "",
-          "url": "https://adaderana.lk/news/253711",
-          "publishedAt": "2026-12-21T16:09:51Z"
+          "title": "Meet Sri Lanka's new Fab Four set to rule cricket - Rediff.com",
+          "source": "Sri Lanka News",
+          "summary": "Meet Sri Lanka's new Fab Four set to rule cricket Rediff.com",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNmluaE5zaDJYX2xSaTlyX1UwLTZVTUtNNXhqWTZKWW1GLTNTUDJ5Z3RUNXlnSkhvQXZyQmh0c1JOUVl5S1FlS2Q0R2xmU3JUVUliS2dNTktOUWdhVHdRZGQwQmFlYmxFSjVpc29HY3JILTFlMzBjTkNwRW82dU52ekpiTENndE1udHo4Z1JlakRzdDlEbzBfX2FfSjBHVUlX0gGjAUFVX3lxTE5SZl9jaFo4bHRPMk50VXREcTJmS1VybjJIUzhNNWtvUnkwTkU2S0ZhS0RDbnFaMFhBNVBkOTFlcm92UTdKVHlxamItTm45ejk4WVlLTUZGeEJxLWphRmlrTVZfY0N3bmZ1TzE1TnFoX2ZKdW1xMVczZ3kyeWh3aUc1aGVRakpoLUVyX0FYOWhpTnlsMnlrVDhKeV9XeTF4U2pzYWc?oc=5",
+          "publishedAt": "2026-12-21T09:34:37Z"
         },
         {
-          "title": "Sri Lanka Railway introduces new passenger App 'Yathra'",
-          "source": "Ada Derana",
-          "summary": "",
-          "url": "https://adaderana.lk/news/253710",
-          "publishedAt": "2026-12-21T16:05:14Z"
+          "title": "Gill, Kohli tons seal India's ODI series win over Sri Lanka - Reuters",
+          "source": "Sri Lanka News",
+          "summary": "Gill, Kohli tons seal India's ODI series win over Sri Lanka Reuters",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV1NjSVV3YjJNVW9mZ3hITGtxMnBuZ0JGcHZGb3RmREJIQTVkSGRvdFlvYkp0TjQ3aTd3VGNsaTk1RU5XMUt1aElNS3dQSEoydW1nV0FTRnlaWVBveDFxeXQxQmE2aHZqYks1XzhEVGdGc0hkWUFMbEdtWTJ4SzJRRUpqaXVqakJaNVRmZE9DT09xdFpxU2ZMaFJSVjN4aVVyQjdITFN2VkNUN3p6?oc=5",
+          "publishedAt": "2026-12-19T16:45:09Z"
         },
         {
-          "title": "Navy rescues fisherman after dinghy capsizes off Panama Lagoon",
-          "source": "Ada Derana",
-          "summary": "",
-          "url": "https://adaderana.lk/news/253709",
-          "publishedAt": "2026-12-21T15:32:34Z"
+          "title": "What a rare parade invite reveals about India-Sri Lanka ties - South China Morning Post",
+          "source": "Sri Lanka News",
+          "summary": "What a rare parade invite reveals about India-Sri Lanka ties South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbmt3dlluOFFHeHd6VTdEeWFUNklUWTh4dmtXeWM0bkhLTGMyMFpCRVlUcGFCNDE0aUlwZnBLZ3YyX0hHSC10WVhLNDJXUlhITzhrdm9uZ2pVT2xYYnVvZnRhRlFicnpBS2p5eUNKVThPZTFyckQyd1lMbjhTWVBUaFU5TVYxaTBuZU1mR2V6cnFfbmNNRzh4bWlraUlKR1pDRWRYOGtzQVhlMWtoUjNwdEJUS0LSAbQBQVVfeXFMTWZBbHFsTWFCblV0N3Vob0V3Q0Q3YXVXN1F2cEVQLVhxMTMyTWlMRXd6X3NfOUdxOUpNQXNlbGhTdDZ2Y0RMWHFNd096Sy1yTndhY0QtUFpCVzA3NlNIek51UkJoWU9CdHZkdDhiSU9nNVhkRWhqekFiT3R0bWFsVVlVVEIyeno0SjJpOGpvN0FYUHZMbTNnc0pOUFhIN1B1NkdMb2t4RlJxRzZPWFczWnBtaklI?oc=5",
+          "publishedAt": "2026-12-20T05:00:07Z"
         },
         {
-          "title": "Religious leaders have a key role in shaping future generations – PM Harini",
-          "source": "Ada Derana",
-          "summary": "",
-          "url": "https://adaderana.lk/news/253707",
-          "publishedAt": "2026-12-21T14:54:20Z"
+          "title": "Sri Lanka’s elephants suffer social breakdown as habitat degrades - Mongabay",
+          "source": "Sri Lanka News",
+          "summary": "Sri Lanka’s elephants suffer social breakdown as habitat degrades Mongabay",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaHYweWQtUXItNFFPaklienBNcEtUdXB0dUJfVk9sWnFKeWZQZE50b2g2YzA1a0VlTTBMUHFIU1dCNjhVbWJWQ0lTSmQ4RDdXdnNqWXFYV0gySDEwM0JjMUthakdyY0ZDaEEyY0hza194Mjl4RkdsYy1CWHBWa0pYYlhyb1pYS0NsYUdGSHFBMGJzTl9sal9ZQ0V1MHV0THZHZTVzYXQxZWw?oc=5",
+          "publishedAt": "2026-12-17T05:44:02Z"
         },
         {
-          "title": "Kolkata Knight Riders appoint Ben Stokes as captain for IPL 2027",
-          "source": "Ada Derana",
-          "summary": "",
-          "url": "https://adaderana.lk/news/253712",
-          "publishedAt": "2026-12-21T16:34:14Z"
+          "title": "Cyclone lashes Maldives after triggering floods in Sri Lanka - BBC",
+          "source": "Sri Lanka News",
+          "summary": "Cyclone lashes Maldives after triggering floods in Sri Lanka BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51Zk9ILV9vcGlGYjhFZlk0MTdkcnhhWjkyc1JKNFd6TEhGUGZZdldCMVFRbk5Va2hKRU9tRlZLTlo1dHgxMllLOXRvUGtSNEM0RHpNUGZ0WVpzSnM?oc=5",
+          "publishedAt": "2026-12-11T08:00:00Z"
         }
       ]
     },
@@ -215,7 +215,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/LuKwFajn37U?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=LuKwFajn37U",
           "thumbnail": "https://i.ytimg.com/vi/LuKwFajn37U/hqdefault.jpg",
-          "publishedAt": "2026-12-21T23:23:19.335854Z"
+          "publishedAt": "2026-12-22T09:59:12.574559Z"
         },
         {
           "id": "live-HvZt-nh9sGg",
@@ -228,7 +228,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/HvZt-nh9sGg?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
           "thumbnail": "https://i.ytimg.com/vi/HvZt-nh9sGg/hqdefault.jpg",
-          "publishedAt": "2026-12-21T23:23:19.380238Z"
+          "publishedAt": "2026-12-22T09:59:12.612521Z"
         },
         {
           "id": "live-gCNeDWCI0vo",
@@ -241,7 +241,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/gCNeDWCI0vo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
           "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hqdefault.jpg",
-          "publishedAt": "2026-12-21T23:23:19.427901Z"
+          "publishedAt": "2026-12-22T09:59:12.652115Z"
         },
         {
           "id": "live-pykpO5kQJ98",
@@ -254,16 +254,23 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/pykpO5kQJ98?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=pykpO5kQJ98",
           "thumbnail": "https://i.ytimg.com/vi/pykpO5kQJ98/hqdefault.jpg",
-          "publishedAt": "2026-12-21T23:23:19.477803Z"
+          "publishedAt": "2026-12-22T09:59:12.688602Z"
         }
       ],
       "headlines": [
         {
           "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
           "source": "BBC World",
-          "summary": "Lawmakers have been increasingly concerned in recent weeks about the US maintaining its edge over China in the battle for chip technology.",
+          "summary": "China and the European Commission criticised the bill, with Beijing's Commerce Ministry warning it would take countermeasures if the US presses ahead.",
           "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-21T22:52:24Z"
+          "publishedAt": "2026-12-22T06:54:51Z"
+        },
+        {
+          "title": "'They want to traumatise a generation': Iranians tell of escalating torture and executions",
+          "source": "BBC World",
+          "summary": "Rights groups say Iran has intensified its use of torture against detainees since the January crackdown.",
+          "url": "https://www.bbc.co.uk/news/articles/c9vg2rj3erdmo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-22T06:00:17Z"
         },
         {
           "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
@@ -273,11 +280,11 @@
           "publishedAt": "2026-12-21T18:35:49Z"
         },
         {
-          "title": "Large mosaic unearthed at school where Aristotle taught Alexander the Great",
+          "title": "India bans foreigners from joining anti-government protests",
           "source": "BBC World",
-          "summary": "Greece's culture minister says the discovery is \"one of the most beautiful\" mosaics from the Classical era.",
-          "url": "https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-21T17:59:27Z"
+          "summary": "The order comes weeks after a Bollywood actor Imran Khan was ordered to leave India after he participated in a protest.",
+          "url": "https://www.bbc.co.uk/news/articles/cm9ddyl099qpo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-22T07:46:08Z"
         },
         {
           "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
@@ -287,23 +294,30 @@
           "publishedAt": "2026-12-21T22:44:35Z"
         },
         {
-          "title": "Two polar bears killed in Iceland after rare sighting in country",
+          "title": "Singapore jails man who punched passenger for reclining seat on flight",
           "source": "BBC World",
-          "summary": "The animals, thought to be mother and cub, were shot as they were \"unpredictable predators\", police said.",
-          "url": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-21T18:58:37Z"
-        },
-        {
-          "title": "Drug-carrying drones leave India's Punjab gripped by fear and addiction",
-          "source": "BBC World",
-          "summary": "As drones ferry heroin across the border from Pakistan, families in India's Punjab are losing their children to drug overdose.",
-          "url": "https://www.bbc.co.uk/news/articles/c6pw4grlzepvo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-21T00:12:22Z"
+          "summary": "Inbaraj punched a passenger in the right eye and on his head after he refused to put his seat upright.",
+          "url": "https://www.bbc.co.uk/news/articles/cq5yy0rmyyddo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-22T09:11:43Z"
         }
       ]
     }
   ],
   "items": [
+    {
+      "id": "news-WzUQGk4XGgE",
+      "mode": "video",
+      "videoId": "WzUQGk4XGgE",
+      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+      "channelName": "Shakthi TV · News 1st Tamil",
+      "title": "News 1st: Lunch Time Tamil News | (22.12.2026) சக்தியின் நண்பகல் பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/WzUQGk4XGgE?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=WzUQGk4XGgE",
+      "thumbnail": "https://i.ytimg.com/vi/WzUQGk4XGgE/hqdefault.jpg",
+      "publishedAt": "2026-12-22T08:00:36+00:00"
+    },
     {
       "id": "news-m6qGgbUwMQo",
       "mode": "video",
@@ -316,49 +330,35 @@
       "embedUrl": "https://www.youtube-nocookie.com/embed/m6qGgbUwMQo?autoplay=1&rel=0&playsinline=1",
       "watchUrl": "https://www.youtube.com/watch?v=m6qGgbUwMQo",
       "thumbnail": "https://i.ytimg.com/vi/m6qGgbUwMQo/hqdefault.jpg",
-      "publishedAt": "2026-12-21T16:09:27+00:00"
+      "publishedAt": "2026-12-22T05:24:09+00:00"
     },
     {
-      "id": "news-Cp_ceEaR0Zs",
+      "id": "news-DE3oDA-rswE",
       "mode": "video",
-      "videoId": "Cp_ceEaR0Zs",
+      "videoId": "DE3oDA-rswE",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "News 1st: Breakfast News Tamil | (21-12-2026) சக்தியின் காலைநேர பிரதான செய்திகள்",
+      "title": "News 1st: Breakfast News Tamil | (22-12-2026) சக்தியின் காலைநேர பிரதான செய்திகள்",
       "label": "Prime Bulletin",
       "isMain": true,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/Cp_ceEaR0Zs?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=Cp_ceEaR0Zs",
-      "thumbnail": "https://i.ytimg.com/vi/Cp_ceEaR0Zs/hqdefault.jpg",
-      "publishedAt": "2026-12-21T16:55:32+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/DE3oDA-rswE?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=DE3oDA-rswE",
+      "thumbnail": "https://i.ytimg.com/vi/DE3oDA-rswE/hqdefault.jpg",
+      "publishedAt": "2026-12-22T03:28:21+00:00"
     },
     {
-      "id": "news-ko-eu10Ioi4",
+      "id": "news-NnBucfyF6O0",
       "mode": "video",
-      "videoId": "ko-eu10Ioi4",
+      "videoId": "NnBucfyF6O0",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "News Top Ten | 21.12.2026",
+      "title": "கம்மெத்தவின் அர்த்தமுள்ள நத்தார் விழா இன்று சிலாபம் முகத்துவாரம் பகுதியில் இடம்பெறவுள்ளது.",
       "label": "Latest Update",
       "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/ko-eu10Ioi4?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=ko-eu10Ioi4",
-      "thumbnail": "https://i.ytimg.com/vi/ko-eu10Ioi4/hqdefault.jpg",
-      "publishedAt": "2026-12-21T20:30:10+00:00"
-    },
-    {
-      "id": "news-YrRB9RKRDAQ",
-      "mode": "video",
-      "videoId": "YrRB9RKRDAQ",
-      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-      "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "Fox Resorts நிறுவனத்தின் புதிய சுற்றுலா விடுதி Fox Prana Yala #CMG #FoxResorts #foxpranayala",
-      "label": "Latest Update",
-      "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/YrRB9RKRDAQ?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=YrRB9RKRDAQ",
-      "thumbnail": "https://i.ytimg.com/vi/YrRB9RKRDAQ/hqdefault.jpg",
-      "publishedAt": "2026-12-21T17:25:22+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/NnBucfyF6O0?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=NnBucfyF6O0",
+      "thumbnail": "https://i.ytimg.com/vi/NnBucfyF6O0/hqdefault.jpg",
+      "publishedAt": "2026-12-22T09:04:30+00:00"
     }
   ]
 }
