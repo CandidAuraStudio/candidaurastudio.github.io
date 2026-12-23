@@ -12,3 +12,6 @@ raw-videos/
 converted-mp3/
 node_modules/
 .DS_Store
+.wrangler/
+**/__pycache__/
+*.pyc
