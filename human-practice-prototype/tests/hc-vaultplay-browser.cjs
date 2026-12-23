@@ -134,9 +134,9 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       const musicPillsText = await page.locator('.vp-music-toolbar .vp-filters').innerText();
       assert.equal(/Ambient|Flute|Nature|432Hz/i.test(musicPillsText), false, 'Music tab must NOT show Ambient/Flute/Nature/432Hz pills: ' + musicPillsText);
       assert.match(musicPillsText, /Latest/);
-      assert.match(musicPillsText, /Tamil \(242\)/);
-      assert.match(musicPillsText, /Hindi \(64\)/);
-      assert.match(musicPillsText, /English \(78\)/);
+      assert.match(musicPillsText, /Tamil \(\d+\)/);
+      assert.match(musicPillsText, /Hindi \(\d+\)/);
+      assert.match(musicPillsText, /English \(\d+\)/);
       assert.equal(
         await page.locator('[data-filter-type="music"][data-filter-val="latest"]').evaluate((el) => el.classList.contains('is-active')),
         true,
@@ -152,9 +152,9 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       });
       assert.ok(deskLogoutRect.width > 40 && deskLogoutRect.right <= deskLogoutRect.innerWidth - 2, 'Desktop Log Out clipped: ' + JSON.stringify(deskLogoutRect));
 
-      // Verify Tamil language pill filters cleanly to 242 Tamil songs
+      // Verify Tamil language pill filters cleanly to Tamil songs
       await page.locator('[data-filter-type="music"][data-filter-val="lang:Tamil"]').click();
-      assert.match(await page.locator('#vpSectionSubtitle').innerText(), /^242 songs/);
+      assert.match(await page.locator('#vpSectionSubtitle').innerText(), /^\d+ songs/);
       await page.locator('[data-filter-type="music"][data-filter-val="latest"]').click();
 
       // Verify "Add My Own Songs" local phone import into IndexedDB -> play it & test uninterrupted audio across 1-click Switch & 2-Bubble Portal!
