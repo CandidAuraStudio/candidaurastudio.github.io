@@ -1,24 +1,24 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-22T21:44:45.062009Z",
+  "updatedAt": "2026-12-23T09:45:47.330260Z",
   "tabs": [
     {
       "id": "sl-ta",
       "label": "Sri Lanka தமிழ்",
       "videos": [
         {
-          "id": "news-m69nG7e6ymk",
+          "id": "news-0etClhqUa7I",
           "mode": "video",
-          "videoId": "m69nG7e6ymk",
+          "videoId": "0etClhqUa7I",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "News 1st: Prime Time Tamil News - 8 PM | (22-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
+          "title": "News 1st: Lunch Time Tamil News | (23.12.2026) சக்தியின் நண்பகல் பிரதான செய்திகள்",
           "label": "Prime Bulletin",
           "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/m69nG7e6ymk?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=m69nG7e6ymk",
-          "thumbnail": "https://i.ytimg.com/vi/m69nG7e6ymk/hqdefault.jpg",
-          "publishedAt": "2026-12-22T18:21:12+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/0etClhqUa7I?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=0etClhqUa7I",
+          "thumbnail": "https://i.ytimg.com/vi/0etClhqUa7I/hqdefault.jpg",
+          "publishedAt": "2026-12-23T07:12:24+00:00"
         },
         {
           "id": "news-_4F5Q8ZGRZE",
@@ -32,79 +32,79 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/_4F5Q8ZGRZE?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=_4F5Q8ZGRZE",
           "thumbnail": "https://i.ytimg.com/vi/_4F5Q8ZGRZE/hqdefault.jpg",
-          "publishedAt": "2026-12-22T16:15:26+00:00"
+          "publishedAt": "2026-12-23T05:22:47+00:00"
         },
         {
-          "id": "news-bWSxBYoHUjI",
+          "id": "news-A-vLBlkJkRg",
           "mode": "video",
-          "videoId": "bWSxBYoHUjI",
+          "videoId": "A-vLBlkJkRg",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "News Top Ten | 22.12.2026",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/bWSxBYoHUjI?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=bWSxBYoHUjI",
-          "thumbnail": "https://i.ytimg.com/vi/bWSxBYoHUjI/hqdefault.jpg",
-          "publishedAt": "2026-12-22T20:30:10+00:00"
+          "title": "News 1st: Breakfast News Tamil | (23-12-2026) சக்தியின் காலைநேர பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/A-vLBlkJkRg?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=A-vLBlkJkRg",
+          "thumbnail": "https://i.ytimg.com/vi/A-vLBlkJkRg/hqdefault.jpg",
+          "publishedAt": "2026-12-23T01:54:40+00:00"
         },
         {
-          "id": "news-WjmU7HW3OqI",
+          "id": "news-4c3jBdnKhDI",
           "mode": "video",
-          "videoId": "WjmU7HW3OqI",
+          "videoId": "4c3jBdnKhDI",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "கச்சதீவு இலங்கைக்கு சொந்தமானது : மீள உறுதிப்படுத்திய இந்தியா #kachchatheevu",
+          "title": "நத்தார் பண்டிகையை வரவேற்கும் வகையில் நாட்டின் பல பகுதிகளும் தற்போது தயாராகி வருகின்றன.#CGL",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/WjmU7HW3OqI?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=WjmU7HW3OqI",
-          "thumbnail": "https://i.ytimg.com/vi/WjmU7HW3OqI/hqdefault.jpg",
-          "publishedAt": "2026-12-22T17:23:03+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/4c3jBdnKhDI?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=4c3jBdnKhDI",
+          "thumbnail": "https://i.ytimg.com/vi/4c3jBdnKhDI/hqdefault.jpg",
+          "publishedAt": "2026-12-23T08:35:51+00:00"
         }
       ],
       "headlines": [
         {
-          "title": "குடிநீர், மின் இணைப்பு துண்டிப்பு: வீடுகளை காலி செய்யுமாறு மக்களுக்கு நெருக்கடி - கொளத்தூரில் என்ன நடக்கிறது?",
+          "title": "ஒசூரில் தொழிற்சாலைக்குள் புகுந்த சிறுத்தை, பதறி வெளியேறிய தொழிலாளர்கள் - என்ன நடக்கிறது?",
           "source": "BBC தமிழ்",
-          "summary": "\"ஒரே ஒரு நபருக்கு நிலத்தைக் கொடுப்பதற்கு சுமார் ஆயிரம் போலீஸ் வந்துள்ளது. நாங்கள் ஆயிரம் பேர் உள்ளோம். எங்களைக் காப்பாற்றுவதற்கு யாரும் இல்லை\"",
-          "url": "https://www.bbc.com/tamil/articles/cq800rpnex0yo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T17:15:32Z"
+          "summary": "ஒசூர் சிப்காட் அருகே எழில் நகர் பகுதியிலுள்ள தனியார் தொழிற்சாலை ஒன்றின் உள்ளே இரவு நேரத்தில் சிறுத்தை புகுந்த சம்பவம் அந்தப் பகுதியில் பெரும் அச்சத…",
+          "url": "https://www.bbc.com/tamil/articles/ckpqqzppj1d2o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T09:44:29Z"
         },
         {
-          "title": "கன்னியாகுமரி ஆட்சியர் அலுவலகத்தில் வைக்கப்பட்ட 2 கிறிஸ்துமஸ் மரங்கள் அகற்றம் - பின்னணி என்ன?",
+          "title": "டிசம்பர் இறுதியில் வங்கதேசம் திரும்பத் திட்டமிட்டுள்ள ஷேக் ஹசீனா - அதிலுள்ள சிக்கல்கள் என்ன?",
           "source": "BBC தமிழ்",
-          "summary": "கன்னியாகுமரி மாவட்ட ஆட்சியர் அலுவலகத்தில் வைக்கப்பட்டிருந்த கிறிஸ்துமஸ் மரங்கள், பாஜக மற்றும் இந்து அமைப்புகளின் எதிர்ப்பைத் தொடர்ந்து அகற்றப்பட்டு…",
-          "url": "https://www.bbc.com/tamil/articles/c57449wmx7d4o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T15:10:41Z"
+          "summary": "சுமார் இரண்டரை ஆண்டுகளாக இந்தியாவில் தங்கியுள்ள வங்கதேச முன்னாள் பிரதமர் ஷேக் ஹசீனா, டிசம்பர் 25 முதல் 27ஆம் தேதிக்குள் தாயகம் திரும்புவதாக அறிவித்…",
+          "url": "https://www.bbc.com/tamil/articles/c6rmm2vzxmvlo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T02:19:23Z"
         },
         {
-          "title": "நகை ஏலம் விடப்படுமா? வங்கி நோட்டீஸ் பற்றி நகைக்கடன் வாங்கியவர்கள் கவனிக்க வேண்டிய 9 முக்கிய விஷயங்கள்",
+          "title": "55 வெள்ளெலிகளை கொன்று வீடியோ வெளியிட்ட நபருக்கு 18 மாதம் சிறைத் தண்டனை விதித்த ஜப்பான்",
           "source": "BBC தமிழ்",
-          "summary": "தங்கம் விலை சரிவால், தமிழ்நாட்டில் 16,799 தங்க நகைக் கடன் கணக்குகளுக்கு கூடுதல் பிணையம் கோரி பொதுத்துறை வங்கிகள் நோட்டீஸ் அனுப்பியுள்ளன. அவைதவிர, 2…",
-          "url": "https://www.bbc.com/tamil/articles/c8x2245pld7xo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T14:27:07Z"
+          "summary": "55 வெள்ளெலிகளைக் கொன்ற வழக்கில் ஜப்பான் நீதிமன்றம் ஒருவருக்கு 18 மாதங்கள் சிறைத் தண்டனை விதித்துள்ளது.",
+          "url": "https://www.bbc.com/tamil/articles/cm5yy3ern41po?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T07:26:00Z"
         },
         {
-          "title": "மேகேதாட்டு விவகாரம்: கர்நாடகா 20 இடங்களில் ஆழ்துளை அமைக்க திட்டம் ஏன்? ஆய்வு அனுமதிக்கு தமிழ்நாடு கடும் எதிர்ப்பு",
+          "title": "தஞ்சாவூரில் விவசாயி மரணம்: கருகிய சம்பா பயிர்களா, குடும்பத் தகராறா? உறவினர்கள், வேளாண் துறை கூறுவது என்ன?",
           "source": "BBC தமிழ்",
-          "summary": "காவிரி ஆற்றின் குறுக்கே மேகேதாட்டுவில் அணை கட்டுவதற்கான முயற்சிகளில் ஈடுபட்டுள்ள கர்நாடக அரசு, தற்போது அந்தப் பகுதியில் 20 இடங்களில் ஆழ்துளைகள் அமை…",
-          "url": "https://www.bbc.com/tamil/articles/cqrkkd2dj865o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T17:21:15Z"
+          "summary": "தஞ்சாவூரில் விவசாயி ஒருவர் உயிரிழந்ததற்குப் பயிர் பாதிப்பே காரணம் என உறவினர்களும், குடும்பத் தகராறே காரணம் என வேளாண் துறையும் தெரிவிக்கின்றனர். இதற…",
+          "url": "https://www.bbc.com/tamil/articles/cmp88e40jn7yo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T06:07:35Z"
         },
         {
-          "title": "கடலில் படகு கவிழ்ந்ததும் நீந்தியே கரைக்கு வந்த 2 மீனவர்கள் - உடன் வந்த தந்தையை காப்பாற்ற முடியாத மகன் வேதனை",
+          "title": "வைபவ் சூர்யவன்ஷி 2026இல் படைத்த 5 முக்கிய வரலாற்று சாதனைகள்",
           "source": "BBC தமிழ்",
-          "summary": "நாகப்பட்டினம் மாவட்டம் வேதாரண்யம் அருகே வெள்ளப்பள்ளம் கடற்கரையிலிருந்து சுமார் 4 கடல் மைல் தொலைவில், கடல் சீற்றத்தில் சிக்கி ஃபைபர் படகு கவிழ்ந்த வ…",
-          "url": "https://www.bbc.com/tamil/articles/cwp995015drlo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T16:28:22Z"
+          "summary": "பிகாரை சேர்ந்த 15 வயதான வைபவ் சூர்யவன்ஷி கிரிக்கெட் உலகின் புதிய நட்சத்திரமாக உருவெடுத்துள்ளார். அவர் 2026இல் படைத்த 5 வரலாற்று சாதனைகளை இங்கு பார்…",
+          "url": "https://www.bbc.com/tamil/articles/crz66w3jx57go?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T01:47:24Z"
         },
         {
-          "title": "விண்வெளியில் அணுகுண்டு வெடித்தால் என்ன நிகழும்? ரஷ்யாவின் திட்டம் பற்றி எழும் சந்தேகம்",
+          "title": "ராஞ்சோட் லைன், ராம் சுவாமி, துளசிதாஸ்: கராச்சி சாலைகளில் இருந்து இந்துப் பெயர்கள் எப்படி மறைந்தன?",
           "source": "BBC தமிழ்",
-          "summary": "அணு ஆயுதம் பொருத்தப்பட்ட செயற்கைக்கோள் ஒன்றை விண்வெளிக்கு அனுப்ப ரஷ்யா தயாராகி வருவதாக ஜெர்மானிய ஊடகங்கள் அண்மையில் செய்தி வெளியிட்டுள்ளன. விண்வெளி…",
-          "url": "https://www.bbc.com/tamil/articles/cm1wwn047ydjo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T11:48:13Z"
+          "summary": "பாகிஸ்தான் உருவான பிறகு கராச்சியின் பல சாலைகள், பகுதிகள் மற்றும் முக்கிய இடங்களின் இந்து, ஆங்கிலேயர் காலப் பெயர்கள் மாற்றப்பட்டு, முஸ்லிம் தலைவர்கள…",
+          "url": "https://www.bbc.com/tamil/articles/cr9d7y07x5zyo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T04:06:40Z"
         }
       ]
     },
@@ -124,49 +124,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/IEPtwoVEl7U?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=IEPtwoVEl7U",
           "thumbnail": "https://i.ytimg.com/vi/IEPtwoVEl7U/hqdefault.jpg",
-          "publishedAt": "2026-12-22T15:23:31+00:00"
-        },
-        {
-          "id": "news-AkziRw2pKiQ",
-          "mode": "video",
-          "videoId": "AkziRw2pKiQ",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "Ada Derana First At 9.00 - English News 22.12.2026",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/AkziRw2pKiQ?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=AkziRw2pKiQ",
-          "thumbnail": "https://i.ytimg.com/vi/AkziRw2pKiQ/hqdefault.jpg",
-          "publishedAt": "2026-12-22T18:12:24+00:00"
-        },
-        {
-          "id": "news-E8P9x7JN28k",
-          "mode": "video",
-          "videoId": "E8P9x7JN28k",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "“People have no one to turn to with their grievances” Economy is collapsing, Dilith Jayaweera warns",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/E8P9x7JN28k?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=E8P9x7JN28k",
-          "thumbnail": "https://i.ytimg.com/vi/E8P9x7JN28k/hqdefault.jpg",
-          "publishedAt": "2026-12-22T17:10:38+00:00"
-        },
-        {
-          "id": "news-s2PAZFYmpCw",
-          "mode": "video",
-          "videoId": "s2PAZFYmpCw",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "Excessive sugar consumption could increase cancer risk Parents urged to curb children's sugar intake",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/s2PAZFYmpCw?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=s2PAZFYmpCw",
-          "thumbnail": "https://i.ytimg.com/vi/s2PAZFYmpCw/hqdefault.jpg",
-          "publishedAt": "2026-12-22T17:09:54+00:00"
+          "publishedAt": "2026-12-23T04:23:45+00:00"
         }
       ],
       "headlines": [
@@ -178,17 +136,10 @@
           "publishedAt": "2026-12-22T12:34:09Z"
         },
         {
-          "title": "Patel’s 4-26 takes spotlight from Sooryavanshi as India wins 1st T20 from Sri Lanka easily - WRAL",
-          "source": "Sri Lanka News",
-          "summary": "Patel’s 4-26 takes spotlight from Sooryavanshi as India wins 1st T20 from Sri Lanka easily WRAL",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPYmNKbWN5UjBtUjdfYmNJakdSTWg1U2txVGZhTVo5ZTl2TGJTQl9ZZzh6YzNMY3FsUUJkZ1dPQnhTbVpMSFJaQ2wwRjFNMlpTd29EcmRlRmNGQm40aWNkTlhvRDI2Y1VfMXA1WGtFS3JvTTR6eHdBRkRkdHRhdFZucEpOLW9WRGhndEUwQzVKVFhYN1Y5MTZJOWhtcVlZT3R2elVBOUdLNFNnNlpidnhSaFZNSW1EYzhPV2R2alFOYjhHMEhn?oc=5",
-          "publishedAt": "2026-12-22T17:29:18Z"
-        },
-        {
           "title": "Sri Lanka: Armed home invasion targets senior journalist Hana Ibrahim - International Federation of Journalists - IFJ",
           "source": "Sri Lanka News",
           "summary": "Sri Lanka: Armed home invasion targets senior journalist Hana Ibrahim International Federation of Journalists - IFJ",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPVmY4MzhsSGMwNWlsREFBY0VVMnRheWhVZW5RcDBqSUx2ZkpmXy00SXNRM3F4TE5WR3BwVVZKeGZmYWtmOVBjc1hwdlNyUG9STm9IVVh4SUZxZGlOdElTMWFKbEctNWRsbTNGREJyM0hMT0xfWkFSZTF4d0NHM3lrZXJwdlNZRlhUOWs2TmNRQnU4bkptWjBOSGxvcXhsZnpzOHV0VWJqc1RhZXBjV2hjX2NHNHRFT2dnYlJheEIxWERVTV82TkNjUF9leldsZHBvWl9fWG9JajZlWVcw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQdnMzbVE0eTdNc0t2dG9SSDZIb1oxTzdzQ3RnWjZwY1VyZWVNRWdqV21JRjVsSUk2N3J0NTRNaGFyWDFQd3g3ZVhsMTNRXzNfeG9TRm5mSXhHQ2dXb3NCTUhTY1dQOVdiaUlIUlluUlBvZ2I0NFNtSmI0UU9uNFdjRURpbXRQdUNlLTNaMmlXOVhOSEozYUFzMUwxdmJ6WUtudVgwQ1p5a2J6Wm15UTZPbVFYaUJrcXh4VHMyV2REMVVnVjFWRmhlcG9iSmpvNlpiSlBGb2Jvd1ZodThpMFE?oc=5",
           "publishedAt": "2026-12-22T06:35:13Z"
         },
         {
@@ -206,11 +157,18 @@
           "publishedAt": "2026-12-22T12:01:59Z"
         },
         {
-          "title": "What a rare parade invite reveals about India-Sri Lanka ties - South China Morning Post",
+          "title": "Meet Sri Lanka's new Fab Four set to rule cricket - Rediff.com",
           "source": "Sri Lanka News",
-          "summary": "What a rare parade invite reveals about India-Sri Lanka ties South China Morning Post",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbmt3dlluOFFHeHd6VTdEeWFUNklUWTh4dmtXeWM0bkhLTGMyMFpCRVlUcGFCNDE0aUlwZnBLZ3YyX0hHSC10WVhLNDJXUlhITzhrdm9uZ2pVT2xYYnVvZnRhRlFicnpBS2p5eUNKVThPZTFyckQyd1lMbjhTWVBUaFU5TVYxaTBuZU1mR2V6cnFfbmNNRzh4bWlraUlKR1pDRWRYOGtzQVhlMWtoUjNwdEJUS0LSAbQBQVVfeXFMTWZBbHFsTWFCblV0N3Vob0V3Q0Q3YXVXN1F2cEVQLVhxMTMyTWlMRXd6X3NfOUdxOUpNQXNlbGhTdDZ2Y0RMWHFNd096Sy1yTndhY0QtUFpCVzA3NlNIek51UkJoWU9CdHZkdDhiSU9nNVhkRWhqekFiT3R0bWFsVVlVVEIyeno0SjJpOGpvN0FYUHZMbTNnc0pOUFhIN1B1NkdMb2t4RlJxRzZPWFczWnBtaklI?oc=5",
-          "publishedAt": "2026-12-20T05:00:07Z"
+          "summary": "Meet Sri Lanka's new Fab Four set to rule cricket Rediff.com",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNmluaE5zaDJYX2xSaTlyX1UwLTZVTUtNNXhqWTZKWW1GLTNTUDJ5Z3RUNXlnSkhvQXZyQmh0c1JOUVl5S1FlS2Q0R2xmU3JUVUliS2dNTktOUWdhVHdRZGQwQmFlYmxFSjVpc29HY3JILTFlMzBjTkNwRW82dU52ekpiTENndE1udHo4Z1JlakRzdDlEbzBfX2FfSjBHVUlX0gGjAUFVX3lxTE5SZl9jaFo4bHRPMk50VXREcTJmS1VybjJIUzhNNWtvUnkwTkU2S0ZhS0RDbnFaMFhBNVBkOTFlcm92UTdKVHlxamItTm45ejk4WVlLTUZGeEJxLWphRmlrTVZfY0N3bmZ1TzE1TnFoX2ZKdW1xMVczZ3kyeWh3aUc1aGVRakpoLUVyX0FYOWhpTnlsMnlrVDhKeV9XeTF4U2pzYWc?oc=5",
+          "publishedAt": "2026-12-21T09:34:37Z"
+        },
+        {
+          "title": "How Abhishek Sharma's explosive knock set the tone against Sri Lanka in Rajkot - VAVEL.com",
+          "source": "Sri Lanka News",
+          "summary": "How Abhishek Sharma's explosive knock set the tone against Sri Lanka in Rajkot VAVEL.com",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQWU1TdDNsMGRSMi13YmpLT294QUpjZzRoQ011ajNRekdsaEZVMmtVS3NENkdCcGEtbkwyWXZpTUUwRHBrZjlJdVF5elljY1daT2Vsc2M0bEJSYXdscEdTay1VVGVXZV9JRHpqbmo0Y1VpcVBiRXFFVGxWOWZnaTR6cTFOTktabTA1LUlReHg1S1VLQS1iWnZxRFFqUm9rQ3VTeGR5TC16bktqNk1jTEtUNHk3UnBpbFRWTy1qb2Z2SWhOMGlzNVBibw?oc=5",
+          "publishedAt": "2026-12-22T16:41:06Z"
         }
       ]
     },
@@ -229,7 +187,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/LuKwFajn37U?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=LuKwFajn37U",
           "thumbnail": "https://i.ytimg.com/vi/LuKwFajn37U/hqdefault.jpg",
-          "publishedAt": "2026-12-22T21:44:44.031614Z"
+          "publishedAt": "2026-12-23T09:45:46.354387Z"
         },
         {
           "id": "live-HvZt-nh9sGg",
@@ -242,7 +200,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/HvZt-nh9sGg?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
           "thumbnail": "https://i.ytimg.com/vi/HvZt-nh9sGg/hqdefault.jpg",
-          "publishedAt": "2026-12-22T21:44:44.071412Z"
+          "publishedAt": "2026-12-23T09:45:46.441290Z"
         },
         {
           "id": "live-gCNeDWCI0vo",
@@ -255,7 +213,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/gCNeDWCI0vo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
           "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hqdefault.jpg",
-          "publishedAt": "2026-12-22T21:44:44.113582Z"
+          "publishedAt": "2026-12-23T09:45:46.530669Z"
         },
         {
           "id": "live-pykpO5kQJ98",
@@ -268,69 +226,69 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/pykpO5kQJ98?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=pykpO5kQJ98",
           "thumbnail": "https://i.ytimg.com/vi/pykpO5kQJ98/hqdefault.jpg",
-          "publishedAt": "2026-12-22T21:44:44.153682Z"
+          "publishedAt": "2026-12-23T09:45:46.616389Z"
         }
       ],
       "headlines": [
         {
-          "title": "Trump confirms deal to sell historic building near White House to his library foundation",
+          "title": "Trump confirms deal to sell historic property near White House to his library foundation",
           "source": "BBC World",
           "summary": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
           "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T21:08:21Z"
+          "publishedAt": "2026-12-23T01:08:35Z"
         },
         {
-          "title": "SpaceX makes historic double catch of Starship rocket",
+          "title": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
           "source": "BBC World",
-          "summary": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
-          "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T20:13:34Z"
+          "summary": "In his first meeting with the US president, the new Israeli prime minister described Trump as the \"best friend of Israel\".",
+          "url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T06:15:28Z"
         },
         {
-          "title": "What we know about Ukraine's new ballistic missile",
+          "title": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
           "source": "BBC World",
-          "summary": "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
-          "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T20:04:03Z"
+          "summary": "Those killed include a mother and two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+          "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T09:23:59Z"
         },
         {
-          "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
+          "title": "Serbia's student movement finally agrees choice for PM two months after ousting Vučić",
           "source": "BBC World",
-          "summary": "The strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.",
-          "url": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T21:32:03Z"
+          "summary": "As former governor of the National Bank of Serbia, Dejan Šoškić is one of very few from the Student List with experience of running a major state i…",
+          "url": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T08:03:46Z"
         },
         {
-          "title": "Six members of Maradona's medical team guilty of contributing to his death",
+          "title": "An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?",
           "source": "BBC World",
-          "summary": "Maradona died while recovering at home from brain surgery to remove a blood clot.",
-          "url": "https://www.bbc.co.uk/news/articles/cq9vvpgzyl84o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T17:58:06Z"
+          "summary": "The emergence of one of Brazil's uncontacted tribes has raised questions over national policy",
+          "url": "https://www.bbc.co.uk/news/articles/cq1kk74exxmdo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T00:36:26Z"
         },
         {
-          "title": "China and EU criticise US move to restrict AI chip exports",
+          "title": "India-Bangladesh tensions simmer as Hasina signals bid to return",
           "source": "BBC World",
-          "summary": "Beijing's Commerce Ministry has warned it will take countermeasures if the US presses ahead after passing new laws.",
-          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-22T14:38:28Z"
+          "summary": "The ex-prime minister, who went into exile after a brutal crackdown on anti-government protests, has promised to return in days.",
+          "url": "https://www.bbc.co.uk/news/articles/cx622r8r0mqqo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-23T01:18:57Z"
         }
       ]
     }
   ],
   "items": [
     {
-      "id": "news-m69nG7e6ymk",
+      "id": "news-0etClhqUa7I",
       "mode": "video",
-      "videoId": "m69nG7e6ymk",
+      "videoId": "0etClhqUa7I",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "News 1st: Prime Time Tamil News - 8 PM | (22-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
+      "title": "News 1st: Lunch Time Tamil News | (23.12.2026) சக்தியின் நண்பகல் பிரதான செய்திகள்",
       "label": "Prime Bulletin",
       "isMain": true,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/m69nG7e6ymk?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=m69nG7e6ymk",
-      "thumbnail": "https://i.ytimg.com/vi/m69nG7e6ymk/hqdefault.jpg",
-      "publishedAt": "2026-12-22T18:21:12+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/0etClhqUa7I?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=0etClhqUa7I",
+      "thumbnail": "https://i.ytimg.com/vi/0etClhqUa7I/hqdefault.jpg",
+      "publishedAt": "2026-12-23T07:12:24+00:00"
     },
     {
       "id": "news-_4F5Q8ZGRZE",
@@ -344,35 +302,35 @@
       "embedUrl": "https://www.youtube-nocookie.com/embed/_4F5Q8ZGRZE?autoplay=1&rel=0&playsinline=1",
       "watchUrl": "https://www.youtube.com/watch?v=_4F5Q8ZGRZE",
       "thumbnail": "https://i.ytimg.com/vi/_4F5Q8ZGRZE/hqdefault.jpg",
-      "publishedAt": "2026-12-22T16:15:26+00:00"
+      "publishedAt": "2026-12-23T05:22:47+00:00"
     },
     {
-      "id": "news-bWSxBYoHUjI",
+      "id": "news-A-vLBlkJkRg",
       "mode": "video",
-      "videoId": "bWSxBYoHUjI",
+      "videoId": "A-vLBlkJkRg",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "News Top Ten | 22.12.2026",
-      "label": "Latest Update",
-      "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/bWSxBYoHUjI?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=bWSxBYoHUjI",
-      "thumbnail": "https://i.ytimg.com/vi/bWSxBYoHUjI/hqdefault.jpg",
-      "publishedAt": "2026-12-22T20:30:10+00:00"
+      "title": "News 1st: Breakfast News Tamil | (23-12-2026) சக்தியின் காலைநேர பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/A-vLBlkJkRg?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=A-vLBlkJkRg",
+      "thumbnail": "https://i.ytimg.com/vi/A-vLBlkJkRg/hqdefault.jpg",
+      "publishedAt": "2026-12-23T01:54:40+00:00"
     },
     {
-      "id": "news-WjmU7HW3OqI",
+      "id": "news-4c3jBdnKhDI",
       "mode": "video",
-      "videoId": "WjmU7HW3OqI",
+      "videoId": "4c3jBdnKhDI",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "கச்சதீவு இலங்கைக்கு சொந்தமானது : மீள உறுதிப்படுத்திய இந்தியா #kachchatheevu",
+      "title": "நத்தார் பண்டிகையை வரவேற்கும் வகையில் நாட்டின் பல பகுதிகளும் தற்போது தயாராகி வருகின்றன.#CGL",
       "label": "Latest Update",
       "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/WjmU7HW3OqI?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=WjmU7HW3OqI",
-      "thumbnail": "https://i.ytimg.com/vi/WjmU7HW3OqI/hqdefault.jpg",
-      "publishedAt": "2026-12-22T17:23:03+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/4c3jBdnKhDI?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=4c3jBdnKhDI",
+      "thumbnail": "https://i.ytimg.com/vi/4c3jBdnKhDI/hqdefault.jpg",
+      "publishedAt": "2026-12-23T08:35:51+00:00"
     }
   ]
 }
