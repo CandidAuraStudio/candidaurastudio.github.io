@@ -4874,3 +4874,59 @@ body.vp-flow-mode #vpStage {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+
+/* === Spotify-style sleek Music toolbar & player polish === */
+.vp-music-toolbar {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.vp-music-toolbar .vp-filters {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.vp-music-toolbar .vp-filters::-webkit-scrollbar {
+  display: none;
+}
+.vp-music-filters-drawer {
+  margin: 0;
+}
+.vp-music-filters-toggle {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0.85;
+}
+.vp-music-filters-toggle::-webkit-details-marker {
+  display: none;
+}
+.vp-music-filters-drawer[open] .vp-music-filters-toggle {
+  opacity: 1;
+  border-color: rgba(29, 185, 84, 0.45);
+}
+.vp-music-filters-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.vp-player {
+  background: rgba(14, 17, 20, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.vp-player-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+}

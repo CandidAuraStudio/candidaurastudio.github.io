@@ -4472,9 +4472,14 @@
               '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
             ).join('') +
           '</div>' +
-          '<div class="vp-music-chip-row" role="group" aria-label="Filter by listener generation">' + ageGroupPills + '</div>' +
-          '<div class="vp-music-chip-row" role="group" aria-label="Filter by composer">' + composerPills + '</div>' +
-          '<div class="vp-music-chip-row" role="group" aria-label="Filter by era and mood">' + eraMoodPills + '</div>' +
+          '<details class="vp-music-filters-drawer">' +
+            '<summary class="vp-pill vp-pill--sm vp-music-filters-toggle">Filters &middot; Composer &middot; Era &middot; Mood</summary>' +
+            '<div class="vp-music-filters-body">' +
+              '<div class="vp-music-chip-row" role="group" aria-label="Filter by listener generation">' + ageGroupPills + '</div>' +
+              '<div class="vp-music-chip-row" role="group" aria-label="Filter by composer">' + composerPills + '</div>' +
+              '<div class="vp-music-chip-row" role="group" aria-label="Filter by era and mood">' + eraMoodPills + '</div>' +
+            '</div>' +
+          '</details>' +
           '<div class="vp-music-toolbar-actions">' +
             plSelectHtml +
             albumSelectHtml +
