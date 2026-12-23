@@ -1,20 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v362) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v363) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=362';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=362';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=362';
-  const CINEMA_URL = './cinema-catalog.json?v=362';
+  const CATALOG_URL = './hc-content-catalog.json?v=363';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=363';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=363';
+  const CINEMA_URL = './cinema-catalog.json?v=363';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=362';
+  const NEWS_URL = './news-latest.json?v=363';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=362';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=363';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=362';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=363';
   const GUESTBOOK_KEY = 'hc:guestbook:v1';
   const HC_GRATITUDE_URL = String(window.HC_GRATITUDE_URL || '').trim();
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
@@ -3857,7 +3857,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v362</strong><small>Cache: heartclear-v362-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v363</strong><small>Cache: heartclear-v363-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -5562,11 +5562,15 @@
     const isTa = state.reelsLangFilter === 'ta';
     const topicHtml =
       '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === 'all' && !state.reelsSearchQuery ? ' is-active' : '') + '" data-reels-cat="all">' + (isTa ? 'அனைத்தும்' : 'All Topics') + '</button>' +
+      '<button type="button" class="vp-reels-filter-pill" id="vpReelsShuffleBtn" title="Shuffle reels">' + (isTa ? '↻ கலக்கு' : '↻ Shuffle') + '</button>' +
       favHtml +
       state.reelsTopics.map((t) =>
         '<button type="button" class="vp-reels-filter-pill' + (state.reelsCatFilter === t.id ? ' is-active' : '') + '" data-reels-cat="' + esc(t.id) + '">' + esc(isTa && t.tamilLabel ? t.tamilLabel : t.label) + '</button>'
       ).join('');
     bar.innerHTML = langHtml + topicHtml;
+    bar.querySelector('#vpReelsShuffleBtn')?.addEventListener('click', () => {
+      renderReelsFeed();
+    });
     bar.querySelectorAll('[data-reels-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.reelsLangFilter = btn.dataset.reelsLang || 'all';
@@ -5885,7 +5889,8 @@
     }
 
   function diversityShuffleReels(list) {
-    // Category-interleaved Fisher-Yates shuffle: mix different topics/aspects and channels so similar clips never repeat back-to-back
+    // True randomized Fisher-Yates category & channel interleaved shuffle: never starts in deterministic order
+    // and avoids repeating either the same category or same creator back-to-back.
     const byCat = new Map();
     for (const r of shuffleArray(list || [])) {
       const cat = String(r.category || r.topic || 'general').toLowerCase();
@@ -5896,10 +5901,11 @@
     let lastCat = '';
     let lastCh = '';
     while (byCat.size > 0) {
-      const candidates = Array.from(byCat.entries()).sort((a, b) => b[1].length - a[1].length);
-      let pick =
+      const candidates = shuffleArray(Array.from(byCat.entries()));
+      const pick =
         candidates.find(([cat, items]) => cat !== lastCat && String(items[0].channel || '') !== lastCh) ||
         candidates.find(([cat]) => cat !== lastCat) ||
+        candidates.find(([, items]) => String(items[0].channel || '') !== lastCh) ||
         candidates[0];
       const [catKey, arr] = pick;
       const item = arr.shift();

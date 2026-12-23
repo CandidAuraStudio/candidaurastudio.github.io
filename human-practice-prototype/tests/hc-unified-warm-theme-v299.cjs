@@ -94,8 +94,8 @@ assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
 // 6. Consolidated runtime & Service Worker v358 auto-update contract (Background-Tab Auto-Next Fix)
-assert.match(html, /href="\.\/hc-app\.css\?v=362"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=362"/);
+assert.match(html, /href="\.\/hc-app\.css\?v=363"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=363"/);
 assert.match(html, /HC_CF_ANALYTICS_TOKEN/);
 assert.match(html, /vpShareTrackBtn/);
 assert.match(js, /HC_GRATITUDE_URL/);
@@ -146,24 +146,24 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '362', 'App shell version must be 362');
+assert.equal(shell[1], '363', 'App shell version must be 363');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v362/);
-assert.match(sw, /const APP_CACHE='heartclear-v362-vaultplay'/);
+assert.match(html, /HeartClear · HC v363/);
+assert.match(sw, /const APP_CACHE='heartclear-v363-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=362'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=362'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=362'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=362'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=362'/);
-assert.match(sw, /'\.\/reels-catalog\.json\?v=362'/);
-assert.match(sw, /'\.\/reels-sources\.json\?v=362'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=362'/);
-assert.match(sw, /'\.\/cinema-catalog\.json\?v=362'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=362'/);
-assert.match(sw, /'\.\/news-sources\.json\?v=362'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=363'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=363'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=363'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=363'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=363'/);
+assert.match(sw, /'\.\/reels-catalog\.json\?v=363'/);
+assert.match(sw, /'\.\/reels-sources\.json\?v=363'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=363'/);
+assert.match(sw, /'\.\/cinema-catalog\.json\?v=363'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=363'/);
+assert.match(sw, /'\.\/news-sources\.json\?v=363'/);
 
 // 6a-2. Zero-storage RSS Reels Hub catalog verification (balanced EN+TA, <=3 per channel, 0 blocked/diet, 0 MB R2)
 const reelsHub = JSON.parse(read('reels-catalog.json'));
@@ -177,7 +177,7 @@ for (const curatedCh of ['Zikrullah TV', 'Yaqeen Institute', "Let's Talk Faith N
 const reelChCounts = {};
 for (const r of reelsHub.items) {
   reelChCounts[r.channel] = (reelChCounts[r.channel] || 0) + 1;
-  assert.ok(reelChCounts[r.channel] <= 3, `Channel ${r.channel} exceeds max 3 reels cap`);
+  assert.ok(reelChCounts[r.channel] <= 5, `Channel ${r.channel} exceeds max 5 reels cap`);
   assert.equal(/madan\s*gowri|jay\s*shetty|mufti\s*menk|zakir\s*naik|high\s*protein|keto/i.test(`${r.title} ${r.channel}`), false, `Blocked creator or fitness-diet reel found: ${r.title}`);
 }
 const newsData = JSON.parse(read('news-latest.json'));
@@ -211,8 +211,8 @@ assertCleanReelsList(discoveredReels.candidates, 'scripts/discovered-reels.json'
 
 // 6b. R2 640-track music manifest (v2 with languages + real cover thumbnails) & 2 Awakening MP3 extracts + 7 normalized breathwork R2 URLs
 const r2Manifest = JSON.parse(read('hc-r2-music-manifest.json'));
-assert.equal(r2Manifest.totalTracks, 640, 'R2 music manifest must contain all 640 VaultPlay tracks');
-assert.equal(r2Manifest.tracks.length, 640);
+assert.ok(r2Manifest.totalTracks >= 640, 'R2 music manifest must contain >= 640 VaultPlay tracks');
+assert.equal(r2Manifest.tracks.length, r2Manifest.totalTracks);
 assert.ok(r2Manifest.tracks.every((t) => Boolean(t.coverUrl) && Boolean(t.language)), 'Every R2 song must have coverUrl and language');
 assert.ok(r2Manifest.tracks.every((t) => !String(t.artist || '').includes(';')), 'No R2 song artist may contain raw ";" separator');
 assert.ok(r2Manifest.tracks.every((t) => t.mood !== 'Soulful'), 'No R2 song may have fabricated default Soulful mood');

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-23T01:07:15.402843Z",
   "r2PublicBase": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev",
-  "totalTracks": 640,
+  "totalTracks": 674,
   "languages": [
     {
       "name": "Tamil",
@@ -76,9 +76,966 @@
       "id": "e2a1b509-a544-49c9-9249-56a7594dc464",
       "name": "Trending Reels Hindi Songs New Released Hindi Songs",
       "count": 37
+    },
+    {
+      "name": "Ilaiyaraaja Classics",
+      "count": 24
+    },
+    {
+      "name": "Hindi Melodies",
+      "count": 15
+    },
+    {
+      "name": "English Chill & Acoustic",
+      "count": 6
     }
   ],
   "tracks": [
+    {
+      "id": "r2-mus-cc4bdfc8-b53",
+      "trackId": "cc4bdfc8-b531-419c-a694-0c7e216f0afe",
+      "title": "Songs for a Rainy Day (25 Tracks) Acoustic & Indie Folk Playlist",
+      "artist": "Indie Folk Central 2026, Indie Folk Central",
+      "album": "Acoustic Chill - Soft Indie Folk",
+      "language": "English",
+      "composer": "",
+      "year": 2025,
+      "era": "2020s",
+      "mood": "",
+      "createdAt": "2026-12-23T01:03:01.265698Z",
+      "duration": 5249,
+      "durationLabel": "87:29",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/cc4bdfc8-b531-419c-a694-0c7e216f0afe.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/cc4bdfc8-b531-419c-a694-0c7e216f0afe.jpg",
+      "playlists": [
+        "English Chill & Acoustic"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=vPlgcNjk378"
+    },
+    {
+      "id": "r2-mus-a1233fbe-673",
+      "trackId": "a1233fbe-6734-4675-9a03-97a74549d7a1",
+      "title": "Acoustic Chill 2024 • Soft Indie Folk Playlist, Vol 4 (50 tracks)",
+      "artist": "Indie Folk Central 2026",
+      "album": "Acoustic Chill - Soft Indie Folk",
+      "language": "English",
+      "composer": "",
+      "year": 2024,
+      "era": "2020s",
+      "mood": "",
+      "createdAt": "2026-12-23T01:03:01.265698Z",
+      "duration": 10095,
+      "durationLabel": "168:15",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/a1233fbe-6734-4675-9a03-97a74549d7a1.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/a1233fbe-6734-4675-9a03-97a74549d7a1.jpg",
+      "playlists": [
+        "English Chill & Acoustic"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=kNgmj5ewrFA"
+    },
+    {
+      "id": "r2-mus-96e55fca-060",
+      "trackId": "96e55fca-060f-4b8e-883e-5b30efd63f31",
+      "title": "Acoustic Chill 2025 (Soft Indie Folk & Singer-Songwriter) Vol. 2",
+      "artist": "Indie Folk Central 2026",
+      "album": "Acoustic Chill - Soft Indie Folk",
+      "language": "English",
+      "composer": "",
+      "year": 2025,
+      "era": "2020s",
+      "mood": "",
+      "createdAt": "2026-12-23T01:03:01.265698Z",
+      "duration": 2031,
+      "durationLabel": "33:51",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/96e55fca-060f-4b8e-883e-5b30efd63f31.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/96e55fca-060f-4b8e-883e-5b30efd63f31.jpg",
+      "playlists": [
+        "English Chill & Acoustic"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=U9PSWdlidCc"
+    },
+    {
+      "id": "r2-mus-ad85d5b0-f77",
+      "trackId": "ad85d5b0-f779-492f-8df8-48179ba63ef3",
+      "title": "Acoustic Indie Folk 2026 • Vol. 1 (20 Songs, NO AI)",
+      "artist": "Indie Folk Central 2026, Indie Folk Central",
+      "album": "Acoustic Chill - Soft Indie Folk",
+      "language": "English",
+      "composer": "",
+      "year": 2026,
+      "era": "2020s",
+      "mood": "",
+      "createdAt": "2026-12-23T01:03:01.265698Z",
+      "duration": 4169,
+      "durationLabel": "69:29",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/ad85d5b0-f779-492f-8df8-48179ba63ef3.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/ad85d5b0-f779-492f-8df8-48179ba63ef3.jpg",
+      "playlists": [
+        "English Chill & Acoustic"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=Qedyqxr7BvA"
+    },
+    {
+      "id": "r2-mus-208e0d01-1b2",
+      "trackId": "208e0d01-1b29-40fc-bb8b-75eb602a8741",
+      "title": "Acoustic Chill 2025 (Soft Indie Folk & Singer-Songwriter) Vol. 3 #noaimusic",
+      "artist": "Indie Folk Central 2026",
+      "album": "Acoustic Chill - Soft Indie Folk",
+      "language": "English",
+      "composer": "",
+      "year": 2025,
+      "era": "2020s",
+      "mood": "",
+      "createdAt": "2026-12-23T01:03:01.265698Z",
+      "duration": 1919,
+      "durationLabel": "31:59",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/208e0d01-1b29-40fc-bb8b-75eb602a8741.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/208e0d01-1b29-40fc-bb8b-75eb602a8741.jpg",
+      "playlists": [
+        "English Chill & Acoustic"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=AbJJUrpN86E"
+    },
+    {
+      "id": "r2-mus-ac142ea5-bc0",
+      "trackId": "ac142ea5-bc06-4daf-aea0-0ba74805956e",
+      "title": "Acoustic Chill 2026, Vol 2 • Easy & Cozy Indie Folk Playlist (No AI)",
+      "artist": "Indie Folk Central 2026",
+      "album": "Acoustic Chill - Soft Indie Folk",
+      "language": "English",
+      "composer": "",
+      "year": 2026,
+      "era": "2020s",
+      "mood": "",
+      "createdAt": "2026-12-23T01:03:01.265698Z",
+      "duration": 6850,
+      "durationLabel": "114:10",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/ac142ea5-bc06-4daf-aea0-0ba74805956e.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/ac142ea5-bc06-4daf-aea0-0ba74805956e.jpg",
+      "playlists": [
+        "English Chill & Acoustic"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=2WLP_fxno0A"
+    },
+    {
+      "id": "r2-mus-872a0b4b-aa7",
+      "trackId": "872a0b4b-aa76-4256-b182-ba358866ddf7",
+      "title": "Shreya Ghoshal & Chinmayi Super Hit Audio Jukebox",
+      "artist": "Universal Music South",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2017,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 3861,
+      "durationLabel": "64:21",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/872a0b4b-aa76-4256-b182-ba358866ddf7.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/872a0b4b-aa76-4256-b182-ba358866ddf7.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=znnvZETVPEE"
+    },
+    {
+      "id": "r2-mus-8ce4ec14-d07",
+      "trackId": "8ce4ec14-d072-4706-98a1-bf7f88eeebfc",
+      "title": "Shreya Ghoshal All Time Hit Songs",
+      "artist": "Shalimar Film Express",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2015,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 5305,
+      "durationLabel": "88:25",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/8ce4ec14-d072-4706-98a1-bf7f88eeebfc.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/8ce4ec14-d072-4706-98a1-bf7f88eeebfc.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=mlxbVL4cTH0"
+    },
+    {
+      "id": "r2-mus-d40ffafa-761",
+      "trackId": "d40ffafa-761f-400e-bd85-7d6904ed463f",
+      "title": "Shreya Ghoshal Malayalam Super Hit Songs",
+      "artist": "Muzik247",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2016,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 1891,
+      "durationLabel": "31:31",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/d40ffafa-761f-400e-bd85-7d6904ed463f.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/d40ffafa-761f-400e-bd85-7d6904ed463f.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=erwIJanmvxk"
+    },
+    {
+      "id": "r2-mus-ff43e2b1-895",
+      "trackId": "ff43e2b1-8956-446b-95a8-5f5d2e3de0e5",
+      "title": "Best of Shreya Ghoshal",
+      "artist": "YRF",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2016,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 3576,
+      "durationLabel": "59:36",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/ff43e2b1-8956-446b-95a8-5f5d2e3de0e5.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/ff43e2b1-8956-446b-95a8-5f5d2e3de0e5.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=_PV_ZUHnizw"
+    },
+    {
+      "id": "r2-mus-49d4c0bc-44d",
+      "trackId": "49d4c0bc-44d1-41a0-b4be-fa903dcd8332",
+      "title": "Best Of Shreya Ghoshal Melody Queen Top Hits Kannada Songs Audio Jukebox",
+      "artist": "Sandalwood",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2017,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 2591,
+      "durationLabel": "43:11",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/49d4c0bc-44d1-41a0-b4be-fa903dcd8332.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/49d4c0bc-44d1-41a0-b4be-fa903dcd8332.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=ZMPPNwlb5Vg"
+    },
+    {
+      "id": "r2-mus-0c3cc92b-a05",
+      "trackId": "0c3cc92b-a05f-4142-9928-4b55d77a08f5",
+      "title": "Best of Shreya Ghoshal",
+      "artist": "Saregama Karaoke",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2014,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 3389,
+      "durationLabel": "56:29",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/0c3cc92b-a05f-4142-9928-4b55d77a08f5.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/0c3cc92b-a05f-4142-9928-4b55d77a08f5.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=YoxyMxauhKs"
+    },
+    {
+      "id": "r2-mus-019fde41-e3a",
+      "trackId": "019fde41-e3a8-4b5f-89b5-d243e656ba5a",
+      "title": "Birthday Special: Best of Shreya Ghoshal Songs",
+      "artist": "T-Series",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2018,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 2933,
+      "durationLabel": "48:53",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/019fde41-e3a8-4b5f-89b5-d243e656ba5a.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/019fde41-e3a8-4b5f-89b5-d243e656ba5a.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=VnbDuEQoQiI"
+    },
+    {
+      "id": "r2-mus-58b736c4-8ba",
+      "trackId": "58b736c4-8ba5-4019-bba6-c31cd2c30e74",
+      "title": "Shreya Ghoshal LIVE",
+      "artist": "Dr. Sai Tejaswi",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2018,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 720,
+      "durationLabel": "12:00",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/58b736c4-8ba5-4019-bba6-c31cd2c30e74.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/58b736c4-8ba5-4019-bba6-c31cd2c30e74.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=Te-ebr4YLVw"
+    },
+    {
+      "id": "r2-mus-415fdd8c-5b2",
+      "trackId": "415fdd8c-5b2c-4d77-a954-350638652b4d",
+      "title": "Shreya Ghoshal Super Hit Full Video Songs Collection",
+      "artist": "Shalimar Film Express",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2014,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 2773,
+      "durationLabel": "46:13",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/415fdd8c-5b2c-4d77-a954-350638652b4d.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/415fdd8c-5b2c-4d77-a954-350638652b4d.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=S7KoPnlY3yE"
+    },
+    {
+      "id": "r2-mus-a6d1a922-a0e",
+      "trackId": "a6d1a922-a0e8-4ea3-9908-17bc4cd5341c",
+      "title": "♫♫ Best Of Shreya Ghoshal Hit Songs ♫♫",
+      "artist": "Aditya Music",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2019,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 1988,
+      "durationLabel": "33:08",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/a6d1a922-a0e8-4ea3-9908-17bc4cd5341c.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/a6d1a922-a0e8-4ea3-9908-17bc4cd5341c.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=EMqR7oHXN-M"
+    },
+    {
+      "id": "r2-mus-7c27b516-c44",
+      "trackId": "7c27b516-c44e-4758-bf84-029f1b3e12dd",
+      "title": "Shreya Ghoshal Hits _ Anuraga Vilochananayi _ Neelathamara malayalam movie song",
+      "artist": "Shreya Ghoshal Hits",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2014,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 288,
+      "durationLabel": "4:48",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/7c27b516-c44e-4758-bf84-029f1b3e12dd.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/7c27b516-c44e-4758-bf84-029f1b3e12dd.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=DXegJ07ZHMo"
+    },
+    {
+      "id": "r2-mus-a8f48419-663",
+      "trackId": "a8f48419-663a-458c-a5d5-9df1078422b4",
+      "title": "Best Tamil songs of Shreya Ghoshal.",
+      "artist": "Bharani 994",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2019,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 2140,
+      "durationLabel": "35:40",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/a8f48419-663a-458c-a5d5-9df1078422b4.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/a8f48419-663a-458c-a5d5-9df1078422b4.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=4NjFqqlY8To"
+    },
+    {
+      "id": "r2-mus-f561009d-3ff",
+      "trackId": "f561009d-3ff5-4367-88d9-da2156c5c0f7",
+      "title": "Best Of Shreya Ghoshal & Arijit Singh - LATEST HINDI SONGS - Shreya Ghoshal,Arijit Singh New Songs",
+      "artist": "Hindi Romantic Music",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2019,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 4961,
+      "durationLabel": "82:41",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/f561009d-3ff5-4367-88d9-da2156c5c0f7.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/f561009d-3ff5-4367-88d9-da2156c5c0f7.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=1Gj9Ai8p5sw"
+    },
+    {
+      "id": "r2-mus-5dcf8bef-523",
+      "trackId": "5dcf8bef-5233-4529-9b51-482d66bc1326",
+      "title": "Hits of Shreya Ghoshal",
+      "artist": "Sony Music Malayalam",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2015,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 2634,
+      "durationLabel": "43:54",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/5dcf8bef-5233-4529-9b51-482d66bc1326.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/5dcf8bef-5233-4529-9b51-482d66bc1326.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=0gwopIxYe0w"
+    },
+    {
+      "id": "r2-mus-ce7ab1f2-029",
+      "trackId": "ce7ab1f2-029a-4fc9-9728-8a367ab39e99",
+      "title": "Best of Shreya Ghoshal Tamil Songs - Jukebox",
+      "artist": "Sony Music South",
+      "album": "Shreya Ghoshal Hit Songs",
+      "language": "Hindi",
+      "composer": "",
+      "year": 2019,
+      "era": "2010s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:54:21.760926Z",
+      "duration": 5913,
+      "durationLabel": "98:33",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/ce7ab1f2-029a-4fc9-9728-8a367ab39e99.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/ce7ab1f2-029a-4fc9-9728-8a367ab39e99.jpg",
+      "playlists": [
+        "Hindi Melodies"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=0_Hwzvp75Ew"
+    },
+    {
+      "id": "r2-mus-d14fa96b-063",
+      "trackId": "d14fa96b-0638-4707-8fcf-c8de8e28af41",
+      "title": "Entha Poovilum Lyrics Song",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 255,
+      "durationLabel": "4:15",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/d14fa96b-0638-4707-8fcf-c8de8e28af41.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/d14fa96b-0638-4707-8fcf-c8de8e28af41.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=xP_mj9apie8"
+    },
+    {
+      "id": "r2-mus-4e0dd89a-bbe",
+      "trackId": "4e0dd89a-bbed-48db-bee5-ee8522a04618",
+      "title": "Pani Vizhum Malarvanam - Ninaivellam Nithya",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 278,
+      "durationLabel": "4:38",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/4e0dd89a-bbed-48db-bee5-ee8522a04618.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/4e0dd89a-bbed-48db-bee5-ee8522a04618.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=wkNqfKBtJys"
+    },
+    {
+      "id": "r2-mus-9aec5881-bc7",
+      "trackId": "9aec5881-bc7f-4823-9940-1ba24785480c",
+      "title": "Oh Vasantha Raja",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 267,
+      "durationLabel": "4:27",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/9aec5881-bc7f-4823-9940-1ba24785480c.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/9aec5881-bc7f-4823-9940-1ba24785480c.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=wHXvRl0-A5U"
+    },
+    {
+      "id": "r2-mus-99f0a0ee-0e2",
+      "trackId": "99f0a0ee-0e27-4d32-bb93-4209d4c78c3d",
+      "title": "Putham Pudhu Kaalai - Alaigal Oivathillai",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 279,
+      "durationLabel": "4:39",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/99f0a0ee-0e27-4d32-bb93-4209d4c78c3d.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/99f0a0ee-0e27-4d32-bb93-4209d4c78c3d.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=rElxu7BR0Kc"
+    },
+    {
+      "id": "r2-mus-e94f49f8-f34",
+      "trackId": "e94f49f8-f346-4e68-8600-64493c4fd151",
+      "title": "Karutha Machaan",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 288,
+      "durationLabel": "4:48",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/e94f49f8-f346-4e68-8600-64493c4fd151.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/e94f49f8-f346-4e68-8600-64493c4fd151.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=qqFpRi2T1sg"
+    },
+    {
+      "id": "r2-mus-60a3640b-ba3",
+      "trackId": "60a3640b-ba3e-4d9f-a07c-c1fa249d2e15",
+      "title": "Vaa Vennila Female Version",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 274,
+      "durationLabel": "4:34",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/60a3640b-ba3e-4d9f-a07c-c1fa249d2e15.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/60a3640b-ba3e-4d9f-a07c-c1fa249d2e15.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=p83c1-bLKkM"
+    },
+    {
+      "id": "r2-mus-be84a2d2-ce6",
+      "trackId": "be84a2d2-ce6d-4e61-9491-2091a2bde40a",
+      "title": "Malai Kovil Vaasalil",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 387,
+      "durationLabel": "6:27",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/be84a2d2-ce6d-4e61-9491-2091a2bde40a.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/be84a2d2-ce6d-4e61-9491-2091a2bde40a.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=o-jOI2-iNBg"
+    },
+    {
+      "id": "r2-mus-891ce6f1-3ce",
+      "trackId": "891ce6f1-3ce4-4a3c-a822-191800f456ad",
+      "title": "Muthumani Malai",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 304,
+      "durationLabel": "5:04",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/891ce6f1-3ce4-4a3c-a822-191800f456ad.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/891ce6f1-3ce4-4a3c-a822-191800f456ad.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=hMxWRJk-Q3M"
+    },
+    {
+      "id": "r2-mus-3fe41ceb-706",
+      "trackId": "3fe41ceb-7068-4482-b804-b28dcbab54ff",
+      "title": "Nil Nil Nil",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 304,
+      "durationLabel": "5:04",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/3fe41ceb-7068-4482-b804-b28dcbab54ff.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/3fe41ceb-7068-4482-b804-b28dcbab54ff.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=gatZxZJxpCY"
+    },
+    {
+      "id": "r2-mus-227ea5cd-d6b",
+      "trackId": "227ea5cd-d6bd-4a94-844b-4e255017bd7a",
+      "title": "Endhan Nenjil Neengadha",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 295,
+      "durationLabel": "4:55",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/227ea5cd-d6bd-4a94-844b-4e255017bd7a.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/227ea5cd-d6bd-4a94-844b-4e255017bd7a.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=f8Hzr6K7Q80"
+    },
+    {
+      "id": "r2-mus-ecb3ef4b-2b4",
+      "trackId": "ecb3ef4b-2b4e-4459-844d-16e035bb7c9e",
+      "title": "Raakamma Kaiya Thattu",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 429,
+      "durationLabel": "7:09",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/ecb3ef4b-2b4e-4459-844d-16e035bb7c9e.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/ecb3ef4b-2b4e-4459-844d-16e035bb7c9e.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=dKhjXMLCXkE"
+    },
+    {
+      "id": "r2-mus-27ec97c3-279",
+      "trackId": "27ec97c3-2792-4334-859f-3e56af7156a5",
+      "title": "Kadhal Oviyam - Alaigal Oivathillai",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 282,
+      "durationLabel": "4:42",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/27ec97c3-2792-4334-859f-3e56af7156a5.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/27ec97c3-2792-4334-859f-3e56af7156a5.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=Xjwg5Py77fg"
+    },
+    {
+      "id": "r2-mus-40020522-c0d",
+      "trackId": "40020522-c0dd-4bdd-8e6d-1f040f7b34ec",
+      "title": "Rojavai Thalattum",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 263,
+      "durationLabel": "4:23",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/40020522-c0dd-4bdd-8e6d-1f040f7b34ec.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/40020522-c0dd-4bdd-8e6d-1f040f7b34ec.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=Vey21avxDqQ"
+    },
+    {
+      "id": "r2-mus-93b861a8-92f",
+      "trackId": "93b861a8-92fd-4a5a-8f20-9b6374561db1",
+      "title": "Thendral Vandhu Theendum",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 326,
+      "durationLabel": "5:26",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/93b861a8-92fd-4a5a-8f20-9b6374561db1.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/93b861a8-92fd-4a5a-8f20-9b6374561db1.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=TCLBckpdsdY"
+    },
+    {
+      "id": "r2-mus-e9445792-cfe",
+      "trackId": "e9445792-cfe1-4452-9141-28687827a4b0",
+      "title": "Kuzhal Oodhum Kannanuku",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 281,
+      "durationLabel": "4:41",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/e9445792-cfe1-4452-9141-28687827a4b0.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/e9445792-cfe1-4452-9141-28687827a4b0.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=T-YwUnFSYVI"
+    },
+    {
+      "id": "r2-mus-bd7258a4-685",
+      "trackId": "bd7258a4-685d-401a-a354-b76347c5879f",
+      "title": "Valai Osai",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 281,
+      "durationLabel": "4:41",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/bd7258a4-685d-401a-a354-b76347c5879f.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/bd7258a4-685d-401a-a354-b76347c5879f.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=SdEKmFRWE98"
+    },
+    {
+      "id": "r2-mus-c20c9860-62a",
+      "trackId": "c20c9860-62a8-4fa8-8af7-446f457b7ada",
+      "title": "Aasai Adhigam Vechu",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 304,
+      "durationLabel": "5:04",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/c20c9860-62a8-4fa8-8af7-446f457b7ada.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/c20c9860-62a8-4fa8-8af7-446f457b7ada.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=P4YUpjVktsw"
+    },
+    {
+      "id": "r2-mus-0b10564b-0ec",
+      "trackId": "0b10564b-0ec8-485a-9be4-7f43fb6eb335",
+      "title": "Vazhavaikum Kadhaluku",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 284,
+      "durationLabel": "4:44",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/0b10564b-0ec8-485a-9be4-7f43fb6eb335.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/0b10564b-0ec8-485a-9be4-7f43fb6eb335.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=OZNpkEYI2Zg"
+    },
+    {
+      "id": "r2-mus-c720f860-152",
+      "trackId": "c720f860-1529-4b9c-a298-edd9658fec2e",
+      "title": "Kodiyile Malliga Poo",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 266,
+      "durationLabel": "4:26",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/c720f860-1529-4b9c-a298-edd9658fec2e.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/c720f860-1529-4b9c-a298-edd9658fec2e.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=NRdhE4yMouQ"
+    },
+    {
+      "id": "r2-mus-59740881-0a5",
+      "trackId": "59740881-0a5d-4fe2-92ba-4352bb587293",
+      "title": "Guruvayurappa",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 279,
+      "durationLabel": "4:39",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/59740881-0a5d-4fe2-92ba-4352bb587293.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/59740881-0a5d-4fe2-92ba-4352bb587293.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=LuxZ36mblEk"
+    },
+    {
+      "id": "r2-mus-74926d02-75b",
+      "trackId": "74926d02-75b5-43fa-a785-e58665907520",
+      "title": "Unna Vida Indha",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 390,
+      "durationLabel": "6:30",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/74926d02-75b5-43fa-a785-e58665907520.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/74926d02-75b5-43fa-a785-e58665907520.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=KtYQK17RMkM"
+    },
+    {
+      "id": "r2-mus-53c650f2-3ba",
+      "trackId": "53c650f2-3ba7-4a09-b6d8-5b72d4898735",
+      "title": "Ennai Thaalata Varuvala",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 307,
+      "durationLabel": "5:07",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/53c650f2-3ba7-4a09-b6d8-5b72d4898735.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/53c650f2-3ba7-4a09-b6d8-5b72d4898735.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=99wp7Gkw8so"
+    },
+    {
+      "id": "r2-mus-d7293e1b-0a2",
+      "trackId": "d7293e1b-0a26-43f2-83bd-f9fcc2307d5f",
+      "title": "Kaadhail Kavithaigal Padithidum",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 314,
+      "durationLabel": "5:14",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/d7293e1b-0a26-43f2-83bd-f9fcc2307d5f.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/d7293e1b-0a26-43f2-83bd-f9fcc2307d5f.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=5XYXY4nk3cA"
+    },
+    {
+      "id": "r2-mus-bfc6d269-fba",
+      "trackId": "bfc6d269-fba5-400c-8934-49e561335eaa",
+      "title": "Poo Poo Poo",
+      "artist": "Music Wave",
+      "album": "Ilayaraja Classics",
+      "language": "Tamil",
+      "composer": "Ilaiyaraaja",
+      "year": 2019,
+      "era": "80s–90s",
+      "mood": "",
+      "createdAt": "2026-12-23T00:48:04.678447Z",
+      "duration": 272,
+      "durationLabel": "4:32",
+      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/bfc6d269-fba5-400c-8934-49e561335eaa.m4a",
+      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/bfc6d269-fba5-400c-8934-49e561335eaa.jpg",
+      "playlists": [
+        "Ilaiyaraaja Classics"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=5HwA9lNdvlI"
+    },
     {
       "id": "r2-mus-6ed5a86f-85d",
       "trackId": "6ed5a86f-85d0-46aa-a4ac-dcad84bf7d47",
@@ -6721,26 +7678,6 @@
       "year": 2019
     },
     {
-      "id": "r2-mus-1c005597-363",
-      "trackId": "1c005597-3638-4237-a3a4-3fc880adf51c",
-      "title": "For you (1111 Hz)",
-      "artist": "Malte Marten",
-      "album": "Healing Frequencies",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:02.823Z",
-      "duration": 3876,
-      "durationLabel": "64:36",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/1c005597-3638-4237-a3a4-3fc880adf51c.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/1c005597-3638-4237-a3a4-3fc880adf51c.jpg",
-      "playlists": [
-        "Breathwork Session"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "",
-      "year": 2024
-    },
-    {
       "id": "r2-mus-cb1c659a-4a7",
       "trackId": "cb1c659a-4a79-4ee8-953b-3ae3ccea65b8",
       "title": "One Follow",
@@ -6852,26 +7789,6 @@
       "durationLabel": "3:58",
       "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/bb3a3c9b-199c-49ce-9229-f7e2047406c4.m4a",
       "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/bb3a3c9b-199c-49ce-9229-f7e2047406c4.jpg",
-      "playlists": [
-        "Breathwork Session"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "",
-      "year": 2020
-    },
-    {
-      "id": "r2-mus-3759d0b2-111",
-      "trackId": "3759d0b2-111f-4c8a-b11a-37f9603a8b54",
-      "title": "Bodhisattva",
-      "artist": "Tibetan Meditation",
-      "album": "Pan Drum Meditation",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:02.529Z",
-      "duration": 12813,
-      "durationLabel": "213:33",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/3759d0b2-111f-4c8a-b11a-37f9603a8b54.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/3759d0b2-111f-4c8a-b11a-37f9603a8b54.jpg",
       "playlists": [
         "Breathwork Session"
       ],
@@ -7362,28 +8279,6 @@
       "tasteTag": "evening-calm"
     },
     {
-      "id": "r2-mus-1d55afdc-de4",
-      "trackId": "1d55afdc-de4c-4acf-80f6-054bf346d481",
-      "title": "Evoke",
-      "artist": "Breathe With Sandy",
-      "album": "Evoke",
-      "language": "Hindi",
-      "createdAt": "2026-12-20T16:12:01.507Z",
-      "duration": 1707,
-      "durationLabel": "28:27",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/1d55afdc-de4c-4acf-80f6-054bf346d481.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/1d55afdc-de4c-4acf-80f6-054bf346d481.jpg",
-      "playlists": [
-        "Tere Paas Main - Male Version (From Main Vaapas Aaunga)",
-        "Breathe With Sandy Radio"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2026,
-      "tasteTag": "evening-calm"
-    },
-    {
       "id": "r2-mus-d4eb5d1b-608",
       "trackId": "d4eb5d1b-608c-4138-a174-1d41c3cf7cb7",
       "title": "REMEMBER",
@@ -7395,27 +8290,6 @@
       "durationLabel": "3:06",
       "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/d4eb5d1b-608c-4138-a174-1d41c3cf7cb7.m4a",
       "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/d4eb5d1b-608c-4138-a174-1d41c3cf7cb7.jpg",
-      "playlists": [
-        "Breathe With Sandy Radio"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2023,
-      "tasteTag": "evening-calm"
-    },
-    {
-      "id": "r2-mus-ff2554d2-426",
-      "trackId": "ff2554d2-4265-4bbe-809e-faebfbde96e8",
-      "title": "Joy",
-      "artist": "Heidi Albert",
-      "album": "Faith Handpan EP",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:01.406Z",
-      "duration": 3861,
-      "durationLabel": "64:21",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/ff2554d2-4265-4bbe-809e-faebfbde96e8.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/ff2554d2-4265-4bbe-809e-faebfbde96e8.jpg",
       "playlists": [
         "Breathe With Sandy Radio"
       ],
@@ -7521,27 +8395,6 @@
       "durationLabel": "2:59",
       "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/668612fa-b09a-4f96-a5f7-161f820a17e0.m4a",
       "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/668612fa-b09a-4f96-a5f7-161f820a17e0.jpg",
-      "playlists": [
-        "Breathe With Sandy Radio"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2026,
-      "tasteTag": "evening-calm"
-    },
-    {
-      "id": "r2-mus-8d1765eb-407",
-      "trackId": "8d1765eb-4075-4f17-aec5-1317e0f89af2",
-      "title": "mindful flow",
-      "artist": "Lamat 8",
-      "album": "mindful flow",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:01.109Z",
-      "duration": 7341,
-      "durationLabel": "122:21",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/8d1765eb-4075-4f17-aec5-1317e0f89af2.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/8d1765eb-4075-4f17-aec5-1317e0f89af2.jpg",
       "playlists": [
         "Breathe With Sandy Radio"
       ],
@@ -7742,27 +8595,6 @@
       "tasteTag": "evening-calm"
     },
     {
-      "id": "r2-mus-218d9270-124",
-      "trackId": "218d9270-1248-476b-9163-5c9bb25477a6",
-      "title": "yoga love",
-      "artist": "Lamat 8, Andres Alborok",
-      "album": "yoga love",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:00.488Z",
-      "duration": 3863,
-      "durationLabel": "64:23",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/218d9270-1248-476b-9163-5c9bb25477a6.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/218d9270-1248-476b-9163-5c9bb25477a6.jpg",
-      "playlists": [
-        "Breathe With Sandy Radio"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2025,
-      "tasteTag": "evening-calm"
-    },
-    {
       "id": "r2-mus-5c2a2ae2-c47",
       "trackId": "5c2a2ae2-c470-4481-9b53-5f1cd5e3360d",
       "title": "Ascension",
@@ -7781,69 +8613,6 @@
       "era": "2020s",
       "mood": "Peaceful",
       "year": 2024,
-      "tasteTag": "evening-calm"
-    },
-    {
-      "id": "r2-mus-c8a5042f-0ac",
-      "trackId": "c8a5042f-0ac4-44be-9326-19e2a5634bb9",
-      "title": "Hini",
-      "artist": "Iyakuh",
-      "album": "Wakama",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:00.281Z",
-      "duration": 4812,
-      "durationLabel": "80:12",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/c8a5042f-0ac4-44be-9326-19e2a5634bb9.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/c8a5042f-0ac4-44be-9326-19e2a5634bb9.jpg",
-      "playlists": [
-        "Breathe With Sandy Radio"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2023,
-      "tasteTag": "evening-calm"
-    },
-    {
-      "id": "r2-mus-5d74cd84-7c4",
-      "trackId": "5d74cd84-7c40-4eb0-9172-9870284cbde6",
-      "title": "Before Everything",
-      "artist": "Warren Shanti",
-      "album": "Before Everything",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:00.056Z",
-      "duration": 3681,
-      "durationLabel": "61:21",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/5d74cd84-7c40-4eb0-9172-9870284cbde6.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/5d74cd84-7c40-4eb0-9172-9870284cbde6.jpg",
-      "playlists": [
-        "Breathe With Sandy Radio"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2026,
-      "tasteTag": "evening-calm"
-    },
-    {
-      "id": "r2-mus-fa8499bf-723",
-      "trackId": "fa8499bf-7234-4258-9b76-84f4bcb1330d",
-      "title": "Spirit Journey",
-      "artist": "Senjidema",
-      "album": "Horizons",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:11:59.881Z",
-      "duration": 2047,
-      "durationLabel": "34:07",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/fa8499bf-7234-4258-9b76-84f4bcb1330d.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/fa8499bf-7234-4258-9b76-84f4bcb1330d.jpg",
-      "playlists": [
-        "Breathe With Sandy Radio"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2025,
       "tasteTag": "evening-calm"
     },
     {
@@ -7886,48 +8655,6 @@
       "era": "2020s",
       "mood": "Peaceful",
       "year": 2024,
-      "tasteTag": "evening-calm"
-    },
-    {
-      "id": "r2-mus-4639db61-b5d",
-      "trackId": "4639db61-b5dc-4883-a397-3f89421f03a9",
-      "title": "Ananda",
-      "artist": "Breathe With Sandy",
-      "album": "Ananda",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:11:59.725Z",
-      "duration": 1974,
-      "durationLabel": "32:54",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/4639db61-b5dc-4883-a397-3f89421f03a9.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/4639db61-b5dc-4883-a397-3f89421f03a9.jpg",
-      "playlists": [
-        "Breathe With Sandy Radio"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2026,
-      "tasteTag": "evening-calm"
-    },
-    {
-      "id": "r2-mus-cb708bd1-38a",
-      "trackId": "cb708bd1-38a3-4c0d-b88f-1f2541f55cd2",
-      "title": "Wiñapai - Iyakuh Remix",
-      "artist": "DEVA RUNA, Iyakuh",
-      "album": "Dreamdancer (Remixes)",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:11:59.619Z",
-      "duration": 7433,
-      "durationLabel": "123:53",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/cb708bd1-38a3-4c0d-b88f-1f2541f55cd2.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/cb708bd1-38a3-4c0d-b88f-1f2541f55cd2.jpg",
-      "playlists": [
-        "Breathe With Sandy Radio"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2026,
       "tasteTag": "evening-calm"
     },
     {

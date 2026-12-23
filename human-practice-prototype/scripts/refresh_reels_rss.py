@@ -23,8 +23,8 @@ APP_DIR = os.path.dirname(SCRIPT_DIR)
 SOURCES_PATH = os.path.join(APP_DIR, "reels-sources.json")
 CATALOG_PATH = os.path.join(APP_DIR, "reels-catalog.json")
 
-MAX_ITEMS = 120
-PER_CHANNEL_LIMIT = 3
+MAX_ITEMS = 200
+PER_CHANNEL_LIMIT = 5
 
 REJECT_RE = re.compile(
     r"(madan\s*gowri|jay\s*shetty|mufti\s*menk|zakir\s*naik|"
