@@ -6,7 +6,7 @@
 
   const CATALOG_URL = './hc-content-catalog.json?v=366';
   const SCRIPTURES_URL = './hc-scriptures-data.json?v=366';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=366';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=367';
   const CINEMA_URL = './cinema-catalog.json?v=366';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
   const NEWS_URL = './news-latest.json?v=366';
@@ -91,6 +91,8 @@
     musicComposerFilter: 'all',
     musicEraFilter: 'all',
     musicMoodFilter: 'all',
+    musicAgeFilter: 'all',
+    musicAlbumFilter: 'all',
     musicDisplayLimit: 1000,
     eqPreset: 'flat',
     crossfadeEnabled: false,
@@ -2233,6 +2235,7 @@
           composer: composer,
           year: year,
           era: era,
+          ageGroup: rt.ageGroup || '',
           mood: mood,
           tasteTag: tasteTag,
           latestOrder: idx,
@@ -3528,6 +3531,25 @@
   const MUSIC_COMPOSERS = ['M.S.V.', 'Ilaiyaraaja', 'A.R. Rahman', 'Yuvan', 'Harris Jayaraj', 'Anirudh', 'Santhosh Narayanan'];
   const MUSIC_ERAS = ['Classic', '80s–90s', '2000s', '2010s', '2020s'];
   const MUSIC_MOODS = ['Devotional', 'Peaceful', 'Uplifting', 'Nostalgic', 'Melody'];
+  const MUSIC_AGE_GROUPS = [
+    ['15-35', '15–35 Trending'],
+    ['35-60', '35–60 Golden Era'],
+    ['60+', '60+ Classics']
+  ];
+  function getTrackAgeGroup(t) {
+    if (!t) return '';
+    if (t.ageGroup) return t.ageGroup;
+    const era = String(t.era || '');
+    if (era === 'Classic') return '60+';
+    if (era === '80s–90s' || era === '2000s') return '35-60';
+    if (era === '2020s') return '15-35';
+    const y = Number(t.year || 0);
+    if (y >= 2015) return '15-35';
+    if (y >= 1980 && y <= 2014) return '35-60';
+    if (y > 0 && y < 1980) return '60+';
+    if (era === '2010s') return '15-35';
+    return '';
+  }
 
   function getSongOfTheDay() {
     const songs = state.allItems.filter((it) => it.section === 'music' && it.subGroup === 'r2-song' && it.url);
@@ -4297,6 +4319,12 @@
       if (state.musicMoodFilter !== 'all') {
         list = list.filter((t) => t.mood === state.musicMoodFilter);
       }
+      if (state.musicAgeFilter !== 'all') {
+        list = list.filter((t) => getTrackAgeGroup(t) === state.musicAgeFilter);
+      }
+      if (state.musicAlbumFilter !== 'all') {
+        list = list.filter((t) => (t.album || '') === state.musicAlbumFilter);
+      }
     } else if (state.view === 'scriptures' && state.scriptureFilter !== 'all') {
       list = list.filter((s) => s.subGroup === state.scriptureFilter);
     } else if (state.view === 'audiobooks' && state.audiobookFilter !== 'all') {
@@ -4393,6 +4421,29 @@
           '</select>'
         : '';
 
+      const albumCounts = new Map();
+      r2Songs.forEach((m) => {
+        const alb = String(m.album || '').trim();
+        if (alb) albumCounts.set(alb, (albumCounts.get(alb) || 0) + 1);
+      });
+      const albumList = Array.from(albumCounts.entries()).sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]));
+      const albumSelectHtml = albumList.length
+        ? '<select id="vpMusicAlbumSelect" class="vp-select" aria-label="Filter by album">' +
+            '<option value="all"' + (state.musicAlbumFilter === 'all' ? ' selected' : '') + '>All ' + albumList.length + ' Albums</option>' +
+            albumList.map(([alb, cnt]) =>
+              '<option value="' + esc(alb) + '"' + (state.musicAlbumFilter === alb ? ' selected' : '') + '>' + esc(alb) + ' (' + cnt + ')</option>'
+            ).join('') +
+          '</select>'
+        : '';
+
+      const ageGroupPills = [
+        '<span class="vp-chip-group-label">Generation</span>',
+        '<button type="button" class="vp-pill vp-pill--sm' + (state.musicAgeFilter === 'all' ? ' is-active' : '') + '" data-filter-type="age" data-filter-val="all">All Ages</button>'
+      ].concat(MUSIC_AGE_GROUPS.map(([val, lbl]) => {
+        const cnt = r2Songs.filter((m) => getTrackAgeGroup(m) === val).length;
+        return '<button type="button" class="vp-pill vp-pill--sm' + (state.musicAgeFilter === val ? ' is-active' : '') + '" data-filter-type="age" data-filter-val="' + esc(val) + '">' + esc(lbl) + (cnt ? ' (' + cnt + ')' : '') + '</button>';
+      })).join('');
+
       const composerPills = [
         '<button type="button" class="vp-pill vp-pill--sm' + (state.musicComposerFilter === 'all' ? ' is-active' : '') + '" data-filter-type="composer" data-filter-val="all">All Composers</button>'
       ].concat(MUSIC_COMPOSERS.map((comp) => {
@@ -4421,10 +4472,12 @@
               '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
             ).join('') +
           '</div>' +
+          '<div class="vp-music-chip-row" role="group" aria-label="Filter by listener generation">' + ageGroupPills + '</div>' +
           '<div class="vp-music-chip-row" role="group" aria-label="Filter by composer">' + composerPills + '</div>' +
           '<div class="vp-music-chip-row" role="group" aria-label="Filter by era and mood">' + eraMoodPills + '</div>' +
           '<div class="vp-music-toolbar-actions">' +
             plSelectHtml +
+            albumSelectHtml +
             '<button type="button" id="vpAddSongsBtn" class="vp-add-songs-btn">+ Add My Own Songs</button>' +
           '</div>' +
         '</div>'
@@ -5171,6 +5224,12 @@
             state.musicFilter = 'latest';
           }
         }
+        else if (type === 'age') {
+          state.musicAgeFilter = val;
+          if (state.musicFilter === 'playlist' || state.musicFilter === 'offline' || state.musicFilter === 'user-songs') {
+            state.musicFilter = 'latest';
+          }
+        }
         else if (type === 'scripture') state.scriptureFilter = val;
         else if (type === 'audiobook') state.audiobookFilter = val;
         renderCurrentView();
@@ -5182,6 +5241,16 @@
       plSelect.addEventListener('change', () => {
         state.musicPlaylistFilter = plSelect.value || 'all';
         if (state.musicPlaylistFilter !== 'all') state.musicFilter = 'latest';
+        state.musicDisplayLimit = 250;
+        renderCurrentView();
+      });
+    }
+
+    const albSelect = document.getElementById('vpMusicAlbumSelect');
+    if (albSelect) {
+      albSelect.addEventListener('change', () => {
+        state.musicAlbumFilter = albSelect.value || 'all';
+        if (state.musicAlbumFilter !== 'all') state.musicFilter = 'latest';
         state.musicDisplayLimit = 250;
         renderCurrentView();
       });

@@ -1,4 +1,4 @@
-const APP_CACHE='heartclear-v366-vaultplay';
+const APP_CACHE='heartclear-v367-vaultplay';
 const MEDIA_CACHE='heartclear-media-v1';
 
 const PRECACHE_ASSETS=[

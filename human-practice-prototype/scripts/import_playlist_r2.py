@@ -30,7 +30,7 @@ REPO_DIR = os.path.dirname(APP_DIR)
 
 WORKSPACE_IMPORT_DIR = os.path.expanduser("~/HeartClear-Workspace/music-import")
 ARCHIVE_PATH = os.path.join(WORKSPACE_IMPORT_DIR, "archive.txt")
-TMP_ROOT = os.path.join(WORKSPACE_IMPORT_DIR, "tmp")
+TMP_ROOT = "/Volumes/Mathihul-Ex/hc-music-tmp" if os.path.isdir("/Volumes/Mathihul-Ex") else os.path.join(WORKSPACE_IMPORT_DIR, "tmp")
 
 MUSIC_TRACKS_JSON = os.path.join(REPO_DIR, "music", "tracks.json")
 VAULTPLAY_TRACKS_JSON = os.path.join(REPO_DIR, "vaultplay", "tracks.json")
@@ -161,16 +161,41 @@ def wrangler_put(r2_key, local_path, content_type, cache_control=CACHE_CONTROL_I
     subprocess.run(cmd, check=True, env=env, cwd="/tmp")
 
 
-def download_playlist(playlist_url, out_dir, archive_path, limit):
+def ensure_faststart(m4a_path):
+    fast_path = m4a_path + ".fast.m4a"
+    res = subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", m4a_path, "-c", "copy", "-movflags", "+faststart", fast_path],
+        check=False,
+    )
+    if res.returncode == 0 and os.path.isfile(fast_path) and os.path.getsize(fast_path) > 0:
+        os.replace(fast_path, m4a_path)
+    elif os.path.isfile(fast_path):
+        os.remove(fast_path)
+
+
+def download_playlist(playlist_url, out_dir, archive_path, limit, max_duration=720, max_downloads=0):
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(os.path.dirname(archive_path), exist_ok=True)
     tmpl = os.path.join(out_dir, "%(id)s.%(ext)s")
     cmd = [
         "yt-dlp",
+        "--cookies-from-browser",
+        "chrome",
+        "--sleep-requests",
+        "1",
+        "--sleep-interval",
+        "2",
+        "--max-sleep-interval",
+        "4",
         "--download-archive",
         archive_path,
         "-f",
         "ba[ext=m4a]/ba",
+        "-x",
+        "--audio-format",
+        "m4a",
+        "--audio-quality",
+        "128K",
         "--write-thumbnail",
         "--convert-thumbnails",
         "jpg",
@@ -180,9 +205,16 @@ def download_playlist(playlist_url, out_dir, archive_path, limit):
         "-o",
         tmpl,
     ]
-    if limit and limit > 0:
-        cmd.extend(["--playlist-end", str(limit)])
-    cmd.append(playlist_url)
+    if max_duration and max_duration > 0:
+        cmd.extend(["--match-filter", f"duration >= 60 & duration <= {max_duration} & !is_live"])
+    if max_downloads and max_downloads > 0:
+        cmd.extend(["--max-downloads", str(max_downloads)])
+    if os.path.isfile(playlist_url):
+        cmd.extend(["-a", playlist_url])
+    else:
+        if limit and limit > 0:
+            cmd.extend(["--playlist-end", str(limit)])
+        cmd.append(playlist_url)
 
     print("Running yt-dlp download...", flush=True)
     subprocess.run(cmd, check=False)
@@ -265,6 +297,10 @@ def main():
     parser.add_argument("--language", default="", help="Language tag (auto-detected if omitted)")
     parser.add_argument("--playlist", default="", help="Optional VaultPlay playlist name to group imported tracks")
     parser.add_argument("--limit", type=int, default=0, help="Maximum number of playlist items to process (0 = all)")
+    parser.add_argument("--album", default="", help="Optional album name override")
+    parser.add_argument("--age-group", default="", help="Optional listener age group ('15-35', '35-60', '60+')")
+    parser.add_argument("--max-duration", type=int, default=720, help="Skip tracks longer than N seconds (default 720s = 12 min; 0 = unlimited)")
+    parser.add_argument("--max-downloads", type=int, default=0, help="Stop after downloading N matching tracks (0 = unlimited)")
     parser.add_argument("--dry-run", action="store_true", help="Preview playlist tracks without downloading or uploading")
     args = parser.parse_args()
 
@@ -284,11 +320,21 @@ def main():
         for idx, e in enumerate(entries, 1):
             vid = str(e.get("id") or "").strip()
             title = clean_title(e.get("title") or "Untitled")
-            dur = fmt_duration(e.get("duration") or 0)
-            status = "SKIP (archived)" if vid in archived_ids else "NEW"
+            raw_dur = float(e.get("duration") or 0)
+            dur = fmt_duration(raw_dur)
+            too_long = args.max_duration > 0 and raw_dur > args.max_duration
+            too_short = raw_dur < 60
             if vid in archived_ids:
+                status = "SKIP (archived)"
+                dup_count += 1
+            elif too_long:
+                status = f"SKIP (>{args.max_duration // 60}m mix)"
+                dup_count += 1
+            elif too_short:
+                status = "SKIP (<60s)"
                 dup_count += 1
             else:
+                status = "NEW"
                 new_count += 1
             print(f"  {idx:2d}. [{status}] {title} ({dur}) — id={vid}")
         print(f"\n[DRY RUN COMPLETE] {new_count} new track(s) would be downloaded & uploaded to R2/{R2_BUCKET}/music/, {dup_count} skipped.")
@@ -297,7 +343,7 @@ def main():
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     run_tmp = os.path.join(TMP_ROOT, run_id)
     try:
-        download_playlist(args.playlist_url, run_tmp, ARCHIVE_PATH, args.limit)
+        download_playlist(args.playlist_url, run_tmp, ARCHIVE_PATH, args.limit, args.max_duration, args.max_downloads)
 
         m4a_files = sorted(f for f in os.listdir(run_tmp) if f.lower().endswith(".m4a"))
         if not m4a_files:
@@ -323,7 +369,8 @@ def main():
             track_uuid = str(uuid.uuid4())
             title = clean_title(info.get("track") or info.get("title") or vid)
             artist = clean_artist_name(info.get("artist") or info.get("creator") or info.get("uploader") or args.composer or "")
-            album = str(info.get("album") or info.get("playlist_title") or playlist_label).strip()
+            ensure_faststart(m4a_path)
+            album = args.album.strip() or str(info.get("album") or info.get("playlist_title") or playlist_label).strip()
             duration = round(float(info.get("duration") or 0), 2)
             file_size = os.path.getsize(m4a_path)
             source_url = info.get("webpage_url") or f"https://www.youtube.com/watch?v={vid}"
@@ -361,6 +408,7 @@ def main():
                 "era": era,
                 "mood": mood,
                 "language": lang,
+                "ageGroup": args.age_group.strip(),
                 "sourceUrl": source_url,
             })
 
@@ -380,6 +428,7 @@ def main():
                 "durationLabel": fmt_duration(duration),
                 "url": audio_url,
                 "coverUrl": cover_url,
+                "ageGroup": args.age_group.strip(),
                 "playlists": [playlist_label],
                 "sourceUrl": source_url,
             })
