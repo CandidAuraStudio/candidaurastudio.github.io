@@ -146,7 +146,7 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '366', 'App shell version must be 366');
+assert.equal(shell[1], '367', 'App shell version must be 367');
 assert.match(html, /controllerchange/);
 assert.match(html, /HeartClear · HC v367/);
 assert.match(sw, /const APP_CACHE='heartclear-v367-vaultplay'/);
