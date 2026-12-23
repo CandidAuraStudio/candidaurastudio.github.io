@@ -1,21 +1,21 @@
-const APP_CACHE='heartclear-v365-vaultplay';
+const APP_CACHE='heartclear-v366-vaultplay';
 const MEDIA_CACHE='heartclear-media-v1';
 
 const PRECACHE_ASSETS=[
-  './hc-app.css?v=365',
-  './hc-app.js?v=365',
-  './hc-content-catalog.json?v=365',
-  './hc-r2-music-manifest.json?v=365',
-  './hc-reels-direct-sources-v1.json?v=365',
-  './reels-catalog.json?v=365',
-  './reels-sources.json?v=365',
-  './hc-scriptures-data.json?v=365',
-  './cinema-catalog.json?v=365',
-  './news-latest.json?v=365',
-  './news-sources.json?v=365',
-  './watch-catalog.json?v=365',
-  './manifest.webmanifest?v=365',
-  './manifest.json?v=365',
+  './hc-app.css?v=366',
+  './hc-app.js?v=366',
+  './hc-content-catalog.json?v=366',
+  './hc-r2-music-manifest.json?v=366',
+  './hc-reels-direct-sources-v1.json?v=366',
+  './reels-catalog.json?v=366',
+  './reels-sources.json?v=366',
+  './hc-scriptures-data.json?v=366',
+  './cinema-catalog.json?v=366',
+  './news-latest.json?v=366',
+  './news-sources.json?v=366',
+  './watch-catalog.json?v=366',
+  './manifest.webmanifest?v=366',
+  './manifest.json?v=366',
   './icon.svg?v=297',
   './icon-192.png?v=295',
   './icon-512.png?v=295',
@@ -129,6 +129,17 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET')return;
   if(request.url.includes('.supabase.co/'))return;
+
+  // CRITICAL SAFARI FIX: Bypass Range requests and streaming audio/video when online
+  // so Safari streams directly from R2/CDN without Service Worker buffering delay.
+  // (Offline-saved tracks play via IndexedDB blob URLs or MEDIA_CACHE when offline.)
+  try{
+    const reqUrl=new URL(request.url);
+    const isMediaStream=Boolean(request.headers.get('range')) || /\.(mp3|m4a|mp4|aac|wav|ogg)$/i.test(reqUrl.pathname);
+    if(isMediaStream && self.navigator && self.navigator.onLine!==false){
+      return;
+    }
+  }catch(_){}
 
   if(request.mode==='navigate'){
     event.respondWith((async()=>{

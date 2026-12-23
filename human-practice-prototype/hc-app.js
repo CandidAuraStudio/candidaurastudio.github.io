@@ -1,20 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v365) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v366) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=365';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=365';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=365';
-  const CINEMA_URL = './cinema-catalog.json?v=365';
+  const CATALOG_URL = './hc-content-catalog.json?v=366';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=366';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=366';
+  const CINEMA_URL = './cinema-catalog.json?v=366';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=365';
+  const NEWS_URL = './news-latest.json?v=366';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=365';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=366';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=365';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=366';
   const GUESTBOOK_KEY = 'hc:guestbook:v1';
   const HC_GRATITUDE_URL = String(window.HC_GRATITUDE_URL || '').trim();
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
@@ -981,13 +981,29 @@
     crispvoice: { label: 'Crisp Voice',     low: -3.0, mid: 3.5,  midFreq: 2800, high: 1.5,  highFreq: 8000 }
   };
 
-  // Secondary audio element for 3-second smooth crossfade between Music tracks ONLY
+  // Secondary audio element for 3-second smooth crossfade + silent next-track metadata pre-warming
   const xfadeEl = new Audio();
   xfadeEl.preload = 'metadata';
+  const nextPrewarmEl = new Audio();
+  nextPrewarmEl.preload = 'metadata';
+  audioEl.preload = 'metadata';
   try {
     audioEl.crossOrigin = 'anonymous';
     xfadeEl.crossOrigin = 'anonymous';
+    nextPrewarmEl.crossOrigin = 'anonymous';
   } catch (_) {}
+
+  function prewarmNextTrackMetadata() {
+    if (!state.queue.length || state.queueIndex < 0) return;
+    const nextIdx = (state.queueIndex + 1) % state.queue.length;
+    const next = state.queue[nextIdx];
+    if (!next || next.id === state.currentTrack?.id) return;
+    const offlineRec = state.offlineIdbMap.get(next.id);
+    const nextSrc = next.localBlobUrl || offlineRec?.audioBlobUrl || next.url;
+    if (nextSrc && nextPrewarmEl.src !== nextSrc) {
+      nextPrewarmEl.src = nextSrc;
+    }
+  }
 
   const audioGraph = {
     ctx: null,
@@ -1328,6 +1344,7 @@
     highlightActiveRows();
     updateMediaSessionMetadata(state.currentTrack);
     updateMediaSessionPlaybackState();
+    prewarmNextTrackMetadata();
   }
 
   function toAudioTrack(item) {
@@ -3886,7 +3903,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v365</strong><small>Cache: heartclear-v365-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v366</strong><small>Cache: heartclear-v366-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
