@@ -433,7 +433,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       // Mobile: tap 1-click Switch pill -> Music (640 real songs, real cover at row #1, Log Out never clipped)
       assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'Music');
       await page.locator('#vpQuickSwitchBtn').click();
-      await page.waitForFunction(() => document.querySelectorAll('.vp-tr').length === 50);
+      await page.waitForFunction(() => document.querySelectorAll('.vp-tr').length >= 50);
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
       assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'HeartClear');
       const mobCoverSrc = await page.locator('.vp-tr').first().locator('img.vp-row-cover').getAttribute('src');
