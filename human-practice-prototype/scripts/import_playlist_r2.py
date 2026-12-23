@@ -11,7 +11,7 @@ syncs `tracks.json` to R2, and cleans up temp files.
 Usage:
   python3 human-practice-prototype/scripts/import_playlist_r2.py \
     "https://www.youtube.com/playlist?list=..." \
-    --composer "Ilaiyaraaja" --era "80s–90s" --mood "Soulful" --limit 20 --dry-run
+    --composer "Ilaiyaraaja" --era "80s–90s" --mood "Melody" --limit 20 --dry-run
 """
 
 import argparse
@@ -293,7 +293,7 @@ def main():
     parser.add_argument("playlist_url", help="YouTube playlist or video URL")
     parser.add_argument("--composer", default="", help="Composer tag (e.g. 'Ilaiyaraaja', 'A.R. Rahman', 'M.S.V.')")
     parser.add_argument("--era", default="", help="Era tag (e.g. 'Classic', '80s–90s', '2000s', '2010s', '2020s')")
-    parser.add_argument("--mood", default="", help="Mood tag (e.g. 'Soulful', 'Devotional', 'Peaceful', 'Uplifting', 'Nostalgic')")
+    parser.add_argument("--mood", default="", help="Mood tag (e.g. 'Melody', 'Devotional', 'Peaceful', 'Uplifting', 'Nostalgic')")
     parser.add_argument("--language", default="", help="Language tag (auto-detected if omitted)")
     parser.add_argument("--playlist", default="", help="Optional VaultPlay playlist name to group imported tracks")
     parser.add_argument("--limit", type=int, default=0, help="Maximum number of playlist items to process (0 = all)")
@@ -390,7 +390,7 @@ def main():
             composer = args.composer or ""
             exact_year = extract_exact_year(info)
             era = args.era or year_to_era(exact_year)
-            mood = args.mood or ""
+            mood = "" if (args.mood or "").strip().lower() == "soulful" else (args.mood or "").strip()
 
             new_vp_rows.append({
                 "id": track_uuid,
