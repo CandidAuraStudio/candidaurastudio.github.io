@@ -2,7 +2,7 @@
   "version": 4,
   "generatedAt": "2026-12-21",
   "counts": {
-    "meditations": 48,
+    "meditations": 46,
     "music": 21,
     "scriptures": 3,
     "audiobooks": 2,
@@ -486,30 +486,6 @@
       "category": "breathwork",
       "source": "cloudfront",
       "routine": "morning"
-    },
-    {
-      "id": "med-awakening-part-1",
-      "key": "awakening-part-1",
-      "title": "Awakening Mind — Part 1 (67 min)",
-      "meta": "67:15 · Awakening & Kundalini audio (R2)",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/awakening-mind-part-1.mp3",
-      "duration": 4035,
-      "durationLabel": "67:15",
-      "lang": "en",
-      "category": "breathwork",
-      "source": "r2"
-    },
-    {
-      "id": "med-awakening-long-98",
-      "key": "awakening-long-98",
-      "title": "Awakening Long Session (98 min)",
-      "meta": "98:27 · Extended Awakening session audio (R2)",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/awakening-long-session-98min.mp3",
-      "duration": 5907,
-      "durationLabel": "98:27",
-      "lang": "en",
-      "category": "breathwork",
-      "source": "r2"
     },
     {
       "id": "med-sandy-gdiqvpwsxeu",
