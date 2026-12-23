@@ -4930,3 +4930,43 @@ body.vp-flow-mode #vpStage {
   height: 46px;
   border-radius: 8px;
 }
+
+
+/* === Spotify-style 44px track rows & mobile 38px player art === */
+.vp-tr {
+  border-radius: 8px;
+  transition: background-color 0.14s ease;
+}
+.vp-tr:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+.vp-tr.is-active {
+  background: rgba(29, 185, 84, 0.09);
+}
+.vp-row-cover {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.vp-row-title {
+  letter-spacing: -0.01em;
+}
+.vp-player-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+@media (max-width: 768px) {
+  .vp-player-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+  }
+  .vp-player-left {
+    gap: 10px;
+  }
+}
