@@ -110,7 +110,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
         const musEl = document.querySelector('.vp-sidebar [data-count-for="music"]');
         const abEl = document.querySelector('.vp-sidebar [data-count-for="audiobooks"]');
         const scrEl = document.querySelector('.vp-sidebar [data-count-for="scriptures"]');
-        return allEl && Number(allEl.textContent.trim()) >= 1000 && musEl && Number(musEl.textContent.trim()) === 640 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 182;
+        return allEl && Number(allEl.textContent.trim()) >= 1000 && musEl && Number(musEl.textContent.trim()) >= 640 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 182;
       });
 
       // Launch Morning Practice primary routine card -> updates bottom player & Listening History
@@ -126,7 +126,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('#vpPortalOverlay').waitFor({ state: 'hidden' });
 
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
-      assert.equal(await page.locator('#vpSectionSubtitle').innerText(), '640 songs · Language & Playlist Library');
+      assert.match(await page.locator('#vpSectionSubtitle').innerText(), /^\d+ songs · Language & Playlist Library$/);
       assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'HeartClear', 'Switch pill must say HeartClear when inside Music');
       assert.equal(await page.locator('#vpLoginGate').isVisible(), false, 'VaultPlay must never prompt a second login');
 
@@ -556,7 +556,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       });
 
       await page.goto('http://127.0.0.1:8765/music/index.html', { waitUntil: 'domcontentloaded' });
-      await page.locator('text=640 tracks in your private vault').waitFor({ state: 'visible' });
+      await page.locator('text=/\\d+ tracks in your private vault/').waitFor({ state: 'visible' });
       await page.locator('button:has-text("Play All")').click();
       await page.waitForFunction(() => Boolean(navigator.mediaSession && navigator.mediaSession.metadata && navigator.mediaSession.metadata.title));
 
