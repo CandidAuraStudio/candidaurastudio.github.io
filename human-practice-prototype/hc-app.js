@@ -1,20 +1,20 @@
-/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v364) */
+/* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v365) */
 (function () {
   'use strict';
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=364';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=364';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=364';
-  const CINEMA_URL = './cinema-catalog.json?v=364';
+  const CATALOG_URL = './hc-content-catalog.json?v=365';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=365';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=365';
+  const CINEMA_URL = './cinema-catalog.json?v=365';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=364';
+  const NEWS_URL = './news-latest.json?v=365';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=364';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=365';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=364';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=365';
   const GUESTBOOK_KEY = 'hc:guestbook:v1';
   const HC_GRATITUDE_URL = String(window.HC_GRATITUDE_URL || '').trim();
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
@@ -93,7 +93,7 @@
     musicMoodFilter: 'all',
     musicDisplayLimit: 1000,
     eqPreset: 'flat',
-    crossfadeEnabled: true,
+    crossfadeEnabled: false,
     sleepEndsAt: 0,
     sleepTotalSec: 0,
     memoryPins: {},
@@ -1079,6 +1079,9 @@
       try { localStorage.setItem(EQ_PRESET_KEY, key); } catch (_) {}
     }
     const p = EQ_PRESETS[key];
+    if (key !== 'flat' && !audioGraph.ready) {
+      ensureAudioGraph();
+    }
     if (audioGraph.ready && audioGraph.ctx) {
       const now = audioGraph.ctx.currentTime;
       audioGraph.lowFilter.gain.setTargetAtTime(p.low, now, 0.04);
@@ -1241,7 +1244,11 @@
      ========================= */
   function playAudioTrack(track, queueList, opts) {
     if (!track || (!track.url && !track.localBlobUrl)) return;
-    ensureAudioGraph();
+    // Keep audioEl on the native OS media pipeline when EQ is flat so Safari/Chrome never suspend
+    // AudioContext in background tabs during auto-next. Only engage Web Audio when non-flat EQ is active.
+    if (state.eqPreset !== 'flat' || audioGraph.ready) {
+      ensureAudioGraph();
+    }
     if (!state.sleepEndsAt) restoreMasterGain();
     if (state.currentTrack && state.currentTrack.id !== track.id) {
       saveTrackProgress(true);
@@ -1251,9 +1258,19 @@
     if (Array.isArray(queueList) && queueList.length) {
       state.queue = queueList;
       state.queueIndex = queueList.findIndex((t) => t.id === track.id);
-    } else if (!state.queue.length) {
-      state.queue = [track];
-      state.queueIndex = 0;
+    } else if (!state.queue.length || state.queue.length === 1) {
+      // If started from History / Song of the Day without a queue, populate full section queue so auto-next works
+      const sameSec = getPlayableAudioQueue(
+        (state.allItems || []).filter((it) => it.section === (track.section || 'music'))
+      );
+      if (sameSec.length > 1) {
+        state.queue = sameSec;
+        const foundIdx = sameSec.findIndex((t) => t.id === track.id);
+        state.queueIndex = foundIdx >= 0 ? foundIdx : 0;
+      } else {
+        state.queue = [track];
+        state.queueIndex = 0;
+      }
     }
 
     // Prefer IndexedDB offline blob when available for 100% airplane-mode playback
@@ -1691,6 +1708,18 @@
       playAudioTrack(next, state.queue, { resume: false });
     } else if (state.queue.length > 1 && tr && tr.section === 'music') {
       playAudioTrack(state.queue[0], state.queue, { resume: false });
+    } else if (tr && tr.section === 'music') {
+      // Fallback: if a single-item queue finished, auto-build the full Music queue and advance
+      const fullMusic = getPlayableAudioQueue((state.allItems || []).filter((it) => it.section === 'music'));
+      if (fullMusic.length > 1) {
+        const curIdx = fullMusic.findIndex((t) => t.id === tr.id);
+        const nextIdx = curIdx >= 0 ? (curIdx + 1) % fullMusic.length : 0;
+        playAudioTrack(fullMusic[nextIdx], fullMusic, { resume: false });
+      } else {
+        updatePlayerUI();
+        highlightActiveRows();
+        updateMediaSessionPlaybackState();
+      }
     } else {
       updatePlayerUI();
       highlightActiveRows();
@@ -3857,7 +3886,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v364</strong><small>Cache: heartclear-v364-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v365</strong><small>Cache: heartclear-v365-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +

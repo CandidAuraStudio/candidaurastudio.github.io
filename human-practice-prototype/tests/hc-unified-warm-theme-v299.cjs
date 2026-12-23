@@ -94,8 +94,8 @@ assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
 // 6. Consolidated runtime & Service Worker v358 auto-update contract (Background-Tab Auto-Next Fix)
-assert.match(html, /href="\.\/hc-app\.css\?v=364"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=364"/);
+assert.match(html, /href="\.\/hc-app\.css\?v=365"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=365"/);
 assert.match(html, /HC_CF_ANALYTICS_TOKEN/);
 assert.match(html, /vpShareTrackBtn/);
 assert.match(js, /HC_GRATITUDE_URL/);
@@ -146,24 +146,24 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '364', 'App shell version must be 364');
+assert.equal(shell[1], '365', 'App shell version must be 365');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v364/);
-assert.match(sw, /const APP_CACHE='heartclear-v364-vaultplay'/);
+assert.match(html, /HeartClear · HC v365/);
+assert.match(sw, /const APP_CACHE='heartclear-v365-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=364'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=364'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=364'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=364'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=364'/);
-assert.match(sw, /'\.\/reels-catalog\.json\?v=364'/);
-assert.match(sw, /'\.\/reels-sources\.json\?v=364'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=364'/);
-assert.match(sw, /'\.\/cinema-catalog\.json\?v=364'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=364'/);
-assert.match(sw, /'\.\/news-sources\.json\?v=364'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=365'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=365'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=365'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=365'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=365'/);
+assert.match(sw, /'\.\/reels-catalog\.json\?v=365'/);
+assert.match(sw, /'\.\/reels-sources\.json\?v=365'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=365'/);
+assert.match(sw, /'\.\/cinema-catalog\.json\?v=365'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=365'/);
+assert.match(sw, /'\.\/news-sources\.json\?v=365'/);
 
 // 6a-2. Zero-storage RSS Reels Hub catalog verification (balanced EN+TA, <=3 per channel, 0 blocked/diet, 0 MB R2)
 const reelsHub = JSON.parse(read('reels-catalog.json'));
