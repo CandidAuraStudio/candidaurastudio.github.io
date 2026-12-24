@@ -1770,11 +1770,16 @@ body.is-portal-open #vpReelsScreen {
   text-underline-offset: 3px;
 }
 
-.vp-reader-foot {
-  font-size: 11.5px;
-  color: var(--vp-text-muted);
-  padding-top: 6px;
-}
+.vp-reader-foot { font-size: 11.5px; color: var(--vp-text-muted); padding-top: 6px; }
+.vp-reader-tts-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vp-reader-select { max-width: 100%; min-width: 190px; background: var(--vp-surface); color: var(--vp-text); border: 1px solid var(--vp-border); border-radius: 999px; padding: 5px 12px; font-size: 12px; }
+.vp-kural-tts-status { font-size: 12px; color: var(--vp-text-secondary); }
+.vp-verse-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vp-verse.is-speaking { border-color: var(--vp-accent); background: rgba(29, 185, 84, 0.08); }
+.vp-kural-ta { white-space: pre-line; font-size: 15.5px; color: var(--vp-text); }
+.vp-verse-tr { margin: 0; font-size: 12px; line-height: 1.5; color: var(--vp-text-muted); }
+.vp-verse-cp { margin: 0; font-size: 13.5px; font-style: italic; line-height: 1.65; color: var(--vp-text-secondary); }
+.vp-verse-exp { margin: 0; font-size: 13px; line-height: 1.65; color: var(--vp-text-secondary); }
 
 .vp-filters-row {
   display: flex;

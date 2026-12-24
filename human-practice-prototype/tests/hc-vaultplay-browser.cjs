@@ -110,7 +110,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
         const musEl = document.querySelector('.vp-sidebar [data-count-for="music"]');
         const abEl = document.querySelector('.vp-sidebar [data-count-for="audiobooks"]');
         const scrEl = document.querySelector('.vp-sidebar [data-count-for="scriptures"]');
-        return allEl && Number(allEl.textContent.trim()) >= 1000 && musEl && Number(musEl.textContent.trim()) >= 640 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 182;
+        return allEl && Number(allEl.textContent.trim()) >= 1000 && musEl && Number(musEl.textContent.trim()) >= 640 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 315;
       });
 
       // Launch Morning Practice primary routine card -> updates bottom player & Listening History
@@ -293,7 +293,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
 
       // Scriptures: Quran (114), Bible (50), Gita (18) + inline reader
       await page.locator('.vp-sidebar [data-nav="scriptures"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 182);
+      assert.equal(await page.locator('.vp-tr').count(), 315);
       await page.locator('[data-filter-type="scripture"][data-filter-val="quran"]').click();
       assert.equal(await page.locator('.vp-tr').count(), 114);
       await page.locator('[data-read-scripture="quran:1"]').click();
@@ -311,6 +311,13 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('[data-read-scripture="gita:2"]').click();
       await page.locator('[data-reader-mode="lessons"]').click();
       assert.ok((await page.locator('#vpReaderBody .vp-verse').count()) >= 4);
+      await page.locator('[data-filter-type="scripture"][data-filter-val="thirukkural"]').click();
+      assert.equal(await page.locator('.vp-tr').count(), 133);
+      await page.locator('[data-read-scripture="thirukkural:1"]').click();
+      await page.locator('#vpScriptureReader').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#vpReaderBody .vp-verse').count(), 10);
+      assert.match(await page.locator('#vpReaderBody').innerText(), /அகர முதல/);
+      assert.equal(await page.locator('#vpReaderPlayBtn').isVisible(), true);
 
       // Instant offline search finds 28-chapter Human titles, Nature sounds, and Scriptures
       await page.locator('#vpSearchInput').fill('missing subtitle');

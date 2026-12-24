@@ -5,7 +5,8 @@
   window.__hcVaultPlayAppLoaded = true;
 
   const CATALOG_URL = './hc-content-catalog.json?v=366';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=366';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=370';
+  const THIRUKKURAL_URL = './hc-thirukkural-data.json?v=370';
   const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=367';
   const CINEMA_URL = './cinema-catalog.json?v=366';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
@@ -58,7 +59,7 @@
     music: { title: 'VaultPlay', desc: 'songs · Language & Playlist Library' },
     reels: { title: 'Conscious Reels', desc: 'vertical awareness shorts' },
     cinema: { title: 'Legal HD Cinema', desc: 'official HD films & documentaries (0 MB R2)' },
-    scriptures: { title: 'Scriptures', desc: 'Quran, Bible & Bhagavad Gita' },
+    scriptures: { title: 'Scriptures', desc: 'Quran, Bible, Bhagavad Gita & Thirukkural' },
     audiobooks: { title: 'Audiobooks', desc: 'Human (28 ch) & Shadows of Truth (120 ch)' },
     read: { title: 'Read', desc: 'interactive books & letters' },
     settings: { title: 'Settings', desc: 'Account, offline media & app preferences' }
@@ -77,6 +78,7 @@
     catalog: null,
     r2Music: null,
     scripturesData: null,
+    thirukkuralData: null,
     shadowsEn: null,
     shadowsTa: null,
     allItems: [],
@@ -124,6 +126,8 @@
     quranAudioLang: 'ar',
     bibleAudioLang: 'en',
     gitaAudioLang: 'en',
+    kuralLangMode: 'both',
+    kuralTtsRate: 0.95,
     readerState: null,
     readerCache: {},
     audiobookFilter: 'all',
@@ -946,7 +950,177 @@
   /* =========================
      STRICT AUDIO MUTUAL EXCLUSION
      ========================= */
+  /* =========================
+     THIRUKKURAL BILINGUAL WEB SPEECH ENGINE (TA -> EN)
+     ========================= */
+  const KURAL_LANG_LABELS = { both: 'தமிழ் · EN', ta: 'தமிழ்', en: 'English' };
+  const KURAL_RATES = [0.85, 0.95, 1.1];
+  const kuralTts = { active: false, paused: false, token: 0, chapterNum: 0, mode: 'both', idx: 0, steps: [] };
+
+  function getKuralSpeechSynth() {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return null;
+    return window.speechSynthesis;
+  }
+
+  function pickKuralVoice(langPrefix) {
+    const synth = getKuralSpeechSynth();
+    if (!synth || typeof synth.getVoices !== 'function') return null;
+    let voices = [];
+    try { voices = synth.getVoices() || []; } catch (_) { return null; }
+    const p = String(langPrefix || 'en').toLowerCase();
+    const matches = voices.filter((v) => String(v.lang || '').toLowerCase().startsWith(p));
+    if (!matches.length) return null;
+    return matches.find((v) => v.localService && /en-gb|ta-in/i.test(String(v.lang || ''))) ||
+      matches.find((v) => v.localService) ||
+      matches.find((v) => /natural|google|samantha|lekha|vani/i.test(String(v.name || ''))) ||
+      matches[0];
+  }
+
+  function setReaderPlayBtnLabel(label) {
+    const btn = document.getElementById('vpReaderPlayBtn');
+    if (!btn) return;
+    const span = btn.querySelector('span');
+    if (span) span.textContent = label;
+    else btn.textContent = label;
+  }
+
+  function setKuralTtsStatus(msg) {
+    const el = document.getElementById('vpKuralTtsStatus');
+    if (el) el.textContent = msg || '';
+  }
+
+  function highlightKuralCard(kuralIdx) {
+    const bodyEl = document.getElementById('vpReaderBody');
+    if (!bodyEl) return;
+    bodyEl.querySelectorAll('.vp-verse.is-speaking').forEach((n) => n.classList.remove('is-speaking'));
+    if (kuralIdx < 0) return;
+    const card = bodyEl.querySelector('.vp-verse[data-kural-idx="' + kuralIdx + '"]');
+    if (card) {
+      card.classList.add('is-speaking');
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+    }
+  }
+
+  function stopKuralTts(clearStatus) {
+    const wasActive = kuralTts.active || kuralTts.paused;
+    kuralTts.token += 1;
+    kuralTts.active = false;
+    kuralTts.paused = false;
+    kuralTts.steps = [];
+    if (wasActive) {
+      const synth = getKuralSpeechSynth();
+      if (synth) { try { synth.cancel(); } catch (_) {} }
+      setReaderPlayBtnLabel('Listen');
+    }
+    highlightKuralCard(-1);
+    if (clearStatus) setKuralTtsStatus('');
+  }
+
+  function buildKuralSpeechSteps(chNum, mode, startIdx) {
+    const td = state.thirukkuralData;
+    const ch = td?.chapters?.[chNum - 1];
+    if (!ch || !Array.isArray(td.kurals)) return [];
+    const list = td.kurals.slice(ch.start - 1, ch.end);
+    const steps = [];
+    for (let i = Math.max(0, startIdx || 0); i < list.length; i++) {
+      const k = list[i];
+      if (!k) continue;
+      if (mode === 'both' || mode === 'ta') {
+        steps.push({ idx: i, n: k.n, lang: 'ta-IN', prefix: 'ta', label: 'Tamil', text: (k.l1 + ' ' + k.l2).trim() });
+      }
+      if (mode === 'both' || mode === 'en') {
+        const enMain = (k.en || '').trim();
+        const exp = (k.exp || '').trim();
+        const enText = (exp && exp.toLowerCase() !== enMain.toLowerCase()) ? (enMain + '. ' + exp) : enMain;
+        if (enText) steps.push({ idx: i, n: k.n, lang: 'en-GB', prefix: 'en', label: 'English', text: enText });
+      }
+    }
+    return steps;
+  }
+
+  function speakKuralStep(token, stepIndex) {
+    if (token !== kuralTts.token || !kuralTts.active) return;
+    const synth = getKuralSpeechSynth();
+    if (!synth) {
+      stopKuralTts(false);
+      setKuralTtsStatus('Read-aloud is unavailable in this browser. All 1,330 couplets remain readable offline.');
+      return;
+    }
+    const step = kuralTts.steps[stepIndex];
+    if (!step) {
+      const doneCh = kuralTts.chapterNum;
+      stopKuralTts(false);
+      setKuralTtsStatus('Finished Chapter ' + doneCh + ' — tap Next › to continue.');
+      return;
+    }
+    kuralTts.idx = step.idx;
+    highlightKuralCard(step.idx);
+    const voice = pickKuralVoice(step.prefix);
+    const u = new SpeechSynthesisUtterance(step.text);
+    u.lang = voice?.lang || step.lang;
+    if (voice) u.voice = voice;
+    u.rate = Number(state.kuralTtsRate) || 0.95;
+    let hint = 'Reading Kural ' + step.n + ' · ' + step.label;
+    if (step.prefix === 'ta' && !voice) hint += ' (No Tamil voice found — iPhone: Settings > Accessibility > Spoken Content > Voices > Tamil)';
+    setKuralTtsStatus(hint);
+    u.onend = () => { if (token === kuralTts.token && kuralTts.active) speakKuralStep(token, stepIndex + 1); };
+    u.onerror = (ev) => {
+      if (token !== kuralTts.token) return;
+      const err = String(ev?.error || '');
+      if (err === 'interrupted' || err === 'canceled') return;
+      stopKuralTts(false);
+      setKuralTtsStatus('Read-aloud stopped. You can continue reading or tap Listen again.');
+    };
+    try { synth.speak(u); } catch (_) {
+      stopKuralTts(false);
+      setKuralTtsStatus('Could not start device read-aloud. Tap Listen again.');
+    }
+  }
+
+  function startKuralTts(chNum, mode, startIdx) {
+    const synth = getKuralSpeechSynth();
+    if (!synth) { setKuralTtsStatus('Read-aloud is unavailable in this browser.'); return; }
+    const steps = buildKuralSpeechSteps(chNum, mode || state.kuralLangMode || 'both', startIdx || 0);
+    if (!steps.length) return;
+    stopKuralTts(false);
+    pauseAllExcept(null);
+    const token = ++kuralTts.token;
+    kuralTts.active = true;
+    kuralTts.paused = false;
+    kuralTts.chapterNum = chNum;
+    kuralTts.mode = mode || state.kuralLangMode || 'both';
+    kuralTts.steps = steps;
+    setReaderPlayBtnLabel('Pause');
+    speakKuralStep(token, 0);
+  }
+
+  function toggleKuralTts(chNum, mode, forceStartIdx) {
+    const synth = getKuralSpeechSynth();
+    if (!synth) { setKuralTtsStatus('Read-aloud is unavailable in this browser.'); return; }
+    if (typeof forceStartIdx === 'number') { startKuralTts(chNum, mode, forceStartIdx); return; }
+    if (kuralTts.active && kuralTts.chapterNum === chNum && kuralTts.mode === mode) {
+      if (kuralTts.paused) {
+        try { synth.resume(); kuralTts.paused = false; setReaderPlayBtnLabel('Pause'); setKuralTtsStatus('Resumed Chapter ' + chNum + '.'); }
+        catch (_) { startKuralTts(chNum, mode, kuralTts.idx); }
+      } else {
+        try { synth.pause(); kuralTts.paused = true; setReaderPlayBtnLabel('Resume'); setKuralTtsStatus('Paused.'); }
+        catch (_) { stopKuralTts(false); }
+      }
+      return;
+    }
+    startKuralTts(chNum, mode, 0);
+  }
+
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+    window.speechSynthesis.addEventListener('voiceschanged', () => {
+      if (state.readerState?.tradition === 'thirukkural' && !kuralTts.active && pickKuralVoice('ta')) {
+        setKuralTtsStatus('Tamil & English device voices ready.');
+      }
+    });
+  }
+
   function pauseAllExcept(exceptEl) {
+    stopKuralTts(false);
     if (audioEl !== exceptEl && !audioEl.paused) {
       try { audioEl.pause(); } catch (_) {}
     }
@@ -1795,6 +1969,7 @@
   }
 
   function closeScriptureReader() {
+    stopKuralTts(true);
     const box = document.getElementById('vpScriptureReader');
     if (box) box.hidden = true;
     state.readerState = null;
@@ -1822,24 +1997,102 @@
     const playBtn = document.getElementById('vpReaderPlayBtn');
     const prevBtn = document.getElementById('vpReaderPrevBtn');
     const nextBtn = document.getElementById('vpReaderNextBtn');
-    if (!sd || !box || !bodyEl) return;
+    if (!box || !bodyEl) return;
+    if (tradition !== 'thirukkural' && !sd) return;
+    stopKuralTts(true);
+    setReaderPlayBtnLabel('Listen');
 
-    const maxNum = tradition === 'quran' ? 114 : tradition === 'bible' ? 50 : 18;
+    const maxNum = tradition === 'quran' ? 114 : tradition === 'bible' ? 50 : tradition === 'thirukkural' ? 133 : 18;
     const chNum = Math.max(1, Math.min(maxNum, Number(num) || 1));
-    const activeMode = mode || (state.readerState?.tradition === tradition ? state.readerState.mode : (tradition === 'quran' ? 'all' : tradition === 'bible' ? 'story' : 'overview'));
+    const activeMode = mode || (state.readerState?.tradition === tradition ? state.readerState.mode : (tradition === 'quran' ? 'all' : tradition === 'bible' ? 'story' : tradition === 'thirukkural' ? (state.kuralLangMode || 'both') : 'overview'));
     state.readerState = { tradition, num: chNum, mode: activeMode };
 
     box.hidden = false;
-    if (prevBtn) {
-      prevBtn.disabled = chNum <= 1;
-      prevBtn.onclick = () => openScriptureReader(tradition, chNum - 1, activeMode);
-    }
-    if (nextBtn) {
-      nextBtn.disabled = chNum >= maxNum;
-      nextBtn.onclick = () => openScriptureReader(tradition, chNum + 1, activeMode);
-    }
-    if (playBtn) {
-      playBtn.onclick = () => playScriptureItem(tradition, chNum);
+    if (prevBtn) { prevBtn.disabled = chNum <= 1; prevBtn.onclick = () => openScriptureReader(tradition, chNum - 1, activeMode); }
+    if (nextBtn) { nextBtn.disabled = chNum >= maxNum; nextBtn.onclick = () => openScriptureReader(tradition, chNum + 1, activeMode); }
+    if (playBtn) { playBtn.onclick = () => (tradition === 'thirukkural' ? toggleKuralTts(chNum, activeMode) : playScriptureItem(tradition, chNum)); }
+
+    if (tradition === 'thirukkural') {
+      if (!state.thirukkuralData) {
+        bodyEl.innerHTML = '<div class="vp-reader-loading">Loading Thirukkural (133 chapters · 1,330 couplets)…</div>';
+        await ensureThirukkuralLoaded();
+      }
+      const td = state.thirukkuralData;
+      const ch = td?.chapters?.[chNum - 1];
+      if (!td || !ch) {
+        bodyEl.innerHTML = '<div class="vp-reader-loading">Thirukkural dataset could not be loaded. Check connection and try again.</div>';
+        return;
+      }
+      state.kuralLangMode = activeMode;
+      kickerEl.textContent = 'Thirukkural · Chapter ' + ch.n + ' / 133 · ' + ch.sectionEn;
+      titleEl.textContent = ch.ta + ' · ' + ch.en;
+      subEl.textContent = ch.sectionTa + ' · ' + ch.groupEn + ' · Kurals ' + ch.start + '–' + ch.end;
+
+      const secGroups = (td.sections || []).map((sec) => {
+        const opts = td.chapters
+          .filter((c) => c.section === sec.n)
+          .map((c) => '<option value="' + c.n + '"' + (c.n === chNum ? ' selected' : '') + '>' + c.n + '. ' + esc(c.ta) + ' — ' + esc(c.en) + '</option>')
+          .join('');
+        return '<optgroup label="' + esc(sec.n + '. ' + sec.ta + ' · ' + sec.en) + '">' + opts + '</optgroup>';
+      }).join('');
+
+      ctrlEl.innerHTML =
+        '<div class="vp-reader-pills">' +
+          Object.entries(KURAL_LANG_LABELS).map(([k, lbl]) =>
+            '<button type="button" class="vp-pill' + (activeMode === k ? ' is-active' : '') + '" data-reader-mode="' + k + '">' + lbl + '</button>'
+          ).join('') +
+        '</div>' +
+        '<div class="vp-reader-tts-bar">' +
+          '<span class="vp-reader-label">Speed:</span>' +
+          KURAL_RATES.map((r) =>
+            '<button type="button" class="vp-pill vp-pill--sm' + (Number(state.kuralTtsRate) === r ? ' is-active' : '') + '" data-kural-rate="' + r + '">' + r + '×</button>'
+          ).join('') +
+          '<button type="button" class="vp-action-btn" id="vpKuralStopBtn">Stop</button>' +
+          '<select id="vpKuralChapterSelect" class="vp-reader-select" aria-label="Jump to Thirukkural chapter">' + secGroups + '</select>' +
+        '</div>' +
+        '<div id="vpKuralTtsStatus" class="vp-kural-tts-status" role="status" aria-live="polite">Tap Listen to hear this chapter read aloud (device voice · works offline).</div>';
+
+      wireReaderControls(ctrlEl);
+      ctrlEl.querySelectorAll('[data-kural-rate]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.kuralTtsRate = Number(btn.dataset.kuralRate) || 0.95;
+          ctrlEl.querySelectorAll('[data-kural-rate]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        });
+      });
+      ctrlEl.querySelector('#vpKuralStopBtn')?.addEventListener('click', () => {
+        stopKuralTts(false);
+        setKuralTtsStatus('Stopped.');
+      });
+      ctrlEl.querySelector('#vpKuralChapterSelect')?.addEventListener('change', (ev) => {
+        openScriptureReader('thirukkural', Number(ev.target.value) || 1, activeMode);
+      });
+
+      const list = (td.kurals || []).slice(ch.start - 1, ch.end);
+      bodyEl.innerHTML =
+        '<div class="vp-verses">' +
+          list.map((k, idx) => (
+            '<article class="vp-verse" data-kural-idx="' + idx + '" data-kural-num="' + k.n + '">' +
+              '<div class="vp-verse-head">' +
+                '<div class="vp-verse-num">Kural ' + k.n + ' · குறள் ' + k.n + '</div>' +
+                '<button type="button" class="vp-action-btn vp-kural-play-one" data-kural-play-idx="' + idx + '" aria-label="Listen from Kural ' + k.n + '">Listen</button>' +
+              '</div>' +
+              ((activeMode === 'both' || activeMode === 'ta')
+                ? '<p class="vp-verse-ta vp-kural-ta" lang="ta">' + esc(k.l1) + '\n' + esc(k.l2) + '</p>' +
+                  '<p class="vp-verse-tr">' + esc(k.tr1) + ' / ' + esc(k.tr2) + '</p>' : '') +
+              ((activeMode === 'both' || activeMode === 'en')
+                ? '<p class="vp-verse-en">' + esc(k.en) + '</p>' +
+                  (k.cp ? '<p class="vp-verse-cp">&ldquo;' + esc(k.cp) + '&rdquo;</p>' : '') +
+                  ((k.exp && k.exp.toLowerCase() !== (k.en || '').toLowerCase()) ? '<p class="vp-verse-exp">' + esc(k.exp) + '</p>' : '') : '') +
+            '</article>'
+          )).join('') +
+        '</div>' +
+        '<div class="vp-reader-foot">Source: tk120404/thirukkural dataset (modern Tamil commentaries mv/sp/mk omitted). Verify individual English translation attributions before commercial release.</div>';
+
+      bodyEl.querySelectorAll('[data-kural-play-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => { toggleKuralTts(chNum, activeMode, Number(btn.dataset.kuralPlayIdx) || 0); });
+      });
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
     }
 
     if (tradition === 'quran') {
@@ -2084,6 +2337,7 @@
     if (tradition === 'quran') state.quranAudioLang = lang;
     else if (tradition === 'bible') state.bibleAudioLang = lang;
     else if (tradition === 'gita') state.gitaAudioLang = lang;
+    else if (tradition === 'thirukkural') state.kuralLangMode = lang;
     rebuildLibraryIndex();
     renderCurrentView();
   }
@@ -2114,12 +2368,22 @@
     return state.r2Music;
   }
 
-  async function ensureScripturesLoaded() {
-    if (state.scripturesData) return state.scripturesData;
+  async function ensureThirukkuralLoaded() {
+    if (state.thirukkuralData) return state.thirukkuralData;
     try {
-      const res = await fetch(SCRIPTURES_URL);
-      if (res.ok) state.scripturesData = await res.json();
+      const res = await fetch(THIRUKKURAL_URL);
+      if (res.ok) state.thirukkuralData = await res.json();
     } catch (_) {}
+    return state.thirukkuralData;
+  }
+
+  async function ensureScripturesLoaded() {
+    const jobs = [];
+    if (!state.scripturesData) {
+      jobs.push(fetch(SCRIPTURES_URL).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) state.scripturesData = j; }).catch(() => {}));
+    }
+    if (!state.thirukkuralData) jobs.push(ensureThirukkuralLoaded());
+    if (jobs.length) await Promise.all(jobs);
     return state.scripturesData;
   }
 
@@ -2348,6 +2612,22 @@
       }
     }
 
+    const td = state.thirukkuralData;
+    if (td && Array.isArray(td.chapters)) {
+      const kModeLabel = KURAL_LANG_LABELS[state.kuralLangMode || 'both'] || 'தமிழ் · EN';
+      for (const ch of td.chapters) {
+        const kText = (td.kurals || []).slice(ch.start - 1, ch.end).map((k) => k.n + ' ' + k.l1 + ' ' + k.l2 + ' ' + k.en).join(' ');
+        items.push({
+          id: 'scr-kural-' + ch.n, section: 'scriptures', kind: 'scripture-tts', subGroup: 'thirukkural',
+          title: 'Kural Ch ' + ch.n + ' · ' + ch.ta + ' — ' + ch.en,
+          subtitle: ch.sectionTa + ' · ' + ch.sectionEn + ' · ' + ch.groupEn + ' · Kurals ' + ch.start + '–' + ch.end + ' · ' + kModeLabel + ' Read & Listen',
+          categoryLabel: 'Thirukkural', icon: 'scripture', duration: 0, durationLabel: ch.start + '–' + ch.end, url: '',
+          scriptureRef: { tradition: 'thirukkural', num: ch.n },
+          searchText: ['thirukkural', 'tirukkural', 'kural', 'திருக்குறள்', 'குறள்', 'chapter ' + ch.n, ch.ta, ch.en, ch.tr, ch.sectionTa, ch.sectionEn, ch.groupTa, ch.groupEn, ch.start + '-' + ch.end, kText].join(' ').toLowerCase()
+        });
+      }
+    }
+
     // 4. Readable Books & Letters (5 obsidian+green standalone readers)
     for (const b of (cat.books || [])) {
       items.push({
@@ -2448,11 +2728,12 @@
     const r2MusicCount = state.r2Music?.tracks?.length || cat.counts?.r2Music || 0;
     const musicCount = r2MusicCount + (state.userSongs?.length || 0);
     const readCount = (cat.books || []).length;
-    const scriptureCount = state.scripturesData
+    const scriptureCount = (state.scripturesData
       ? (state.scripturesData.quran?.surahs?.length || 0) +
         (state.scripturesData.bible?.chapters?.length || 0) +
         (state.scripturesData.gita?.chapters?.length || 0)
-      : (cat.scriptures || []).reduce((sum, s) => sum + (s.chaptersCount || 0), 0);
+      : (cat.scriptures || []).reduce((sum, s) => sum + (s.chaptersCount || 0), 0)) +
+      (state.thirukkuralData?.chapters?.length || 0);
     const humanChCount = (cat.audiobooks || []).find((a) => a.id === 'ab-human')?.chapters?.length || 28;
     const shadowsAb = (cat.audiobooks || []).find((a) => a.id === 'ab-shadows-of-truth');
     const shadowsEnCount = state.shadowsEn?.chapters?.length || shadowsAb?.chaptersCountEn || 0;
@@ -4493,11 +4774,13 @@
       const qCount = state.scripturesData?.quran?.surahs?.length || 114;
       const bCount = state.scripturesData?.bible?.chapters?.length || 50;
       const gCount = state.scripturesData?.gita?.chapters?.length || 18;
+      const kCount = state.thirukkuralData?.chapters?.length || 133;
       const pills = [
-        ['all', 'All (' + (qCount + bCount + gCount) + ')'],
+        ['all', 'All (' + (qCount + bCount + gCount + kCount) + ')'],
         ['quran', 'Quran (' + qCount + ')'],
         ['bible', 'Bible (' + bCount + ')'],
-        ['gita', 'Gita (' + gCount + ')']
+        ['gita', 'Gita (' + gCount + ')'],
+        ['thirukkural', 'Thirukkural (' + kCount + ')']
       ];
       let langBar = '';
       if (state.scriptureFilter === 'quran') {
@@ -4522,6 +4805,14 @@
             '<span class="vp-lang-label">Audio:</span>' +
             Object.entries(GITA_LANG_LABELS).map(([k, lbl]) =>
               '<button type="button" class="vp-pill vp-pill--sm' + (state.gitaAudioLang === k ? ' is-active' : '') + '" data-scripture-audio="gita:' + k + '">' + lbl + '</button>'
+            ).join('') +
+          '</div>';
+      } else if (state.scriptureFilter === 'thirukkural') {
+        langBar =
+          '<div class="vp-lang-bar" role="group" aria-label="Thirukkural listen language">' +
+            '<span class="vp-lang-label">Listen:</span>' +
+            Object.entries(KURAL_LANG_LABELS).map(([k, lbl]) =>
+              '<button type="button" class="vp-pill vp-pill--sm' + ((state.kuralLangMode || 'both') === k ? ' is-active' : '') + '" data-scripture-audio="thirukkural:' + k + '">' + lbl + '</button>'
             ).join('') +
           '</div>';
       }
@@ -5383,6 +5674,7 @@
     root.querySelectorAll('[data-row-idx]').forEach((row) => {
       row.addEventListener('click', () => {
         const item = state.visibleItems[Number(row.dataset.rowIdx)];
+        if (item?.scriptureRef?.tradition === 'thirukkural') { openScriptureReader('thirukkural', item.scriptureRef.num); return; }
         activateItem(item);
       });
       row.addEventListener('keydown', (ev) => {
