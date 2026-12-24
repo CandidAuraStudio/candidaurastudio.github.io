@@ -293,7 +293,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
 
       // Scriptures: Quran (114), Bible (50), Gita (18) + inline reader
       await page.locator('.vp-sidebar [data-nav="scriptures"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 315);
+      assert.equal(await page.locator('.vp-tr').count(), 341);
       await page.locator('[data-filter-type="scripture"][data-filter-val="quran"]').click();
       assert.equal(await page.locator('.vp-tr').count(), 114);
       await page.locator('[data-read-scripture="quran:1"]').click();
