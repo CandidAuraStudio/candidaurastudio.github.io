@@ -1,0 +1,11 @@
+name = "heartclear"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+[[r2_buckets]]
+binding = "HC_AUDIO"
+bucket_name = "heartclear-audio"
+
+[[r2_buckets]]
+binding = "HC_REELS"
+bucket_name = "heartclear-reels"

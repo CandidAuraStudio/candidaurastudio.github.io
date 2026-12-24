@@ -1,0 +1,40 @@
+:root {
+  --hc-bg: #0A0C0E;
+  --hc-surface: rgba(255, 255, 255, 0.04);
+  --hc-surface-hover: rgba(255, 255, 255, 0.08);
+  --hc-border: rgba(255, 255, 255, 0.08);
+  --hc-text-primary: #EDEDED;
+  --hc-text-secondary: #9CA3AF;
+  --hc-accent: #C8A97E;
+  --hc-radius-sm: 10px;
+  --hc-radius-md: 16px;
+  --hc-radius-lg: 24px;
+  --hc-font-display: 'Instrument Serif', 'Noto Serif Tamil', Georgia, serif;
+  --hc-font-ui: 'Plus Jakarta Sans', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, sans-serif;
+  --hc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+  background-color: var(--hc-bg);
+  color: var(--hc-text-primary);
+  font-family: var(--hc-font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, .hc-editorial-title {
+  font-family: var(--hc-font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+button, input, select, textarea {
+  font-family: var(--hc-font-ui);
+}
+
+/* Uniform Phosphor Icon alignment */
+i.ph {
+  vertical-align: middle;
+  line-height: 1;
+}
