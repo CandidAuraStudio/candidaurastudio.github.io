@@ -12,9 +12,9 @@
   const NEWS_URL = './news-latest.json?v=366';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=366';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=369';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=366';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=369';
   const GUESTBOOK_KEY = 'hc:guestbook:v1';
   const HC_GRATITUDE_URL = String(window.HC_GRATITUDE_URL || '').trim();
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';

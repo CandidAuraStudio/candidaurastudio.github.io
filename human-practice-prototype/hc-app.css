@@ -836,6 +836,11 @@ html.hc-booting .hc-boot-screen {
   display: none;
 }
 
+/* Hide Reels while Portal is open so it never peeks below the footer (z-index 450 > player 60) */
+body.is-portal-open #vpReelsScreen {
+  display: none;
+}
+
 .vp-portal-head {
   display: flex;
   align-items: center;
@@ -2685,7 +2690,7 @@ html.hc-booting .hc-boot-screen {
   }
 
   .vp-portal-overlay {
-    bottom: calc(var(--vp-player-h) + var(--vp-mobile-nav-h));
+    bottom: calc(var(--vp-player-h) + var(--vp-mobile-nav-h) + env(safe-area-inset-bottom));
     padding: max(16px, env(safe-area-inset-top)) 16px 14px;
   }
 
