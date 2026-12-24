@@ -7,6 +7,7 @@
   const CATALOG_URL = './hc-content-catalog.json?v=366';
   const SCRIPTURES_URL = './hc-scriptures-data.json?v=371';
   const THIRUKKURAL_URL = './hc-thirukkural-data.json?v=371';
+  const BUDDHA_URL = './hc-buddha-data.json?v=374';
   const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=367';
   const CINEMA_URL = './cinema-catalog.json?v=366';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
@@ -79,6 +80,7 @@
     r2Music: null,
     scripturesData: null,
     thirukkuralData: null,
+    buddhaData: null,
     shadowsEn: null,
     shadowsTa: null,
     allItems: [],
@@ -2469,12 +2471,22 @@
     return state.thirukkuralData;
   }
 
+  async function ensureBuddhaLoaded() {
+    if (state.buddhaData) return state.buddhaData;
+    try {
+      const res = await fetch(BUDDHA_URL);
+      if (res.ok) state.buddhaData = await res.json();
+    } catch (_) {}
+    return state.buddhaData;
+  }
+
   async function ensureScripturesLoaded() {
     const jobs = [];
     if (!state.scripturesData) {
       jobs.push(fetch(SCRIPTURES_URL).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) state.scripturesData = j; }).catch(() => {}));
     }
     if (!state.thirukkuralData) jobs.push(ensureThirukkuralLoaded());
+    if (!state.buddhaData) jobs.push(ensureBuddhaLoaded());
     if (jobs.length) await Promise.all(jobs);
     return state.scripturesData;
   }
@@ -2720,6 +2732,20 @@
       }
     }
 
+    const bd = state.buddhaData;
+    if (bd && Array.isArray(bd.chapters)) {
+      for (const ch of bd.chapters) {
+        const durSec = Number(ch.duration) || 0;
+        items.push({
+          id: 'scr-buddha-' + ch.chapter, section: 'scriptures', kind: 'audio', subGroup: 'buddha',
+          title: 'Dhammapada · ' + ch.title,
+          subtitle: 'Buddha (Pāli Canon) · F. Max Müller · LibriVox English Audio',
+          categoryLabel: 'Dhammapada', icon: 'scripture', duration: durSec, durationLabel: durSec ? fmtTime(durSec) : '', url: ch.audioUrl || '',
+          searchText: ['buddha', 'dhammapada', 'pali', 'canon', 'chapter ' + ch.chapter, ch.title, 'muller', 'librivox'].join(' ').toLowerCase()
+        });
+      }
+    }
+
     // 4. Readable Books & Letters (5 obsidian+green standalone readers)
     for (const b of (cat.books || [])) {
       items.push({
@@ -2825,7 +2851,8 @@
         (state.scripturesData.bible?.chapters?.length || 0) +
         (state.scripturesData.gita?.chapters?.length || 0)
       : (cat.scriptures || []).reduce((sum, s) => sum + (s.chaptersCount || 0), 0)) +
-      (state.thirukkuralData?.chapters?.length || 0);
+      (state.thirukkuralData?.chapters?.length || 0) +
+      (state.buddhaData?.chapters?.length || 0);
     const humanChCount = (cat.audiobooks || []).find((a) => a.id === 'ab-human')?.chapters?.length || 28;
     const shadowsAb = (cat.audiobooks || []).find((a) => a.id === 'ab-shadows-of-truth');
     const shadowsEnCount = state.shadowsEn?.chapters?.length || shadowsAb?.chaptersCountEn || 0;
@@ -4867,12 +4894,14 @@
       const bCount = state.scripturesData?.bible?.chapters?.length || 50;
       const gCount = state.scripturesData?.gita?.chapters?.length || 18;
       const kCount = state.thirukkuralData?.chapters?.length || 133;
+      const dCount = state.buddhaData?.chapters?.length || 26;
       const pills = [
-        ['all', 'All (' + (qCount + bCount + gCount + kCount) + ')'],
+        ['all', 'All (' + (qCount + bCount + gCount + kCount + dCount) + ')'],
         ['quran', 'Quran (' + qCount + ')'],
         ['bible', 'Bible (' + bCount + ')'],
         ['gita', 'Gita (' + gCount + ')'],
-        ['thirukkural', 'Thirukkural (' + kCount + ')']
+        ['thirukkural', 'Thirukkural (' + kCount + ')'],
+        ['buddha', 'Buddha (' + dCount + ')']
       ];
       let langBar = '';
       if (state.scriptureFilter === 'quran') {
