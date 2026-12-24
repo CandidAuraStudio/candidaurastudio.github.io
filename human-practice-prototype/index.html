@@ -12,10 +12,10 @@
   <title>HeartClear · VaultPlay</title>
   <link rel="preconnect" href="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev" crossorigin />
   <link rel="dns-prefetch" href="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev" />
-  <link rel="manifest" href="./manifest.webmanifest?v=374" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=374" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=374" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=374" />
+  <link rel="manifest" href="./manifest.webmanifest?v=376" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=376" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=376" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=376" />
   <style id="hc-refresh-first-paint">
     html, body {
       margin: 0;
@@ -59,12 +59,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
-  <link rel="stylesheet" href="./hc-tokens.css?v=375">
+  <link rel="stylesheet" href="./hc-tokens.css?v=376">
 </head>
 <body>
   <!-- First-paint boot splash -->
   <div class="hc-boot-screen" aria-hidden="true">
-    <img class="hc-boot-emblem" src="./icon.svg?v=374" alt="" width="56" height="56" />
+    <img class="hc-boot-emblem" src="./icon.svg?v=376" alt="" width="56" height="56" />
     <div class="hc-boot-title">heartclear</div>
   </div>
   <script id="hcBootSafety">
@@ -76,7 +76,7 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=374"
+    href="./hc-app.css?v=376"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -88,7 +88,7 @@
   <div id="vpLoginGate" class="vp-login-gate" role="dialog" aria-modal="true" aria-labelledby="vpLoginTitle" hidden>
     <div class="vp-login-card">
       <div class="vp-login-emblem-wrap" aria-hidden="true">
-        <img class="vp-login-emblem" src="./icon.svg?v=374" alt="HeartClear" width="68" height="68" />
+        <img class="vp-login-emblem" src="./icon.svg?v=376" alt="HeartClear" width="68" height="68" />
       </div>
       <h1 id="vpLoginTitle" class="vp-login-title">HeartClear</h1>
       <p class="vp-login-sub">Breathwork &middot; Music &middot; Conscious Reels &middot; Scriptures</p>
@@ -210,12 +210,12 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v374">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v376">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
         <div class="vp-brand-mark" aria-hidden="true">
-          <img src="./icon.svg?v=374" alt="" width="30" height="30" />
+          <img src="./icon.svg?v=376" alt="" width="30" height="30" />
         </div>
         <div class="vp-brand-text">
           <strong class="vp-brand-name">HeartClear</strong>
@@ -295,7 +295,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v374</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v376</div>
       </div>
     </aside>
 
@@ -624,7 +624,7 @@
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./hc-app.js?v=374" defer></script>
+  <script src="./hc-app.js?v=376" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
@@ -654,7 +654,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=374', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=376', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }
@@ -696,10 +696,10 @@
       document.body.appendChild(cfScript);
     }
   </script>
-  <script src="./hc-sync.js?v=375" defer></script>
+  <script src="./hc-sync.js?v=376" defer></script>
   <script src="https://unpkg.com/wavesurfer.js@7" defer></script>
-  <script src="./hc-waveform.js?v=375" defer></script>
-  <script src="./hc-reels-polish.js?v=375" defer></script>
-  <script src="./hc-sanctuary.js?v=375" defer></script>
+  <script src="./hc-waveform.js?v=376" defer></script>
+  <script src="./hc-reels-polish.js?v=376" defer></script>
+  <script src="./hc-sanctuary.js?v=376" defer></script>
 </body>
 </html>

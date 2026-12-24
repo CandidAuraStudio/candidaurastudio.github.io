@@ -18,7 +18,9 @@
   document.head.appendChild(style);
 
   function enhanceReels() {
-    const videos = Array.from(document.querySelectorAll('video'));
+    // The main Reels feed (#vpReelsFeed) is fully managed by hc-app.js (watched tracking, autoplay,
+    // preload, replay). Leave it alone so this polish pass never pauses/preloads its slides.
+    const videos = Array.from(document.querySelectorAll('video')).filter((v) => !v.closest('#vpReelsFeed'));
     if (!videos.length) return;
 
     const io = new IntersectionObserver((entries) => {

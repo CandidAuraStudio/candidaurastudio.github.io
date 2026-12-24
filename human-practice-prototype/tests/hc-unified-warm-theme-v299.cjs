@@ -90,12 +90,12 @@ assert.match(manifest, /"purpose":\s*"maskable"/);
 assert.equal(manifest.trim(), manifestJson.trim(), 'manifest.json and manifest.webmanifest must stay in sync');
 assert.ok(fs.existsSync(path.join(root, 'apple-touch-icon.png')), 'apple-touch-icon.png must exist');
 assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskable-512.png must exist');
-assert.match(html, /href="\.\/apple-touch-icon\.png\?v=374"/);
+assert.match(html, /href="\.\/apple-touch-icon\.png\?v=376"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
 // 6. Consolidated runtime & Service Worker v358 auto-update contract (Background-Tab Auto-Next Fix)
-assert.match(html, /href="\.\/hc-app\.css\?v=374"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=374"/);
+assert.match(html, /href="\.\/hc-app\.css\?v=376"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=376"/);
 assert.match(html, /HC_CF_ANALYTICS_TOKEN/);
 assert.match(html, /vpShareTrackBtn/);
 assert.match(js, /HC_GRATITUDE_URL/);
@@ -146,24 +146,24 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '374', 'App shell version must be 374');
+assert.equal(shell[1], '376', 'App shell version must be 376');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v374/);
-assert.match(sw, /const APP_CACHE='heartclear-v374-vaultplay'/);
+assert.match(html, /HeartClear · HC v376/);
+assert.match(sw, /const APP_CACHE='heartclear-v376-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=374'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=374'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=374'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=374'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=374'/);
-assert.match(sw, /'\.\/reels-catalog\.json\?v=374'/);
-assert.match(sw, /'\.\/reels-sources\.json\?v=374'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=374'/);
-assert.match(sw, /'\.\/cinema-catalog\.json\?v=374'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=374'/);
-assert.match(sw, /'\.\/news-sources\.json\?v=374'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=376'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=376'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=376'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=376'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=376'/);
+assert.match(sw, /'\.\/reels-catalog\.json\?v=376'/);
+assert.match(sw, /'\.\/reels-sources\.json\?v=376'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=376'/);
+assert.match(sw, /'\.\/cinema-catalog\.json\?v=376'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=376'/);
+assert.match(sw, /'\.\/news-sources\.json\?v=376'/);
 
 // 6a-2. Zero-storage RSS Reels Hub catalog verification (balanced EN+TA, <=3 per channel, 0 blocked/diet, 0 MB R2)
 const reelsHub = JSON.parse(read('reels-catalog.json'));
@@ -276,7 +276,7 @@ assert.equal(scripturesData.quran.surahs.length, 114);
 assert.equal(scripturesData.bible.chapters.length, 50);
 assert.equal(scripturesData.gita.chapters.length, 18);
 assert.ok(scripturesData.gita.lessons.length >= 4);
-assert.match(sw, /'\.\/hc-thirukkural-data\.json\?v=374'/);
+assert.match(sw, /'\.\/hc-thirukkural-data\.json\?v=376'/);
 const thirukkuralData = JSON.parse(read('hc-thirukkural-data.json'));
 assert.equal(thirukkuralData.totalCouplets, 1330);
 assert.equal(thirukkuralData.totalChapters, 133);

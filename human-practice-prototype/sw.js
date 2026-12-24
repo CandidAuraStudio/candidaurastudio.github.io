@@ -1,34 +1,34 @@
-const APP_CACHE='heartclear-v375-vaultplay';
+const APP_CACHE='heartclear-v376-vaultplay';
 const MEDIA_CACHE='heartclear-media-v1';
 
 const PRECACHE_ASSETS=[
-  './hc-tokens.css?v=375',
-  './hc-sync.js?v=375',
-  './hc-waveform.js?v=375',
-  './hc-reels-polish.js?v=375',
-  './hc-sanctuary.js?v=375',
-  './hc-open-archive-catalog.json?v=375',
-  './hc-app.css?v=374',
-  './hc-app.js?v=374',
-  './hc-content-catalog.json?v=374',
-  './hc-r2-music-manifest.json?v=374',
-  './hc-reels-direct-sources-v1.json?v=374',
-  './reels-catalog.json?v=374',
-  './reels-sources.json?v=374',
-  './hc-scriptures-data.json?v=374',
-  './hc-thirukkural-data.json?v=374',
-  './hc-buddha-data.json?v=374',
-  './cinema-catalog.json?v=374',
-  './news-latest.json?v=374',
-  './news-sources.json?v=374',
-  './watch-catalog.json?v=374',
-  './manifest.webmanifest?v=374',
-  './manifest.json?v=374',
-  './icon.svg?v=374',
-  './icon-192.png?v=374',
-  './icon-512.png?v=374',
-  './icon-maskable-512.png?v=374',
-  './apple-touch-icon.png?v=374',
+  './hc-tokens.css?v=376',
+  './hc-sync.js?v=376',
+  './hc-waveform.js?v=376',
+  './hc-reels-polish.js?v=376',
+  './hc-sanctuary.js?v=376',
+  './hc-open-archive-catalog.json?v=376',
+  './hc-app.css?v=376',
+  './hc-app.js?v=376',
+  './hc-content-catalog.json?v=376',
+  './hc-r2-music-manifest.json?v=376',
+  './hc-reels-direct-sources-v1.json?v=376',
+  './reels-catalog.json?v=376',
+  './reels-sources.json?v=376',
+  './hc-scriptures-data.json?v=376',
+  './hc-thirukkural-data.json?v=376',
+  './hc-buddha-data.json?v=376',
+  './cinema-catalog.json?v=376',
+  './news-latest.json?v=376',
+  './news-sources.json?v=376',
+  './watch-catalog.json?v=376',
+  './manifest.webmanifest?v=376',
+  './manifest.json?v=376',
+  './icon.svg?v=376',
+  './icon-192.png?v=376',
+  './icon-512.png?v=376',
+  './icon-maskable-512.png?v=376',
+  './apple-touch-icon.png?v=376',
   './hc-shadows-audiobook-en.json',
   './hc-shadows-audiobook-ta.json',
   './books/human-when-you-are-alone.html',
@@ -54,6 +54,14 @@ function isCoreAppShellRequest(requestUrl){
     const rel=target.pathname.slice(scope.pathname.length);
     if(rel.startsWith('media/') || rel==='sw.js')return false;
     return rel==='' || /\.(html|js|css|json|webmanifest|svg|png|jpe?g)$/i.test(rel);
+  }catch(_){return false}
+}
+
+const MUTABLE_CATALOGS=/\/(reels-catalog|reels-sources|news-latest|news-sources|cinema-catalog|watch-catalog|hc-content-catalog|hc-r2-music-manifest|hc-reels-direct-sources-v1|hc-open-archive-catalog)\.json$/i;
+function isMutableCatalogRequest(requestUrl){
+  try{
+    const target=new URL(requestUrl);
+    return target.origin===new URL(self.registration.scope).origin && MUTABLE_CATALOGS.test(target.pathname);
   }catch(_){return false}
 }
 
@@ -200,6 +208,25 @@ self.addEventListener('fetch',event=>{
     if(saved){
       const mediaResponse=await cachedMediaResponse(request,saved);
       if(mediaResponse)return mediaResponse;
+    }
+
+    // Mutable catalogs (daily RSS reels, news, cinema, watch): always network-first, cache fallback
+    // that ignores the ?v= query so offline use never depends on a stale version string.
+    if(isMutableCatalogRequest(request.url)){
+      try{
+        const fresh=await fetch(request,{cache:'no-store'});
+        if(fresh.ok){
+          try{const cache=await caches.open(APP_CACHE);await cache.put(request,fresh.clone());}catch(_){}
+        }
+        return fresh;
+      }catch(_){
+        try{
+          const appCache=await caches.open(APP_CACHE);
+          const hit=(await appCache.match(request))||(await appCache.match(request,{ignoreSearch:true}));
+          if(hit)return hit;
+        }catch(_){}
+        return (await caches.match(request,{ignoreSearch:true})) || new Response('',{status:504});
+      }
     }
 
     const coreShell=isCoreAppShellRequest(request.url);

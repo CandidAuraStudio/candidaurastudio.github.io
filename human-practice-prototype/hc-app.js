@@ -14,12 +14,14 @@
   const NEWS_URL = './news-latest.json?v=366';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=369';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=376';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
   const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=369';
   const GUESTBOOK_KEY = 'hc:guestbook:v1';
   const HC_GRATITUDE_URL = String(window.HC_GRATITUDE_URL || '').trim();
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
+  const WATCHED_REELS_RESET_KEY = 'hc:watchedReelsResetAt:v1';
+  const reelsShownThisSession = new Set();
   const SAVED_REELS_KEY = 'hc:savedReels:v1';
   const AUDIUS_API_BASE = 'https://api.audius.co/v1';
   const MEDIA_CACHE_NAME = 'heartclear-media-v1';
@@ -5334,6 +5336,7 @@
       ['Identity & The Human Mind', 'Identity & The Human Mind'],
       ['Deep Inquiry & Consciousness', 'Deep Inquiry & Consciousness'],
       ['Time, Love & Human Stories', 'Time, Love & Human Stories'],
+      ['Sufi & Qawwali', 'Sufi & Qawwali'],
       ['watchlist', 'My Watchlist (' + wlCount + ')']
     ];
 
@@ -5374,7 +5377,7 @@
             ? ('https://i.ytimg.com/vi/' + encodeURIComponent(f.youtubeId) + '/hqdefault.jpg')
             : '');
           const inWl = Boolean(state.cinemaState.watchlist[f.id]);
-          const langLabel = f.language === 'ta' ? 'தமிழ்' : 'EN';
+          const langLabel = f.language === 'ta' ? 'தமிழ்' : ({ pa: 'ਪੰਜਾਬੀ', ur: 'اردو', hi: 'हिन्दी' }[f.language] || 'EN');
           const metaLine = [f.director || f.channel, f.year ? String(f.year) : '', f.durationMin ? (f.durationMin + ' min') : ''].filter(Boolean).join(' · ');
 
           return (
@@ -5825,6 +5828,7 @@
     try {
       window.localStorage.setItem(WATCHED_REELS_KEY, JSON.stringify(Array.from(new Set(ids))));
     } catch (_) {}
+    try { window.dispatchEvent(new CustomEvent('hc:watchedReelsChanged')); } catch (_) {}
   }
 
   function markReelWatched(reelId) {
@@ -5838,8 +5842,11 @@
 
   function clearWatchedReels() {
     try {
+      // Explicit user reset only: record the reset time so cloud sync cannot resurrect old watched IDs.
+      window.localStorage.setItem(WATCHED_REELS_RESET_KEY, String(Date.now()));
       window.localStorage.removeItem(WATCHED_REELS_KEY);
     } catch (_) {}
+    try { window.dispatchEvent(new CustomEvent('hc:watchedReelsChanged')); } catch (_) {}
   }
 
   function shuffleArray(list) {
@@ -6152,6 +6159,7 @@
             category: r.topic || r.category || 'consciousness',
             language: r.language === 'ta' ? 'ta' : 'en',
             thumbnail: r.thumbnail || ('https://i.ytimg.com/vi/' + r.youtubeId + '/hqdefault.jpg'),
+            published: r.published || '',
             sourceType: 'youtube'
           })).filter((r) => r.youtubeId);
         }
@@ -6268,6 +6276,7 @@
     if (slideEl.dataset.caughtUp === '1') return;
 
     const reelId = slideEl.dataset.reelId || '';
+    if (reelId) reelsShownThisSession.add(reelId);
     const ytId = slideEl.dataset.ytId || '';
     const slot = slideEl.querySelector('.vp-reel-iframe-slot');
 
@@ -6420,6 +6429,22 @@
       return;
     }
 
+  function orderReelsFreshFirst(list) {
+    // Fresh RSS items (published within 3 days of the newest unseen item) lead, then everything else;
+    // reels already shown this session sink within each tier. Diversity shuffling is kept inside each tier.
+    const seen = new Set();
+    const uniq = (list || []).filter((r) => r && r.id && !seen.has(r.id) && seen.add(r.id));
+    const ts = (r) => { const t = Date.parse(r.published || ''); return Number.isFinite(t) ? t : 0; };
+    const newest = uniq.reduce((m, r) => Math.max(m, ts(r)), 0);
+    const cutoff = newest ? newest - 3 * 86400000 : 0;
+    const tiers = [[], [], [], []];
+    for (const r of uniq) {
+      const fresh = cutoff && ts(r) >= cutoff;
+      tiers[(fresh ? 0 : 2) + (reelsShownThisSession.has(r.id) ? 1 : 0)].push(r);
+    }
+    return tiers.flatMap((t) => diversityShuffleReels(t));
+  }
+
   function diversityShuffleReels(list) {
     // True randomized Fisher-Yates category & channel interleaved shuffle: never starts in deterministic order
     // and avoids repeating either the same category or same creator back-to-back.
@@ -6451,11 +6476,9 @@
 
     const watchedSet = new Set(readWatchedReels());
     let unwatched = matching.filter((r) => !watchedSet.has(r.id));
-    if (!unwatched.length && matching.length) {
-      clearWatchedReels();
-      unwatched = matching.slice();
-    }
-    state.reelsQueue = diversityShuffleReels(unwatched);
+    // Never auto-clear watched history: when nothing is unwatched, the "All caught up" card
+    // offers an explicit reset/replay button instead.
+    state.reelsQueue = orderReelsFreshFirst(unwatched);
     state.reelsActiveIdx = 0;
 
     renderReelsDynamicFilterBar();
@@ -6518,7 +6541,7 @@
             ? 'You reached the end of your unwatched conscious reels (' + matching.length + ' in this view).'
             : 'You have watched all ' + matching.length + ' conscious reels in this view.') + '</p>' +
           '<div class="vp-reel-caught-actions">' +
-            '<button type="button" class="vp-play-all-btn" id="vpReelsReplayAllBtn">All caught up &mdash; Replay all</button>' +
+            '<button type="button" class="vp-play-all-btn" id="vpReelsReplayAllBtn">Reset watched &amp; replay all</button>' +
             '<button type="button" class="vp-action-btn" id="vpReelsCaughtPortalBtn">Back to Portal</button>' +
           '</div>' +
         '</div>' +
@@ -6553,8 +6576,9 @@
             const nextSlide = feed.querySelector('.vp-reel-slide[data-reel-idx="' + nextIdx + '"]');
             if (nextSlide) nextSlide.scrollIntoView({ behavior: 'smooth' });
           } else {
-            clearWatchedReels();
-            renderReelsFeed();
+            // End of queue: glide to the calm "All caught up" card; history is only reset by the user.
+            const doneSlide = feed.querySelector('.vp-reel-slide[data-caught-up="1"]');
+            if (doneSlide) doneSlide.scrollIntoView({ behavior: 'smooth' });
           }
         });
       }
