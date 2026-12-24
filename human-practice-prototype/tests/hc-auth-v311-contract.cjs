@@ -138,18 +138,23 @@ for (const forbidden of [
 }
 
 for (const mp3File of [
-  'media/meditations/edition-08-energy-breathwork-routine.mp3',
-  'media/meditations/edition-09-quiet-ego-mind-432hz.mp3',
-  'media/meditations/edition-10-long-retention-breathwork.mp3',
-  'media/meditations/edition-11-psychedelic-dmt-breathwork.mp3',
-  'media/meditations/edition-12-ancient-technique-breathwork.mp3',
-  'media/meditations/edition-13-manifest-elevated-emotions.mp3',
-  'media/meditations/edition-14-gentle-breathwork-journey.mp3',
-  'media/meditations/edition-15-rewire-subconscious-journey.mp3'
+  'media/meditations/edition-08-energy-breathwork-routine.mp3'
 ]) {
   const fullMp3 = path.join(appRoot, mp3File);
   assert(fs.existsSync(fullMp3) && fs.statSync(fullMp3).size > 100000, 'Expected mastered MP3 file on disk: ' + mp3File);
   assert(authJs.includes('./' + mp3File), 'hc-auth-v311.js must wire ./' + mp3File);
+}
+
+for (const r2Url of [
+  'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-09-quiet-ego-mind-432hz.mp3',
+  'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-10-long-retention-breathwork.mp3',
+  'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-11-psychedelic-dmt-breathwork.mp3',
+  'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-12-ancient-technique-breathwork.mp3',
+  'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-13-manifest-elevated-emotions.mp3',
+  'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-14-gentle-breathwork-journey.mp3',
+  'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-15-rewire-subconscious-journey.mp3'
+]) {
+  assert(authJs.includes(r2Url), 'hc-auth-v311.js must wire R2 URL: ' + r2Url);
 }
 
 for (const cssMarker of [

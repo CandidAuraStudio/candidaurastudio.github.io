@@ -15,8 +15,8 @@ let current='all';
 const R2_AWAKENING_BASE='https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/awakening-videos/';
 const guided=[
  ['wake','Deep Wake Up','10 min · guided audio','./media/HeartClear_Organic_Bansuri_10min_96k.m4a',600],
- ['noon','Noon Reset','60 min · guided audio','./media/meditations/edition-15-rewire-subconscious-journey.mp3',3600],
- ['evening','Evening Release','25 min · guided audio','./media/meditations/edition-14-gentle-breathwork-journey.mp3',1508],
+ ['noon','Noon Reset','60 min · guided audio','https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-15-rewire-subconscious-journey.mp3',3600],
+ ['evening','Evening Release','25 min · guided audio','https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork/edition-14-gentle-breathwork-journey.mp3',1508],
  ['sleep','Deep Sleep','18 min · guided audio','./media/meditations/om-ambient-432hz-18min.mp3',1080],
  ['kundalini-500','Kundalini Explained by a 500-Year-Old Yoga Book','13:36 · Awakening audio',R2_AWAKENING_BASE+'kundalini-500-year-yoga-book.mp3',816],
  ['favorite-med-65','Favorite Deep Meditation (65 min)','64:37 · Guided meditation audio',R2_AWAKENING_BASE+'favorite-meditation-65min.mp3',3877]

@@ -307,7 +307,7 @@ const assert = require('node:assert/strict');
 
     const saved=await page.evaluate(async()=>{
       await navigator.serviceWorker.ready;
-      const url='./media/cc0-nature/fire_original.mp3';
+      const url='./media/cc0-nature/fire_96k.m4a';
       await saveOfflineUrl(url);
       return await cacheHas(url);
     });
@@ -315,7 +315,7 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:15000});
     await context.setOffline(true);
     const partial=await page.evaluate(async()=>{
-      const r=await fetch('./media/cc0-nature/fire_original.mp3',{headers:{Range:'bytes=100-999'}});
+      const r=await fetch('./media/cc0-nature/fire_96k.m4a',{headers:{Range:'bytes=100-999'}});
       return {status:r.status,count:(await r.arrayBuffer()).byteLength,range:r.headers.get('Content-Range')};
     });
     assert.equal(partial.status,206,'Saved audio should answer byte range while offline');
