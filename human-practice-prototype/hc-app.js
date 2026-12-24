@@ -1163,10 +1163,62 @@
   const nextPrewarmEl = new Audio();
   nextPrewarmEl.preload = 'metadata';
   audioEl.preload = 'metadata';
+  // Hosts confirmed without Access-Control-Allow-Origin for candidaurastudio.github.io (2026-12-24 probe).
+  // Loaded without crossOrigin while Web Audio is not latched so native streaming & seeking work.
+  const NON_CORS_AUDIO_HOSTS = new Set([
+    'cdn.islamic.network',
+    'ebible.org',
+    'ramakrishnamath.in',
+    'bhagavadgitaclass.com'
+  ]);
+
+  function isNonCorsAudioSrc(src) {
+    if (!src || src.startsWith('blob:') || src.startsWith('data:')) return false;
+    try {
+      const u = new URL(src, window.location.href);
+      if (u.origin === window.location.origin) return false;
+      return NON_CORS_AUDIO_HOSTS.has(u.hostname.toLowerCase());
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyAudioCorsMode(el, src, forceAnonymous) {
+    if (!el) return;
+    try {
+      if (forceAnonymous || !isNonCorsAudioSrc(src)) {
+        el.crossOrigin = 'anonymous';
+      } else {
+        el.crossOrigin = null;
+        el.removeAttribute('crossorigin');
+      }
+    } catch (_) {}
+  }
+
+  let hcAudioNoticeTimer = null;
+  function showAudioNotice(msg) {
+    if (!msg || typeof document === 'undefined' || !document.body) return;
+    let el = document.getElementById('hcAudioNotice');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'hcAudioNotice';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.style.cssText = 'position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(92vw,420px);padding:10px 14px;border-radius:12px;background:var(--vp-surface,#121518);border:1px solid var(--vp-border-solid,#242B32);color:var(--vp-text,#FFFFFF);font-size:13px;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.45);z-index:9999;pointer-events:none;';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.hidden = false;
+    if (hcAudioNoticeTimer) clearTimeout(hcAudioNoticeTimer);
+    hcAudioNoticeTimer = setTimeout(() => {
+      if (el) el.hidden = true;
+    }, 5500);
+  }
+
   try {
-    audioEl.crossOrigin = 'anonymous';
+    // Keep xfadeEl anonymous because it attaches to Web Audio (music-only crossfade).
+    // audioEl and nextPrewarmEl set crossOrigin per track right before assigning src.
     xfadeEl.crossOrigin = 'anonymous';
-    nextPrewarmEl.crossOrigin = 'anonymous';
   } catch (_) {}
 
   function prewarmNextTrackMetadata() {
@@ -1177,6 +1229,7 @@
     const offlineRec = state.offlineIdbMap.get(next.id);
     const nextSrc = next.localBlobUrl || offlineRec?.audioBlobUrl || next.url;
     if (nextSrc && nextPrewarmEl.src !== nextSrc) {
+      applyAudioCorsMode(nextPrewarmEl, nextSrc, false);
       nextPrewarmEl.src = nextSrc;
     }
   }
@@ -1271,8 +1324,14 @@
       try { localStorage.setItem(EQ_PRESET_KEY, key); } catch (_) {}
     }
     const p = EQ_PRESETS[key];
+    const activeSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
+    const activeNonCors = !audioGraph.ready && isNonCorsAudioSrc(activeSrc);
     if (key !== 'flat' && !audioGraph.ready) {
-      ensureAudioGraph();
+      if (activeNonCors) {
+        showAudioNotice('EQ saved for the next compatible track. This scripture host plays in direct mode.');
+      } else {
+        ensureAudioGraph();
+      }
     }
     if (audioGraph.ready && audioGraph.ctx) {
       const now = audioGraph.ctx.currentTime;
@@ -1307,7 +1366,10 @@
       updateAudioToolsUI();
       return;
     }
-    ensureAudioGraph();
+    const activeSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
+    if (!isNonCorsAudioSrc(activeSrc)) {
+      ensureAudioGraph();
+    }
     restoreMasterGain();
     state.sleepTotalSec = m * 60;
     state.sleepEndsAt = Date.now() + state.sleepTotalSec * 1000;
@@ -1436,9 +1498,12 @@
      ========================= */
   function playAudioTrack(track, queueList, opts) {
     if (!track || (!track.url && !track.localBlobUrl)) return;
-    // Keep audioEl on the native OS media pipeline when EQ is flat so Safari/Chrome never suspend
-    // AudioContext in background tabs during auto-next. Only engage Web Audio when non-flat EQ is active.
-    if (state.eqPreset !== 'flat' || audioGraph.ready) {
+    const preOfflineRec = state.offlineIdbMap.get(track.id);
+    const targetSrc = track.localBlobUrl || preOfflineRec?.audioBlobUrl || track.url;
+    const targetNonCors = isNonCorsAudioSrc(targetSrc);
+    // Keep audioEl on the native OS media pipeline when EQ is flat (or for non-CORS hosts) so Safari/Chrome
+    // never suspend AudioContext in background tabs or silence untainted cross-origin streams.
+    if ((!targetNonCors && state.eqPreset !== 'flat') || audioGraph.ready) {
       ensureAudioGraph();
     }
     if (!state.sleepEndsAt) restoreMasterGain();
@@ -1482,10 +1547,14 @@
     cancelActiveCrossfade();
     if (!sameSrc) {
       state.pendingResumeSec = Number.isFinite(resumeTarget) && resumeTarget > 0 ? resumeTarget : null;
+      applyAudioCorsMode(audioEl, playbackSrc, audioGraph.ready);
       audioEl.src = playbackSrc;
       audioEl.playbackRate = SPEEDS[state.speedIndex];
     } else if (Number.isFinite(opts?.seekTo)) {
       try { audioEl.currentTime = opts.seekTo; } catch (_) {}
+    }
+    if (audioGraph.ready && targetNonCors) {
+      showAudioNotice('This scripture host needs direct playback. Set EQ to Flat and reload this tab to listen.');
     }
 
     const playPromise = audioEl.play();
@@ -1865,6 +1934,18 @@
     }
     updatePlayerUI();
     updateMediaSessionPositionState();
+  });
+  audioEl.addEventListener('error', () => {
+    if (!state.currentTrack || !audioEl.getAttribute('src')) return;
+    const curSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
+    if (audioGraph.ready && isNonCorsAudioSrc(curSrc)) {
+      showAudioNotice('This scripture host needs direct playback. Set EQ to Flat and reload this tab to listen.');
+    } else {
+      showAudioNotice('Could not load this audio stream. Check connection or try another language.');
+    }
+    updatePlayerUI();
+    highlightActiveRows();
+    updateMediaSessionPlaybackState();
   });
   audioEl.addEventListener('play', () => {
     pauseAllExcept(audioEl);
@@ -6906,7 +6987,6 @@
     });
     document.querySelectorAll('[data-eq-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        ensureAudioGraph();
         applyEqPreset(btn.dataset.eqPreset, true);
       });
     });
