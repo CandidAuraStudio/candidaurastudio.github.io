@@ -1,0 +1,36 @@
+name: Refresh Open-Feed Playlist Manifest (Daily)
+
+on:
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-playlists:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh playlists-feed.json (metadata only)
+        run: python3 human-practice-prototype/scripts/refresh_playlists.py
+
+      - name: Commit and push updated playlists-feed.json if changed
+        run: |
+          if git diff --quiet human-practice-prototype/playlists-feed.json; then
+            echo "No playlist changes found; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add human-practice-prototype/playlists-feed.json
+          git commit -m "chore(playlists): daily open-feed manifest refresh"
+          git push
