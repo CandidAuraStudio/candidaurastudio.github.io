@@ -5,8 +5,8 @@
   window.__hcVaultPlayAppLoaded = true;
 
   const CATALOG_URL = './hc-content-catalog.json?v=366';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=370';
-  const THIRUKKURAL_URL = './hc-thirukkural-data.json?v=370';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=371';
+  const THIRUKKURAL_URL = './hc-thirukkural-data.json?v=371';
   const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=367';
   const CINEMA_URL = './cinema-catalog.json?v=366';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
@@ -2010,7 +2010,7 @@
     box.hidden = false;
     if (prevBtn) { prevBtn.disabled = chNum <= 1; prevBtn.onclick = () => openScriptureReader(tradition, chNum - 1, activeMode); }
     if (nextBtn) { nextBtn.disabled = chNum >= maxNum; nextBtn.onclick = () => openScriptureReader(tradition, chNum + 1, activeMode); }
-    if (playBtn) { playBtn.onclick = () => (tradition === 'thirukkural' ? toggleKuralTts(chNum, activeMode) : playScriptureItem(tradition, chNum)); }
+    if (playBtn) { playBtn.onclick = () => ((tradition === 'thirukkural' && !state.thirukkuralData?.chapters?.[chNum - 1]?.audioUrl) ? toggleKuralTts(chNum, activeMode) : playScriptureItem(tradition, chNum)); }
 
     if (tradition === 'thirukkural') {
       if (!state.thirukkuralData) {
@@ -2043,16 +2043,27 @@
           ).join('') +
         '</div>' +
         '<div class="vp-reader-tts-bar">' +
-          '<span class="vp-reader-label">Speed:</span>' +
+          (ch.audioUrl
+            ? '<button type="button" class="vp-play-all-btn" id="vpKuralHumanPlayBtn">Play Tamil Audio' + (ch.audioDuration ? ' (' + fmtTime(ch.audioDuration) + ')' : '') + '</button>' +
+              '<button type="button" class="vp-action-btn vp-save-btn' + (isSavedOffline(ch.audioUrl, 'scr-kural-' + ch.n) ? ' is-saved' : '') + '" id="vpKuralSaveBtn" data-offline-id="scr-kural-' + ch.n + '" data-offline-url="' + esc(ch.audioUrl) + '">' + (isSavedOffline(ch.audioUrl, 'scr-kural-' + ch.n) ? 'Saved Offline ✓' : 'Save Offline') + '</button>'
+            : '') +
+          '<button type="button" class="vp-action-btn" id="vpKuralTtsBtn">Device Read-Aloud</button>' +
+          '<span class="vp-reader-label">TTS Speed:</span>' +
           KURAL_RATES.map((r) =>
             '<button type="button" class="vp-pill vp-pill--sm' + (Number(state.kuralTtsRate) === r ? ' is-active' : '') + '" data-kural-rate="' + r + '">' + r + '×</button>'
           ).join('') +
           '<button type="button" class="vp-action-btn" id="vpKuralStopBtn">Stop</button>' +
           '<select id="vpKuralChapterSelect" class="vp-reader-select" aria-label="Jump to Thirukkural chapter">' + secGroups + '</select>' +
         '</div>' +
-        '<div id="vpKuralTtsStatus" class="vp-kural-tts-status" role="status" aria-live="polite">Tap Listen to hear this chapter read aloud (device voice · works offline).</div>';
+        '<div id="vpKuralTtsStatus" class="vp-kural-tts-status" role="status" aria-live="polite">Tap Listen / Play Tamil Audio for the full human Tamil recording (LibriVox), or Device Read-Aloud for EN/TA text-to-speech.</div>';
 
       wireReaderControls(ctrlEl);
+      ctrlEl.querySelector('#vpKuralHumanPlayBtn')?.addEventListener('click', () => playScriptureItem('thirukkural', chNum));
+      ctrlEl.querySelector('#vpKuralSaveBtn')?.addEventListener('click', () => {
+        const it = state.allItems.find((x) => x.id === 'scr-kural-' + chNum);
+        if (it) toggleSaveOffline(it);
+      });
+      ctrlEl.querySelector('#vpKuralTtsBtn')?.addEventListener('click', () => toggleKuralTts(chNum, activeMode));
       ctrlEl.querySelectorAll('[data-kural-rate]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.kuralTtsRate = Number(btn.dataset.kuralRate) || 0.95;
@@ -2086,7 +2097,7 @@
             '</article>'
           )).join('') +
         '</div>' +
-        '<div class="vp-reader-foot">Source: tk120404/thirukkural dataset (modern Tamil commentaries mv/sp/mk omitted). Verify individual English translation attributions before commercial release.</div>';
+        '<div class="vp-reader-foot">Human Tamil audio: LibriVox (tiruvalluva_1807_librivox, Public Domain Mark 1.0 · Internet Archive). Text: tk120404/thirukkural (modern Tamil commentaries mv/sp/mk omitted). Verify English translation attributions before commercial release.</div>';
 
       bodyEl.querySelectorAll('[data-kural-play-idx]').forEach((btn) => {
         btn.addEventListener('click', () => { toggleKuralTts(chNum, activeMode, Number(btn.dataset.kuralPlayIdx) || 0); });
@@ -2618,10 +2629,10 @@
       for (const ch of td.chapters) {
         const kText = (td.kurals || []).slice(ch.start - 1, ch.end).map((k) => k.n + ' ' + k.l1 + ' ' + k.l2 + ' ' + k.en).join(' ');
         items.push({
-          id: 'scr-kural-' + ch.n, section: 'scriptures', kind: 'scripture-tts', subGroup: 'thirukkural',
+          id: 'scr-kural-' + ch.n, section: 'scriptures', kind: ch.audioUrl ? 'audio' : 'scripture-tts', subGroup: 'thirukkural',
           title: 'Kural Ch ' + ch.n + ' · ' + ch.ta + ' — ' + ch.en,
-          subtitle: ch.sectionTa + ' · ' + ch.sectionEn + ' · ' + ch.groupEn + ' · Kurals ' + ch.start + '–' + ch.end + ' · ' + kModeLabel + ' Read & Listen',
-          categoryLabel: 'Thirukkural', icon: 'scripture', duration: 0, durationLabel: ch.start + '–' + ch.end, url: '',
+          subtitle: ch.sectionTa + ' · ' + ch.sectionEn + ' · ' + ch.groupEn + ' · Kurals ' + ch.start + '–' + ch.end + (ch.audioUrl ? ' · Human Tamil Audio · ' + kModeLabel : ' · ' + kModeLabel + ' Read & Listen'),
+          categoryLabel: 'Thirukkural', icon: 'scripture', duration: Number(ch.audioDuration) || 0, durationLabel: ch.audioDuration ? fmtTime(ch.audioDuration) : (ch.start + '–' + ch.end), url: ch.audioUrl || '',
           scriptureRef: { tradition: 'thirukkural', num: ch.n },
           searchText: ['thirukkural', 'tirukkural', 'kural', 'திருக்குறள்', 'குறள்', 'chapter ' + ch.n, ch.ta, ch.en, ch.tr, ch.sectionTa, ch.sectionEn, ch.groupTa, ch.groupEn, ch.start + '-' + ch.end, kText].join(' ').toLowerCase()
         });
@@ -4810,7 +4821,7 @@
       } else if (state.scriptureFilter === 'thirukkural') {
         langBar =
           '<div class="vp-lang-bar" role="group" aria-label="Thirukkural listen language">' +
-            '<span class="vp-lang-label">Listen:</span>' +
+            '<span class="vp-lang-label">Human Tamil Audio (133 ch) · Text:</span>' +
             Object.entries(KURAL_LANG_LABELS).map(([k, lbl]) =>
               '<button type="button" class="vp-pill vp-pill--sm' + ((state.kuralLangMode || 'both') === k ? ' is-active' : '') + '" data-scripture-audio="thirukkural:' + k + '">' + lbl + '</button>'
             ).join('') +
@@ -5674,7 +5685,6 @@
     root.querySelectorAll('[data-row-idx]').forEach((row) => {
       row.addEventListener('click', () => {
         const item = state.visibleItems[Number(row.dataset.rowIdx)];
-        if (item?.scriptureRef?.tradition === 'thirukkural') { openScriptureReader('thirukkural', item.scriptureRef.num); return; }
         activateItem(item);
       });
       row.addEventListener('keydown', (ev) => {

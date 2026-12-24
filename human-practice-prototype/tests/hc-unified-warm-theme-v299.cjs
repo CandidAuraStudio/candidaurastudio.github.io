@@ -94,8 +94,8 @@ assert.match(html, /href="\.\/apple-touch-icon\.png\?v=330"/);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
 // 6. Consolidated runtime & Service Worker v358 auto-update contract (Background-Tab Auto-Next Fix)
-assert.match(html, /href="\.\/hc-app\.css\?v=370"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=370"/);
+assert.match(html, /href="\.\/hc-app\.css\?v=371"/);
+assert.match(html, /src="\.\/hc-app\.js\?v=371"/);
 assert.match(html, /HC_CF_ANALYTICS_TOKEN/);
 assert.match(html, /vpShareTrackBtn/);
 assert.match(js, /HC_GRATITUDE_URL/);
@@ -146,24 +146,24 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '370', 'App shell version must be 370');
+assert.equal(shell[1], '371', 'App shell version must be 371');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v370/);
-assert.match(sw, /const APP_CACHE='heartclear-v370-vaultplay'/);
+assert.match(html, /HeartClear · HC v371/);
+assert.match(sw, /const APP_CACHE='heartclear-v371-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=370'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=370'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=370'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=370'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=370'/);
-assert.match(sw, /'\.\/reels-catalog\.json\?v=370'/);
-assert.match(sw, /'\.\/reels-sources\.json\?v=370'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=370'/);
-assert.match(sw, /'\.\/cinema-catalog\.json\?v=370'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=370'/);
-assert.match(sw, /'\.\/news-sources\.json\?v=370'/);
+assert.match(sw, /'\.\/hc-app\.css\?v=371'/);
+assert.match(sw, /'\.\/hc-app\.js\?v=371'/);
+assert.match(sw, /'\.\/hc-content-catalog\.json\?v=371'/);
+assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=371'/);
+assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=371'/);
+assert.match(sw, /'\.\/reels-catalog\.json\?v=371'/);
+assert.match(sw, /'\.\/reels-sources\.json\?v=371'/);
+assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=371'/);
+assert.match(sw, /'\.\/cinema-catalog\.json\?v=371'/);
+assert.match(sw, /'\.\/news-latest\.json\?v=371'/);
+assert.match(sw, /'\.\/news-sources\.json\?v=371'/);
 
 // 6a-2. Zero-storage RSS Reels Hub catalog verification (balanced EN+TA, <=3 per channel, 0 blocked/diet, 0 MB R2)
 const reelsHub = JSON.parse(read('reels-catalog.json'));
@@ -276,12 +276,13 @@ assert.equal(scripturesData.quran.surahs.length, 114);
 assert.equal(scripturesData.bible.chapters.length, 50);
 assert.equal(scripturesData.gita.chapters.length, 18);
 assert.ok(scripturesData.gita.lessons.length >= 4);
-assert.match(sw, /'\.\/hc-thirukkural-data\.json\?v=370'/);
+assert.match(sw, /'\.\/hc-thirukkural-data\.json\?v=371'/);
 const thirukkuralData = JSON.parse(read('hc-thirukkural-data.json'));
 assert.equal(thirukkuralData.totalCouplets, 1330);
 assert.equal(thirukkuralData.totalChapters, 133);
 assert.equal(thirukkuralData.kurals.length, 1330);
 assert.equal(thirukkuralData.chapters.length, 133);
 assert.ok(thirukkuralData.kurals.every((k) => !('mv' in k) && !('sp' in k) && !('mk' in k)), 'Modern Tamil commentaries must stay stripped');
+assert.ok(thirukkuralData.chapters.every((c) => typeof c.audioUrl === 'string' && c.audioUrl.startsWith('https://archive.org/download/tiruvalluva_1807_librivox/') && c.audioUrl.endsWith('_64kb.mp3')), 'All 133 Thirukkural chapters must link verified LibriVox 64kb Tamil MP3s');
 
 console.log('PASS: Phase 3 (v331) 100% audio-only obsidian+green theme, Home Routine Cards, Listening History, HeartClear/VaultPlay portal, 28-ch Human audiobook, Sessions 1-10, 12 Nature Sounds, Scriptures & SW auto-update.');
