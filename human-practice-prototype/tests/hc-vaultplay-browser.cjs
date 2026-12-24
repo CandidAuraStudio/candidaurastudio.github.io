@@ -110,7 +110,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
         const musEl = document.querySelector('.vp-sidebar [data-count-for="music"]');
         const abEl = document.querySelector('.vp-sidebar [data-count-for="audiobooks"]');
         const scrEl = document.querySelector('.vp-sidebar [data-count-for="scriptures"]');
-        return allEl && Number(allEl.textContent.trim()) >= 1000 && musEl && Number(musEl.textContent.trim()) >= 640 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 315;
+        return allEl && Number(allEl.textContent.trim()) >= 1000 && musEl && Number(musEl.textContent.trim()) >= 640 && abEl && Number(abEl.textContent.trim()) === 148 && scrEl && Number(scrEl.textContent.trim()) === 341;
       });
 
       // Launch Morning Practice primary routine card -> updates bottom player & Listening History
