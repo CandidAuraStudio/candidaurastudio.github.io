@@ -146,9 +146,9 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '372', 'App shell version must be 372');
+assert.equal(shell[1], '373', 'App shell version must be 373');
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v372/);
+assert.match(html, /HeartClear · HC v373/);
 assert.match(sw, /const APP_CACHE='heartclear-v373-vaultplay'/);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
