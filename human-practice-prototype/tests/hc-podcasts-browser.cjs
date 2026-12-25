@@ -63,16 +63,23 @@ const BASE = 'http://127.0.0.1:8765/human-practice-prototype/';
     // Switch to Tamil tab
     await page.click('[data-filter-type="podcast-lang"][data-filter-val="ta"]');
     const taShowPills = await page.locator('[data-filter-type="podcast-show"]').count();
-    assert.equal(taShowPills, 6, 'Tamil tab should show All Shows + 5 Tamil shows');
+    assert.equal(taShowPills, 6, 'Tamil tab should show All Shows + 5 curated Tamil shows');
     const taTotal = Number(await page.locator('.vp-table').getAttribute('data-total-count'));
     const taRows = await page.locator('.vp-tr').count();
-    assert.equal(taTotal, 50, 'Tamil tab total should be 50 episodes');
+    assert.equal(taTotal, 45, 'Tamil tab total should be 45 curated episodes');
     assert.equal(taRows, 40, 'Tamil tab should initially mount first 40 chunked rows');
 
-    // Filter to a specific Tamil show
-    await page.click('[data-filter-type="podcast-show"][data-filter-val="sbs-tamil"]');
-    const sbsRows = await page.locator('.vp-tr').count();
-    assert.equal(sbsRows, 10, 'SBS Tamil show filter should render 10 episodes');
+    // Filter to a specific curated Tamil show (Idhayathin Kural)
+    await page.click('[data-filter-type="podcast-show"][data-filter-val="idhayathin-kural"]');
+    const ikRows = await page.locator('.vp-tr').count();
+    assert.equal(ikRows, 10, 'Idhayathin Kural show filter should render 10 episodes');
+
+    // Verify all curated podcast episodes meet the >= 3 min duration threshold
+    const minPodDur = await page.evaluate(() => {
+      const eps = window.hcApp.getState().podcastsData?.episodes || [];
+      return eps.length ? Math.min(...eps.map((e) => Number(e.durationSec) || 0)) : 0;
+    });
+    assert.ok(minPodDur >= 180, `Expected all curated podcast episodes >= 180s, got min=${minPodDur}s`);
 
     // Add a Tamil podcast episode to the Up Next queue
     await page.locator('.vp-tr .vp-queue-add-btn').first().click();
@@ -80,7 +87,7 @@ const BASE = 'http://127.0.0.1:8765/human-practice-prototype/';
     assert.equal(queueBadge, '1', 'Queue badge should increment to 1 after queuing a Tamil podcast episode');
 
     assert.equal(errors.length, 0, 'Unexpected page errors: ' + errors.join('; '));
-    console.log(`PASS: hc-podcasts-browser.cjs (Sidebar Podcasts nav, EN=${enTotal}, TA=${taTotal}, chunked=40, dynamic show chips, + Queue)`);
+    console.log(`PASS: hc-podcasts-browser.cjs (Sidebar Podcasts nav, EN=${enTotal}, TA=${taTotal}, IdhayathinKural=${ikRows}, minDur=${minPodDur}s, chunked=40, + Queue)`);
   } finally {
     await browser.close();
   }
