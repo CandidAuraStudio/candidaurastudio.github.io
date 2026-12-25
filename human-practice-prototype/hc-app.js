@@ -38,7 +38,9 @@
   const PROGRESS_KEY = 'hc:progress:v1';
   const LAST_MEDIA_KEY = 'hc:lastMedia';
   const VOLUME_KEY = 'hc:vaultplay:volume:v1';
-  const SPEEDS = [1.0, 1.25, 1.5];
+  const SPOKEN_SPEED_KEY = 'hc:vaultplay:spokenSpeed:v1';
+  const SPEEDS = [1.0, 1.25, 1.5, 2.0];
+  const SLEEP_FADE_MS = 3000;
 
   const ICONS = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>',
@@ -110,8 +112,13 @@
     renderedRowCount: 0,
     eqPreset: 'flat',
     crossfadeEnabled: false,
+    sleepMode: 'off',
+    sleepMinutes: 0,
     sleepEndsAt: 0,
     sleepTotalSec: 0,
+    sleepFadeActive: false,
+    sleepFadeRatio: 1,
+    sleepStatusMessage: 'Sleep timer off',
     memoryPins: {},
     lyricsCache: {},
     flightPackStatus: '',
@@ -157,6 +164,7 @@
     queueIndex: -1,
     upNextQueue: [],
     speedIndex: 0,
+    spokenSpeedIndex: 0,
     volume: 1,
     lastVolume: 1,
     isScrubbing: false,
@@ -518,6 +526,51 @@
     try {
       window.localStorage.setItem(VOLUME_KEY, String(val));
     } catch (_) {}
+  }
+
+  function isSpokenWordTrack(track) {
+    if (!track) return false;
+    return (
+      track.section === 'podcasts' ||
+      track.section === 'audiobooks' ||
+      track.subGroup === 'podcast' ||
+      track.subGroup === 'human' ||
+      track.subGroup === 'shadows-en' ||
+      track.subGroup === 'shadows-ta'
+    );
+  }
+
+  function isMusicTrack(track) {
+    return Boolean(track && track.section === 'music' && track.subGroup !== 'podcast');
+  }
+
+  function loadSavedSpokenSpeedIndex() {
+    try {
+      const raw = window.localStorage.getItem(SPOKEN_SPEED_KEY);
+      if (raw == null) return 0;
+      const rate = Number(raw);
+      const idx = SPEEDS.findIndex((s) => Math.abs(s - rate) < 0.001);
+      return idx >= 0 ? idx : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function saveSpokenSpeed(rate) {
+    try {
+      window.localStorage.setItem(SPOKEN_SPEED_KEY, String(rate));
+    } catch (_) {}
+  }
+
+  function applyPlaybackSpeedForTrack(track) {
+    if (isSpokenWordTrack(track)) {
+      state.speedIndex = state.spokenSpeedIndex;
+    } else {
+      state.speedIndex = 0;
+    }
+    const rate = SPEEDS[state.speedIndex] || 1.0;
+    audioEl.defaultPlaybackRate = rate;
+    audioEl.playbackRate = rate;
   }
 
   /* =========================
@@ -1315,7 +1368,8 @@
     ready: false,
     failed: false,
     xfadeInProgress: false,
-    sleepInterval: null
+    sleepInterval: null,
+    sleepFadeInterval: null
   };
 
   function ensureAudioGraph() {
@@ -1413,6 +1467,7 @@
   }
 
   function restoreMasterGain() {
+    state.sleepFadeRatio = 1;
     if (audioGraph.ready && audioGraph.ctx && audioGraph.masterGain) {
       const now = audioGraph.ctx.currentTime;
       audioGraph.masterGain.gain.cancelScheduledValues(now);
@@ -1421,61 +1476,153 @@
     audioEl.volume = state.volume;
   }
 
-  function setSleepTimerMinutes(mins) {
-    const m = Math.max(0, Number(mins) || 0);
+  function clearSleepIntervals() {
     if (audioGraph.sleepInterval) {
       clearInterval(audioGraph.sleepInterval);
       audioGraph.sleepInterval = null;
     }
-    if (!m) {
+    if (audioGraph.sleepFadeInterval) {
+      clearInterval(audioGraph.sleepFadeInterval);
+      audioGraph.sleepFadeInterval = null;
+    }
+  }
+
+  function applySleepFadeRatio(ratio) {
+    const clamped = Math.min(1, Math.max(0, Number(ratio)));
+    state.sleepFadeRatio = clamped;
+    if (audioGraph.ready && audioGraph.ctx && audioGraph.masterGain) {
+      const now = audioGraph.ctx.currentTime;
+      audioGraph.masterGain.gain.cancelScheduledValues(now);
+      audioGraph.masterGain.gain.setTargetAtTime(Math.max(0.0001, clamped), now, 0.03);
+    } else {
+      audioEl.volume = Math.max(0, Math.min(1, state.volume * clamped));
+    }
+  }
+
+  function getTrackRemainingSec() {
+    const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0
+      ? audioEl.duration
+      : (state.currentTrack?.duration || 0);
+    if (!dur || !audioEl.src) return null;
+    const cur = Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : 0;
+    const rate = Number.isFinite(audioEl.playbackRate) && audioEl.playbackRate > 0 ? audioEl.playbackRate : 1;
+    return Math.max(0, (dur - cur) / rate);
+  }
+
+  function completeSleepTimer() {
+    clearSleepIntervals();
+    state.sleepMode = 'off';
+    state.sleepMinutes = 0;
+    state.sleepEndsAt = 0;
+    state.sleepTotalSec = 0;
+    state.sleepFadeActive = false;
+    state.sleepFadeRatio = 1;
+    state.sleepStatusMessage = 'Sleep timer paused playback';
+    cancelActiveCrossfade();
+    try { audioEl.pause(); } catch (_) {}
+    restoreMasterGain();
+    updatePlayerUI();
+    highlightActiveRows();
+    updateMediaSessionPlaybackState();
+    updateAudioToolsUI(true);
+  }
+
+  function setSleepTimer(mode, mins) {
+    clearSleepIntervals();
+    state.sleepFadeActive = false;
+    restoreMasterGain();
+
+    if (mode === 'end') {
+      state.sleepMode = 'end';
+      state.sleepMinutes = 0;
       state.sleepEndsAt = 0;
       state.sleepTotalSec = 0;
-      restoreMasterGain();
-      updateAudioToolsUI();
+      state.sleepStatusMessage = 'Sleep timer set for end of track (3s fade-out)';
+      audioGraph.sleepInterval = setInterval(tickSleepTimer, 250);
+      tickSleepTimer();
+      updateAudioToolsUI(true);
       return;
     }
-    const activeSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
-    if (!isNonCorsAudioSrc(activeSrc, state.currentTrack)) {
-      ensureAudioGraph();
+
+    const m = mode === 'timer' ? Math.max(0, Number(mins) || 0) : 0;
+    if (!m) {
+      state.sleepMode = 'off';
+      state.sleepMinutes = 0;
+      state.sleepEndsAt = 0;
+      state.sleepTotalSec = 0;
+      state.sleepStatusMessage = 'Sleep timer off';
+      updateAudioToolsUI(true);
+      return;
     }
-    restoreMasterGain();
-    state.sleepTotalSec = m * 60;
-    state.sleepEndsAt = Date.now() + state.sleepTotalSec * 1000;
-    audioGraph.sleepInterval = setInterval(tickSleepTimer, 1000);
+
+    state.sleepMode = 'timer';
+    state.sleepMinutes = m;
+    state.sleepTotalSec = Math.max(1, Math.round(m * 60));
+    state.sleepEndsAt = Date.now() + m * 60 * 1000;
+    state.sleepStatusMessage = (m >= 1 ? (m + 'm') : (state.sleepTotalSec + 's')) + ' sleep timer active (3s fade-out)';
+    audioGraph.sleepInterval = setInterval(tickSleepTimer, 200);
     tickSleepTimer();
+    updateAudioToolsUI(true);
+  }
+
+  function setSleepTimerMinutes(mins) {
+    const m = Math.max(0, Number(mins) || 0);
+    setSleepTimer(m > 0 ? 'timer' : 'off', m);
   }
 
   function tickSleepTimer() {
-    if (!state.sleepEndsAt) return;
-    const remMs = state.sleepEndsAt - Date.now();
-    const remSec = Math.max(0, Math.ceil(remMs / 1000));
-    const fadeWindowSec = Math.min(120, state.sleepTotalSec || 120);
+    if (state.sleepMode === 'off') return;
 
-    if (remSec <= 0) {
-      if (audioGraph.sleepInterval) {
-        clearInterval(audioGraph.sleepInterval);
-        audioGraph.sleepInterval = null;
+    if (state.sleepMode === 'end') {
+      const remTrackSec = getTrackRemainingSec();
+      const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+      const fadeSec = dur > 0 ? Math.min(SLEEP_FADE_MS / 1000, Math.max(0.5, dur * 0.5)) : (SLEEP_FADE_MS / 1000);
+      if (!audioEl.paused && !audioEl.ended && audioEl.src && remTrackSec != null && remTrackSec <= fadeSec) {
+        state.sleepFadeActive = true;
+        applySleepFadeRatio(remTrackSec / fadeSec);
+      } else if (state.sleepFadeActive) {
+        state.sleepFadeActive = false;
+        restoreMasterGain();
       }
-      state.sleepEndsAt = 0;
-      state.sleepTotalSec = 0;
-      try { audioEl.pause(); } catch (_) {}
-      restoreMasterGain();
-      updatePlayerUI();
-      updateAudioToolsUI();
+      updateAudioToolsUI(false);
       return;
     }
 
-    if (remSec <= fadeWindowSec && fadeWindowSec > 0) {
-      const ratio = Math.max(0.0001, remSec / fadeWindowSec);
-      if (audioGraph.ready && audioGraph.ctx && audioGraph.masterGain) {
-        const now = audioGraph.ctx.currentTime;
-        audioGraph.masterGain.gain.cancelScheduledValues(now);
-        audioGraph.masterGain.gain.linearRampToValueAtTime(ratio, now + 0.95);
-      } else {
-        audioEl.volume = Math.max(0, state.volume * ratio);
-      }
+    if (!state.sleepEndsAt) return;
+    const remMs = state.sleepEndsAt - Date.now();
+    if (remMs <= 0) {
+      completeSleepTimer();
+      return;
     }
-    updateAudioToolsUI();
+
+    const fadeWindowMs = Math.min(SLEEP_FADE_MS, Math.max(500, (state.sleepTotalSec || 3) * 1000));
+    if (remMs <= fadeWindowMs) {
+      state.sleepFadeActive = true;
+      applySleepFadeRatio(remMs / fadeWindowMs);
+      if (!audioGraph.sleepFadeInterval) {
+        audioGraph.sleepFadeInterval = setInterval(() => {
+          if (state.sleepMode !== 'timer' || !state.sleepEndsAt) {
+            clearInterval(audioGraph.sleepFadeInterval);
+            audioGraph.sleepFadeInterval = null;
+            return;
+          }
+          const leftMs = state.sleepEndsAt - Date.now();
+          if (leftMs <= 0) {
+            completeSleepTimer();
+            return;
+          }
+          applySleepFadeRatio(leftMs / fadeWindowMs);
+        }, 50);
+      }
+    } else if (state.sleepFadeActive) {
+      state.sleepFadeActive = false;
+      if (audioGraph.sleepFadeInterval) {
+        clearInterval(audioGraph.sleepFadeInterval);
+        audioGraph.sleepFadeInterval = null;
+      }
+      restoreMasterGain();
+    }
+    updateAudioToolsUI(false);
   }
 
   function cancelActiveCrossfade() {
@@ -1502,6 +1649,8 @@
     // NEVER crossfade in background tabs — browsers throttle setTimeout and block secondary audio elements,
     // which stalls auto-next. Native single-element `ended` transitions work reliably in background tabs.
     if (document.hidden || !state.crossfadeEnabled || audioGraph.xfadeInProgress) return;
+    if (state.sleepMode === 'end') return;
+    if (state.sleepMode === 'timer' && state.sleepEndsAt && (state.sleepEndsAt - Date.now()) <= 6000) return;
     const cur = state.currentTrack;
     // Strictly Music-only crossfade: NEVER crossfade Podcasts, Breathwork, Meditation, Scriptures, or Audiobooks
     if (!cur || cur.section !== 'music' || cur.subGroup === 'podcast') return;
@@ -1524,7 +1673,8 @@
     const nextSrc = next.localBlobUrl || offlineRec?.audioBlobUrl || next.url;
     try {
       xfadeEl.src = nextSrc;
-      xfadeEl.playbackRate = SPEEDS[state.speedIndex];
+      xfadeEl.defaultPlaybackRate = 1.0;
+      xfadeEl.playbackRate = 1.0;
       xfadeEl.currentTime = 0;
       const now = audioGraph.ctx.currentTime;
       audioGraph.xfadeGain.gain.cancelScheduledValues(now);
@@ -1554,23 +1704,74 @@
     }
   }
 
-  function updateAudioToolsUI() {
+  function updateAudioToolsUI(announce) {
     const btn = document.getElementById('vpAudioToolsBtn');
-    const remSec = state.sleepEndsAt ? Math.max(0, Math.ceil((state.sleepEndsAt - Date.now()) / 1000)) : 0;
+    const isTimer = state.sleepMode === 'timer' && state.sleepEndsAt > 0;
+    const isEnd = state.sleepMode === 'end';
+    const isSleepActive = isTimer || isEnd;
+    const remSec = isTimer ? Math.max(0, Math.ceil((state.sleepEndsAt - Date.now()) / 1000)) : 0;
+    const remTrackSec = isEnd ? getTrackRemainingSec() : null;
+
     if (btn) {
-      btn.textContent = remSec > 0 ? ('Sleep ' + fmtTime(remSec)) : (state.eqPreset !== 'flat' ? ('EQ · ' + state.eqPreset.slice(0, 4)) : 'EQ');
-      btn.classList.toggle('is-saved', remSec > 0 || state.eqPreset !== 'flat');
+      if (isTimer) {
+        btn.textContent = 'Sleep ' + fmtTime(remSec);
+      } else if (isEnd) {
+        btn.textContent = remTrackSec != null ? ('End ' + fmtTime(Math.ceil(remTrackSec))) : 'Sleep · End';
+      } else {
+        btn.textContent = state.eqPreset !== 'flat' ? ('EQ · ' + state.eqPreset.slice(0, 4)) : 'EQ';
+      }
+      btn.classList.toggle('is-saved', isSleepActive || state.eqPreset !== 'flat');
     }
     document.querySelectorAll('[data-eq-preset]').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.eqPreset === state.eqPreset);
     });
+    document.querySelectorAll('#vpSleepTimerGrid [data-sleep-mode]').forEach((b) => {
+      const m = b.dataset.sleepMode;
+      const mins = Number(b.dataset.sleepMin || 0);
+      const active =
+        (m === 'off' && state.sleepMode === 'off') ||
+        (m === 'end' && isEnd) ||
+        (m === 'timer' && isTimer && Math.abs(state.sleepMinutes - mins) < 0.001);
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
     const xfToggle = document.getElementById('vpCrossfadeToggle');
     if (xfToggle) xfToggle.checked = Boolean(state.crossfadeEnabled);
+
+    const indicator = document.getElementById('vpSleepIndicator');
+    const modeLabel = document.getElementById('vpSleepModeLabel');
+    const countdownEl = document.getElementById('vpSleepCountdown');
+    const progressFill = document.getElementById('vpSleepProgressFill');
+    if (indicator) {
+      indicator.hidden = !isSleepActive;
+      indicator.classList.toggle('is-fading', Boolean(state.sleepFadeActive));
+      if (isTimer) {
+        if (modeLabel) modeLabel.textContent = state.sleepFadeActive ? 'Fading out' : 'Sleeping in';
+        if (countdownEl) countdownEl.textContent = fmtTime(remSec);
+        if (progressFill) {
+          const pct = state.sleepTotalSec > 0 ? Math.min(100, Math.max(0, (remSec / state.sleepTotalSec) * 100)) : 0;
+          progressFill.style.width = pct.toFixed(1) + '%';
+        }
+      } else if (isEnd) {
+        if (modeLabel) modeLabel.textContent = state.sleepFadeActive ? 'Fading out' : 'End of track';
+        if (countdownEl) {
+          countdownEl.textContent = remTrackSec != null ? fmtTime(Math.ceil(remTrackSec)) : 'Track end';
+        }
+        if (progressFill) {
+          const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0
+            ? audioEl.duration
+            : (state.currentTrack?.duration || 0);
+          const pct = dur > 0 && remTrackSec != null
+            ? Math.min(100, Math.max(0, ((remTrackSec * (audioEl.playbackRate || 1)) / dur) * 100))
+            : 100;
+          progressFill.style.width = pct.toFixed(1) + '%';
+        }
+      }
+    }
+
     const sleepEl = document.getElementById('vpSleepStatus');
-    if (sleepEl) {
-      sleepEl.textContent = remSec > 0
-        ? ('Gentle drift active: ' + fmtTime(remSec) + ' left (2-min fade-out at end)')
-        : 'Sleep timer off';
+    if (sleepEl && (announce || !sleepEl.textContent)) {
+      sleepEl.textContent = state.sleepStatusMessage || 'Sleep timer off';
     }
   }
 
@@ -1961,7 +2162,10 @@
     if (!targetNonCors && (state.eqPreset !== 'flat' || audioGraph.ready)) {
       ensureAudioGraph();
     }
-    if (!state.sleepEndsAt) restoreMasterGain();
+    if (state.sleepMode === 'end' || !state.sleepFadeActive) {
+      state.sleepFadeActive = false;
+      restoreMasterGain();
+    }
     if (state.currentTrack && state.currentTrack.id !== track.id) {
       saveTrackProgress(true);
     }
@@ -2003,10 +2207,16 @@
     if (!sameSrc) {
       state.pendingResumeSec = Number.isFinite(resumeTarget) && resumeTarget > 0 ? resumeTarget : null;
       applyAudioCorsMode(audioEl, playbackSrc, audioGraph.ready && !targetNonCors, track);
+      applyPlaybackSpeedForTrack(track);
       audioEl.src = playbackSrc;
-      audioEl.playbackRate = SPEEDS[state.speedIndex];
-    } else if (Number.isFinite(opts?.seekTo)) {
-      try { audioEl.currentTime = opts.seekTo; } catch (_) {}
+      const targetRate = SPEEDS[state.speedIndex] || 1.0;
+      audioEl.defaultPlaybackRate = targetRate;
+      audioEl.playbackRate = targetRate;
+    } else {
+      if (isMusicTrack(track)) applyPlaybackSpeedForTrack(track);
+      if (Number.isFinite(opts?.seekTo)) {
+        try { audioEl.currentTime = opts.seekTo; } catch (_) {}
+      }
     }
     if (audioGraph.ready && targetNonCors) {
       showAudioNotice('This stream needs direct playback. Set EQ to Flat and reload this tab to listen.');
@@ -2153,7 +2363,13 @@
 
   function cycleSpeed() {
     state.speedIndex = (state.speedIndex + 1) % SPEEDS.length;
-    audioEl.playbackRate = SPEEDS[state.speedIndex];
+    const rate = SPEEDS[state.speedIndex] || 1.0;
+    audioEl.defaultPlaybackRate = rate;
+    audioEl.playbackRate = rate;
+    if (isSpokenWordTrack(state.currentTrack) || (!state.currentTrack && (state.view === 'podcasts' || state.view === 'audiobooks'))) {
+      state.spokenSpeedIndex = state.speedIndex;
+      saveSpokenSpeed(rate);
+    }
     updatePlayerUI();
     updateMediaSessionPositionState();
   }
@@ -2162,7 +2378,9 @@
     const v = Math.min(1, Math.max(0, Number(val)));
     state.volume = Number.isFinite(v) ? v : 1;
     if (state.volume > 0) state.lastVolume = state.volume;
-    audioEl.volume = state.volume;
+    audioEl.volume = (state.sleepFadeActive && !audioGraph.ready)
+      ? Math.max(0, Math.min(1, state.volume * state.sleepFadeRatio))
+      : state.volume;
     saveVolume(state.volume);
     updateVolumeUI();
   }
@@ -2243,10 +2461,16 @@
       rangeEl.style.setProperty('--pct', pct.toFixed(2) + '%');
     }
 
-    const curSpeed = SPEEDS[state.speedIndex];
+    const curSpeed = SPEEDS[state.speedIndex] || 1.0;
     const speedLabel = (curSpeed === 1 ? '1.0' : String(curSpeed)) + 'x';
-    if (speedBtn) speedBtn.textContent = speedLabel;
-    if (speedMob) speedMob.textContent = speedLabel;
+    if (speedBtn) {
+      speedBtn.textContent = speedLabel;
+      speedBtn.setAttribute('aria-label', 'Playback speed: ' + speedLabel);
+    }
+    if (speedMob) {
+      speedMob.textContent = speedLabel;
+      speedMob.setAttribute('aria-label', 'Playback speed: ' + speedLabel);
+    }
 
     const qDrawer = document.getElementById('vpQueueDrawer');
     if (qDrawer && !qDrawer.hidden) {
@@ -2292,8 +2516,8 @@
       }
     }
     list.push(
-      { src: absUrl('./icon-192.png?v=383'), sizes: '192x192', type: 'image/png' },
-      { src: absUrl('./icon-512.png?v=383'), sizes: '512x512', type: 'image/png' }
+      { src: absUrl('./icon-192.png?v=384'), sizes: '192x192', type: 'image/png' },
+      { src: absUrl('./icon-512.png?v=384'), sizes: '512x512', type: 'image/png' }
     );
     return list;
   }
@@ -2410,15 +2634,22 @@
   audioEl.addEventListener('timeupdate', () => {
     saveTrackProgress(false);
     maybeTriggerMusicCrossfade();
+    if (state.sleepMode === 'end') tickSleepTimer();
     updatePlayerUI();
   });
   audioEl.addEventListener('seeked', () => {
+    if (state.sleepMode === 'end') tickSleepTimer();
     updateMediaSessionPositionState();
   });
   audioEl.addEventListener('ratechange', () => {
     updateMediaSessionPositionState();
   });
   audioEl.addEventListener('loadedmetadata', () => {
+    const targetRate = SPEEDS[state.speedIndex] || 1.0;
+    if (Math.abs((audioEl.playbackRate || 1) - targetRate) > 0.001) {
+      audioEl.defaultPlaybackRate = targetRate;
+      audioEl.playbackRate = targetRate;
+    }
     if (state.pendingResumeSec != null) {
       const target = state.pendingResumeSec;
       state.pendingResumeSec = null;
@@ -2428,6 +2659,7 @@
       }
     }
     updatePlayerUI();
+    if (state.sleepMode === 'end') updateAudioToolsUI(false);
     updateMediaSessionPositionState();
   });
   audioEl.addEventListener('error', () => {
@@ -2443,6 +2675,11 @@
     updateMediaSessionPlaybackState();
   });
   audioEl.addEventListener('play', () => {
+    const targetRate = SPEEDS[state.speedIndex] || 1.0;
+    if (Math.abs((audioEl.playbackRate || 1) - targetRate) > 0.001) {
+      audioEl.defaultPlaybackRate = targetRate;
+      audioEl.playbackRate = targetRate;
+    }
     pauseAllExcept(audioEl);
     updatePlayerUI();
     highlightActiveRows();
@@ -2460,6 +2697,10 @@
   audioEl.addEventListener('ended', () => {
     cancelActiveCrossfade();
     saveTrackProgress(true);
+    if (state.sleepMode === 'end') {
+      completeSleepTimer();
+      return;
+    }
     const tr = state.currentTrack;
     if (tr && tr.quranVerse && tr.quranVerse.verse < tr.quranVerse.totalVerses) {
       const nextVerse = tr.quranVerse.verse + 1;
@@ -4953,6 +5194,7 @@
           playAudioTrack({
             id: histEntry.id,
             section: histEntry.section || 'all',
+            subGroup: histEntry.subGroup || '',
             title: histEntry.title,
             url: histEntry.url,
             badge: histEntry.badge || 'Audio',
@@ -8075,10 +8317,15 @@
       state.crossfadeEnabled = Boolean(ev.target.checked);
       try { localStorage.setItem(CROSSFADE_KEY, state.crossfadeEnabled ? '1' : '0'); } catch (_) {}
     });
-    document.querySelectorAll('[data-sleep-min]').forEach((btn) => {
+    document.querySelectorAll('#vpSleepTimerGrid [data-sleep-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        setSleepTimerMinutes(Number(btn.dataset.sleepMin || 0));
+        const mode = btn.dataset.sleepMode || 'off';
+        const mins = Number(btn.dataset.sleepMin || 0);
+        setSleepTimer(mode, mins);
       });
+    });
+    document.getElementById('vpSleepCancelBtn')?.addEventListener('click', () => {
+      setSleepTimer('off', 0);
     });
 
     document.getElementById('vpPinCloseBtn')?.addEventListener('click', () => {
@@ -8120,18 +8367,81 @@
       state.deferredInstallPrompt = null;
       updateInstallButtons();
     });
-    // Keyboard shortcut: '/' or Cmd+K / Ctrl+K focuses the Universal HeartClear Bar
+    // Desktop keyboard shortcuts: '/' or Cmd/Ctrl+K (search), Space (play/pause), ArrowLeft/ArrowRight (±15s), M (mute)
+    function isEditableKeyboardTarget(el) {
+      if (!el || el === document.body || el === document.documentElement) return false;
+      const tag = (el.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if (el.isContentEditable) return true;
+      if (typeof el.closest === 'function' && el.closest('[contenteditable="true"], [contenteditable=""]')) return true;
+      return false;
+    }
+
+    function isInteractiveSpaceTarget(el) {
+      if (!el || el === document.body || el === document.documentElement) return false;
+      const tag = (el.tagName || '').toUpperCase();
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY' || tag === 'OPTION') return true;
+      if (typeof el.closest === 'function') {
+        if (el.closest('button, a[href], summary, [data-row-idx], [data-history-id]')) return true;
+        const roleEl = el.closest('[role]');
+        if (roleEl && /^(button|link|tab|switch|checkbox|radio|menuitem|slider|option)$/i.test(roleEl.getAttribute('role') || '')) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function isAudioShortcutBlockedByOverlay() {
+      const loginGate = document.getElementById('vpLoginGate');
+      if (loginGate && !loginGate.hidden) return true;
+      const reelsScreen = document.getElementById('vpReelsScreen');
+      if (reelsScreen && !reelsScreen.hidden) return true;
+      const cinemaModal = document.getElementById('vpCinemaModal');
+      if (cinemaModal && !cinemaModal.hidden) return true;
+      const sanctuary = document.getElementById('hc-sanctuary-overlay');
+      if (sanctuary && sanctuary.classList.contains('is-open')) return true;
+      return false;
+    }
+
     document.addEventListener('keydown', (ev) => {
-      const tag = (document.activeElement && document.activeElement.tagName) || '';
-      const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if (ev.defaultPrevented || ev.isComposing) return;
+      const activeEl = document.activeElement;
+      const inField = isEditableKeyboardTarget(ev.target) || isEditableKeyboardTarget(activeEl);
       if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
         ev.preventDefault();
         const inp = document.getElementById('vpSearchInput');
         if (inp) { inp.focus(); inp.select(); }
-      } else if (!inField && ev.key === '/') {
+        return;
+      }
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (!inField && ev.key === '/') {
         ev.preventDefault();
         const inp = document.getElementById('vpSearchInput');
         if (inp) inp.focus();
+        return;
+      }
+      if (inField || isAudioShortcutBlockedByOverlay()) return;
+
+      if (ev.code === 'Space' || ev.key === ' ') {
+        if (ev.repeat || isInteractiveSpaceTarget(ev.target) || isInteractiveSpaceTarget(activeEl)) return;
+        ev.preventDefault();
+        togglePlayPause();
+        return;
+      }
+
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+        const role = (activeEl && activeEl.getAttribute && activeEl.getAttribute('role')) || '';
+        if (/^(slider|spinbutton)$/i.test(role)) return;
+        if (!audioEl.src && !state.currentTrack) return;
+        ev.preventDefault();
+        skipSeconds(ev.key === 'ArrowRight' ? 15 : -15);
+        return;
+      }
+
+      if (ev.key === 'm' || ev.key === 'M') {
+        if (ev.repeat) return;
+        ev.preventDefault();
+        toggleMute();
       }
     });
 
@@ -8165,6 +8475,7 @@
   async function init() {
     requestDurableStorage();
     state.user = readUnifiedUser();
+    state.spokenSpeedIndex = loadSavedSpokenSpeedIndex();
     state.myPlaylist = loadMyPlaylist();
     state.upNextQueue = loadUpNextQueue();
     state.memoryPins = loadMemoryPins();
@@ -8218,7 +8529,11 @@
           state.pendingResumeSec = prog.currentTime;
         }
         applyAudioCorsMode(audioEl, lastAudio.url, false, state.currentTrack);
+        applyPlaybackSpeedForTrack(state.currentTrack);
         audioEl.src = lastAudio.url;
+        const restoredRate = SPEEDS[state.speedIndex] || 1.0;
+        audioEl.defaultPlaybackRate = restoredRate;
+        audioEl.playbackRate = restoredRate;
         updateMediaSessionMetadata(state.currentTrack);
         updateMediaSessionPlaybackState();
       }
@@ -8283,8 +8598,14 @@
     clearWatchedReels,
     performLogout,
     playAudioTrack,
+    togglePlayPause,
     playPrev,
     playNext,
+    skipSeconds,
+    cycleSpeed,
+    toggleMute,
+    setSleepTimer,
+    setSleepTimerMinutes,
     addToUpNextQueue,
     removeFromUpNextQueue,
     clearUpNextQueue,
