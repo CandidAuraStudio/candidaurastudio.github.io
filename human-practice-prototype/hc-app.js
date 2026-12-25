@@ -928,7 +928,7 @@
       const saved = isSavedOffline(url, id);
       btn.classList.toggle('is-saved', saved);
       btn.disabled = saving;
-      btn.textContent = saving ? 'Saving…' : saved ? 'Saved Offline ✓' : 'Save Offline';
+      btn.innerHTML = saving ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="28 28"/></svg>' : saved ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'; const lbl = saving ? 'Saving offline…' : saved ? 'Saved offline' : 'Save offline'; btn.title = lbl; btn.setAttribute('aria-label', lbl);
       btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
     });
 
@@ -2545,8 +2545,8 @@
       }
     }
     list.push(
-      { src: absUrl('./icon-192.png?v=386'), sizes: '192x192', type: 'image/png' },
-      { src: absUrl('./icon-512.png?v=386'), sizes: '512x512', type: 'image/png' }
+      { src: absUrl('./icon-192.png?v=387'), sizes: '192x192', type: 'image/png' },
+      { src: absUrl('./icon-512.png?v=387'), sizes: '512x512', type: 'image/png' }
     );
     return list;
   }
@@ -2896,7 +2896,7 @@
         '<div class="vp-reader-tts-bar">' +
           (ch.audioUrl
             ? '<button type="button" class="vp-play-all-btn" id="vpKuralHumanPlayBtn">Play Tamil Audio' + (ch.audioDuration ? ' (' + fmtTime(ch.audioDuration) + ')' : '') + '</button>' +
-              '<button type="button" class="vp-action-btn vp-save-btn' + (isSavedOffline(ch.audioUrl, 'scr-kural-' + ch.n) ? ' is-saved' : '') + '" id="vpKuralSaveBtn" data-offline-id="scr-kural-' + ch.n + '" data-offline-url="' + esc(ch.audioUrl) + '">' + (isSavedOffline(ch.audioUrl, 'scr-kural-' + ch.n) ? 'Saved Offline ✓' : 'Save Offline') + '</button>'
+              '<button type="button" class="vp-action-btn vp-save-btn' + (isSavedOffline(ch.audioUrl, 'scr-kural-' + ch.n) ? ' is-saved' : '') + '" id="vpKuralSaveBtn" data-offline-id="scr-kural-' + ch.n + '" data-offline-url="' + esc(ch.audioUrl) + '">' + (isSavedOffline(ch.audioUrl, 'scr-kural-' + ch.n) ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>') + '</button>'
             : '') +
           '<button type="button" class="vp-action-btn" id="vpKuralTtsBtn">Device Read-Aloud</button>' +
           '<span class="vp-reader-label">TTS Speed:</span>' +
@@ -6380,7 +6380,7 @@
     } else if (item.kind === 'audio' && item.url) {
       const saved = isSavedOffline(item.url, item.id);
       parts.push(
-        '<button type="button" class="vp-action-btn vp-save-btn' + (saved ? ' is-saved' : '') + '" data-offline-id="' + esc(item.id) + '" data-offline-url="' + esc(item.url) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? 'Saved Offline ✓' : 'Save Offline') + '</button>'
+        '<button type="button" class="vp-action-btn vp-save-btn' + (saved ? ' is-saved' : '') + '" data-offline-id="' + esc(item.id) + '" data-offline-url="' + esc(item.url) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>') + '</button>'
       );
     }
     return parts.join('');
@@ -6433,7 +6433,7 @@
             '<button type="button" class="vp-action-btn" data-audius-play="' + idx + '">Play</button>' +
             '<button type="button" class="vp-action-btn vp-queue-add-btn" data-audius-queue="' + idx + '" aria-label="Add ' + esc(tr.title) + ' to queue" title="Add to Queue">+ Queue</button>' +
             '<button type="button" class="vp-action-btn vp-pl-btn' + (inPl ? ' is-saved' : '') + '" data-playlist-id="' + esc(tr.id) + '" data-audius-pl="' + idx + '" aria-pressed="' + (inPl ? 'true' : 'false') + '">' + (inPl ? 'In Playlist ✓' : '+ Playlist') + '</button>' +
-            '<button type="button" class="vp-action-btn vp-save-btn' + (saved ? ' is-saved' : '') + '" data-offline-id="' + esc(tr.id) + '" data-offline-url="' + esc(tr.url) + '" data-audius-save="' + idx + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? 'Saved Offline ✓' : 'Save Offline') + '</button>' +
+            '<button type="button" class="vp-action-btn vp-save-btn' + (saved ? ' is-saved' : '') + '" data-offline-id="' + esc(tr.id) + '" data-offline-url="' + esc(tr.url) + '" data-audius-save="' + idx + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>') + '</button>' +
           '</div>' +
         '</div>'
       );

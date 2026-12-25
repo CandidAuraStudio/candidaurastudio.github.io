@@ -5666,3 +5666,30 @@ body.vp-flow-mode #vpStage {
     transition: none;
   }
 }
+
+/* v387: compact icon-only row Save Offline + clear right-side action icons */
+.vp-save-btn {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+.vp-save-btn.is-saved {
+  color: #1db954 !important;
+  border-color: rgba(29, 185, 84, 0.45) !important;
+}
+@media (min-width: 900px) {
+  #vpFocusNowBtn {
+    left: 16px !important;
+    right: auto !important;
+  }
+  #hc-sanctuary-trigger {
+    left: 132px !important;
+    right: auto !important;
+  }
+}
