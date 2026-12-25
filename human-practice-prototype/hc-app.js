@@ -1184,25 +1184,57 @@
     'bhagavadgitaclass.com'
   ]);
 
-  function isNonCorsAudioSrc(src) {
-    if (!src || src.startsWith('blob:') || src.startsWith('data:')) return false;
+  function isCorsEnabledR2OrLocalSrc(src) {
+    if (!src || src.startsWith('blob:') || src.startsWith('data:')) return true;
     try {
       const u = new URL(src, window.location.href);
-      if (u.origin === window.location.origin) return false;
-      return NON_CORS_AUDIO_HOSTS.has(u.hostname.toLowerCase());
+      if (u.origin === window.location.origin) return true;
+      const host = u.hostname.toLowerCase();
+      return (
+        host.endsWith('.r2.dev') ||
+        host === 'd2ol7oe51mr4n9.cloudfront.net' ||
+        host === 'api.audius.co' ||
+        host.endsWith('.audius.co')
+      );
     } catch (_) {
       return false;
     }
   }
 
-  function applyAudioCorsMode(el, src, forceAnonymous) {
+  function isNonCorsAudioSrc(src, track) {
+    if (!src || src.startsWith('blob:') || src.startsWith('data:')) return false;
+    if (track && (track.section === 'podcasts' || track.subGroup === 'podcast')) {
+      try {
+        const u = new URL(src, window.location.href);
+        if (u.origin !== window.location.origin) return true;
+      } catch (_) {
+        return true;
+      }
+    }
+    try {
+      const u = new URL(src, window.location.href);
+      if (u.origin === window.location.origin) return false;
+      const host = u.hostname.toLowerCase();
+      if (NON_CORS_AUDIO_HOSTS.has(host)) return true;
+      return !isCorsEnabledR2OrLocalSrc(src);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyAudioCorsMode(el, src, forceAnonymous, track) {
     if (!el) return;
     try {
-      if (forceAnonymous || !isNonCorsAudioSrc(src)) {
+      const directNoCors = isNonCorsAudioSrc(src, track);
+      const isPodcast = Boolean(track && (track.section === 'podcasts' || track.subGroup === 'podcast'));
+      if (isPodcast || directNoCors) {
+        el.removeAttribute('crossorigin');
+        el.crossOrigin = null;
+      } else if (forceAnonymous || isCorsEnabledR2OrLocalSrc(src)) {
         el.crossOrigin = 'anonymous';
       } else {
-        el.crossOrigin = null;
         el.removeAttribute('crossorigin');
+        el.crossOrigin = null;
       }
     } catch (_) {}
   }
@@ -1244,8 +1276,9 @@
     if (!next || next.id === state.currentTrack?.id) return;
     const offlineRec = state.offlineIdbMap.get(next.id);
     const nextSrc = next.localBlobUrl || offlineRec?.audioBlobUrl || next.url;
+    if (nextSrc && isNonCorsAudioSrc(nextSrc, next)) return;
     if (nextSrc && nextPrewarmEl.src !== nextSrc) {
-      applyAudioCorsMode(nextPrewarmEl, nextSrc, false);
+      applyAudioCorsMode(nextPrewarmEl, nextSrc, false, next);
       nextPrewarmEl.src = nextSrc;
     }
   }
@@ -1341,10 +1374,10 @@
     }
     const p = EQ_PRESETS[key];
     const activeSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
-    const activeNonCors = !audioGraph.ready && isNonCorsAudioSrc(activeSrc);
+    const activeNonCors = !audioGraph.ready && isNonCorsAudioSrc(activeSrc, state.currentTrack);
     if (key !== 'flat' && !audioGraph.ready) {
       if (activeNonCors) {
-        showAudioNotice('EQ saved for the next compatible track. This scripture host plays in direct mode.');
+        showAudioNotice('EQ saved for the next compatible track. This stream plays in direct mode.');
       } else {
         ensureAudioGraph();
       }
@@ -1383,7 +1416,7 @@
       return;
     }
     const activeSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
-    if (!isNonCorsAudioSrc(activeSrc)) {
+    if (!isNonCorsAudioSrc(activeSrc, state.currentTrack)) {
       ensureAudioGraph();
     }
     restoreMasterGain();
@@ -1451,8 +1484,8 @@
     // which stalls auto-next. Native single-element `ended` transitions work reliably in background tabs.
     if (document.hidden || !state.crossfadeEnabled || audioGraph.xfadeInProgress) return;
     const cur = state.currentTrack;
-    // Strictly Music-only crossfade: NEVER crossfade Breathwork, Meditation, Scriptures, or Audiobooks
-    if (!cur || cur.section !== 'music') return;
+    // Strictly Music-only crossfade: NEVER crossfade Podcasts, Breathwork, Meditation, Scriptures, or Audiobooks
+    if (!cur || cur.section !== 'music' || cur.subGroup === 'podcast') return;
     const fromUpNext = state.upNextQueue.length > 0;
     let next = null;
     if (fromUpNext) {
@@ -1461,7 +1494,7 @@
       if (!state.queue.length || state.queueIndex < 0 || state.queueIndex + 1 >= state.queue.length) return;
       next = state.queue[state.queueIndex + 1];
     }
-    if (!next || next.section !== 'music' || (!next.url && !next.localBlobUrl)) return;
+    if (!next || next.section !== 'music' || next.subGroup === 'podcast' || (!next.url && !next.localBlobUrl)) return;
     const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
     const pos = audioEl.currentTime || 0;
     if (dur < 15 || (dur - pos) > 3.1 || (dur - pos) < 0.4) return;
@@ -1901,10 +1934,10 @@
     if (!track || (!track.url && !track.localBlobUrl)) return;
     const preOfflineRec = state.offlineIdbMap.get(track.id);
     const targetSrc = track.localBlobUrl || preOfflineRec?.audioBlobUrl || track.url;
-    const targetNonCors = isNonCorsAudioSrc(targetSrc);
-    // Keep audioEl on the native OS media pipeline when EQ is flat (or for non-CORS hosts) so Safari/Chrome
-    // never suspend AudioContext in background tabs or silence untainted cross-origin streams.
-    if ((!targetNonCors && state.eqPreset !== 'flat') || audioGraph.ready) {
+    const targetNonCors = isNonCorsAudioSrc(targetSrc, track);
+    // Keep audioEl on the native OS media pipeline when EQ is flat (or for external podcasts / non-CORS hosts)
+    // so Safari/Chrome never suspend AudioContext in background tabs or block/silence cross-origin streams.
+    if (!targetNonCors && (state.eqPreset !== 'flat' || audioGraph.ready)) {
       ensureAudioGraph();
     }
     if (!state.sleepEndsAt) restoreMasterGain();
@@ -1948,14 +1981,14 @@
     cancelActiveCrossfade();
     if (!sameSrc) {
       state.pendingResumeSec = Number.isFinite(resumeTarget) && resumeTarget > 0 ? resumeTarget : null;
-      applyAudioCorsMode(audioEl, playbackSrc, audioGraph.ready);
+      applyAudioCorsMode(audioEl, playbackSrc, audioGraph.ready && !targetNonCors, track);
       audioEl.src = playbackSrc;
       audioEl.playbackRate = SPEEDS[state.speedIndex];
     } else if (Number.isFinite(opts?.seekTo)) {
       try { audioEl.currentTime = opts.seekTo; } catch (_) {}
     }
     if (audioGraph.ready && targetNonCors) {
-      showAudioNotice('This scripture host needs direct playback. Set EQ to Flat and reload this tab to listen.');
+      showAudioNotice('This stream needs direct playback. Set EQ to Flat and reload this tab to listen.');
     }
 
     const playPromise = audioEl.play();
@@ -1997,6 +2030,7 @@
     return {
       id: item.id,
       section: item.section || 'all',
+      subGroup: item.subGroup || '',
       title: item.title,
       artist: cleanArtistName(item.artist || ''),
       album: item.album || item.playlist || '',
@@ -2349,8 +2383,8 @@
   audioEl.addEventListener('error', () => {
     if (!state.currentTrack || !audioEl.getAttribute('src')) return;
     const curSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
-    if (audioGraph.ready && isNonCorsAudioSrc(curSrc)) {
-      showAudioNotice('This scripture host needs direct playback. Set EQ to Flat and reload this tab to listen.');
+    if (audioGraph.ready && isNonCorsAudioSrc(curSrc, state.currentTrack)) {
+      showAudioNotice('This stream needs direct playback. Set EQ to Flat and reload this tab to listen.');
     } else {
       showAudioNotice('Could not load this audio stream. Check connection or try another language.');
     }

@@ -1,36 +1,36 @@
-const APP_CACHE='heartclear-v379-vaultplay';
+const APP_CACHE='heartclear-v380-vaultplay';
 const MEDIA_CACHE='heartclear-media-v1';
 
 const PRECACHE_ASSETS=[
-  './hc-tokens.css?v=379',
-  './hc-sync.js?v=379',
-  './hc-waveform.js?v=379',
-  './hc-reels-polish.js?v=379',
-  './hc-sanctuary.js?v=379',
-  './hc-open-archive-catalog.json?v=379',
-  './hc-app.css?v=379',
-  './hc-app.js?v=379',
-  './routine.css?v=379',
-  './routine.js?v=379',
-  './hc-content-catalog.json?v=379',
-  './hc-r2-music-manifest.json?v=379',
-  './hc-reels-direct-sources-v1.json?v=379',
-  './reels-catalog.json?v=379',
-  './reels-sources.json?v=379',
-  './hc-scriptures-data.json?v=379',
-  './hc-thirukkural-data.json?v=379',
-  './hc-buddha-data.json?v=379',
-  './cinema-catalog.json?v=379',
-  './news-latest.json?v=379',
-  './news-sources.json?v=379',
-  './watch-catalog.json?v=379',
-  './manifest.webmanifest?v=379',
-  './manifest.json?v=379',
-  './icon.svg?v=379',
-  './icon-192.png?v=379',
-  './icon-512.png?v=379',
-  './icon-maskable-512.png?v=379',
-  './apple-touch-icon.png?v=379',
+  './hc-tokens.css?v=380',
+  './hc-sync.js?v=380',
+  './hc-waveform.js?v=380',
+  './hc-reels-polish.js?v=380',
+  './hc-sanctuary.js?v=380',
+  './hc-open-archive-catalog.json?v=380',
+  './hc-app.css?v=380',
+  './hc-app.js?v=380',
+  './routine.css?v=380',
+  './routine.js?v=380',
+  './hc-content-catalog.json?v=380',
+  './hc-r2-music-manifest.json?v=380',
+  './hc-reels-direct-sources-v1.json?v=380',
+  './reels-catalog.json?v=380',
+  './reels-sources.json?v=380',
+  './hc-scriptures-data.json?v=380',
+  './hc-thirukkural-data.json?v=380',
+  './hc-buddha-data.json?v=380',
+  './cinema-catalog.json?v=380',
+  './news-latest.json?v=380',
+  './news-sources.json?v=380',
+  './watch-catalog.json?v=380',
+  './manifest.webmanifest?v=380',
+  './manifest.json?v=380',
+  './icon.svg?v=380',
+  './icon-192.png?v=380',
+  './icon-512.png?v=380',
+  './icon-maskable-512.png?v=380',
+  './apple-touch-icon.png?v=380',
   './hc-shadows-audiobook-en.json',
   './hc-shadows-audiobook-ta.json',
   './books/human-when-you-are-alone.html',
@@ -148,12 +148,18 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET')return;
   if(request.url.includes('.supabase.co/'))return;
 
-  // CRITICAL SAFARI FIX: Bypass Range requests and streaming audio/video when online
-  // so Safari streams directly from R2/CDN without Service Worker buffering delay.
+  // CRITICAL SAFARI & PODCAST FIX: Bypass cross-origin audio/video streams (podcasts, external CDNs)
+  // and Range/media streaming requests when online so the browser streams natively without SW interference.
   // (Offline-saved tracks play via IndexedDB blob URLs or MEDIA_CACHE when offline.)
   try{
     const reqUrl=new URL(request.url);
-    const isMediaStream=Boolean(request.headers.get('range')) || /\.(mp3|m4a|mp4|aac|wav|ogg)$/i.test(reqUrl.pathname);
+    const scopeUrl=new URL(self.registration.scope);
+    const isCrossOrigin=reqUrl.origin!==scopeUrl.origin;
+    const isAudioOrVideoDest=request.destination==='audio' || request.destination==='video';
+    if(isCrossOrigin && isAudioOrVideoDest){
+      return;
+    }
+    const isMediaStream=Boolean(request.headers.get('range')) || isAudioOrVideoDest || /\.(mp3|m4a|mp4|aac|wav|ogg|opus)$/i.test(reqUrl.pathname);
     if(isMediaStream && self.navigator && self.navigator.onLine!==false){
       return;
     }
