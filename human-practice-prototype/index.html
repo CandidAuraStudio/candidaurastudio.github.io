@@ -12,10 +12,10 @@
   <title>HeartClear · VaultPlay</title>
   <link rel="preconnect" href="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev" crossorigin />
   <link rel="dns-prefetch" href="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev" />
-  <link rel="manifest" href="./manifest.webmanifest?v=377" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=377" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=377" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=377" />
+  <link rel="manifest" href="./manifest.webmanifest?v=378" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=378" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=378" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=378" />
   <style id="hc-refresh-first-paint">
     html, body {
       margin: 0;
@@ -59,12 +59,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
-  <link rel="stylesheet" href="./hc-tokens.css?v=377">
+  <link rel="stylesheet" href="./hc-tokens.css?v=378">
 </head>
 <body>
   <!-- First-paint boot splash -->
   <div class="hc-boot-screen" aria-hidden="true">
-    <img class="hc-boot-emblem" src="./icon.svg?v=377" alt="" width="56" height="56" />
+    <img class="hc-boot-emblem" src="./icon.svg?v=378" alt="" width="56" height="56" />
     <div class="hc-boot-title">heartclear</div>
   </div>
   <script id="hcBootSafety">
@@ -76,8 +76,8 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=377" />
-  <link rel="stylesheet" href="./routine.css?v=377"
+    href="./hc-app.css?v=378" />
+  <link rel="stylesheet" href="./routine.css?v=378"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -89,7 +89,7 @@
   <div id="vpLoginGate" class="vp-login-gate" role="dialog" aria-modal="true" aria-labelledby="vpLoginTitle" hidden>
     <div class="vp-login-card">
       <div class="vp-login-emblem-wrap" aria-hidden="true">
-        <img class="vp-login-emblem" src="./icon.svg?v=377" alt="HeartClear" width="68" height="68" />
+        <img class="vp-login-emblem" src="./icon.svg?v=378" alt="HeartClear" width="68" height="68" />
       </div>
       <h1 id="vpLoginTitle" class="vp-login-title">HeartClear</h1>
       <p class="vp-login-sub">Breathwork &middot; Music &middot; Conscious Reels &middot; Scriptures</p>
@@ -211,12 +211,12 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v377">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v378">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
         <div class="vp-brand-mark" aria-hidden="true">
-          <img src="./icon.svg?v=377" alt="" width="30" height="30" />
+          <img src="./icon.svg?v=378" alt="" width="30" height="30" />
         </div>
         <div class="vp-brand-text">
           <strong class="vp-brand-name">HeartClear</strong>
@@ -296,7 +296,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v377</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v378</div>
       </div>
     </aside>
 
@@ -421,6 +421,10 @@
 
     <div class="vp-player-center">
       <div class="vp-player-controls">
+        <button type="button" id="vpQueueBtnMobile" class="vp-ctrl-btn vp-ctrl-queue-mobile" aria-label="Open Up Next queue" aria-expanded="false" aria-controls="vpQueueDrawer" title="Up Next Queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/><path d="M17 15v6"/><path d="M14 18h6"/></svg>
+          <span id="vpQueueBadgeMobile" class="vp-queue-badge" hidden>0</span>
+        </button>
         <button type="button" id="vpBtnBack15" class="vp-ctrl-btn vp-ctrl-skip" aria-label="Skip back 15 seconds" title="Back 15s">-15s</button>
         <button type="button" id="vpBtnPrev" class="vp-ctrl-btn" aria-label="Previous track" title="Previous">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
@@ -442,6 +446,10 @@
     </div>
 
     <div class="vp-player-right">
+      <button type="button" id="vpQueueBtn" class="vp-save-btn vp-tool-btn vp-queue-toggle" aria-label="Open Up Next queue" aria-expanded="false" aria-controls="vpQueueDrawer" title="Up Next Queue">
+        <span>Queue</span>
+        <span id="vpQueueBadge" class="vp-queue-badge" hidden>0</span>
+      </button>
       <button type="button" id="vpLyricsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open lyrics and meaning" title="Tamil Lyrics &amp; Meaning">Lyrics</button>
       <button type="button" id="vpAudioToolsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open EQ, Crossfade and Sleep Timer" title="EQ · Crossfade · Sleep">EQ</button>
       <button type="button" id="vpShareTrackBtn" class="vp-save-btn vp-tool-btn" aria-label="Copy share link for current item" title="Copy Link">Share</button>
@@ -568,6 +576,41 @@
     </div>
   </div>
 
+  <!-- Playback Queue ("Up Next") Drawer -->
+  <div id="vpQueueDrawer" class="vp-drawer-backdrop vp-queue-backdrop" role="dialog" aria-modal="true" aria-labelledby="vpQueueDrawerTitle" hidden>
+    <div class="vp-drawer-panel vp-queue-panel">
+      <div class="vp-drawer-head vp-queue-head">
+        <div>
+          <span class="vp-queue-kicker">Playback Queue</span>
+          <h3 id="vpQueueDrawerTitle" class="vp-queue-title">Up Next</h3>
+          <small id="vpQueueSub" class="vp-queue-sub">Drag handle to reorder</small>
+        </div>
+        <div class="vp-queue-head-actions">
+          <button type="button" id="vpQueueClearBtn" class="vp-queue-clear-btn" hidden>Clear Queue</button>
+          <button type="button" id="vpQueueCloseBtn" class="vp-queue-close-btn" aria-label="Close queue drawer">&times;</button>
+        </div>
+      </div>
+
+      <div class="vp-queue-section">
+        <div class="vp-queue-section-label">Now Playing</div>
+        <div id="vpQueueNowPlaying" class="vp-queue-now-playing"></div>
+      </div>
+
+      <div class="vp-queue-section vp-queue-section--list">
+        <div class="vp-queue-section-head">
+          <span class="vp-queue-section-label">Up Next</span>
+          <span id="vpQueueCountLabel" class="vp-queue-count-label">0 tracks</span>
+        </div>
+        <div id="vpQueueList" class="vp-queue-list" role="list" aria-label="Up Next tracks"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-intrusive Queue Toast Notification Region -->
+  <div id="vpQueueToastRegion" class="vp-queue-toast-region" role="region" aria-label="Queue notifications">
+    <div id="vpQueueToast" class="vp-queue-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
   <!-- Compact Mobile Bottom Nav -->
   <nav class="vp-mobile-nav" aria-label="Mobile navigation">
     <button type="button" class="vp-mob-tab is-active" data-nav="home">
@@ -625,8 +668,8 @@
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./routine.js?v=377" defer></script>
-  <script src="./hc-app.js?v=377" defer></script>
+  <script src="./routine.js?v=378" defer></script>
+  <script src="./hc-app.js?v=378" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
@@ -656,7 +699,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=377', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=378', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }
@@ -698,11 +741,11 @@
       document.body.appendChild(cfScript);
     }
   </script>
-  <script src="./hc-sync.js?v=377" defer></script>
+  <script src="./hc-sync.js?v=378" defer></script>
   <script src="https://unpkg.com/wavesurfer.js@7" defer></script>
-  <script src="./hc-waveform.js?v=377" defer></script>
-  <script src="./hc-reels-polish.js?v=377" defer></script>
-  <script src="./hc-sanctuary.js?v=377" defer></script>
+  <script src="./hc-waveform.js?v=378" defer></script>
+  <script src="./hc-reels-polish.js?v=378" defer></script>
+  <script src="./hc-sanctuary.js?v=378" defer></script>
 
   <div id="routine-modal" class="routine-modal" hidden>
     <div class="routine-modal-backdrop" data-close-modal></div>
