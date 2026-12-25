@@ -9,6 +9,9 @@
   const THIRUKKURAL_URL = './hc-thirukkural-data.json?v=371';
   const BUDDHA_URL = './hc-buddha-data.json?v=374';
   const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=367';
+  const KITCHEN_RADIO_LOCAL_URL = './data/kitchen-radio-manifest.json';
+  const KITCHEN_RADIO_REMOTE_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/kitchen-radio/kitchen-radio-manifest.json';
+  const KITCHEN_RADIO_PLAYLIST = 'Kitchen Radio';
   const CINEMA_URL = './cinema-catalog.json?v=366';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
   const NEWS_URL = './news-latest.json?v=366';
@@ -85,6 +88,7 @@
   const state = {
     catalog: null,
     r2Music: null,
+    kitchenRadio: null,
     scripturesData: null,
     thirukkuralData: null,
     buddhaData: null,
@@ -2516,8 +2520,8 @@
       }
     }
     list.push(
-      { src: absUrl('./icon-192.png?v=384'), sizes: '192x192', type: 'image/png' },
-      { src: absUrl('./icon-512.png?v=384'), sizes: '512x512', type: 'image/png' }
+      { src: absUrl('./icon-192.png?v=385'), sizes: '192x192', type: 'image/png' },
+      { src: absUrl('./icon-512.png?v=385'), sizes: '512x512', type: 'image/png' }
     );
     return list;
   }
@@ -3205,19 +3209,45 @@
     }
   }
 
-  async function ensureR2MusicLoaded() {
-    if (state.r2Music) return state.r2Music;
-    return dedupeLoad('r2Music', async () => {
+  async function ensureKitchenRadioLoaded() {
+    if (state.kitchenRadio) return state.kitchenRadio;
+    return dedupeLoad('kitchenRadio', async () => {
       try {
-        const res = await fetch(R2_MUSIC_URL);
-        if (res.ok) state.r2Music = await res.json();
+        const res = await fetch(KITCHEN_RADIO_LOCAL_URL);
+        if (res.ok) state.kitchenRadio = await res.json();
       } catch (_) {}
-      if (!state.r2Music && state.catalog?.r2MusicManifestRemote) {
+      if (!state.kitchenRadio) {
         try {
-          const res = await fetch(state.catalog.r2MusicManifestRemote);
-          if (res.ok) state.r2Music = await res.json();
+          const res = await fetch(KITCHEN_RADIO_REMOTE_URL);
+          if (res.ok) state.kitchenRadio = await res.json();
         } catch (_) {}
       }
+      return state.kitchenRadio;
+    });
+  }
+
+  async function ensureR2MusicLoaded() {
+    if (state.r2Music && state.kitchenRadio) return state.r2Music;
+    return dedupeLoad('r2Music', async () => {
+      const jobs = [];
+      if (!state.r2Music) {
+        jobs.push((async () => {
+          try {
+            const res = await fetch(R2_MUSIC_URL);
+            if (res.ok) state.r2Music = await res.json();
+          } catch (_) {}
+          if (!state.r2Music && state.catalog?.r2MusicManifestRemote) {
+            try {
+              const res = await fetch(state.catalog.r2MusicManifestRemote);
+              if (res.ok) state.r2Music = await res.json();
+            } catch (_) {}
+          }
+        })());
+      }
+      if (!state.kitchenRadio) {
+        jobs.push(ensureKitchenRadioLoaded());
+      }
+      if (jobs.length) await Promise.all(jobs);
       return state.r2Music;
     });
   }
@@ -3405,6 +3435,56 @@
     }
     for (const ref of (state.r2Music?.referenceOnlyTracks || [])) {
       state.externalReferenceTracks.push(ref);
+    }
+
+    // 2b. Kitchen Radio (50 curated R2 tracks, deduplicated by id, streamed directly from R2)
+    if (state.kitchenRadio && Array.isArray(state.kitchenRadio.tracks)) {
+      const seenMusicIds = new Set(items.filter((x) => x.section === 'music').map((x) => x.id));
+      const krPlaylistFull = String(state.kitchenRadio.playlist || 'Kitchen Radio · Warm Soul & Classics').trim();
+      const krOffset = state.r2Music?.tracks?.length || 0;
+      state.kitchenRadio.tracks.forEach((kt, idx) => {
+        const id = String(kt.id || kt.trackId || '').trim();
+        const audioUrl = String(kt.audioUrl || kt.url || '').trim();
+        if (!id || seenMusicIds.has(id) || !/^https:\/\//i.test(audioUrl)) return;
+        seenMusicIds.add(id);
+        const cleanArt = cleanArtistName(kt.artist || '');
+        const album = String(kt.album || 'HeartClear Kitchen Radio').trim();
+        const lang = String(kt.language || 'English').trim();
+        const dur = Math.round(Number(kt.duration) || 0);
+        const durLabel = String(kt.durationLabel || fmtTime(dur));
+        const plList = Array.from(new Set([
+          KITCHEN_RADIO_PLAYLIST,
+          ...(Array.isArray(kt.playlists) ? kt.playlists : [krPlaylistFull])
+        ].filter(Boolean)));
+        items.push({
+          id,
+          section: 'music',
+          kind: 'audio',
+          subGroup: 'kitchen-radio',
+          source: 'r2',
+          language: lang,
+          composer: '',
+          year: null,
+          era: '',
+          ageGroup: '',
+          mood: '',
+          tasteTag: 'Kitchen Radio',
+          latestOrder: krOffset + idx,
+          playlists: plList,
+          title: String(kt.title || 'Untitled'),
+          artist: cleanArt,
+          album,
+          subtitle: [cleanArt, album].filter(Boolean).join(' · '),
+          categoryLabel: 'Kitchen Radio',
+          icon: 'music',
+          duration: dur,
+          durationLabel: durLabel,
+          url: audioUrl,
+          audioUrl,
+          coverUrl: String(kt.coverUrl || '').trim(),
+          searchText: [kt.title, cleanArt, album, lang, 'kitchen radio warm soul classics', plList.join(' '), 'r2 music vaultplay song'].join(' ').toLowerCase()
+        });
+      });
     }
 
     // 2c. User Imported Local Songs ("Add My Own Songs" in IndexedDB)
@@ -3659,7 +3739,8 @@
     if (!cat) return {};
     const breathCount = (cat.meditations || []).length + (cat.music || []).length;
     const r2MusicCount = state.r2Music?.tracks?.length || cat.counts?.r2Music || 0;
-    const musicCount = r2MusicCount + (state.userSongs?.length || 0);
+    const krCount = state.kitchenRadio?.tracks?.length || 0;
+    const musicCount = r2MusicCount + krCount + (state.userSongs?.length || 0);
     const readCount = (cat.books || []).length;
     const scriptureCount = (state.scripturesData
       ? (state.scripturesData.quran?.surahs?.length || 0) +
@@ -5701,6 +5782,8 @@
       }
       if (state.musicFilter === 'pinned') {
         list = list.filter((t) => Boolean(state.memoryPins[t.id]));
+      } else if (state.musicFilter === 'kitchen-radio') {
+        list = list.filter((t) => t.subGroup === 'kitchen-radio');
       } else if (state.musicFilter === 'user-songs') {
         list = list.filter((t) => t.subGroup === 'user-songs');
       } else if (state.musicFilter.startsWith('lang:')) {
@@ -5716,7 +5799,7 @@
           return (a.latestOrder ?? 999999) - (b.latestOrder ?? 999999);
         });
       }
-      if (state.musicLangTab !== 'all' && !state.musicFilter.startsWith('lang:')) {
+      if (state.musicLangTab !== 'all' && !state.musicFilter.startsWith('lang:') && state.musicFilter !== 'kitchen-radio') {
         list = list.filter((t) => getTrackLangGroup(t) === state.musicLangTab);
       }
       if (state.musicPlaylistFilter !== 'all') {
@@ -5867,7 +5950,8 @@
 
     if (state.view === 'music') {
       const musicItems = state.allItems.filter((it) => it.section === 'music');
-      const r2Songs = musicItems.filter((m) => m.subGroup === 'r2-song');
+      const r2Songs = musicItems.filter((m) => m.subGroup === 'r2-song' || m.subGroup === 'kitchen-radio');
+      const krSongs = musicItems.filter((m) => m.subGroup === 'kitchen-radio');
       const savedCount = musicItems.filter((m) => isSavedOffline(m.url, m.id)).length +
         Array.from(state.offlineIdbMap.values()).filter((r) => r.section === 'music' && !musicItems.some((m) => m.id === r.id)).length;
       const mySongsCount = state.userSongs.length;
@@ -5877,6 +5961,9 @@
         ['latest', 'Latest'],
         ['all', 'All Songs (' + musicItems.length + ')']
       ];
+      if (krSongs.length > 0) {
+        pills.push(['kitchen-radio', 'Kitchen Radio (' + krSongs.length + ')']);
+      }
       for (const lang of MUSIC_LANGUAGES) {
         const count = r2Songs.filter((m) => m.language === lang).length;
         if (count > 0) pills.push(['lang:' + lang, lang + ' (' + count + ')']);
@@ -5887,7 +5974,14 @@
       pills.push(['user-songs', 'My Songs (' + mySongsCount + ')']);
       pills.push(['offline', 'Saved Offline (' + savedCount + ')']);
 
-      const r2Playlists = state.r2Music?.playlists || [];
+      const r2Playlists = (state.r2Music?.playlists || []).slice();
+      if (krSongs.length > 0 && !r2Playlists.some((p) => p && p.name === KITCHEN_RADIO_PLAYLIST)) {
+        r2Playlists.push({
+          name: KITCHEN_RADIO_PLAYLIST,
+          count: krSongs.length,
+          languageGroup: 'english'
+        });
+      }
       const classifiedPlaylists = r2Playlists.map((pl) => ({
         pl,
         langGroup: getPlaylistLangGroup(pl, r2Songs)
@@ -6750,7 +6844,7 @@
           if (val === 'lang:Tamil') state.musicLangTab = 'tamil';
           else if (val === 'lang:English') state.musicLangTab = 'english';
           else if (val === 'lang:Hindi' || val === 'lang:Soundtracks') state.musicLangTab = 'other';
-          else if (val === 'latest' || val === 'all') state.musicLangTab = 'all';
+          else if (val === 'latest' || val === 'all' || val === 'kitchen-radio') state.musicLangTab = 'all';
           if (val !== 'latest' && val !== 'all') state.musicPlaylistFilter = 'all';
         }
         else if (type === 'composer') {
@@ -7907,14 +8001,14 @@
   }
 
   function isViewCatalogReady(view) {
-    if (view === 'home') return Boolean(state.dailyNews && state.r2Music);
-    if (view === 'music') return Boolean(state.r2Music);
+    if (view === 'home') return Boolean(state.dailyNews && state.r2Music && state.kitchenRadio);
+    if (view === 'music') return Boolean(state.r2Music && state.kitchenRadio);
     if (view === 'podcasts') return Boolean(state.podcastsData);
     if (view === 'scriptures') return Boolean(state.scripturesData && state.thirukkuralData && state.buddhaData);
     if (view === 'audiobooks') return Boolean(state.shadowsEn && state.shadowsTa);
     if (view === 'cinema') return state.cinemaItems.length > 0;
     if (view === 'reels') return state.reelsLoaded;
-    if (view === 'all') return Boolean(state.r2Music && state.podcastsData && state.scripturesData && state.thirukkuralData && state.buddhaData && state.shadowsEn && state.shadowsTa);
+    if (view === 'all') return Boolean(state.r2Music && state.kitchenRadio && state.podcastsData && state.scripturesData && state.thirukkuralData && state.buddhaData && state.shadowsEn && state.shadowsTa);
     return true;
   }
 
@@ -7935,7 +8029,7 @@
 
   function ensureAllCatalogsForSearch() {
     const missing = [];
-    if (!state.r2Music) missing.push(ensureR2MusicLoaded);
+    if (!state.r2Music || !state.kitchenRadio) missing.push(ensureR2MusicLoaded);
     if (!state.podcastsData) missing.push(ensurePodcastsLoaded);
     if (!state.scripturesData || !state.thirukkuralData || !state.buddhaData) missing.push(ensureScripturesLoaded);
     if (!state.shadowsEn || !state.shadowsTa) missing.push(ensureShadowsLoaded);

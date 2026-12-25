@@ -1,37 +1,38 @@
-const APP_CACHE='heartclear-v384-vaultplay';
+const APP_CACHE='heartclear-v385-vaultplay';
 const MEDIA_CACHE='heartclear-media-v1';
 
 const PRECACHE_ASSETS=[
-  './hc-tokens.css?v=384',
-  './hc-sync.js?v=384',
-  './hc-waveform.js?v=384',
-  './hc-reels-polish.js?v=384',
-  './hc-sanctuary.js?v=384',
-  './hc-open-archive-catalog.json?v=384',
-  './hc-app.css?v=384',
-  './hc-app.js?v=384',
-  './routine.css?v=384',
-  './routine.js?v=384',
-  './hc-content-catalog.json?v=384',
-  './hc-r2-music-manifest.json?v=384',
-  './hc-reels-direct-sources-v1.json?v=384',
-  './reels-catalog.json?v=384',
-  './reels-sources.json?v=384',
+  './hc-tokens.css?v=385',
+  './hc-sync.js?v=385',
+  './hc-waveform.js?v=385',
+  './hc-reels-polish.js?v=385',
+  './hc-sanctuary.js?v=385',
+  './hc-open-archive-catalog.json?v=385',
+  './hc-app.css?v=385',
+  './hc-app.js?v=385',
+  './routine.css?v=385',
+  './routine.js?v=385',
+  './hc-content-catalog.json?v=385',
+  './hc-r2-music-manifest.json?v=385',
+  './data/kitchen-radio-manifest.json',
+  './hc-reels-direct-sources-v1.json?v=385',
+  './reels-catalog.json?v=385',
+  './reels-sources.json?v=385',
   './data/podcasts.json',
-  './hc-scriptures-data.json?v=384',
-  './hc-thirukkural-data.json?v=384',
-  './hc-buddha-data.json?v=384',
-  './cinema-catalog.json?v=384',
-  './news-latest.json?v=384',
-  './news-sources.json?v=384',
-  './watch-catalog.json?v=384',
-  './manifest.webmanifest?v=384',
-  './manifest.json?v=384',
-  './icon.svg?v=384',
-  './icon-192.png?v=384',
-  './icon-512.png?v=384',
-  './icon-maskable-512.png?v=384',
-  './apple-touch-icon.png?v=384',
+  './hc-scriptures-data.json?v=385',
+  './hc-thirukkural-data.json?v=385',
+  './hc-buddha-data.json?v=385',
+  './cinema-catalog.json?v=385',
+  './news-latest.json?v=385',
+  './news-sources.json?v=385',
+  './watch-catalog.json?v=385',
+  './manifest.webmanifest?v=385',
+  './manifest.json?v=385',
+  './icon.svg?v=385',
+  './icon-192.png?v=385',
+  './icon-512.png?v=385',
+  './icon-maskable-512.png?v=385',
+  './apple-touch-icon.png?v=385',
   './hc-shadows-audiobook-en.json',
   './hc-shadows-audiobook-ta.json',
   './books/human-when-you-are-alone.html',
@@ -60,7 +61,7 @@ function isCoreAppShellRequest(requestUrl){
   }catch(_){return false}
 }
 
-const MUTABLE_CATALOGS=/\/(reels-catalog|reels-sources|news-latest|news-sources|cinema-catalog|watch-catalog|podcasts|hc-content-catalog|hc-r2-music-manifest|hc-reels-direct-sources-v1|hc-open-archive-catalog)\.json$/i;
+const MUTABLE_CATALOGS=/\/(reels-catalog|reels-sources|news-latest|news-sources|cinema-catalog|watch-catalog|podcasts|kitchen-radio-manifest|hc-content-catalog|hc-r2-music-manifest|hc-reels-direct-sources-v1|hc-open-archive-catalog)\.json$/i;
 function isMutableCatalogRequest(requestUrl){
   try{
     const target=new URL(requestUrl);

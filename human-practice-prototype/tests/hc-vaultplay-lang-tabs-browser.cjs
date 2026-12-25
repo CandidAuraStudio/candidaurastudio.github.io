@@ -36,9 +36,9 @@ async function runViewportCheck(browser, label, viewport) {
   const enTabText = (await page.locator('[data-filter-type="music-lang"][data-filter-val="english"]').textContent()).trim();
   const otherTabText = (await page.locator('[data-filter-type="music-lang"][data-filter-val="other"]').textContent()).trim();
 
-  assert.equal(allTabText, 'All (26)', `${label}: expected All (26), got ${allTabText}`);
+  assert.equal(allTabText, 'All (27)', `${label}: expected All (27), got ${allTabText}`);
   assert.equal(taTabText, 'Tamil (6)', `${label}: expected Tamil (6), got ${taTabText}`);
-  assert.equal(enTabText, 'English (6)', `${label}: expected English (6), got ${enTabText}`);
+  assert.equal(enTabText, 'English (7)', `${label}: expected English (7), got ${enTabText}`);
   assert.equal(otherTabText, 'Other (14)', `${label}: expected Other (14), got ${otherTabText}`);
 
   // Click Tamil tab
@@ -56,12 +56,12 @@ async function runViewportCheck(browser, label, viewport) {
   // Click English tab
   await page.click('[data-filter-type="music-lang"][data-filter-val="english"]');
   const enOptions = await page.locator('#vpMusicPlaylistSelect option').count();
-  assert.equal(enOptions, 7, `${label}: English dropdown should have All + 6 playlists`);
+  assert.equal(enOptions, 8, `${label}: English dropdown should have All + 7 playlists (incl. Kitchen Radio)`);
   const enTotal = Number(await page.locator('.vp-table').getAttribute('data-total-count'));
   const enRows = await page.locator('.vp-tr').count();
-  assert.equal(enTotal, 137, `${label}: English tab total should be 137 tracks`);
+  assert.equal(enTotal, 187, `${label}: English tab total should be 187 tracks (137 R2 + 50 Kitchen Radio)`);
   assert.equal(enRows, 40, `${label}: English tab should mount first 40 chunked rows`);
-  assert.match((await page.locator('#vpSectionSubtitle').textContent()).trim(), /^137 songs/);
+  assert.match((await page.locator('#vpSectionSubtitle').textContent()).trim(), /^187 songs/);
 
   // Click Other tab
   await page.click('[data-filter-type="music-lang"][data-filter-val="other"]');
