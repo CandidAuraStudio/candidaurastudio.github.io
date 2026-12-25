@@ -15,6 +15,7 @@
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
   const REELS_CATALOG_URL = './reels-catalog.json?v=376';
+  const PODCASTS_URL = './data/podcasts.json';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
   const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=369';
   const GUESTBOOK_KEY = 'hc:guestbook:v1';
@@ -58,7 +59,7 @@
 
   const SECTION_META = {
     home: { title: 'Home', desc: 'Daily routines & listening history' },
-    all: { title: 'All Library', desc: 'songs, breathwork, scriptures & books' },
+    all: { title: 'All Library', desc: 'songs, podcasts, breathwork, scriptures & books' },
     breathwork: { title: 'Breathwork', desc: 'clean vocal sessions 1–10, Sound Lab & nature' },
     music: { title: 'VaultPlay', desc: 'songs · Language & Playlist Library' },
     reels: { title: 'Conscious Reels', desc: 'vertical awareness shorts' },
@@ -86,12 +87,14 @@
     buddhaData: null,
     shadowsEn: null,
     shadowsTa: null,
+    podcastsData: null,
     allItems: [],
     visibleItems: [],
     view: 'home',
     lastHeartClearView: 'home',
     portalOpen: false,
     allFilter: 'all',
+    podcastShowFilter: 'all',
     medFilter: 'all',
     musicFilter: 'latest',
     musicPlaylistFilter: 'all',
@@ -2888,6 +2891,15 @@
     return state.buddhaData;
   }
 
+  async function ensurePodcastsLoaded() {
+    if (state.podcastsData) return state.podcastsData;
+    try {
+      const res = await fetch(PODCASTS_URL);
+      if (res.ok) state.podcastsData = await res.json();
+    } catch (_) {}
+    return state.podcastsData;
+  }
+
   async function ensureScripturesLoaded() {
     const jobs = [];
     if (!state.scripturesData) {
@@ -3243,6 +3255,33 @@
       }
     }
 
+    if (state.podcastsData && Array.isArray(state.podcastsData.episodes)) {
+      for (const ep of state.podcastsData.episodes) {
+        if (!ep || !ep.audioUrl) continue;
+        const dur = Math.round(Number(ep.durationSec) || 0);
+        items.push({
+          id: ep.id,
+          section: 'podcasts',
+          kind: 'audio',
+          subGroup: 'podcast',
+          podcastShowId: ep.showId || '',
+          podcastShow: ep.show || 'Podcast',
+          pubDate: ep.pubDate || '',
+          description: ep.description || '',
+          title: ep.title,
+          artist: ep.show || '',
+          subtitle: [ep.show, ep.pubDate, ep.description].filter(Boolean).join(' · '),
+          categoryLabel: 'Podcast',
+          icon: 'headphones',
+          coverUrl: ep.artwork || '',
+          duration: dur,
+          durationLabel: ep.durationLabel || fmtTime(dur),
+          url: ep.audioUrl,
+          searchText: [ep.title, ep.show, ep.publisher, ep.description, 'podcast'].filter(Boolean).join(' ').toLowerCase()
+        });
+      }
+    }
+
     state.allItems = items;
     return items;
   }
@@ -3266,12 +3305,14 @@
     const shadowsEnCount = state.shadowsEn?.chapters?.length || shadowsAb?.chaptersCountEn || 0;
     const shadowsTaCount = state.shadowsTa?.chapters?.length || shadowsAb?.chaptersCountTa || 0;
     const audiobookCount = humanChCount + shadowsEnCount + shadowsTaCount;
-    const allLibraryTotal = breathCount + musicCount + scriptureCount + audiobookCount + readCount;
+    const podcastCount = state.podcastsData?.episodes?.length || 0;
+    const allLibraryTotal = breathCount + musicCount + scriptureCount + audiobookCount + readCount + podcastCount;
 
     return {
       all: allLibraryTotal,
       breathwork: breathCount,
       music: musicCount,
+      podcasts: podcastCount,
       reels: state.reelsCatalog.length || 32,
       cinema: state.cinemaItems.length || 25,
       scriptures: scriptureCount,
@@ -5075,6 +5116,11 @@
 
     if (state.view === 'all' && state.allFilter === 'offline') {
       list = list.filter((it) => it.kind === 'audio' && isSavedOffline(it.url, it.id));
+    } else if (state.view === 'all' && state.allFilter === 'podcasts') {
+      list = list.filter((it) => it.subGroup === 'podcast');
+      if (state.podcastShowFilter && state.podcastShowFilter !== 'all') {
+        list = list.filter((it) => it.podcastShowId === state.podcastShowFilter);
+      }
     } else if (state.view === 'breathwork' && state.medFilter !== 'all') {
       if (state.medFilter === 'sessions') {
         list = list.filter((m) => Boolean(m.sessionNumber));
@@ -5209,13 +5255,41 @@
     if (state.searchQuery.trim()) return '';
 
     if (state.view === 'all') {
-      const savedCount = state.allItems.filter((it) => it.kind === 'audio' && isSavedOffline(it.url)).length;
-      if (!savedCount && state.allFilter === 'all') return '';
+      const savedCount = state.allItems.filter((it) => it.kind === 'audio' && isSavedOffline(it.url, it.id)).length;
+      const podcastCount = state.allItems.filter((it) => it.subGroup === 'podcast').length;
+      if (!savedCount && !podcastCount && state.allFilter === 'all') return '';
+
+      const primaryPills = [
+        '<button type="button" class="vp-pill' + (state.allFilter === 'all' ? ' is-active' : '') + '" data-filter-type="all" data-filter-val="all">All</button>'
+      ];
+      if (podcastCount > 0 || state.allFilter === 'podcasts') {
+        primaryPills.push(
+          '<button type="button" class="vp-pill' + (state.allFilter === 'podcasts' ? ' is-active' : '') + '" data-filter-type="all" data-filter-val="podcasts">Podcasts (' + podcastCount + ')</button>'
+        );
+      }
+      if (savedCount > 0 || state.allFilter === 'offline') {
+        primaryPills.push(
+          '<button type="button" class="vp-pill' + (state.allFilter === 'offline' ? ' is-active' : '') + '" data-filter-type="all" data-filter-val="offline">Offline Saved (' + savedCount + ')</button>'
+        );
+      }
+
+      let showRowHtml = '';
+      if (state.allFilter === 'podcasts' && state.podcastsData && Array.isArray(state.podcastsData.shows) && state.podcastsData.shows.length) {
+        const showPills = [
+          '<button type="button" class="vp-pill vp-pill--sm' + (state.podcastShowFilter === 'all' ? ' is-active' : '') + '" data-filter-type="podcast-show" data-filter-val="all">All Shows (' + podcastCount + ')</button>'
+        ].concat(
+          state.podcastsData.shows.map((sh) =>
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.podcastShowFilter === sh.id ? ' is-active' : '') + '" data-filter-type="podcast-show" data-filter-val="' + esc(sh.id) + '">' + esc(sh.name) + ' (' + (sh.episodeCount || 0) + ')</button>'
+          )
+        ).join('');
+        showRowHtml = '<div class="vp-music-chip-row" role="group" aria-label="Filter podcasts by show">' + showPills + '</div>';
+      }
+
       return (
         '<div class="vp-filters" role="group" aria-label="Filter library">' +
-          '<button type="button" class="vp-pill' + (state.allFilter === 'all' ? ' is-active' : '') + '" data-filter-type="all" data-filter-val="all">All</button>' +
-          '<button type="button" class="vp-pill' + (state.allFilter === 'offline' ? ' is-active' : '') + '" data-filter-type="all" data-filter-val="offline">Offline Saved (' + savedCount + ')</button>' +
-        '</div>'
+          primaryPills.join('') +
+        '</div>' +
+        showRowHtml
       );
     }
 
@@ -6083,7 +6157,11 @@
         const type = btn.dataset.filterType;
         const val = btn.dataset.filterVal;
         state.musicDisplayLimit = MUSIC_BATCH_SIZE;
-        if (type === 'all') state.allFilter = val;
+        if (type === 'all') {
+          state.allFilter = val;
+          if (val !== 'podcasts') state.podcastShowFilter = 'all';
+        }
+        else if (type === 'podcast-show') state.podcastShowFilter = val;
         else if (type === 'med') state.medFilter = val;
         else if (type === 'music') {
           state.musicFilter = val;
@@ -7668,8 +7746,8 @@
       updatePlayerUI();
       hydrateOfflineStores();
 
-      // Hydrate R2 640-track Music, Legal HD Cinema, Conscious Reels, Daily Shakthi TV News, Live Local Weather, Scriptures & Shadows EN/TA manifests in background
-      Promise.all([ensureR2MusicLoaded(), ensureCinemaLoaded(), ensureReelsLoaded(), ensureDailyNewsLoaded(), ensureLocalWeatherLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
+      // Hydrate R2 640-track Music, Public RSS Podcasts, Legal HD Cinema, Conscious Reels, Daily Shakthi TV News, Live Local Weather, Scriptures & Shadows EN/TA manifests in background
+      Promise.all([ensureR2MusicLoaded(), ensurePodcastsLoaded(), ensureCinemaLoaded(), ensureReelsLoaded(), ensureDailyNewsLoaded(), ensureLocalWeatherLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
         rebuildLibraryIndex();
         updateSidebarCounts();
         if (state.view !== 'reels') renderCurrentView();

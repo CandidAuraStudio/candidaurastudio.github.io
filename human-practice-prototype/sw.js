@@ -59,7 +59,7 @@ function isCoreAppShellRequest(requestUrl){
   }catch(_){return false}
 }
 
-const MUTABLE_CATALOGS=/\/(reels-catalog|reels-sources|news-latest|news-sources|cinema-catalog|watch-catalog|hc-content-catalog|hc-r2-music-manifest|hc-reels-direct-sources-v1|hc-open-archive-catalog)\.json$/i;
+const MUTABLE_CATALOGS=/\/(reels-catalog|reels-sources|news-latest|news-sources|cinema-catalog|watch-catalog|podcasts|hc-content-catalog|hc-r2-music-manifest|hc-reels-direct-sources-v1|hc-open-archive-catalog)\.json$/i;
 function isMutableCatalogRequest(requestUrl){
   try{
     const target=new URL(requestUrl);
