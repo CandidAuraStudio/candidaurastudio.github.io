@@ -4053,6 +4053,7 @@
 
           return (
             '<div class="vp-history-item" role="button" tabindex="0" data-history-id="' + esc(h.id) + '">' +
+              '<button type="button" class="star-btn" data-routine-star="' + esc(h.id) + '" title="Save to Daily Routine" aria-label="Save to Daily Routine">★</button>' +
               '<span class="vp-row-icon vp-row-icon--' + iconKey + '" aria-hidden="true">' + (ICONS[iconKey] || ICONS.headphones) + '</span>' +
               '<div class="vp-history-copy">' +
                 '<strong class="vp-history-title">' + esc(h.title) + '</strong>' +
@@ -4068,14 +4069,30 @@
     stage.innerHTML =
       renderHomeGreetingHtml() +
       '<section class="vp-home-section vp-hero-routine-section" aria-label="Active Daily Practice">' +
-        heroRoutineHtml +
+        '<div class="vp-hero-split">' +
+          heroRoutineHtml +
+          '<div class="routine-section vp-fav-hero-card" id="vpDailyRoutine" aria-label="My Favourites">' +
+            '<div class="routine-header">' +
+              '<div class="routine-title-row">' +
+                '<h2 class="vp-home-heading">My Favourites</h2>' +
+                '<button type="button" id="play-routine-btn" class="pill-btn" hidden>▶ Play All</button>' +
+              '</div>' +
+              '<div class="routine-tabs" role="tablist">' +
+                '<button type="button" class="routine-tab" data-slot="morning" role="tab">Morning</button>' +
+                '<button type="button" class="routine-tab" data-slot="evening" role="tab">Evening</button>' +
+                '<button type="button" class="routine-tab" data-slot="anytime" role="tab">Anytime</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="routine-list" class="routine-list"></div>' +
+          '</div>' +
+        '</div>' +
         otherPillsHtml +
       '</section>' +
       renderSongOfTheDayHtml() +
       renderConsciousInsightHtml() +
       renderLivingQueueAndFlightPackHtml() +
       renderDailyNewsSectionHtml() +
-      '<section class="vp-home-section" id="vpListeningHistory" aria-label="Listening History">' +
+            '<section class="vp-home-section" id="vpListeningHistory" aria-label="Listening History">' +
         '<div class="vp-home-sec-head">' +
           '<h2 class="vp-home-heading">Listening History</h2>' +
           (history.length ? '<button type="button" id="vpClearHistoryBtn" class="vp-action-btn">Clear</button>' : '') +
@@ -4149,6 +4166,32 @@
       state.newsPlayerOpen = false;
       renderCurrentView();
     });
+    window.getRoutineItemById = (id) => {
+      const it = state.allItems.find((x) => x.id === id);
+      if (!it) return null;
+      return {
+        id: it.id,
+        title: it.title || it.name || id,
+        category: it.section || it.category || 'Audio',
+        duration: it.duration || '',
+        type: it.section === 'music' ? 'music' : 'audio'
+      };
+    };
+    window.playTrackById = (id) => {
+      const item = state.allItems.find((it) => it.id === id);
+      if (!item) return;
+      const queue = getPlayableAudioQueue(state.allItems.filter((x) => x.section === item.section));
+      playAudioTrack(toAudioTrack(item), queue.length ? queue : [toAudioTrack(item)]);
+      renderCurrentView();
+    };
+    window.playQueue = (ids) => {
+      const tracks = ids.map((id) => state.allItems.find((it) => it.id === id)).filter(Boolean).map(toAudioTrack);
+      if (tracks.length) {
+        playAudioTrack(tracks[0], tracks);
+        renderCurrentView();
+      }
+    };
+    window.renderRoutineSection?.();
     stage.querySelectorAll('[data-routine-track]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = state.allItems.find((it) => it.id === btn.dataset.routineTrack);
@@ -5027,6 +5070,7 @@
       );
       const inPl = isInMyPlaylist(item.id);
       parts.push(
+        '<button type="button" class="star-btn" data-routine-star="' + esc(item.id) + '" title="Save to Daily Routine" aria-label="Save to Daily Routine">★</button>' +
         '<button type="button" class="vp-action-btn vp-pl-btn' + (inPl ? ' is-saved' : '') + '" data-playlist-id="' + esc(item.id) + '" aria-pressed="' + (inPl ? 'true' : 'false') + '">' + (inPl ? 'In Playlist ✓' : '+ Playlist') + '</button>'
       );
     }
