@@ -32,12 +32,14 @@ const BASE = 'http://127.0.0.1:8765/human-practice-prototype/';
 
     // Wait for background hydration of podcasts.json and sidebar count badge
     await page.waitForFunction(() => {
-      const el = document.querySelector('[data-count-for="podcasts"]');
+      const el = document.querySelector('.vp-sidebar [data-count-for="podcasts"]');
       return el && Number(el.textContent.trim()) >= 100;
     }, { timeout: 10000 });
 
-    const badgeCount = Number((await page.locator('[data-count-for="podcasts"]').textContent()).trim());
+    const badgeCount = Number((await page.locator('.vp-sidebar [data-count-for="podcasts"]').textContent()).trim());
     assert.ok(badgeCount >= 100, `Expected >=100 podcasts in sidebar badge, got ${badgeCount}`);
+    const mobBadgeCount = Number((await page.locator('.vp-mobile-sections [data-count-for="podcasts"]').textContent()).trim());
+    assert.equal(mobBadgeCount, badgeCount, 'Mobile quick-section Podcasts chip count should match sidebar count');
 
     // Click Podcasts in the left sidebar
     await page.click('.vp-sidebar [data-nav="podcasts"]');

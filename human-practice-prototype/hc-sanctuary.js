@@ -22,25 +22,38 @@
       #hc-sanctuary-trigger {
         position: fixed;
         right: 18px;
-        bottom: 84px;
-        z-index: 9990;
+        bottom: 142px;
+        z-index: 48;
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 10px 16px;
+        padding: 9px 15px;
         border-radius: 999px;
         border: 1px solid rgba(200, 169, 126, 0.35);
-        background: rgba(10, 12, 14, 0.82);
+        background: rgba(10, 12, 14, 0.88);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         color: #EDEDED;
         font-family: var(--hc-font-ui, 'Plus Jakarta Sans', sans-serif);
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 500;
         letter-spacing: 0.02em;
         cursor: pointer;
         box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
         transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      }
+      @media (max-width: 820px) {
+        #hc-sanctuary-trigger {
+          right: 12px;
+          bottom: calc(192px + env(safe-area-inset-bottom, 0px));
+          padding: 7px 12px;
+          font-size: 11.5px;
+        }
+      }
+      body.is-reels-open #hc-sanctuary-trigger,
+      body.is-portal-open #hc-sanctuary-trigger,
+      body.vp-flow-mode #hc-sanctuary-trigger {
+        display: none;
       }
       #hc-sanctuary-trigger:hover {
         border-color: rgba(200, 169, 126, 0.75);
@@ -215,7 +228,7 @@
     trigger.id = 'hc-sanctuary-trigger';
     trigger.type = 'button';
     trigger.setAttribute('aria-label', 'Open Breathwork Visual Sanctuary');
-    trigger.innerHTML = '<i class="ph ph-circle-dashed" aria-hidden="true"></i><span>Sanctuary</span>';
+    trigger.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Sanctuary</span>';
 
     const overlay = document.createElement('div');
     overlay.id = 'hc-sanctuary-overlay';
@@ -345,6 +358,9 @@
   }
 
   function startLoop() {
+    if (window.hcApp && typeof window.hcApp.pauseAllExcept === 'function') {
+      try { window.hcApp.pauseAllExcept(null); } catch (_) {}
+    }
     running = true;
     const toggleBtn = document.getElementById('hc-sanc-toggle');
     if (toggleBtn) toggleBtn.textContent = 'Pause';

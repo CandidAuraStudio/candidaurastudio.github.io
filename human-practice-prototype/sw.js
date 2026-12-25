@@ -1,36 +1,37 @@
-const APP_CACHE='heartclear-v382-vaultplay';
+const APP_CACHE='heartclear-v383-vaultplay';
 const MEDIA_CACHE='heartclear-media-v1';
 
 const PRECACHE_ASSETS=[
-  './hc-tokens.css?v=382',
-  './hc-sync.js?v=382',
-  './hc-waveform.js?v=382',
-  './hc-reels-polish.js?v=382',
-  './hc-sanctuary.js?v=382',
-  './hc-open-archive-catalog.json?v=382',
-  './hc-app.css?v=382',
-  './hc-app.js?v=382',
-  './routine.css?v=382',
-  './routine.js?v=382',
-  './hc-content-catalog.json?v=382',
-  './hc-r2-music-manifest.json?v=382',
-  './hc-reels-direct-sources-v1.json?v=382',
-  './reels-catalog.json?v=382',
-  './reels-sources.json?v=382',
-  './hc-scriptures-data.json?v=382',
-  './hc-thirukkural-data.json?v=382',
-  './hc-buddha-data.json?v=382',
-  './cinema-catalog.json?v=382',
-  './news-latest.json?v=382',
-  './news-sources.json?v=382',
-  './watch-catalog.json?v=382',
-  './manifest.webmanifest?v=382',
-  './manifest.json?v=382',
-  './icon.svg?v=382',
-  './icon-192.png?v=382',
-  './icon-512.png?v=382',
-  './icon-maskable-512.png?v=382',
-  './apple-touch-icon.png?v=382',
+  './hc-tokens.css?v=383',
+  './hc-sync.js?v=383',
+  './hc-waveform.js?v=383',
+  './hc-reels-polish.js?v=383',
+  './hc-sanctuary.js?v=383',
+  './hc-open-archive-catalog.json?v=383',
+  './hc-app.css?v=383',
+  './hc-app.js?v=383',
+  './routine.css?v=383',
+  './routine.js?v=383',
+  './hc-content-catalog.json?v=383',
+  './hc-r2-music-manifest.json?v=383',
+  './hc-reels-direct-sources-v1.json?v=383',
+  './reels-catalog.json?v=383',
+  './reels-sources.json?v=383',
+  './data/podcasts.json',
+  './hc-scriptures-data.json?v=383',
+  './hc-thirukkural-data.json?v=383',
+  './hc-buddha-data.json?v=383',
+  './cinema-catalog.json?v=383',
+  './news-latest.json?v=383',
+  './news-sources.json?v=383',
+  './watch-catalog.json?v=383',
+  './manifest.webmanifest?v=383',
+  './manifest.json?v=383',
+  './icon.svg?v=383',
+  './icon-192.png?v=383',
+  './icon-512.png?v=383',
+  './icon-maskable-512.png?v=383',
+  './apple-touch-icon.png?v=383',
   './hc-shadows-audiobook-en.json',
   './hc-shadows-audiobook-ta.json',
   './books/human-when-you-are-alone.html',
@@ -90,7 +91,7 @@ self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const keys=await caches.keys();
     for(const key of keys){
-      if(key.startsWith('heartclear-') && key!==APP_CACHE && key!==MEDIA_CACHE){
+      if(key.startsWith('heartclear-') && key!==APP_CACHE && key!==MEDIA_CACHE && key!=='heartclear-private-audio-v1'){
         await caches.delete(key);
       }
     }
@@ -247,10 +248,10 @@ self.addEventListener('fetch',event=>{
     }catch(_){
       try{
         const appCache=await caches.open(APP_CACHE);
-        const cachedShell=await appCache.match(request);
+        const cachedShell=(await appCache.match(request))||(await appCache.match(request,{ignoreSearch:true}));
         if(cachedShell)return cachedShell;
       }catch(_){}
-      return (await caches.match(request)) || new Response('',{status:504});
+      return (await caches.match(request))||(await caches.match(request,{ignoreSearch:true}))||new Response('',{status:504});
     }
   })());
 });

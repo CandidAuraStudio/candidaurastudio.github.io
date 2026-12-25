@@ -116,6 +116,7 @@
     lyricsCache: {},
     flightPackStatus: '',
     flightPackReady: false,
+    storagePersisted: null,
     pacerMode: '478',
     pacerRunning: false,
     flowActive: false,
@@ -1137,16 +1138,31 @@
     if (audioEl !== exceptEl && !audioEl.paused) {
       try { audioEl.pause(); } catch (_) {}
     }
-    document.querySelectorAll('audio').forEach((el) => {
+    if (typeof xfadeEl !== 'undefined' && xfadeEl && xfadeEl !== exceptEl) {
+      if (typeof audioGraph !== 'undefined' && audioGraph.xfadeInProgress && typeof cancelActiveCrossfade === 'function') {
+        try { cancelActiveCrossfade(); } catch (_) {}
+      } else if (!xfadeEl.paused) {
+        try { xfadeEl.pause(); } catch (_) {}
+      }
+    }
+    document.querySelectorAll('audio, video').forEach((el) => {
       if (el !== exceptEl && !el.paused) {
         try { el.pause(); } catch (_) {}
       }
+    });
+    document.querySelectorAll('#vpCinemaStage iframe, #vpDailyNewsSection iframe, #vpReelsFeed iframe').forEach((iframe) => {
+      if (iframe === exceptEl) return;
+      try {
+        if (iframe.contentWindow && /youtube/i.test(iframe.src || '')) {
+          iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
+        }
+      } catch (_) {}
     });
   }
 
   document.addEventListener('play', (ev) => {
     const target = ev.target;
-    if (target && target.tagName === 'AUDIO') {
+    if (target && (target.tagName === 'AUDIO' || target.tagName === 'VIDEO')) {
       pauseAllExcept(target);
       updatePlayerUI();
       highlightActiveRows();
@@ -1573,6 +1589,8 @@
       composer: String(track.composer || ''),
       subtitle: String(track.subtitle || ''),
       section: String(track.section || 'all'),
+      subGroup: String(track.subGroup || ''),
+      podcastShow: String(track.podcastShow || ''),
       badge: String(track.badge || track.categoryLabel || 'Audio'),
       duration: Number(track.duration || 0) || 0,
       coverUrl: String(track.coverUrl || ''),
@@ -2011,6 +2029,10 @@
       id: track.id,
       type: 'audio',
       section: track.section || 'all',
+      subGroup: track.subGroup || '',
+      podcastShow: track.podcastShow || '',
+      artist: cleanArtistName(track.artist || track.podcastShow || ''),
+      album: track.album || track.playlist || '',
       title: track.title,
       subtitle: track.badge || track.categoryLabel || 'Audio',
       url: track.url,
@@ -2034,8 +2056,9 @@
       id: item.id,
       section: item.section || 'all',
       subGroup: item.subGroup || '',
+      podcastShow: item.podcastShow || '',
       title: item.title,
-      artist: cleanArtistName(item.artist || ''),
+      artist: cleanArtistName(item.artist || item.podcastShow || ''),
       album: item.album || item.playlist || '',
       year: item.year || null,
       composer: item.composer || '',
@@ -2210,7 +2233,7 @@
     const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0
       ? audioEl.duration
       : (tr?.duration || 0);
-    const cur = audioEl.currentTime || 0;
+    const cur = audioEl.currentTime > 0 ? audioEl.currentTime : (state.pendingResumeSec || 0);
     const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
 
     if (curEl) curEl.textContent = fmtTime(cur);
@@ -2260,13 +2283,17 @@
     if (track && track.coverUrl) {
       const resolved = absUrl(track.coverUrl);
       if (resolved) {
-        const mime = /\.png(\?|$)/i.test(resolved) ? 'image/png' : 'image/jpeg';
-        list.push({ src: resolved, sizes: '512x512', type: mime });
+        const entry = { src: resolved, sizes: '512x512' };
+        if (/\.png(\?|$)/i.test(resolved)) entry.type = 'image/png';
+        else if (/\.jpe?g(\?|$)/i.test(resolved)) entry.type = 'image/jpeg';
+        else if (/\.webp(\?|$)/i.test(resolved)) entry.type = 'image/webp';
+        else if (/\.svg(\?|$)/i.test(resolved)) entry.type = 'image/svg+xml';
+        list.push(entry);
       }
     }
     list.push(
-      { src: absUrl('./icon-192.png?v=295'), sizes: '192x192', type: 'image/png' },
-      { src: absUrl('./icon-512.png?v=295'), sizes: '512x512', type: 'image/png' }
+      { src: absUrl('./icon-192.png?v=383'), sizes: '192x192', type: 'image/png' },
+      { src: absUrl('./icon-512.png?v=383'), sizes: '512x512', type: 'image/png' }
     );
     return list;
   }
@@ -2277,11 +2304,12 @@
     try {
       if (typeof MediaMetadata === 'function') {
         const title = String(track.title || 'HeartClear');
-        const artist = String(track.artist || track.badge || 'HeartClear · VaultPlay');
+        const artist = String(track.artist || track.podcastShow || track.badge || 'HeartClear · VaultPlay');
         const album = String(
           track.album ||
+          track.podcastShow ||
           track.playlist ||
-          (track.section === 'music' ? 'VaultPlay Music' : 'HeartClear Sanctuary')
+          (track.section === 'podcasts' ? 'HeartClear Podcasts' : track.section === 'music' ? 'VaultPlay Music' : 'HeartClear Sanctuary')
         );
         ms.metadata = new MediaMetadata({
           title,
@@ -2332,7 +2360,9 @@
           audioEl.play().catch(() => {});
           updatePlayerUI();
           highlightActiveRows();
+          updateMediaSessionMetadata(state.currentTrack);
           updateMediaSessionPlaybackState();
+          updateMediaSessionPositionState();
         }
       },
       pause: () => {
@@ -2342,6 +2372,17 @@
           highlightActiveRows();
           updateMediaSessionPlaybackState();
         }
+      },
+      stop: () => {
+        if (!audioEl.paused) {
+          try { audioEl.pause(); } catch (_) {}
+        }
+        try { audioEl.currentTime = 0; } catch (_) {}
+        saveTrackProgress(true);
+        updatePlayerUI();
+        highlightActiveRows();
+        updateMediaSessionPlaybackState();
+        updateMediaSessionPositionState();
       },
       previoustrack: () => playPrev(),
       nexttrack: () => playNext(),
@@ -2370,6 +2411,12 @@
     saveTrackProgress(false);
     maybeTriggerMusicCrossfade();
     updatePlayerUI();
+  });
+  audioEl.addEventListener('seeked', () => {
+    updateMediaSessionPositionState();
+  });
+  audioEl.addEventListener('ratechange', () => {
+    updateMediaSessionPositionState();
   });
   audioEl.addEventListener('loadedmetadata', () => {
     if (state.pendingResumeSec != null) {
@@ -5819,6 +5866,8 @@
           subEl.textContent = (counts.all || 0) + ' audio tracks, scriptures & books ready';
         } else if (state.view === 'all') {
           subEl.textContent = (counts.all || items.length) + ' items in your private audio library';
+        } else if (state.view === 'settings') {
+          subEl.textContent = meta.desc;
         } else {
           subEl.textContent = items.length + ' ' + meta.desc;
         }
@@ -7954,8 +8003,8 @@
     document.getElementById('vpProfileBtn')?.addEventListener('click', openProfileModal);
     document.getElementById('vpMobileAvatar')?.addEventListener('click', openProfileModal);
     document.getElementById('vpShareTrackBtn')?.addEventListener('click', () => {
-      const cur = state.currentItem;
-      const hash = state.section === 'music' ? '#music' : (state.section === 'reels' ? '#reels' : (state.section === 'cinema' ? '#cinema' : '#home'));
+      const cur = state.currentTrack;
+      const hash = state.view && state.view !== 'home' ? ('#' + state.view) : '#home';
       copyShareLink(window.location.origin + window.location.pathname + hash, cur ? cur.title : 'HeartClear');
     });
     document.getElementById('vpQueueBtn')?.addEventListener('click', (ev) => {
@@ -7974,10 +8023,23 @@
       if (ev.target === ev.currentTarget) closeQueueDrawer();
     });
     document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') {
-        const drawer = document.getElementById('vpQueueDrawer');
-        if (drawer && !drawer.hidden) closeQueueDrawer();
-      }
+      if (ev.key !== 'Escape') return;
+      const drawer = document.getElementById('vpQueueDrawer');
+      if (drawer && !drawer.hidden) { closeQueueDrawer(); return; }
+      const lyrics = document.getElementById('vpLyricsDrawer');
+      if (lyrics && !lyrics.hidden) { lyrics.hidden = true; return; }
+      const tools = document.getElementById('vpAudioToolsModal');
+      if (tools && !tools.hidden) { tools.hidden = true; return; }
+      const pin = document.getElementById('vpPinModal');
+      if (pin && !pin.hidden) { pin.hidden = true; return; }
+      const prof = document.getElementById('vpProfileModal');
+      if (prof && !prof.hidden) { closeProfileModal(); return; }
+      const cinema = document.getElementById('vpCinemaModal');
+      if (cinema && !cinema.hidden) { closeCinemaTheater(); return; }
+      if (state.flowActive) { exitFlowState(); return; }
+      if (state.portalOpen) { closePortalOverlay(); return; }
+      const reader = document.getElementById('vpScriptureReader');
+      if (reader && !reader.hidden) { closeScriptureReader(); return; }
     });
 
     document.getElementById('vpLyricsBtn')?.addEventListener('click', () => openLyricsDrawer());
@@ -8079,7 +8141,29 @@
     });
   }
 
+  function requestDurableStorage() {
+    try {
+      if (typeof navigator === 'undefined' || !navigator.storage || typeof navigator.storage.persist !== 'function') {
+        return;
+      }
+      const check = typeof navigator.storage.persisted === 'function'
+        ? navigator.storage.persisted().catch(() => false)
+        : Promise.resolve(false);
+      check.then((alreadyPersisted) => {
+        if (alreadyPersisted) {
+          state.storagePersisted = true;
+          return true;
+        }
+        return navigator.storage.persist().then((granted) => {
+          state.storagePersisted = Boolean(granted);
+          return granted;
+        });
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
   async function init() {
+    requestDurableStorage();
     state.user = readUnifiedUser();
     state.myPlaylist = loadMyPlaylist();
     state.upNextQueue = loadUpNextQueue();
@@ -8120,6 +8204,10 @@
         state.currentTrack = {
           id: lastAudio.id,
           section: lastAudio.section || 'all',
+          subGroup: lastAudio.subGroup || '',
+          podcastShow: lastAudio.podcastShow || '',
+          artist: cleanArtistName(lastAudio.artist || lastAudio.podcastShow || ''),
+          album: lastAudio.album || '',
           title: lastAudio.title,
           url: lastAudio.url,
           coverUrl: lastAudio.coverUrl || '',
@@ -8129,7 +8217,10 @@
         if (prog && prog.currentTime >= 5) {
           state.pendingResumeSec = prog.currentTime;
         }
+        applyAudioCorsMode(audioEl, lastAudio.url, false, state.currentTrack);
         audioEl.src = lastAudio.url;
+        updateMediaSessionMetadata(state.currentTrack);
+        updateMediaSessionPlaybackState();
       }
 
       updateActiveNav();
