@@ -59,7 +59,10 @@
     open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.566Z"/></svg>',
     reels: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>',
-    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'
+    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    checkCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    eqBars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>'
   };
 
   const SECTION_META = {
@@ -935,10 +938,19 @@
       if (tr && tr.url && !tr.isUserLocal) {
         const saving = state.savingIds.has(tr.id);
         const saved = isSavedOffline(tr.url, tr.id);
+        const label = saving
+          ? 'Saving offline…'
+          : saved
+            ? 'Saved offline (click to remove)'
+            : 'Save offline';
         playerSaveBtn.hidden = false;
         playerSaveBtn.classList.toggle('is-saved', saved);
+        playerSaveBtn.classList.toggle('is-saving', saving);
         playerSaveBtn.disabled = saving;
-        playerSaveBtn.textContent = saving ? 'Saving…' : saved ? 'Saved Offline ✓' : 'Save Offline';
+        playerSaveBtn.innerHTML = saved ? ICONS.checkCircle : ICONS.download;
+        playerSaveBtn.setAttribute('aria-label', label);
+        playerSaveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+        playerSaveBtn.setAttribute('title', label);
       } else {
         playerSaveBtn.hidden = true;
       }
@@ -1717,14 +1729,27 @@
     const remTrackSec = isEnd ? getTrackRemainingSec() : null;
 
     if (btn) {
+      let tooltip = 'EQ · Crossfade · Sleep Timer';
+      let badgeText = '';
       if (isTimer) {
-        btn.textContent = 'Sleep ' + fmtTime(remSec);
+        badgeText = fmtTime(remSec);
+        tooltip = 'Sleep timer: ' + badgeText + ' left · EQ · Crossfade';
       } else if (isEnd) {
-        btn.textContent = remTrackSec != null ? ('End ' + fmtTime(Math.ceil(remTrackSec))) : 'Sleep · End';
-      } else {
-        btn.textContent = state.eqPreset !== 'flat' ? ('EQ · ' + state.eqPreset.slice(0, 4)) : 'EQ';
+        badgeText = remTrackSec != null ? fmtTime(Math.ceil(remTrackSec)) : 'End';
+        tooltip = 'Sleep at end of track' + (remTrackSec != null ? (' (' + badgeText + ')') : '') + ' · EQ · Crossfade';
+      } else if (state.eqPreset !== 'flat') {
+        const eqLabel = EQ_PRESETS[state.eqPreset]?.label || state.eqPreset;
+        tooltip = 'EQ: ' + eqLabel + ' · Crossfade · Sleep Timer';
       }
       btn.classList.toggle('is-saved', isSleepActive || state.eqPreset !== 'flat');
+      btn.classList.toggle('has-sleep', isSleepActive);
+      btn.setAttribute('title', tooltip);
+      btn.setAttribute('aria-label', tooltip);
+      const badgeEl = document.getElementById('vpAudioToolsBadge');
+      if (badgeEl) {
+        badgeEl.textContent = badgeText;
+        badgeEl.hidden = !isSleepActive;
+      }
     }
     document.querySelectorAll('[data-eq-preset]').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.eqPreset === state.eqPreset);
@@ -2520,8 +2545,8 @@
       }
     }
     list.push(
-      { src: absUrl('./icon-192.png?v=385'), sizes: '192x192', type: 'image/png' },
-      { src: absUrl('./icon-512.png?v=385'), sizes: '512x512', type: 'image/png' }
+      { src: absUrl('./icon-192.png?v=386'), sizes: '192x192', type: 'image/png' },
+      { src: absUrl('./icon-512.png?v=386'), sizes: '512x512', type: 'image/png' }
     );
     return list;
   }
@@ -3957,7 +3982,7 @@
     const w = state.weatherInfo;
     const moodOverride = state.atmosphereWeatherOverride !== 'auto' ? state.atmosphereWeatherOverride : '';
     if (moodOverride) {
-      const moodNames = { sun: 'Sunlit Sky', rain: 'Monsoon Rain', mist: 'Quiet Mist', night: 'Starlight Night' };
+      const moodNames = { sun: 'Sunlit Sky', rain: 'Monsoon Rain', mist: 'Quiet Mist', night: 'Starlit Sky' };
       return base.short + ' · ' + base.name + ' · ' + (moodNames[moodOverride] || moodOverride);
     }
     if (w) {
@@ -4185,7 +4210,7 @@
   function renderConsciousInsightHtml() {
     const { pathKey, group, item, seenCount, totalCount } = getCurrentInsightBundle();
     const history = readHistory();
-    const continueLabel = history.length ? ('Continue: ' + history[0].title.slice(0, 34)) : 'Start 5-Min Breath';
+    const continueLabel = history.length ? ('Continue: ' + history[0].title) : 'Start 5-Min Breath';
     const pathPills = Object.entries(CONSCIOUS_INSIGHTS).map(([key, cfg]) => (
       '<button type="button" class="vp-insight-pill' + (key === pathKey ? ' is-active' : '') + '" data-insight-path="' + key + '">' +
         esc(cfg.label) +
@@ -4203,11 +4228,9 @@
           '<p class="vp-insight-tamil">' + esc(item.tamil) + '</p>' +
           '<div class="vp-insight-author">&mdash; ' + esc(item.author) + ' <span class="vp-insight-progress">&middot; Fresh ' + seenCount + '/' + totalCount + '</span></div>' +
           '<div class="vp-insight-actions">' +
-            '<button type="button" class="vp-routine-start" id="vpInsightContinueBtn">' + ICONS.play + '<span>' + esc(continueLabel) + '</span></button>' +
+            '<button type="button" class="vp-routine-start vp-insight-continue-btn" id="vpInsightContinueBtn">' + ICONS.play + '<span>' + esc(continueLabel) + '</span></button>' +
             '<button type="button" class="vp-action-btn" id="vpInsightNextBtn">Next Insight</button>' +
-            '<button type="button" class="vp-action-btn vp-insight-notify-btn" id="vpInsightNotifyBtn">Send Test Notification</button>' +
           '</div>' +
-          (state.notifyStatusMsg ? '<p class="vp-insight-status" role="status">' + esc(state.notifyStatusMsg) + '</p>' : '') +
           '<div class="vp-insight-paths" aria-label="Preview insight paths">' + pathPills + '</div>' +
         '</article>' +
       '</section>'
@@ -4266,12 +4289,35 @@
     return Math.min(2, routines.length - 1);
   }
 
+  function getCurrentSkyMood(nowDate) {
+    const now = nowDate || new Date();
+    const hr = now.getHours();
+    if (state.atmosphereWeatherOverride && state.atmosphereWeatherOverride !== 'auto') {
+      return state.atmosphereWeatherOverride;
+    }
+    if (state.weatherInfo && state.weatherInfo.mood) {
+      if ((hr >= 19 || hr < 6) && state.weatherInfo.mood === 'sun') return 'night';
+      return state.weatherInfo.mood;
+    }
+    return (hr >= 19 || hr < 6) ? 'night' : 'sun';
+  }
+
   function renderHomeGreetingHtml() {
     const now = new Date();
     const hr = now.getHours();
     const greet = hr >= 5 && hr < 12 ? 'Good morning' : (hr >= 12 && hr < 17 ? 'Good afternoon' : 'Good evening');
     const tamilMonth = getTamilSolarMonth(now);
-    const wLabel = state.weatherSummary || (state.weatherCondition === 'rain' ? 'Rainy sky' : state.weatherCondition === 'mist' ? 'Soft mist' : state.weatherCondition === 'night' ? 'Quiet night' : 'Clear sky');
+    const mood = getCurrentSkyMood(now);
+    let wLabel;
+    if (state.atmosphereWeatherOverride && state.atmosphereWeatherOverride !== 'auto') {
+      wLabel = { sun: 'Sunlit Sky', rain: 'Monsoon Rain', mist: 'Soft Mist', night: 'Starlit Sky' }[mood] || 'Starlit Sky';
+    } else if (state.weatherInfo && state.weatherInfo.desc) {
+      wLabel = (mood === 'night' && /sun|clear/i.test(state.weatherInfo.desc))
+        ? 'Starlit Sky'
+        : state.weatherInfo.desc;
+    } else {
+      wLabel = mood === 'rain' ? 'Monsoon Rain' : mood === 'mist' ? 'Soft Mist' : mood === 'night' ? 'Starlit Sky' : 'Sunlit Sky';
+    }
     return (
       '<div class="vp-calm-greeting" aria-label="Time of day, Tamil month and weather">' +
         '<span>' + esc(greet) + '</span>' +
@@ -4531,7 +4577,7 @@
   function buildLivingQueueProfile() {
     const songs = state.allItems.filter((it) => it.section === 'music' && it.subGroup === 'r2-song' && it.url);
     if (!songs.length) return null;
-    const weather = state.weatherCondition || 'sun';
+    const weather = getCurrentSkyMood(new Date());
     const hour = new Date().getHours();
     const isRainOrLate = weather === 'rain' || hour >= 22 || hour < 5;
     const isMorning = !isRainOrLate && hour >= 5 && hour < 12;
@@ -4939,19 +4985,87 @@
     return '';
   }
 
-  function getSongOfTheDay() {
+  function hashDateKey(dateKey) {
+    let h = 2166136261;
+    for (let i = 0; i < dateKey.length; i++) {
+      h ^= dateKey.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function getDateKey(dateObj) {
+    const d = dateObj || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  const SOTD_MILESTONES = [50, 40, 30, 25, 20, 10];
+
+  function getSongOfTheDayBundle(dateObj) {
     const songs = state.allItems.filter((it) => it.section === 'music' && it.subGroup === 'r2-song' && it.url);
     if (!songs.length) return null;
-    const curated = songs.filter((s) => s.coverUrl && s.composer);
-    const pool = curated.length >= 12 ? curated : songs;
-    const now = new Date();
-    const daySeed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
-    return pool[daySeed % pool.length];
+    const d = dateObj || new Date();
+    const year = d.getFullYear();
+    const month = d.getMonth();
+    const hr = d.getHours();
+    const dateKey = getDateKey(d);
+    const seed = hashDateKey(dateKey);
+
+    // 1. Prioritize milestone anniversaries (10/20/25/30/40/50 years ago)
+    const milestoneMatches = [];
+    for (const yrs of SOTD_MILESTONES) {
+      const targetYear = year - yrs;
+      const matches = songs.filter((s) => Number(s.year) === targetYear);
+      if (matches.length) {
+        const curated = matches.filter((s) => s.coverUrl && s.composer);
+        const list = curated.length ? curated : matches;
+        for (const s of list) {
+          milestoneMatches.push({
+            song: s,
+            reason: yrs + ' Years Ago · ' + targetYear
+          });
+        }
+      }
+    }
+    if (milestoneMatches.length) {
+      // Sort deterministically so pick is stable across reloads for the same YYYY-MM-DD
+      milestoneMatches.sort((a, b) => String(a.song.id).localeCompare(String(b.song.id)));
+      return milestoneMatches[seed % milestoneMatches.length];
+    }
+
+    // 2. Fallback: seasonal / evening pick deterministically by YYYY-MM-DD
+    const isEvening = hr >= 18 || hr < 5;
+    const seasonLabel = (month >= 10 || month <= 1)
+      ? 'Winter Classic'
+      : (month >= 2 && month <= 4)
+        ? 'Spring Pick'
+        : (month >= 5 && month <= 7)
+          ? 'Summer Pick'
+          : 'Monsoon Classic';
+    const curatedPool = songs.filter((s) => s.coverUrl && (isEvening
+      ? (s.mood === 'Peaceful' || s.mood === 'Nostalgic' || s.mood === 'Melody' || s.mood === 'Devotional')
+      : true));
+    const pool = (curatedPool.length >= 6 ? curatedPool : songs)
+      .slice()
+      .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    return {
+      song: pool[seed % pool.length],
+      reason: isEvening ? 'Evening Pick' : seasonLabel
+    };
+  }
+
+  function getSongOfTheDay() {
+    const bundle = getSongOfTheDayBundle();
+    return bundle ? bundle.song : null;
   }
 
   function renderSongOfTheDayHtml() {
-    const song = getSongOfTheDay();
-    if (!song) return '';
+    const bundle = getSongOfTheDayBundle();
+    if (!bundle || !bundle.song) return '';
+    const { song, reason } = bundle;
     const isPlaying = state.currentTrack && state.currentTrack.id === song.id && !audioEl.paused;
     const cleanArt = cleanArtistName(song.artist || '');
     const metaLine = [cleanArt, song.year ? String(song.year) : ''].filter(Boolean).join(' · ');
@@ -4964,7 +5078,10 @@
         '<article class="vp-sotd-card" data-sotd-id="' + esc(song.id) + '">' +
           coverHtml +
           '<div class="vp-sotd-body">' +
-            '<span class="vp-sotd-label">Song of the Day</span>' +
+            '<div class="vp-sotd-meta-row">' +
+              '<span class="vp-sotd-label">Song of the Day</span>' +
+              (reason ? '<span class="vp-sotd-tag vp-sotd-reason">' + esc(reason) + '</span>' : '') +
+            '</div>' +
             '<h3 class="vp-sotd-title">' + esc(song.title) + '</h3>' +
             (metaLine ? '<p class="vp-sotd-sub">' + esc(metaLine) + '</p>' : '') +
           '</div>' +
@@ -5152,6 +5269,19 @@
       state.newsPlayerOpen = false;
       renderCurrentView();
     });
+    function formatRoutineDuration(raw) {
+      if (raw == null || raw === '') return '';
+      if (typeof raw === 'string' && !/^\d+(?:\.\d+)?$/.test(raw.trim())) return raw.trim();
+      const sec = Number(raw);
+      if (!Number.isFinite(sec) || sec <= 0) return '';
+      if (sec < 60) return Math.max(1, Math.round(sec)) + 's';
+      const mins = Math.round(sec / 60);
+      if (mins < 60) return mins + ' min';
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m > 0 ? (h + 'h ' + m + 'm') : (h + 'h');
+    }
+
     window.getRoutineItemById = (id) => {
       const it = state.allItems.find((x) => x.id === id);
       if (!it) return null;
@@ -5159,7 +5289,7 @@
         id: it.id,
         title: it.title || it.name || id,
         category: it.section || it.category || 'Audio',
-        duration: it.duration || '',
+        duration: formatRoutineDuration(it.duration),
         type: it.section === 'music' ? 'music' : 'audio'
       };
     };
@@ -5205,10 +5335,6 @@
       pickFreshInsightForPath(detectUserAffinityPath(), true);
       state.notifyStatusMsg = '';
       renderCurrentView();
-    });
-
-    stage.querySelector('#vpInsightNotifyBtn')?.addEventListener('click', () => {
-      triggerConsciousNotification();
     });
 
     stage.querySelector('#vpInsightContinueBtn')?.addEventListener('click', () => {
@@ -5357,7 +5483,7 @@
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v366</strong><small>Cache: heartclear-v366-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v386</strong><small>Cache: heartclear-v386-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -5371,15 +5497,15 @@
             '<label class="vp-atmo-field"><span>Local Sky Atmosphere</span>' +
               '<select id="vpAtmoWeatherSel" class="vp-playlist-select">' +
                 '<option value="auto"' + (state.atmosphereWeatherOverride === 'auto' ? ' selected' : '') + '>Auto (Live Weather)</option>' +
-                '<option value="sun"' + (state.atmosphereWeatherOverride === 'sun' ? ' selected' : '') + '>Sun / Clear</option>' +
+                '<option value="sun"' + (state.atmosphereWeatherOverride === 'sun' ? ' selected' : '') + '>Sunlit Sky</option>' +
                 '<option value="rain"' + (state.atmosphereWeatherOverride === 'rain' ? ' selected' : '') + '>Rain / Monsoon</option>' +
                 '<option value="mist"' + (state.atmosphereWeatherOverride === 'mist' ? ' selected' : '') + '>Mist / Clouds</option>' +
-                '<option value="night"' + (state.atmosphereWeatherOverride === 'night' ? ' selected' : '') + '>Starlight Night</option>' +
+                '<option value="night"' + (state.atmosphereWeatherOverride === 'night' ? ' selected' : '') + '>Starlit Sky</option>' +
               '</select>' +
             '</label>' +
           '</div>' +
           '<div class="vp-settings-actions">' +
-            '<button type="button" id="vpSettingsNotifyBtn" class="vp-portal-btn">Enable &amp; Test Conscious Notification</button>' +
+            '<button type="button" id="vpSettingsNotifyBtn" class="vp-portal-btn">Send Test Notification</button>' +
             (canInstall ? '<button type="button" id="vpSettingsInstallBtn" class="vp-play-all-btn vp-sheet-full">Install HeartClear App</button>' : '') +
             (histCount ? '<button type="button" id="vpSettingsClearHistBtn" class="vp-portal-btn">Clear Listening History</button>' : '') +
           '</div>' +
@@ -8712,6 +8838,7 @@
     toggleMyPlaylist,
     importUserSongs,
     fetchAudiusResults,
+    getSongOfTheDayBundle,
     getTrackProgress,
     saveTrackProgress,
     pauseAllExcept,

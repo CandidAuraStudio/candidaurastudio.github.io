@@ -145,12 +145,9 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       const row1CoverSrc = await page.locator('.vp-tr').first().locator('img.vp-row-cover').getAttribute('src');
       assert.match(row1CoverSrc || '', /music-covers\/.+\.jpg$/, 'Row #1 in Music must display real embedded cover thumbnail');
 
-      // Verify Log Out button in top-right header is NEVER clipped on desktop (1280x800)
-      const deskLogoutRect = await page.evaluate(() => {
-        const r = document.getElementById('vpTopLogoutBtn').getBoundingClientRect();
-        return { right: r.right, left: r.left, width: r.width, innerWidth: window.innerWidth };
-      });
-      assert.ok(deskLogoutRect.width > 40 && deskLogoutRect.right <= deskLogoutRect.innerWidth - 2, 'Desktop Log Out clipped: ' + JSON.stringify(deskLogoutRect));
+      // Verify topbar stays clean (Log Out lives in Settings/Profile, not cluttering Home header)
+      assert.equal(await page.locator('#vpTopLogoutBtn').count(), 0, 'Topbar Log Out should be moved to Settings/Profile');
+      assert.equal(await page.locator('#vpInsightNotifyBtn').count(), 0, 'Test Notification should be moved to Settings');
 
       // Verify Tamil language pill filters cleanly to Tamil songs
       await page.locator('[data-filter-type="music"][data-filter-val="lang:Tamil"]').click();
@@ -342,19 +339,21 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       }));
       assert.ok(deskOverflow.scrollWidth <= deskOverflow.clientWidth + 1, 'Desktop overflow: ' + JSON.stringify(deskOverflow));
 
-      // Verify Settings Log Out AND Topbar Log Out return cleanly to single main login screen
+      // Verify Settings Log Out AND Profile Sheet Log Out return cleanly to single main login screen
       await page.locator('.vp-sidebar [data-nav="settings"]').click();
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'Settings');
       await page.locator('#vpSettingsLogoutBtn').click();
       await page.locator('#vpLoginGate').waitFor({ state: 'visible' });
       assert.equal(await page.evaluate(() => localStorage.getItem('hc_portal_user')), null, 'Log Out must clear session');
 
-      // Log back in and verify Topbar Log Out too
+      // Log back in and verify Profile Sheet Log Out too
       await page.locator('#vpLoginName').fill('Akmal Jabir');
       await page.locator('#vpLoginEmail').fill('akmal@heartclear.app');
       await page.locator('#vpLoginForm button[type="submit"]').click();
       await page.locator('#vpLoginGate').waitFor({ state: 'hidden' });
-      await page.locator('#vpTopLogoutBtn').click();
+      await page.locator('#vpProfileBtn').click();
+      await page.locator('#vpProfileModal').waitFor({ state: 'visible' });
+      await page.locator('#vpSheetSwitchBtn').click();
       await page.locator('#vpLoginGate').waitFor({ state: 'visible' });
 
       // Verify all 5 standalone reader pages load HTTP 200 with obsidian #0A0C0E theme
@@ -455,11 +454,11 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       const mobCoverSrc = await page.locator('.vp-tr').first().locator('img.vp-row-cover').getAttribute('src');
       assert.match(mobCoverSrc || '', /music-covers\/.+\.jpg$/, 'Mobile row #1 must display real cover thumbnail');
 
-      const mobLogoutRect = await page.evaluate(() => {
-        const r = document.getElementById('vpTopLogoutBtn').getBoundingClientRect();
+      const mobAvatarRect = await page.evaluate(() => {
+        const r = document.getElementById('vpMobileAvatar').getBoundingClientRect();
         return { right: r.right, width: r.width, innerWidth: window.innerWidth };
       });
-      assert.ok(mobLogoutRect.width >= 24 && mobLogoutRect.right <= mobLogoutRect.innerWidth - 2, 'Mobile Log Out clipped: ' + JSON.stringify(mobLogoutRect));
+      assert.ok(mobAvatarRect.width >= 24 && mobAvatarRect.right <= mobAvatarRect.innerWidth - 2, 'Mobile Profile avatar clipped: ' + JSON.stringify(mobAvatarRect));
 
       // Play a local HeartClear Nature track via Breathwork -> switch to Music & open 2-Bubble Portal (audio keeps playing!)
       await page.locator('.vp-mobile-nav [data-nav="breathwork"]').click();
@@ -498,8 +497,10 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.equal(mobMetrics.chipsVisible, true);
       assert.ok(Math.abs(mobMetrics.playerRect.bottom - mobMetrics.mobNavRect.top) <= 2, 'Bottom player must dock flush above mobile nav');
 
-      // Mobile Log Out returns cleanly to login gate
-      await page.locator('#vpTopLogoutBtn').click();
+      // Mobile Profile Sheet Log Out returns cleanly to login gate
+      await page.locator('#vpMobileAvatar').click();
+      await page.locator('#vpProfileModal').waitFor({ state: 'visible' });
+      await page.locator('#vpSheetSwitchBtn').click();
       await page.locator('#vpLoginGate').waitFor({ state: 'visible' });
 
       assert.deepEqual(errors, [], 'Mobile must have zero errors: ' + errors.join('; '));

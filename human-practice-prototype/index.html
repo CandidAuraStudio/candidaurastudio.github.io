@@ -12,10 +12,10 @@
   <title>HeartClear · VaultPlay</title>
   <link rel="preconnect" href="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev" crossorigin />
   <link rel="dns-prefetch" href="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev" />
-  <link rel="manifest" href="./manifest.webmanifest?v=385" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=385" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=385" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=385" />
+  <link rel="manifest" href="./manifest.webmanifest?v=386" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=386" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=386" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=386" />
   <style id="hc-refresh-first-paint">
     html, body {
       margin: 0;
@@ -59,12 +59,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
-  <link rel="stylesheet" href="./hc-tokens.css?v=385">
+  <link rel="stylesheet" href="./hc-tokens.css?v=386">
 </head>
 <body>
   <!-- First-paint boot splash -->
   <div class="hc-boot-screen" aria-hidden="true">
-    <img class="hc-boot-emblem" src="./icon.svg?v=385" alt="" width="56" height="56" />
+    <img class="hc-boot-emblem" src="./icon.svg?v=386" alt="" width="56" height="56" />
     <div class="hc-boot-title">heartclear</div>
   </div>
   <script id="hcBootSafety">
@@ -76,8 +76,8 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=385" />
-  <link rel="stylesheet" href="./routine.css?v=385"
+    href="./hc-app.css?v=386" />
+  <link rel="stylesheet" href="./routine.css?v=386"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -89,7 +89,7 @@
   <div id="vpLoginGate" class="vp-login-gate" role="dialog" aria-modal="true" aria-labelledby="vpLoginTitle" hidden>
     <div class="vp-login-card">
       <div class="vp-login-emblem-wrap" aria-hidden="true">
-        <img class="vp-login-emblem" src="./icon.svg?v=385" alt="HeartClear" width="68" height="68" />
+        <img class="vp-login-emblem" src="./icon.svg?v=386" alt="HeartClear" width="68" height="68" />
       </div>
       <h1 id="vpLoginTitle" class="vp-login-title">HeartClear</h1>
       <p class="vp-login-sub">Breathwork &middot; Music &middot; Conscious Reels &middot; Scriptures</p>
@@ -211,12 +211,12 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v385">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v386">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
         <div class="vp-brand-mark" aria-hidden="true">
-          <img src="./icon.svg?v=385" alt="" width="30" height="30" />
+          <img src="./icon.svg?v=386" alt="" width="30" height="30" />
         </div>
         <div class="vp-brand-text">
           <strong class="vp-brand-name">HeartClear</strong>
@@ -301,7 +301,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v385</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v386</div>
       </div>
     </aside>
 
@@ -334,14 +334,6 @@
                 <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none" />
               </svg>
               <span>Reels</span>
-            </button>
-            <button type="button" id="vpTopLogoutBtn" class="vp-logout-btn vp-top-logout" aria-label="Log Out" title="Log Out">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                <polyline points="16 17 21 12 16 7"/>
-                <line x1="21" y1="12" x2="9" y2="12"/>
-              </svg>
-              <span>Log Out</span>
             </button>
             <button type="button" id="vpMobileAvatar" class="vp-avatar vp-mob-avatar" aria-label="Account profile">HC</button>
           </div>
@@ -452,14 +444,23 @@
     </div>
 
     <div class="vp-player-right">
-      <button type="button" id="vpQueueBtn" class="vp-save-btn vp-tool-btn vp-queue-toggle" aria-label="Open Up Next queue" aria-expanded="false" aria-controls="vpQueueDrawer" title="Up Next Queue">
-        <span>Queue</span>
+      <button type="button" id="vpQueueBtn" class="vp-save-btn vp-tool-btn vp-player-icon-btn vp-queue-toggle" aria-label="Up Next Queue" aria-expanded="false" aria-controls="vpQueueDrawer" title="Up Next Queue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/><path d="M17 15v6"/><path d="M14 18h6"/></svg>
         <span id="vpQueueBadge" class="vp-queue-badge" hidden>0</span>
       </button>
-      <button type="button" id="vpLyricsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open lyrics and meaning" title="Tamil Lyrics &amp; Meaning">Lyrics</button>
-      <button type="button" id="vpAudioToolsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open EQ, Crossfade and Sleep Timer" title="EQ · Crossfade · Sleep">EQ</button>
-      <button type="button" id="vpShareTrackBtn" class="vp-save-btn vp-tool-btn" aria-label="Copy share link for current item" title="Copy Link">Share</button>
-      <button type="button" id="vpBtnSaveOffline" class="vp-save-btn" aria-label="Save current track offline" title="Save offline" hidden>Save</button>
+      <button type="button" id="vpLyricsBtn" class="vp-save-btn vp-tool-btn vp-player-icon-btn" aria-label="Lyrics &amp; Meaning" title="Lyrics &amp; Meaning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </button>
+      <button type="button" id="vpAudioToolsBtn" class="vp-save-btn vp-tool-btn vp-player-icon-btn" aria-label="EQ · Crossfade · Sleep Timer" title="EQ · Crossfade · Sleep Timer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span id="vpAudioToolsBadge" class="vp-sleep-fab-badge" hidden></span>
+      </button>
+      <button type="button" id="vpShareTrackBtn" class="vp-save-btn vp-tool-btn vp-player-icon-btn" aria-label="Share link" title="Share link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button type="button" id="vpBtnSaveOffline" class="vp-save-btn vp-player-icon-btn" aria-label="Save offline" title="Save offline" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
       <button type="button" id="vpBtnSpeed" class="vp-speed-btn" aria-label="Playback speed" title="Playback speed">1.0x</button>
       <div class="vp-volume-wrap">
         <button type="button" id="vpBtnMute" class="vp-vol-btn" aria-label="Mute or unmute audio" title="Mute (M)">
@@ -692,13 +693,13 @@
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./routine.js?v=385" defer></script>
-  <script src="./hc-app.js?v=385" defer></script>
+  <script src="./routine.js?v=386" defer></script>
+  <script src="./hc-app.js?v=386" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
       var reloading = false;
-      var reloadGuardKey = 'hc_sw_reloaded_v385';
+      var reloadGuardKey = 'hc_sw_reloaded_v386';
 
       function isMediaActive() {
         try {
@@ -723,7 +724,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=385', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=386', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }
@@ -765,11 +766,11 @@
       document.body.appendChild(cfScript);
     }
   </script>
-  <script src="./hc-sync.js?v=385" defer></script>
+  <script src="./hc-sync.js?v=386" defer></script>
   <script src="https://unpkg.com/wavesurfer.js@7" defer></script>
-  <script src="./hc-waveform.js?v=385" defer></script>
-  <script src="./hc-reels-polish.js?v=385" defer></script>
-  <script src="./hc-sanctuary.js?v=385" defer></script>
+  <script src="./hc-waveform.js?v=386" defer></script>
+  <script src="./hc-reels-polish.js?v=386" defer></script>
+  <script src="./hc-sanctuary.js?v=386" defer></script>
 
   <div id="routine-modal" class="routine-modal" hidden>
     <div class="routine-modal-backdrop" data-close-modal></div>

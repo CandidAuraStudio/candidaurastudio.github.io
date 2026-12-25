@@ -48,6 +48,18 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+.vp-hero-split .vp-routine-hero-copy {
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+}
+.vp-hero-split .vp-routine-card--hero .vp-routine-start {
+  width: auto;
+  min-width: 180px;
+  max-width: 100%;
 }
 .vp-fav-hero-card {
   margin: 0 !important;

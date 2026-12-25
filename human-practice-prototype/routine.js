@@ -24,6 +24,24 @@ function toggleInRoutine(slot, item) {
   renderRoutineSection();
 }
 
+function formatRoutineMetaDuration(raw) {
+  if (raw == null || raw === '') return '';
+  if (typeof raw === 'string' && !/^\d+(?:\.\d+)?$/.test(raw.trim())) return raw.trim();
+  const sec = Number(raw);
+  if (!Number.isFinite(sec) || sec <= 0) return '';
+  if (sec < 60) return `${Math.max(1, Math.round(sec))}s`;
+  const mins = Math.round(sec / 60);
+  if (mins < 60) return `${mins} min`;
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return m > 0 ? `${h}h ${m}m` : `${h}h`;
+}
+
+function formatRoutineCategory(cat) {
+  const s = String(cat || 'Audio').trim();
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Audio';
+}
+
 function renderRoutineSection() {
   const listEl = document.getElementById('routine-list');
   const playAllBtn = document.getElementById('play-routine-btn');
@@ -49,19 +67,23 @@ function renderRoutineSection() {
     return;
   }
 
-  listEl.innerHTML = items.map(item => `
+  listEl.innerHTML = items.map(item => {
+    const durLabel = formatRoutineMetaDuration(item.duration);
+    const catLabel = formatRoutineCategory(item.category);
+    return `
     <div class="routine-row">
       <div class="routine-icon">${item.type === 'music' ? '♫' : '🎧'}</div>
       <div class="routine-meta">
         <div class="routine-item-title">${item.title}</div>
-        <div class="routine-item-sub">${item.category}${item.duration ? ' · ' + item.duration : ''}</div>
+        <div class="routine-item-sub">${catLabel}${durLabel ? ' · ' + durLabel : ''}</div>
       </div>
       <div class="routine-actions">
         <button class="star-btn saved" data-edit-id="${item.id}">★</button>
         <button class="pill-btn" data-play-id="${item.id}">▶ Play</button>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 
   listEl.querySelectorAll('[data-edit-id]').forEach(btn => {
     btn.onclick = () => openRoutinePicker(items.find(x => x.id === btn.dataset.editId));

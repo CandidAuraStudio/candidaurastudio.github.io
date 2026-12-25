@@ -206,19 +206,21 @@ async function setupRoutes(page) {
       assert.ok(presetLabels.includes(expected), `Missing Sleep Timer preset: ${expected}`);
     }
 
-    // Select 15m -> verify countdown indicator card + active pill + bottom player badge
+    // Select 15m -> verify countdown indicator card + active pill + bottom player icon badge/tooltip
     await page.click('#vpSleepTimerGrid [data-sleep-min="15"]');
     await page.waitForSelector('#vpSleepIndicator:not([hidden])');
     const cd15 = (await page.locator('#vpSleepCountdown').textContent()).trim();
     assert.match(cd15, /^1[45]:\d{2}$/, `Expected 15m countdown indicator, got "${cd15}"`);
-    const badge15 = (await page.locator('#vpAudioToolsBtn').textContent()).trim();
-    assert.match(badge15, /^Sleep 1[45]:\d{2}$/, `Expected player bar sleep countdown badge, got "${badge15}"`);
+    const badge15 = (await page.locator('#vpAudioToolsBadge').textContent()).trim();
+    assert.match(badge15, /^1[45]:\d{2}$/, `Expected player bar sleep countdown badge, got "${badge15}"`);
+    assert.match(await page.locator('#vpAudioToolsBtn').getAttribute('title') || '', /Sleep timer:\s*1[45]:\d{2}/);
     assert.equal(await page.locator('#vpSleepTimerGrid [data-sleep-min="15"]').getAttribute('aria-pressed'), 'true');
 
     // Cancel button inside indicator resets timer cleanly
     await page.click('#vpSleepCancelBtn');
     await page.waitForSelector('#vpSleepIndicator[hidden]', { state: 'attached' });
-    assert.equal((await page.locator('#vpAudioToolsBtn').textContent()).trim(), 'EQ');
+    assert.equal(await page.locator('#vpAudioToolsBadge').evaluate((el) => el.hidden), true);
+    assert.match(await page.locator('#vpAudioToolsBtn').getAttribute('title') || '', /^EQ/);
 
     // Test actual gentle 3-second volume fade-out before pausing (short 3.6s timer)
     await page.evaluate(() => {

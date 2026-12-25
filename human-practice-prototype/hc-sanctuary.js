@@ -21,13 +21,14 @@
     style.textContent = `
       #hc-sanctuary-trigger {
         position: fixed;
-        right: 18px;
-        bottom: 142px;
+        right: 136px;
+        bottom: calc(var(--vp-player-h, 76px) + 16px);
         z-index: 48;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 9px 15px;
+        gap: 7px;
+        height: 36px;
+        padding: 0 13px;
         border-radius: 999px;
         border: 1px solid rgba(200, 169, 126, 0.35);
         background: rgba(10, 12, 14, 0.88);
@@ -35,7 +36,7 @@
         -webkit-backdrop-filter: blur(12px);
         color: #EDEDED;
         font-family: var(--hc-font-ui, 'Plus Jakarta Sans', sans-serif);
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 500;
         letter-spacing: 0.02em;
         cursor: pointer;
@@ -44,9 +45,10 @@
       }
       @media (max-width: 820px) {
         #hc-sanctuary-trigger {
-          right: 12px;
-          bottom: calc(192px + env(safe-area-inset-bottom, 0px));
-          padding: 7px 12px;
+          right: 122px;
+          bottom: calc(var(--vp-player-h, 82px) + var(--vp-mobile-nav-h, 58px) + env(safe-area-inset-bottom, 0px) + 10px);
+          height: 32px;
+          padding: 0 11px;
           font-size: 11.5px;
         }
       }
