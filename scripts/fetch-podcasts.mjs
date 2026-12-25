@@ -24,37 +24,78 @@ const FEEDS = [
     id: 'abc-all-in-the-mind',
     name: 'ABC: All in the Mind',
     publisher: 'ABC Radio National',
+    language: 'en',
     feedUrl: 'https://www.abc.net.au/feeds/2888650/podcast.xml'
   },
   {
     id: 'abc-soul-search',
     name: 'ABC: Soul Search',
     publisher: 'ABC Radio National',
+    language: 'en',
     feedUrl: 'https://www.abc.net.au/feeds/2884128/podcast.xml'
   },
   {
     id: 'plum-village-way-out-is-in',
     name: 'The Way Out Is In',
     publisher: 'Plum Village',
+    language: 'en',
     feedUrl: 'https://plumvillage.org/feed/audio/the-way-out-is-in/'
   },
   {
     id: 'being-well-rick-hanson',
     name: 'Being Well',
     publisher: 'Dr. Rick Hanson & Forrest Hanson',
+    language: 'en',
     feedUrl: 'https://feeds.megaphone.fm/BEING3442328255'
   },
   {
     id: 'heart-wisdom-jack-kornfield',
     name: 'Heart Wisdom with Jack Kornfield',
     publisher: 'Be Here Now Network',
+    language: 'en',
     feedUrl: 'https://rss.art19.com/heart-wisdom-with-jack-kornfield'
   },
   {
     id: 'contemplative-science-monash',
     name: 'The Contemplative Science Podcast',
     publisher: 'Monash University · Mark Miller',
+    language: 'en',
     feedUrl: 'https://anchor.fm/s/859e09b4/podcast/rss'
+  },
+  {
+    id: 'sbs-tamil',
+    name: 'SBS Tamil · SBS தமிழ்',
+    publisher: 'SBS Australia',
+    language: 'ta',
+    feedUrl: 'https://sbs-ondemand.streamguys1.com/sbs-tamil/'
+  },
+  {
+    id: 'sadhguru-tamil',
+    name: 'சத்குரு தமிழ் · Sadhguru Tamil',
+    publisher: 'Isha Foundation',
+    language: 'ta',
+    feedUrl: 'https://feeds.megaphone.fm/ISHAFOUNDATIONINC7505341151'
+  },
+  {
+    id: 'bharath-tamil-podcast',
+    name: 'Bharath Tamil Podcast',
+    publisher: 'Leema Arockiaraj',
+    language: 'ta',
+    feedUrl: 'https://anchor.fm/s/d987ea4/podcast/rss'
+  },
+  {
+    id: 'thirukkural-tamil',
+    name: 'திருக்குறள் · Thirukkural',
+    publisher: 'Lee · Tamil Wisdom',
+    language: 'ta',
+    feedUrl: 'https://anchor.fm/s/22ed8998/podcast/rss'
+  },
+  {
+    id: 'purigiradhu-tamil-science',
+    name: 'Purigiradhu · Tamil Science',
+    publisher: 'Purigiradhu Tamil Podcast',
+    language: 'ta',
+    feedUrl: 'https://anchor.fm/s/5c68525c/podcast/rss'
   }
 ];
 
@@ -200,6 +241,7 @@ function parseFeed(feed, xml) {
       showId: feed.id,
       show: feed.name,
       publisher: feed.publisher,
+      language: feed.language || 'en',
       title,
       description,
       durationSec,
@@ -216,6 +258,7 @@ function parseFeed(feed, xml) {
       id: feed.id,
       name: feed.name,
       publisher: feed.publisher,
+      language: feed.language || 'en',
       feedUrl: feed.feedUrl,
       artwork: showArtwork,
       episodeCount: episodes.length

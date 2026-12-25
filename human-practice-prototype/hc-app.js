@@ -62,6 +62,7 @@
     all: { title: 'All Library', desc: 'songs, podcasts, breathwork, scriptures & books' },
     breathwork: { title: 'Breathwork', desc: 'clean vocal sessions 1–10, Sound Lab & nature' },
     music: { title: 'VaultPlay', desc: 'songs · Language & Playlist Library' },
+    podcasts: { title: 'Podcasts', desc: 'English & Tamil public RSS shows' },
     reels: { title: 'Conscious Reels', desc: 'vertical awareness shorts' },
     cinema: { title: 'Legal HD Cinema', desc: 'official HD films & documentaries (0 MB R2)' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible, Bhagavad Gita & Thirukkural' },
@@ -94,6 +95,7 @@
     lastHeartClearView: 'home',
     portalOpen: false,
     allFilter: 'all',
+    podcastLangFilter: 'all',
     podcastShowFilter: 'all',
     medFilter: 'all',
     musicFilter: 'latest',
@@ -3259,11 +3261,13 @@
       for (const ep of state.podcastsData.episodes) {
         if (!ep || !ep.audioUrl) continue;
         const dur = Math.round(Number(ep.durationSec) || 0);
+        const lang = ep.language === 'ta' ? 'ta' : 'en';
         items.push({
           id: ep.id,
           section: 'podcasts',
           kind: 'audio',
           subGroup: 'podcast',
+          language: lang,
           podcastShowId: ep.showId || '',
           podcastShow: ep.show || 'Podcast',
           pubDate: ep.pubDate || '',
@@ -3271,13 +3275,13 @@
           title: ep.title,
           artist: ep.show || '',
           subtitle: [ep.show, ep.pubDate, ep.description].filter(Boolean).join(' · '),
-          categoryLabel: 'Podcast',
+          categoryLabel: lang === 'ta' ? 'Podcast · தமிழ்' : 'Podcast · EN',
           icon: 'headphones',
           coverUrl: ep.artwork || '',
           duration: dur,
           durationLabel: ep.durationLabel || fmtTime(dur),
           url: ep.audioUrl,
-          searchText: [ep.title, ep.show, ep.publisher, ep.description, 'podcast'].filter(Boolean).join(' ').toLowerCase()
+          searchText: [ep.title, ep.show, ep.publisher, ep.description, lang === 'ta' ? 'tamil தமிழ்' : 'english', 'podcast'].filter(Boolean).join(' ').toLowerCase()
         });
       }
     }
@@ -5121,6 +5125,13 @@
       if (state.podcastShowFilter && state.podcastShowFilter !== 'all') {
         list = list.filter((it) => it.podcastShowId === state.podcastShowFilter);
       }
+    } else if (state.view === 'podcasts') {
+      if (state.podcastLangFilter === 'en' || state.podcastLangFilter === 'ta') {
+        list = list.filter((it) => (it.language || 'en') === state.podcastLangFilter);
+      }
+      if (state.podcastShowFilter && state.podcastShowFilter !== 'all') {
+        list = list.filter((it) => it.podcastShowId === state.podcastShowFilter);
+      }
     } else if (state.view === 'breathwork' && state.medFilter !== 'all') {
       if (state.medFilter === 'sessions') {
         list = list.filter((m) => Boolean(m.sessionNumber));
@@ -5288,6 +5299,42 @@
       return (
         '<div class="vp-filters" role="group" aria-label="Filter library">' +
           primaryPills.join('') +
+        '</div>' +
+        showRowHtml
+      );
+    }
+
+    if (state.view === 'podcasts') {
+      const podItems = state.allItems.filter((it) => it.subGroup === 'podcast');
+      const enCount = podItems.filter((it) => (it.language || 'en') === 'en').length;
+      const taCount = podItems.filter((it) => it.language === 'ta').length;
+      const langPills = [
+        ['all', 'All (' + podItems.length + ')'],
+        ['en', 'English (' + enCount + ')'],
+        ['ta', 'தமிழ் · Tamil (' + taCount + ')']
+      ].map(([k, lbl]) =>
+        '<button type="button" class="vp-pill' + (state.podcastLangFilter === k ? ' is-active' : '') + '" data-filter-type="podcast-lang" data-filter-val="' + k + '">' + lbl + '</button>'
+      ).join('');
+
+      let showRowHtml = '';
+      if (state.podcastsData && Array.isArray(state.podcastsData.shows) && state.podcastsData.shows.length) {
+        const filteredShows = state.podcastsData.shows.filter((sh) =>
+          state.podcastLangFilter === 'all' || (sh.language || 'en') === state.podcastLangFilter
+        );
+        const scopedTotal = state.podcastLangFilter === 'en' ? enCount : (state.podcastLangFilter === 'ta' ? taCount : podItems.length);
+        const showPills = [
+          '<button type="button" class="vp-pill vp-pill--sm' + (state.podcastShowFilter === 'all' ? ' is-active' : '') + '" data-filter-type="podcast-show" data-filter-val="all">All Shows (' + scopedTotal + ')</button>'
+        ].concat(
+          filteredShows.map((sh) =>
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.podcastShowFilter === sh.id ? ' is-active' : '') + '" data-filter-type="podcast-show" data-filter-val="' + esc(sh.id) + '">' + esc(sh.name) + ' (' + (sh.episodeCount || 0) + ')</button>'
+          )
+        ).join('');
+        showRowHtml = '<div class="vp-music-chip-row" role="group" aria-label="Filter podcasts by show">' + showPills + '</div>';
+      }
+
+      return (
+        '<div class="vp-filters" role="group" aria-label="Filter podcasts by language">' +
+          langPills +
         '</div>' +
         showRowHtml
       );
@@ -6160,6 +6207,10 @@
         if (type === 'all') {
           state.allFilter = val;
           if (val !== 'podcasts') state.podcastShowFilter = 'all';
+        }
+        else if (type === 'podcast-lang') {
+          state.podcastLangFilter = val;
+          state.podcastShowFilter = 'all';
         }
         else if (type === 'podcast-show') state.podcastShowFilter = val;
         else if (type === 'med') state.medFilter = val;
