@@ -1817,13 +1817,18 @@ body.is-portal-open #vpReelsScreen {
   min-width: 0;
 }
 
-.vp-filters {
+.vp-filters,
+.vp-music-lang-tabs {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 2px 0 14px;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+.vp-music-lang-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .vp-filters::-webkit-scrollbar {

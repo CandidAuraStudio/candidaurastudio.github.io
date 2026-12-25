@@ -99,6 +99,7 @@
     podcastShowFilter: 'all',
     medFilter: 'all',
     musicFilter: 'latest',
+    musicLangTab: 'all',
     musicPlaylistFilter: 'all',
     musicComposerFilter: 'all',
     musicEraFilter: 'all',
@@ -5096,6 +5097,37 @@
   /* =========================
      FILTERING & VIEW LOGIC
      ========================= */
+  function getTrackLangGroup(track) {
+    const lang = String(track?.language || '').trim().toLowerCase();
+    if (lang === 'tamil') return 'tamil';
+    if (lang === 'english') return 'english';
+    return 'other';
+  }
+
+  function getPlaylistLangGroup(pl, r2Songs) {
+    if (pl && (pl.languageGroup === 'tamil' || pl.languageGroup === 'english' || pl.languageGroup === 'other')) {
+      return pl.languageGroup;
+    }
+    const name = String(pl?.name || '');
+    const counts = { tamil: 0, english: 0, other: 0 };
+    if (Array.isArray(r2Songs)) {
+      for (const t of r2Songs) {
+        if (Array.isArray(t.playlists) && t.playlists.includes(name)) {
+          counts[getTrackLangGroup(t)] += 1;
+        }
+      }
+    }
+    const total = counts.tamil + counts.english + counts.other;
+    if (total > 0) {
+      if (counts.tamil >= counts.english && counts.tamil >= counts.other && counts.tamil > 0) return 'tamil';
+      if (counts.english >= counts.tamil && counts.english >= counts.other && counts.english > 0) return 'english';
+      return 'other';
+    }
+    if (/\b(tamil|ilaiyaraaja|subbulakshmi|carnatic)\b/i.test(name)) return 'tamil';
+    if (/\benglish\b/i.test(name)) return 'english';
+    return 'other';
+  }
+
   function getFilteredItems() {
     const q = state.searchQuery.trim().toLowerCase();
     if (q) {
@@ -5214,6 +5246,9 @@
           if (!a.isUserLocal && b.isUserLocal) return 1;
           return (a.latestOrder ?? 999999) - (b.latestOrder ?? 999999);
         });
+      }
+      if (state.musicLangTab !== 'all' && !state.musicFilter.startsWith('lang:')) {
+        list = list.filter((t) => getTrackLangGroup(t) === state.musicLangTab);
       }
       if (state.musicPlaylistFilter !== 'all') {
         list = list.filter((t) => Array.isArray(t.playlists) && t.playlists.includes(state.musicPlaylistFilter));
@@ -5384,10 +5419,49 @@
       pills.push(['offline', 'Saved Offline (' + savedCount + ')']);
 
       const r2Playlists = state.r2Music?.playlists || [];
-      const plSelectHtml = r2Playlists.length
+      const classifiedPlaylists = r2Playlists.map((pl) => ({
+        pl,
+        langGroup: getPlaylistLangGroup(pl, r2Songs)
+      }));
+      const plCountsByLang = {
+        all: classifiedPlaylists.length,
+        tamil: classifiedPlaylists.filter((x) => x.langGroup === 'tamil').length,
+        english: classifiedPlaylists.filter((x) => x.langGroup === 'english').length,
+        other: classifiedPlaylists.filter((x) => x.langGroup === 'other').length
+      };
+      const visiblePlaylists = state.musicLangTab === 'all'
+        ? classifiedPlaylists.map((x) => x.pl)
+        : classifiedPlaylists.filter((x) => x.langGroup === state.musicLangTab).map((x) => x.pl);
+
+      const langTabLabels = [
+        ['all', 'All (' + plCountsByLang.all + ')'],
+        ['tamil', 'Tamil (' + plCountsByLang.tamil + ')'],
+        ['english', 'English (' + plCountsByLang.english + ')'],
+        ['other', 'Other (' + plCountsByLang.other + ')']
+      ];
+      const musicLangTabsHtml =
+        '<div class="vp-music-lang-tabs" role="tablist" aria-label="Filter VaultPlay playlists by language">' +
+          langTabLabels.map(([k, lbl]) =>
+            '<button type="button" role="tab" aria-selected="' + (state.musicLangTab === k ? 'true' : 'false') + '" class="vp-pill' + (state.musicLangTab === k ? ' is-active' : '') + '" data-filter-type="music-lang" data-filter-val="' + k + '">' + lbl + '</button>'
+          ).join('') +
+        '</div>';
+
+      const playlistChipsHtml = (state.musicLangTab !== 'all' && visiblePlaylists.length)
+        ? '<div class="vp-music-chip-row vp-music-playlist-chips" role="group" aria-label="Filtered playlists">' +
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.musicPlaylistFilter === 'all' ? ' is-active' : '') + '" data-filter-type="music-playlist" data-filter-val="all">All ' + esc(state.musicLangTab.charAt(0).toUpperCase() + state.musicLangTab.slice(1)) + ' (' + visiblePlaylists.length + ')</button>' +
+            visiblePlaylists.map((pl) =>
+              '<button type="button" class="vp-pill vp-pill--sm' + (state.musicPlaylistFilter === pl.name ? ' is-active' : '') + '" data-filter-type="music-playlist" data-filter-val="' + esc(pl.name) + '">' + esc(pl.name) + ' (' + pl.count + ')</button>'
+            ).join('') +
+          '</div>'
+        : '';
+
+      const scopedAllLabel = state.musicLangTab === 'all'
+        ? 'All ' + visiblePlaylists.length + ' Playlists'
+        : 'All ' + visiblePlaylists.length + ' ' + state.musicLangTab.charAt(0).toUpperCase() + state.musicLangTab.slice(1) + ' Playlists';
+      const plSelectHtml = visiblePlaylists.length
         ? '<select id="vpMusicPlaylistSelect" class="vp-select" aria-label="Filter by playlist">' +
-            '<option value="all"' + (state.musicPlaylistFilter === 'all' ? ' selected' : '') + '>All ' + r2Playlists.length + ' Playlists</option>' +
-            r2Playlists.map((pl) =>
+            '<option value="all"' + (state.musicPlaylistFilter === 'all' ? ' selected' : '') + '>' + esc(scopedAllLabel) + '</option>' +
+            visiblePlaylists.map((pl) =>
               '<option value="' + esc(pl.name) + '"' + (state.musicPlaylistFilter === pl.name ? ' selected' : '') + '>' + esc(pl.name) + ' (' + pl.count + ')</option>'
             ).join('') +
           '</select>'
@@ -5439,6 +5513,8 @@
 
       return (
         '<div class="vp-music-toolbar">' +
+          musicLangTabsHtml +
+          playlistChipsHtml +
           '<div class="vp-filters" role="group" aria-label="Filter Music by latest, language, or playlist">' +
             pills.map(([k, lbl]) =>
               '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
@@ -6214,8 +6290,23 @@
         }
         else if (type === 'podcast-show') state.podcastShowFilter = val;
         else if (type === 'med') state.medFilter = val;
+        else if (type === 'music-lang') {
+          state.musicLangTab = val;
+          state.musicPlaylistFilter = 'all';
+          if (state.musicFilter !== 'latest' && state.musicFilter !== 'all') {
+            state.musicFilter = 'latest';
+          }
+        }
+        else if (type === 'music-playlist') {
+          state.musicPlaylistFilter = val;
+          if (val !== 'all') state.musicFilter = 'latest';
+        }
         else if (type === 'music') {
           state.musicFilter = val;
+          if (val === 'lang:Tamil') state.musicLangTab = 'tamil';
+          else if (val === 'lang:English') state.musicLangTab = 'english';
+          else if (val === 'lang:Hindi' || val === 'lang:Soundtracks') state.musicLangTab = 'other';
+          else if (val === 'latest' || val === 'all') state.musicLangTab = 'all';
           if (val !== 'latest' && val !== 'all') state.musicPlaylistFilter = 'all';
         }
         else if (type === 'composer') {
