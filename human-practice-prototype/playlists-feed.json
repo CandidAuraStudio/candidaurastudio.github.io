@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T10:41:53.152903Z",
+  "updatedAt": "2026-12-25T12:32:55.006566Z",
   "storagePolicy": "metadata-only-zero-audio-files",
   "stats": {
     "feedCount": 4,
     "itemCount": 90,
-    "added": 90,
-    "removed": 0
+    "added": 7,
+    "removed": 7
   },
   "feeds": [
     {
@@ -60,36 +60,6 @@
           "streamable": false
         },
         {
-          "id": "apple:6824423330",
-          "source": "apple-music-rss",
-          "title": "Aeroplane (From \"Think Indie\")",
-          "artist": "Paal Dabba",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8d/25/b0/8d25b043-c49f-d459-cda4-7d4a6bddff19/cover.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/aeroplane-from-think-indie/6824423320?i=6824423330",
-          "releaseDate": "2026-10-24",
-          "genres": [
-            "Tamil",
-            "Music",
-            "Regional Indian"
-          ],
-          "streamable": false
-        },
-        {
-          "id": "apple:1658012467",
-          "source": "apple-music-rss",
-          "title": "On Top",
-          "artist": "Karan Aujla",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ca/87/d4/ca87d416-2021-0eb1-f36a-fe01998c738d/5059950896060_cover.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/on-top/1658012466?i=1658012467",
-          "releaseDate": "2022-11-24",
-          "genres": [
-            "Indian Pop",
-            "Music",
-            "Regional Indian"
-          ],
-          "streamable": false
-        },
-        {
           "id": "apple:6829145293",
           "source": "apple-music-rss",
           "title": "Tu Mil Jaaye (From \"KING\")",
@@ -118,13 +88,28 @@
           "streamable": false
         },
         {
-          "id": "apple:6824473553",
+          "id": "apple:1658012467",
           "source": "apple-music-rss",
-          "title": "Veezha Veera (From \"OM Chapter 1: Udhiram  - The Blood Wood\") [Tamil]",
-          "artist": "Sai Abhyankkar, Tippu & Arun Srinivasan",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f1/16/40/f11640a5-a80c-d676-17f3-15930c99d44a/1200220338696.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/veezha-veera-from-om-chapter-1-udhiram-the-blood-wood-tamil/6824473544?i=6824473553",
-          "releaseDate": "2026-10-19",
+          "title": "On Top",
+          "artist": "Karan Aujla",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ca/87/d4/ca87d416-2021-0eb1-f36a-fe01998c738d/5059950896060_cover.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/on-top/1658012466?i=1658012467",
+          "releaseDate": "2022-11-24",
+          "genres": [
+            "Indian Pop",
+            "Music",
+            "Regional Indian"
+          ],
+          "streamable": false
+        },
+        {
+          "id": "apple:6824423330",
+          "source": "apple-music-rss",
+          "title": "Aeroplane (From \"Think Indie\")",
+          "artist": "Paal Dabba",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8d/25/b0/8d25b043-c49f-d459-cda4-7d4a6bddff19/cover.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/aeroplane-from-think-indie/6824423320?i=6824423330",
+          "releaseDate": "2026-10-24",
           "genres": [
             "Tamil",
             "Music",
@@ -147,27 +132,13 @@
           "streamable": false
         },
         {
-          "id": "apple:6838298911",
+          "id": "apple:6824473553",
           "source": "apple-music-rss",
-          "title": "Brownie",
-          "artist": "Cheema Y & Gur Sidhu",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/ae/bf/efaebf53-7d70-74af-86ef-6937ddee4c58/711641361428.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/brownie/6838298907?i=6838298911",
-          "releaseDate": "2026-11-27",
-          "genres": [
-            "Music",
-            "Regional Indian"
-          ],
-          "streamable": false
-        },
-        {
-          "id": "apple:6832237877",
-          "source": "apple-music-rss",
-          "title": "FA FA FA (From \"O.M: Operation Mole\")",
-          "artist": "Sai Abhyankkar & Thamizh Aadhavan",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f0/d3/90/f0d390bf-d444-902c-90c0-2d4c3c8aa391/1200220458684.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/fa-fa-fa-from-o-m-operation-mole/6832237869?i=6832237877",
-          "releaseDate": "2026-11-08",
+          "title": "Veezha Veera (From \"OM Chapter 1: Udhiram  - The Blood Wood\") [Tamil]",
+          "artist": "Sai Abhyankkar, Tippu & Arun Srinivasan",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f1/16/40/f11640a5-a80c-d676-17f3-15930c99d44a/1200220338696.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/veezha-veera-from-om-chapter-1-udhiram-the-blood-wood-tamil/6824473544?i=6824473553",
+          "releaseDate": "2026-10-19",
           "genres": [
             "Tamil",
             "Music",
@@ -191,6 +162,35 @@
           "streamable": false
         },
         {
+          "id": "apple:6832237877",
+          "source": "apple-music-rss",
+          "title": "FA FA FA (From \"O.M: Operation Mole\")",
+          "artist": "Sai Abhyankkar & Thamizh Aadhavan",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f0/d3/90/f0d390bf-d444-902c-90c0-2d4c3c8aa391/1200220458684.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/fa-fa-fa-from-o-m-operation-mole/6832237869?i=6832237877",
+          "releaseDate": "2026-11-08",
+          "genres": [
+            "Tamil",
+            "Music",
+            "Regional Indian"
+          ],
+          "streamable": false
+        },
+        {
+          "id": "apple:6838298911",
+          "source": "apple-music-rss",
+          "title": "Brownie",
+          "artist": "Cheema Y & Gur Sidhu",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/ae/bf/efaebf53-7d70-74af-86ef-6937ddee4c58/711641361428.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/brownie/6838298907?i=6838298911",
+          "releaseDate": "2026-11-27",
+          "genres": [
+            "Music",
+            "Regional Indian"
+          ],
+          "streamable": false
+        },
+        {
           "id": "apple:6819312875",
           "source": "apple-music-rss",
           "title": "Dilruba Dilnasheen",
@@ -200,34 +200,6 @@
           "releaseDate": "2026-10-16",
           "genres": [
             "Music"
-          ],
-          "streamable": false
-        },
-        {
-          "id": "apple:1275543935",
-          "source": "apple-music-rss",
-          "title": "Shree Hanuman Chalisa",
-          "artist": "Hariharan",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/c5/3a/8d/c53a8d9b-23d8-5cc1-ec14-6ed0ce7920a0/8902894137256_cover.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/shree-hanuman-chalisa/1275543934?i=1275543935",
-          "releaseDate": "1992-01-01",
-          "genres": [
-            "Devotional & Spiritual",
-            "Music"
-          ],
-          "streamable": false
-        },
-        {
-          "id": "apple:6816387183",
-          "source": "apple-music-rss",
-          "title": "Tum Se Tum Tak",
-          "artist": "Niyam",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/9f/4e/799f4ef6-332e-da47-d45e-99018cc5f3e8/885288765236.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/tum-se-tum-tak/6816387173?i=6816387183",
-          "releaseDate": "2026-10-15",
-          "genres": [
-            "Music",
-            "Alternative"
           ],
           "streamable": false
         },
@@ -243,6 +215,35 @@
             "Pop",
             "Music",
             "Hip-Hop/Rap"
+          ],
+          "streamable": false
+        },
+        {
+          "id": "apple:6817733637",
+          "source": "apple-music-rss",
+          "title": "One Name",
+          "artist": "Anirudh Ravichander & Super Subu",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/47/61/88/476188e2-5cd5-2320-8f0b-f9cd978560fd/885288695823.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/one-name/6817733404?i=6817733637",
+          "releaseDate": "2026-09-29",
+          "genres": [
+            "Tamil",
+            "Music",
+            "Regional Indian"
+          ],
+          "streamable": false
+        },
+        {
+          "id": "apple:6816387183",
+          "source": "apple-music-rss",
+          "title": "Tum Se Tum Tak",
+          "artist": "Niyam",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/9f/4e/799f4ef6-332e-da47-d45e-99018cc5f3e8/885288765236.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/tum-se-tum-tak/6816387173?i=6816387183",
+          "releaseDate": "2026-10-15",
+          "genres": [
+            "Music",
+            "Alternative"
           ],
           "streamable": false
         },
@@ -275,6 +276,20 @@
           "streamable": false
         },
         {
+          "id": "apple:1275543935",
+          "source": "apple-music-rss",
+          "title": "Shree Hanuman Chalisa",
+          "artist": "Hariharan",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/c5/3a/8d/c53a8d9b-23d8-5cc1-ec14-6ed0ce7920a0/8902894137256_cover.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/shree-hanuman-chalisa/1275543934?i=1275543935",
+          "releaseDate": "1992-01-01",
+          "genres": [
+            "Devotional & Spiritual",
+            "Music"
+          ],
+          "streamable": false
+        },
+        {
           "id": "apple:1829591922",
           "source": "apple-music-rss",
           "title": "I Really Do...",
@@ -290,17 +305,16 @@
           "streamable": false
         },
         {
-          "id": "apple:6817733637",
+          "id": "apple:6840976922",
           "source": "apple-music-rss",
-          "title": "One Name",
-          "artist": "Anirudh Ravichander & Super Subu",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/47/61/88/476188e2-5cd5-2320-8f0b-f9cd978560fd/885288695823.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/one-name/6817733404?i=6817733637",
-          "releaseDate": "2026-09-29",
+          "title": "Softly",
+          "artist": "Karan Aujla & Ikky",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/18/d2/f5/18d2f5df-7587-d690-8b55-10951cd45b8d/5054197755538_cover.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/softly/6840976616?i=6840976922",
+          "releaseDate": "2023-08-17",
           "genres": [
-            "Tamil",
             "Music",
-            "Regional Indian"
+            "Pop"
           ],
           "streamable": false
         },
@@ -315,20 +329,6 @@
           "genres": [
             "Regional Indian",
             "Music"
-          ],
-          "streamable": false
-        },
-        {
-          "id": "apple:6840976922",
-          "source": "apple-music-rss",
-          "title": "Softly",
-          "artist": "Karan Aujla & Ikky",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/18/d2/f5/18d2f5df-7587-d690-8b55-10951cd45b8d/5054197755538_cover.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/softly/6840976616?i=6840976922",
-          "releaseDate": "2023-08-17",
-          "genres": [
-            "Music",
-            "Pop"
           ],
           "streamable": false
         },
@@ -348,6 +348,20 @@
           "streamable": false
         },
         {
+          "id": "apple:1885907881",
+          "source": "apple-music-rss",
+          "title": "Jaiye Sajana",
+          "artist": "Shashwat Sachdev, Jasmine Sandlas & Satinder Sartaaj",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/74/08/897408d1-39d9-5d32-06a8-256ea77e4158/8902894362900_cover.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/in/album/jaiye-sajana/1885907871?i=1885907881",
+          "releaseDate": "2026-03-17",
+          "genres": [
+            "Bollywood",
+            "Music"
+          ],
+          "streamable": false
+        },
+        {
           "id": "apple:6838298915",
           "source": "apple-music-rss",
           "title": "Baba Marley",
@@ -358,20 +372,6 @@
           "genres": [
             "Music",
             "Regional Indian"
-          ],
-          "streamable": false
-        },
-        {
-          "id": "apple:6782573111",
-          "source": "apple-music-rss",
-          "title": "Low Fade",
-          "artist": "Karan Aujla & MXRCI",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/c5/90/57c590ec-7991-aab9-f3a9-59ae74e8ed96/5064020420892_cover.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/in/album/low-fade/6782572894?i=6782573111",
-          "releaseDate": "2026-06-21",
-          "genres": [
-            "Music",
-            "Pop"
           ],
           "streamable": false
         }
@@ -426,35 +426,6 @@
           "streamable": false
         },
         {
-          "id": "apple:336037282",
-          "source": "apple-music-rss",
-          "title": "Sleigh Ride",
-          "artist": "The Ronettes",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2e/92/5f/2e925fa4-6a4e-a15e-7cfc-bb3f13f053e1/mzi.ermvbetx.jpg/100x99bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/sleigh-ride/336036941?i=336037282",
-          "releaseDate": "1963-11-22",
-          "genres": [
-            "Music",
-            "Holiday",
-            "Pop"
-          ],
-          "streamable": false
-        },
-        {
-          "id": "apple:200299291",
-          "source": "apple-music-rss",
-          "title": "Rudolph the Red-Nosed Reindeer",
-          "artist": "Gene Autry",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9a/20/2a/9a202ab8-bbdd-7df5-dfd7-7157c489bfb7/mzi.jjfufjvk.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/rudolph-the-red-nosed-reindeer/200299213?i=200299291",
-          "releaseDate": "1949-09-01",
-          "genres": [
-            "Music",
-            "Holiday"
-          ],
-          "streamable": false
-        },
-        {
           "id": "apple:1444032015",
           "source": "apple-music-rss",
           "title": "Rockin' Around the Christmas Tree (Single)",
@@ -466,6 +437,35 @@
             "Holiday",
             "Music",
             "Country"
+          ],
+          "streamable": false
+        },
+        {
+          "id": "apple:171434594",
+          "source": "apple-music-rss",
+          "title": "It's the Most Wonderful Time of the Year",
+          "artist": "Andy Williams",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d9/84/16/d98416a4-d960-4602-8f2c-4f03165d434d/mzi.hohpjzfa.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/its-the-most-wonderful-time-of-the-year/171434474?i=171434594",
+          "releaseDate": "1963-10-14",
+          "genres": [
+            "Music",
+            "Holiday"
+          ],
+          "streamable": false
+        },
+        {
+          "id": "apple:336037282",
+          "source": "apple-music-rss",
+          "title": "Sleigh Ride",
+          "artist": "The Ronettes",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2e/92/5f/2e925fa4-6a4e-a15e-7cfc-bb3f13f053e1/mzi.ermvbetx.jpg/100x99bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/sleigh-ride/336036941?i=336037282",
+          "releaseDate": "1963-11-22",
+          "genres": [
+            "Music",
+            "Holiday",
+            "Pop"
           ],
           "streamable": false
         },
@@ -498,13 +498,13 @@
           "streamable": false
         },
         {
-          "id": "apple:171434594",
+          "id": "apple:200299291",
           "source": "apple-music-rss",
-          "title": "It's the Most Wonderful Time of the Year",
-          "artist": "Andy Williams",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d9/84/16/d98416a4-d960-4602-8f2c-4f03165d434d/mzi.hohpjzfa.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/its-the-most-wonderful-time-of-the-year/171434474?i=171434594",
-          "releaseDate": "1963-10-14",
+          "title": "Rudolph the Red-Nosed Reindeer",
+          "artist": "Gene Autry",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9a/20/2a/9a202ab8-bbdd-7df5-dfd7-7157c489bfb7/mzi.jjfufjvk.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/rudolph-the-red-nosed-reindeer/200299213?i=200299291",
+          "releaseDate": "1949-09-01",
           "genres": [
             "Music",
             "Holiday"
@@ -512,32 +512,33 @@
           "streamable": false
         },
         {
-          "id": "apple:202117984",
+          "id": "apple:1444213351",
           "source": "apple-music-rss",
-          "title": "Last Christmas (Single Version)",
-          "artist": "Wham!",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/eb/4a/f9/eb4af984-fc68-56ab-7b89-1d070c04e1dd/5099765318524.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/last-christmas-single-version/202117886?i=202117984",
-          "releaseDate": "1984-12-01",
+          "title": "A Holly Jolly Christmas (Single Version)",
+          "artist": "Burl Ives",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/af/6a/56af6a9b-6c5c-5ce2-ca5e-76ea29bb5feb/06UMGIM17860.rgb.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/a-holly-jolly-christmas-single-version/1444213347?i=1444213351",
+          "releaseDate": "1964-11-01",
           "genres": [
-            "Holiday",
             "Music",
-            "Pop",
-            "Alternative"
+            "Holiday",
+            "Soundtrack",
+            "Singer/Songwriter"
           ],
           "streamable": false
         },
         {
-          "id": "apple:669854831",
+          "id": "apple:336037344",
           "source": "apple-music-rss",
-          "title": "It's Beginning To Look a Lot Like Christmas",
-          "artist": "Michael Bublé",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/37/2d/6e/372d6e16-7a32-91f0-1a03-0f2d9dbe389e/093624942788.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/its-beginning-to-look-a-lot-like-christmas/669854820?i=669854831",
-          "releaseDate": "2011-10-14",
+          "title": "Christmas (Baby Please Come Home)",
+          "artist": "Darlene Love",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2e/92/5f/2e925fa4-6a4e-a15e-7cfc-bb3f13f053e1/mzi.ermvbetx.jpg/100x99bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/christmas-baby-please-come-home/336036941?i=336037344",
+          "releaseDate": "1963-11-22",
           "genres": [
+            "Music",
             "Holiday",
-            "Music"
+            "Pop"
           ],
           "streamable": false
         },
@@ -570,13 +571,29 @@
           "streamable": false
         },
         {
-          "id": "apple:1485796558",
+          "id": "apple:202117984",
           "source": "apple-music-rss",
-          "title": "Like It's Christmas",
-          "artist": "Jonas Brothers",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/27/9d/df/279ddfe1-74db-1929-b48e-8faade18e3a1/19UMGIM98457.rgb.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/like-its-christmas/1485796557?i=1485796558",
-          "releaseDate": "2019-11-08",
+          "title": "Last Christmas (Single Version)",
+          "artist": "Wham!",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/eb/4a/f9/eb4af984-fc68-56ab-7b89-1d070c04e1dd/5099765318524.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/last-christmas-single-version/202117886?i=202117984",
+          "releaseDate": "1984-12-01",
+          "genres": [
+            "Holiday",
+            "Music",
+            "Pop",
+            "Alternative"
+          ],
+          "streamable": false
+        },
+        {
+          "id": "apple:635815759",
+          "source": "apple-music-rss",
+          "title": "Please Come Home for Christmas",
+          "artist": "Eagles",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music2/v4/b7/b1/5a/b7b15a8e-bf61-11be-4a64-cde4904c5daa/603497214266.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/please-come-home-for-christmas/635815754?i=635815759",
+          "releaseDate": "1978-11-27",
           "genres": [
             "Holiday",
             "Music"
@@ -584,17 +601,16 @@
           "streamable": false
         },
         {
-          "id": "apple:336037344",
+          "id": "apple:1831874211",
           "source": "apple-music-rss",
-          "title": "Christmas (Baby Please Come Home)",
-          "artist": "Darlene Love",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2e/92/5f/2e925fa4-6a4e-a15e-7cfc-bb3f13f053e1/mzi.ermvbetx.jpg/100x99bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/christmas-baby-please-come-home/336036941?i=336037344",
-          "releaseDate": "1963-11-22",
+          "title": "It's Beginning to Look a Lot like Christmas",
+          "artist": "Michael Bublé",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/64/30/b56430c1-aafb-4af5-0f29-f278c02d2093/093624826903.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/its-beginning-to-look-a-lot-like-christmas/1831874210?i=1831874211",
+          "releaseDate": "2011-10-14",
           "genres": [
-            "Music",
             "Holiday",
-            "Pop"
+            "Music"
           ],
           "streamable": false
         },
@@ -613,29 +629,13 @@
           "streamable": false
         },
         {
-          "id": "apple:1444213351",
+          "id": "apple:1485796558",
           "source": "apple-music-rss",
-          "title": "A Holly Jolly Christmas (Single Version)",
-          "artist": "Burl Ives",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/af/6a/56af6a9b-6c5c-5ce2-ca5e-76ea29bb5feb/06UMGIM17860.rgb.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/a-holly-jolly-christmas-single-version/1444213347?i=1444213351",
-          "releaseDate": "1964-11-01",
-          "genres": [
-            "Music",
-            "Holiday",
-            "Soundtrack",
-            "Singer/Songwriter"
-          ],
-          "streamable": false
-        },
-        {
-          "id": "apple:635815759",
-          "source": "apple-music-rss",
-          "title": "Please Come Home for Christmas",
-          "artist": "Eagles",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music2/v4/b7/b1/5a/b7b15a8e-bf61-11be-4a64-cde4904c5daa/603497214266.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/please-come-home-for-christmas/635815754?i=635815759",
-          "releaseDate": "1978-11-27",
+          "title": "Like It's Christmas",
+          "artist": "Jonas Brothers",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/27/9d/df/279ddfe1-74db-1929-b48e-8faade18e3a1/19UMGIM98457.rgb.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/like-its-christmas/1485796557?i=1485796558",
+          "releaseDate": "2019-11-08",
           "genres": [
             "Holiday",
             "Music"
@@ -658,16 +658,17 @@
           "streamable": false
         },
         {
-          "id": "apple:186748283",
+          "id": "apple:255615879",
           "source": "apple-music-rss",
-          "title": "Here Comes Santa Claus (Down Santa Claus Lane)",
-          "artist": "Doris Day",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/80/fb/0a/mzi.xfsqwzrx.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/here-comes-santa-claus-down-santa-claus-lane/186748057?i=186748283",
-          "releaseDate": "1949-01-01",
+          "title": "Feliz Navidad",
+          "artist": "José Feliciano",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/a7/f8/cfa7f807-e9a6-758d-97e0-f1cd843b5a20/mzi.vcbwvmqu.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/feliz-navidad/255615877?i=255615879",
+          "releaseDate": "1970-11-01",
           "genres": [
+            "Holiday",
             "Music",
-            "Holiday"
+            "Latin"
           ],
           "streamable": false
         },
@@ -700,32 +701,30 @@
           "streamable": false
         },
         {
-          "id": "apple:255615879",
+          "id": "apple:281714391",
           "source": "apple-music-rss",
-          "title": "Feliz Navidad",
-          "artist": "José Feliciano",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/a7/f8/cfa7f807-e9a6-758d-97e0-f1cd843b5a20/mzi.vcbwvmqu.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/feliz-navidad/255615877?i=255615879",
-          "releaseDate": "1970-11-01",
+          "title": "This Christmas",
+          "artist": "Donny Hathaway",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/50/f8/64/50f86432-2051-dcb6-c80c-26751db6c88a/mzi.nsvpouqk.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/this-christmas/281714087?i=281714391",
+          "releaseDate": "1971-04-02",
           "genres": [
             "Holiday",
-            "Music",
-            "Latin"
+            "Music"
           ],
           "streamable": false
         },
         {
-          "id": "apple:348906128",
+          "id": "apple:1452949489",
           "source": "apple-music-rss",
-          "title": "Santa Baby (Remastered 2001)",
-          "artist": "Eartha Kitt",
-          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/ba/7b/51/mzi.jlnvlddn.jpg/100x100bb.jpg",
-          "externalUrl": "https://music.apple.com/us/album/santa-baby-remastered-2001/348905957?i=348906128",
-          "releaseDate": "1953-01-01",
+          "title": "Santa Claus Is Coming To Town",
+          "artist": "Jackson 5",
+          "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/89/c0/56/89c05699-ce9c-05f0-bda9-fcb090e27075/19UMGIM10617.rgb.jpg/100x100bb.jpg",
+          "externalUrl": "https://music.apple.com/us/album/santa-claus-is-coming-to-town/1452949481?i=1452949489",
+          "releaseDate": "1970-10-01",
           "genres": [
-            "Jazz",
-            "Music",
-            "Rock"
+            "Holiday",
+            "Music"
           ],
           "streamable": false
         },
@@ -758,23 +757,10 @@
           "title": "gikiuyop",
           "artist": "Sivupartaat",
           "duration": 1881,
-          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqsed3x2t2bh425gvfjxnoavsrnh7uhew4yx7tezkoaiojkvmxfayxjw/480x480.jpg",
+          "artworkUrl": "https://val003.open-audio-validator.com/content/baeaaaiqsed3x2t2bh425gvfjxnoavsrnh7uhew4yx7tezkoaiojkvmxfayxjw/480x480.jpg",
           "externalUrl": "https://audius.co/Sivupartaat/gikiuyop",
           "genre": "Ambient",
           "mood": "Sensual",
-          "streamable": true
-        },
-        {
-          "id": "audius:oROQ55m",
-          "source": "audius",
-          "audiusTrackId": "oROQ55m",
-          "title": "アンビ",
-          "artist": "Tatsu",
-          "duration": 765,
-          "artworkUrl": "https://cn0.mainnet.audiusindex.org/content/baeaaaiqsebntvpc5jdyfafsyhxyqxwuqggkvfkmdzwlyjg3sxgg56yrbiyucq/480x480.jpg",
-          "externalUrl": "https://audius.co/Tatsu_Now1oading/アンビ",
-          "genre": "Ambient",
-          "mood": "Sentimental",
           "streamable": true
         },
         {
@@ -791,19 +777,6 @@
           "streamable": true
         },
         {
-          "id": "audius:E7VlK97",
-          "source": "audius",
-          "audiusTrackId": "E7VlK97",
-          "title": "hiben",
-          "artist": "Sivupartaat",
-          "duration": 1996,
-          "artworkUrl": "https://audius-content-1.figment.io/content/baeaaaiqsebonb7eeksd7bfeqcsalstmq6jy6kbqe2d2f5j4wriiyjbecdhtqg/480x480.jpg",
-          "externalUrl": "https://audius.co/Sivupartaat/hiben",
-          "genre": "Ambient",
-          "mood": "Defiant",
-          "streamable": true
-        },
-        {
           "id": "audius:OGwKxAQ",
           "source": "audius",
           "audiusTrackId": "OGwKxAQ",
@@ -817,29 +790,42 @@
           "streamable": true
         },
         {
+          "id": "audius:E7VlK97",
+          "source": "audius",
+          "audiusTrackId": "E7VlK97",
+          "title": "hiben",
+          "artist": "Sivupartaat",
+          "duration": 1996,
+          "artworkUrl": "https://audius-creator-2.theblueprint.xyz/content/baeaaaiqsebonb7eeksd7bfeqcsalstmq6jy6kbqe2d2f5j4wriiyjbecdhtqg/480x480.jpg",
+          "externalUrl": "https://audius.co/Sivupartaat/hiben",
+          "genre": "Ambient",
+          "mood": "Defiant",
+          "streamable": true
+        },
+        {
           "id": "audius:myRR3GQ",
           "source": "audius",
           "audiusTrackId": "myRR3GQ",
           "title": "lopno minmi",
           "artist": "Sivupartaat",
           "duration": 2029,
-          "artworkUrl": "https://cn4.mainnet.audiusindex.org/content/baeaaaiqsec2cfbyd357i4zpd7gzys7u4o34bcc4mz6m73sy4tcmuooso73cu2/480x480.jpg",
+          "artworkUrl": "https://audius-content-11.figment.io/content/baeaaaiqsec2cfbyd357i4zpd7gzys7u4o34bcc4mz6m73sy4tcmuooso73cu2/480x480.jpg",
           "externalUrl": "https://audius.co/Sivupartaat/lopno-minmi",
           "genre": "Ambient",
           "mood": "Romantic",
           "streamable": true
         },
         {
-          "id": "audius:YRyXK5q",
+          "id": "audius:oROQ55m",
           "source": "audius",
-          "audiusTrackId": "YRyXK5q",
-          "title": "myst washes through",
-          "artist": "zadude",
-          "duration": 287,
-          "artworkUrl": "https://audius-content-6.figment.io/content/baeaaaiqseab6iwpjst2acgj2ncojcloayigiqpqq33zf6zatclzotsoagwniw/480x480.jpg",
-          "externalUrl": "https://audius.co/zadude/myst-washes-through",
+          "audiusTrackId": "oROQ55m",
+          "title": "アンビ",
+          "artist": "Tatsu",
+          "duration": 765,
+          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqsebntvpc5jdyfafsyhxyqxwuqggkvfkmdzwlyjg3sxgg56yrbiyucq/480x480.jpg",
+          "externalUrl": "https://audius.co/Tatsu_Now1oading/アンビ",
           "genre": "Ambient",
-          "mood": "Melancholy",
+          "mood": "Sentimental",
           "streamable": true
         },
         {
@@ -849,23 +835,23 @@
           "title": "Mercury Tide",
           "artist": "teresaandrade665bkwv",
           "duration": 102,
-          "artworkUrl": "https://validator.stuffisup.com/content/baeaaaiqsecol7o2aiq6zfhcdtxxi2od42oklxrm5kw2243la4ysyo5zxumdvq/480x480.jpg",
+          "artworkUrl": "https://audius-content-1.figment.io/content/baeaaaiqsecol7o2aiq6zfhcdtxxi2od42oklxrm5kw2243la4ysyo5zxumdvq/480x480.jpg",
           "externalUrl": "https://audius.co/teresaandrade665bkwv/mercury-tide",
           "genre": "Ambient",
           "mood": "",
           "streamable": true
         },
         {
-          "id": "audius:3A4bdjk",
+          "id": "audius:YRyXK5q",
           "source": "audius",
-          "audiusTrackId": "3A4bdjk",
-          "title": "Echoes in the Drift",
-          "artist": "teresaandrade665bkwv",
-          "duration": 126,
-          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqsec54tgmee2qao7b2aybthoxhxs5jdjynro27c2chq4bu56hmjwkdw/480x480.jpg",
-          "externalUrl": "https://audius.co/teresaandrade665bkwv/echoes-in-the-drift",
+          "audiusTrackId": "YRyXK5q",
+          "title": "myst washes through",
+          "artist": "zadude",
+          "duration": 287,
+          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqseab6iwpjst2acgj2ncojcloayigiqpqq33zf6zatclzotsoagwniw/480x480.jpg",
+          "externalUrl": "https://audius.co/zadude/myst-washes-through",
           "genre": "Ambient",
-          "mood": "",
+          "mood": "Melancholy",
           "streamable": true
         },
         {
@@ -875,10 +861,23 @@
           "title": "off_02",
           "artist": "UBit",
           "duration": 243,
-          "artworkUrl": "https://cn3.mainnet.audiusindex.org/content/baeaaaiqsebkzvvmf4qrrqqdmzu4vj45dlgscrloewry4hylq73dbhth2b4oso/480x480.jpg",
+          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqsebkzvvmf4qrrqqdmzu4vj45dlgscrloewry4hylq73dbhth2b4oso/480x480.jpg",
           "externalUrl": "https://audius.co/Usasun/off_02",
           "genre": "Ambient",
           "mood": "Melancholy",
+          "streamable": true
+        },
+        {
+          "id": "audius:3A4bdjk",
+          "source": "audius",
+          "audiusTrackId": "3A4bdjk",
+          "title": "Echoes in the Drift",
+          "artist": "teresaandrade665bkwv",
+          "duration": 126,
+          "artworkUrl": "https://audius-content-1.figment.io/content/baeaaaiqsec54tgmee2qao7b2aybthoxhxs5jdjynro27c2chq4bu56hmjwkdw/480x480.jpg",
+          "externalUrl": "https://audius.co/teresaandrade665bkwv/echoes-in-the-drift",
+          "genre": "Ambient",
+          "mood": "",
           "streamable": true
         },
         {
@@ -888,7 +887,7 @@
           "title": "hi rage",
           "artist": "Sivupartaat",
           "duration": 1848,
-          "artworkUrl": "https://val005.open-audio-validator.com/content/baeaaaiqseaflhv6wx6tnf5l2vizh6e7lnzdg5om7iymi6xtnm257bc5jsmtz4/480x480.jpg",
+          "artworkUrl": "https://audius-content-5.figment.io/content/baeaaaiqseaflhv6wx6tnf5l2vizh6e7lnzdg5om7iymi6xtnm257bc5jsmtz4/480x480.jpg",
           "externalUrl": "https://audius.co/Sivupartaat/hi-rage",
           "genre": "Ambient",
           "mood": "Sensual",
@@ -908,58 +907,6 @@
           "streamable": true
         },
         {
-          "id": "audius:pPaEym5",
-          "source": "audius",
-          "audiusTrackId": "pPaEym5",
-          "title": "to the Max ego Free yah 🌟",
-          "artist": "Dharmax🫐",
-          "duration": 111,
-          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqsec23qa6cc5xgudb4yujdtpg2o3mn675q6l7fd6hbqrdawi3utmg3g/480x480.jpg",
-          "externalUrl": "https://audius.co/Madhar/to-the-max-ego-free-yah-🌟",
-          "genre": "Ambient",
-          "mood": "",
-          "streamable": true
-        },
-        {
-          "id": "audius:ENXv2gR",
-          "source": "audius",
-          "audiusTrackId": "ENXv2gR",
-          "title": "Sonhar",
-          "artist": "RAC",
-          "duration": 300,
-          "artworkUrl": "https://audius-creator-17.theblueprint.xyz/content/QmfVJLAmAkWP4csuHrGpXHmF52kumsbpQaoECKpF3gTJb8/480x480.jpg",
-          "externalUrl": "https://audius.co/RAC/sonhar",
-          "genre": "Ambient",
-          "mood": "Peaceful",
-          "streamable": true
-        },
-        {
-          "id": "audius:KV0O18B",
-          "source": "audius",
-          "audiusTrackId": "KV0O18B",
-          "title": "33 - Filmy Ghost - Raymond's Paranormal research",
-          "artist": "Dawn of Darkness Netlabel",
-          "duration": 474,
-          "artworkUrl": "https://audius-creator-2.theblueprint.xyz/content/baeaaaiqsebc2scixlwxlbch5wurjeildinececa3gzyep35cpt5vjxpy4e5ba/480x480.jpg",
-          "externalUrl": "https://audius.co/dawnofdarknesscompilations/33-filmy-ghost-raymonds-paranormal-research",
-          "genre": "Ambient",
-          "mood": "Tender",
-          "streamable": true
-        },
-        {
-          "id": "audius:JE88Kqd",
-          "source": "audius",
-          "audiusTrackId": "JE88Kqd",
-          "title": "Silent Aperture View",
-          "artist": "teresaandrade665bkwv",
-          "duration": 115,
-          "artworkUrl": "https://creatornode.audius.co/content/baeaaaiqsebharimgd3hbuawhhpcalsubwfprm3odhyxbgwxve2ni37ylv5esk/480x480.jpg",
-          "externalUrl": "https://audius.co/teresaandrade665bkwv/silent-aperture-view",
-          "genre": "Ambient",
-          "mood": "",
-          "streamable": true
-        },
-        {
           "id": "audius:bQQp4PW",
           "source": "audius",
           "audiusTrackId": "bQQp4PW",
@@ -973,13 +920,26 @@
           "streamable": true
         },
         {
+          "id": "audius:ENXv2gR",
+          "source": "audius",
+          "audiusTrackId": "ENXv2gR",
+          "title": "Sonhar",
+          "artist": "RAC",
+          "duration": 300,
+          "artworkUrl": "https://audius-creator-9.theblueprint.xyz/content/QmfVJLAmAkWP4csuHrGpXHmF52kumsbpQaoECKpF3gTJb8/480x480.jpg",
+          "externalUrl": "https://audius.co/RAC/sonhar",
+          "genre": "Ambient",
+          "mood": "Peaceful",
+          "streamable": true
+        },
+        {
           "id": "audius:zzaz5",
           "source": "audius",
           "audiusTrackId": "zzaz5",
           "title": "Touching Infinity",
           "artist": "Dean Evenson",
           "duration": 438,
-          "artworkUrl": "https://audius-creator-8.theblueprint.xyz/content/QmRV6GCkj3X1iwnoCEvX2isEFw8UY7o4RWq1Lb4tH4NMGe/480x480.jpg",
+          "artworkUrl": "https://v.monophonic.digital/content/QmRV6GCkj3X1iwnoCEvX2isEFw8UY7o4RWq1Lb4tH4NMGe/480x480.jpg",
           "externalUrl": "https://audius.co/DeanEvenson/touching-infinity",
           "genre": "Ambient",
           "mood": "Peaceful",
@@ -992,10 +952,23 @@
           "title": "EMOTIONAL METAVERSE (REMIX CONTEST)",
           "artist": "Albert-Candela",
           "duration": 175,
-          "artworkUrl": "https://val012.open-audio-validator.com/content/QmSJaDgJDAmSrM2Ai2MBsAqfMF1WKEbntQLAmRHkaJbcQe/480x480.jpg",
+          "artworkUrl": "https://audius-creator-3.theblueprint.xyz/content/QmSJaDgJDAmSrM2Ai2MBsAqfMF1WKEbntQLAmRHkaJbcQe/480x480.jpg",
           "externalUrl": "https://audius.co/albertcandela/emotional-metaverse-remix-contest",
           "genre": "Ambient",
           "mood": "Melancholy",
+          "streamable": true
+        },
+        {
+          "id": "audius:pPaEym5",
+          "source": "audius",
+          "audiusTrackId": "pPaEym5",
+          "title": "to the Max ego Free yah 🌟",
+          "artist": "Dharmax🫐",
+          "duration": 111,
+          "artworkUrl": "https://audius-content-9.figment.io/content/baeaaaiqsec23qa6cc5xgudb4yujdtpg2o3mn675q6l7fd6hbqrdawi3utmg3g/480x480.jpg",
+          "externalUrl": "https://audius.co/Madhar/to-the-max-ego-free-yah-🌟",
+          "genre": "Ambient",
+          "mood": "",
           "streamable": true
         },
         {
@@ -1005,8 +978,34 @@
           "title": "Ambulo - Overseas and Alone",
           "artist": "College Music",
           "duration": 140,
-          "artworkUrl": "https://audius-03.staked.cloud/content/QmbyrNswDCTkCVh2ADSoiqRGgTd4nhLh57NxsfiKqr79hR/480x480.jpg",
+          "artworkUrl": "https://audius-content-6.figment.io/content/QmbyrNswDCTkCVh2ADSoiqRGgTd4nhLh57NxsfiKqr79hR/480x480.jpg",
           "externalUrl": "https://audius.co/collegemusic/ambulo-overseas-and-alone-19061",
+          "genre": "Ambient",
+          "mood": "Tender",
+          "streamable": true
+        },
+        {
+          "id": "audius:wz6xaKK",
+          "source": "audius",
+          "audiusTrackId": "wz6xaKK",
+          "title": "Jazcardan - Redituable",
+          "artist": "Jazcardan",
+          "duration": 189,
+          "artworkUrl": "https://audius-03.staked.cloud/content/baeaaaiqsebrzs5e6bl5zr2kaotw6s3d64fexspbeuz73kwwnamvh7ma224vxk/480x480.jpg",
+          "externalUrl": "https://audius.co/Jazcardan/jazcardan-redituable",
+          "genre": "Ambient",
+          "mood": "Sophisticated",
+          "streamable": true
+        },
+        {
+          "id": "audius:vj0d6",
+          "source": "audius",
+          "audiusTrackId": "vj0d6",
+          "title": "Sonata of Solitude",
+          "artist": "ellipse (ill-esha)",
+          "duration": 353,
+          "artworkUrl": "https://cn3.mainnet.audiusindex.org/content/QmY7d2cxwMZ9UPCCSyRzYQLAL1PB6Ykc6EgtH5vJtZMR8n/480x480.jpg",
+          "externalUrl": "https://audius.co/ill_esha/sonata-of-solitude",
           "genre": "Ambient",
           "mood": "Tender",
           "streamable": true
@@ -1026,7 +1025,7 @@
           "title": "DJ DVIIOUS - LABRAT NATION RADIO MIX 001",
           "artist": "DJ Dviious",
           "duration": 3396,
-          "artworkUrl": "https://audius-nodes.com/content/baeaaaiqsebnsobyevepoxjapnsdk2dek7skbtuhyvw6mljj5pszaqfe67dhhg/480x480.jpg",
+          "artworkUrl": "https://val007.open-audio-validator.com/content/baeaaaiqsebnsobyevepoxjapnsdk2dek7skbtuhyvw6mljj5pszaqfe67dhhg/480x480.jpg",
           "externalUrl": "https://audius.co/dviiousnyc/dj-dviious-labrat-nation-radio-mix-001",
           "genre": "World",
           "mood": "Fiery",
@@ -1039,10 +1038,23 @@
           "title": "from me-to you",
           "artist": "guitarwhisperer",
           "duration": 114,
-          "artworkUrl": "https://val020.open-audio-validator.com/content/baeaaaiqseddspdllfwn3xmzhrz3cfc2fjt7et5rflydixtvhpmayjzuz3d5pu/480x480.jpg",
+          "artworkUrl": "https://audius-creator-13.theblueprint.xyz/content/baeaaaiqseddspdllfwn3xmzhrz3cfc2fjt7et5rflydixtvhpmayjzuz3d5pu/480x480.jpg",
           "externalUrl": "https://audius.co/guitarwhisperer/from-me-to-you",
           "genre": "World",
           "mood": "Cool",
+          "streamable": true
+        },
+        {
+          "id": "audius:jNVKJW4",
+          "source": "audius",
+          "audiusTrackId": "jNVKJW4",
+          "title": "Lines In The Sand",
+          "artist": "Joshua James Loun",
+          "duration": 509,
+          "artworkUrl": "https://audius-creator-11.theblueprint.xyz/content/baeaaaiqsecxmrobtzfxuwksazjnq53f6qdjcjfubz24gqhbhjbie44xhmzop2/480x480.jpg",
+          "externalUrl": "https://audius.co/Joshualoun/lines-in-the-sand",
+          "genre": "World",
+          "mood": "Yearning",
           "streamable": true
         },
         {
@@ -1052,23 +1064,10 @@
           "title": "イズモワイズコ",
           "artist": "Ebisu Takeshi",
           "duration": 49,
-          "artworkUrl": "https://val020.open-audio-validator.com/content/baeaaaiqseck5oqdafimtw7chgmgznp4pkfmhwumkat3bzdgzyalzsdwcuvn7s/480x480.jpg",
+          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqseck5oqdafimtw7chgmgznp4pkfmhwumkat3bzdgzyalzsdwcuvn7s/480x480.jpg",
           "externalUrl": "https://audius.co/usibe/イズモワイズコ",
           "genre": "World",
           "mood": "",
-          "streamable": true
-        },
-        {
-          "id": "audius:gvv9Pr2",
-          "source": "audius",
-          "audiusTrackId": "gvv9Pr2",
-          "title": "Rednoise - Pasalo",
-          "artist": "PZYCCO",
-          "duration": 231,
-          "artworkUrl": "https://audius-creator-8.theblueprint.xyz/content/baeaaaiqsecrxqllmh6t52ozfjedckr5ld5bym64l6czkd3gmbeyivwgvv7mqo/480x480.jpg",
-          "externalUrl": "https://audius.co/pzyccorecs/rednoise-pasalo",
-          "genre": "World",
-          "mood": "Cool",
           "streamable": true
         },
         {
@@ -1091,7 +1090,7 @@
           "title": "Clearly talk",
           "artist": "Keha",
           "duration": 4998,
-          "artworkUrl": "https://audius-content-1.figment.io/content/baeaaaiqsecrtrdke4zllm3et6uegvgg75vo2p4tu2bg3raloprxtun5leht5w/480x480.jpg",
+          "artworkUrl": "https://audius-creator-16.theblueprint.xyz/content/baeaaaiqsecrtrdke4zllm3et6uegvgg75vo2p4tu2bg3raloprxtun5leht5w/480x480.jpg",
           "externalUrl": "https://audius.co/kehadnb/clearly-talk",
           "genre": "World",
           "mood": "",
@@ -1104,23 +1103,10 @@
           "title": "Somebody Get the Other End (Ujima) (Lift and Shift Mix)",
           "artist": "StudioStargazer.Org",
           "duration": 124,
-          "artworkUrl": "https://validator.stuffisup.com/content/baeaaaiqseaf6eyztysspqmxpatmhr4a2p5dp3azhf3fetxnm2gxjs7y5ovvgc/480x480.jpg",
+          "artworkUrl": "https://audius-creator-11.theblueprint.xyz/content/baeaaaiqseaf6eyztysspqmxpatmhr4a2p5dp3azhf3fetxnm2gxjs7y5ovvgc/480x480.jpg",
           "externalUrl": "https://audius.co/studiostargazer/somebody-get-the-other-end-ujima-lift-and-shift-mix",
           "genre": "World",
           "mood": "",
-          "streamable": true
-        },
-        {
-          "id": "audius:jr1dXB",
-          "source": "audius",
-          "audiusTrackId": "jr1dXB",
-          "title": "La Dolara Dio",
-          "artist": "Baron Mouysset",
-          "duration": 249,
-          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqseahidzgfuxwilntwhlyduchxdq5aec245mu2fd36jywfsgxj3red2/480x480.jpg",
-          "externalUrl": "https://audius.co/anakinking/la-dolara-dio",
-          "genre": "World",
-          "mood": "Excited",
           "streamable": true
         },
         {
@@ -1130,10 +1116,23 @@
           "title": "Ayaleya & Amahle",
           "artist": "SlágerHullám",
           "duration": 209,
-          "artworkUrl": "https://val001.open-audio-validator.com/content/baeaaaiqseb3s5ctvmahlitfxjrz3lwa4mb7s23wdqyh2xs3w6c7fwaymfgyai/480x480.jpg",
+          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqseb3s5ctvmahlitfxjrz3lwa4mb7s23wdqyh2xs3w6c7fwaymfgyai/480x480.jpg",
           "externalUrl": "https://audius.co/SlagerHullam/ayaleya-amahle",
           "genre": "World",
           "mood": "Upbeat",
+          "streamable": true
+        },
+        {
+          "id": "audius:jr1dXB",
+          "source": "audius",
+          "audiusTrackId": "jr1dXB",
+          "title": "La Dolara Dio",
+          "artist": "Baron Mouysset",
+          "duration": 249,
+          "artworkUrl": "https://val004.open-audio-validator.com/content/baeaaaiqseahidzgfuxwilntwhlyduchxdq5aec245mu2fd36jywfsgxj3red2/480x480.jpg",
+          "externalUrl": "https://audius.co/anakinking/la-dolara-dio",
+          "genre": "World",
+          "mood": "Excited",
           "streamable": true
         },
         {
@@ -1143,10 +1142,23 @@
           "title": "Where the Wild Sings",
           "artist": "SlágerHullám",
           "duration": 317,
-          "artworkUrl": "https://val002.open-audio-validator.com/content/baeaaaiqsect7ki45vxhmupvmh34nbxfgzf5i5kctn6cue2hdmveh2lrdxf352/480x480.jpg",
+          "artworkUrl": "https://audius-creator-6.theblueprint.xyz/content/baeaaaiqsect7ki45vxhmupvmh34nbxfgzf5i5kctn6cue2hdmveh2lrdxf352/480x480.jpg",
           "externalUrl": "https://audius.co/SlagerHullam/where-the-wild-sings",
           "genre": "World",
           "mood": "Energizing",
+          "streamable": true
+        },
+        {
+          "id": "audius:gvv9Pr2",
+          "source": "audius",
+          "audiusTrackId": "gvv9Pr2",
+          "title": "Rednoise - Pasalo",
+          "artist": "PZYCCO",
+          "duration": 231,
+          "artworkUrl": "https://v.monophonic.digital/content/baeaaaiqsecrxqllmh6t52ozfjedckr5ld5bym64l6czkd3gmbeyivwgvv7mqo/480x480.jpg",
+          "externalUrl": "https://audius.co/pzyccorecs/rednoise-pasalo",
+          "genre": "World",
+          "mood": "Cool",
           "streamable": true
         },
         {
@@ -1169,21 +1181,8 @@
           "title": "My friend",
           "artist": "Keha",
           "duration": 173,
-          "artworkUrl": "https://val016.open-audio-validator.com/content/baeaaaiqsebzyvqni76kcwzwl3ctvrld3uwxrj34i5gqaopzlvlrcxlizintre/480x480.jpg",
+          "artworkUrl": "https://audius.zeogrid.com/content/baeaaaiqsebzyvqni76kcwzwl3ctvrld3uwxrj34i5gqaopzlvlrcxlizintre/480x480.jpg",
           "externalUrl": "https://audius.co/kehadnb/my-friend",
-          "genre": "World",
-          "mood": "",
-          "streamable": true
-        },
-        {
-          "id": "audius:VK0gykr",
-          "source": "audius",
-          "audiusTrackId": "VK0gykr",
-          "title": "無念をハラスメント",
-          "artist": "Ebisu Takeshi",
-          "duration": 55,
-          "artworkUrl": "https://audius-04.staked.cloud/content/baeaaaiqseazonjstrskpm7lm4xg42qvqyrzutitvkcxvspbh54apvgqiuync2/480x480.jpg",
-          "externalUrl": "https://audius.co/usibe/無念をハラスメント",
           "genre": "World",
           "mood": "",
           "streamable": true
@@ -1195,10 +1194,23 @@
           "title": "Skrrt Skrrt",
           "artist": "Mike Shinoda",
           "duration": 137,
-          "artworkUrl": "https://val005.open-audio-validator.com/content/QmPEXhDN4JfmajP8uCSB2hN2sBB9XaYj2RT84AVdgWdhJK/480x480.jpg",
+          "artworkUrl": "https://cn2.mainnet.audiusindex.org/content/QmPEXhDN4JfmajP8uCSB2hN2sBB9XaYj2RT84AVdgWdhJK/480x480.jpg",
           "externalUrl": "https://audius.co/mikeshinoda/skrrt-skrrt",
           "genre": "World",
           "mood": "Serious",
+          "streamable": true
+        },
+        {
+          "id": "audius:VK0gykr",
+          "source": "audius",
+          "audiusTrackId": "VK0gykr",
+          "title": "無念をハラスメント",
+          "artist": "Ebisu Takeshi",
+          "duration": 55,
+          "artworkUrl": "https://audius-creator-15.theblueprint.xyz/content/baeaaaiqseazonjstrskpm7lm4xg42qvqyrzutitvkcxvspbh54apvgqiuync2/480x480.jpg",
+          "externalUrl": "https://audius.co/usibe/無念をハラスメント",
+          "genre": "World",
+          "mood": "",
           "streamable": true
         },
         {
@@ -1208,7 +1220,7 @@
           "title": "Runaway",
           "artist": "Morris the Friend",
           "duration": 168,
-          "artworkUrl": "https://audius-figment-1-validator-18.figment.io/content/01H64GM6EAW9QVWXFJ64QAJWEC/480x480.jpg",
+          "artworkUrl": "https://audius-content-1.figment.io/content/01H64GM6EAW9QVWXFJ64QAJWEC/480x480.jpg",
           "externalUrl": "https://audius.co/MorrisTheFriend/runaway",
           "genre": "World",
           "mood": "Sensual",
@@ -1221,23 +1233,10 @@
           "title": "Zombie [AFRO SOCA MIX]",
           "artist": "Bobby Saint 🇧🇧",
           "duration": 236,
-          "artworkUrl": "https://val005.open-audio-validator.com/content/01J6HTTT2HR00SE833XMYXS7KB/480x480.jpg",
+          "artworkUrl": "https://v.monophonic.digital/content/01J6HTTT2HR00SE833XMYXS7KB/480x480.jpg",
           "externalUrl": "https://audius.co/BobbySaint/zombie-afro-soca-mix",
           "genre": "World",
           "mood": "Aggressive",
-          "streamable": true
-        },
-        {
-          "id": "audius:xd9R2",
-          "source": "audius",
-          "audiusTrackId": "xd9R2",
-          "title": "Mother Africa",
-          "artist": "Solar Phasing",
-          "duration": 288,
-          "artworkUrl": "https://audius-creator-11.theblueprint.xyz/content/01JSGV2CDKN17QME3ZMFAQTQRR/480x480.jpg",
-          "externalUrl": "https://audius.co/SolarPhasing/mother-africa",
-          "genre": "World",
-          "mood": "Empowering",
           "streamable": true
         },
         {
@@ -1247,23 +1246,23 @@
           "title": "MY GUY",
           "artist": "AYOTEMI",
           "duration": 67,
-          "artworkUrl": "https://audius-creator-13.theblueprint.xyz/content/01JXK9FVRN5PJ583V26KCHEQJ1/480x480.jpg",
+          "artworkUrl": "https://val004.open-audio-validator.com/content/01JXK9FVRN5PJ583V26KCHEQJ1/480x480.jpg",
           "externalUrl": "https://audius.co/ayotemimusic/my-guy",
           "genre": "World",
           "mood": "Energizing",
           "streamable": true
         },
         {
-          "id": "audius:Mak3x",
+          "id": "audius:xd9R2",
           "source": "audius",
-          "audiusTrackId": "Mak3x",
-          "title": "afro beat",
-          "artist": "MARXE",
-          "duration": 118,
-          "artworkUrl": "https://audius-content-4.figment.io/content/QmY6VgJ9o5kVKStkt3sucEMC13JVP1hYsjuw5VDj8m6vYS/480x480.jpg",
-          "externalUrl": "https://audius.co/3adcompany/afro-beat-161382",
+          "audiusTrackId": "xd9R2",
+          "title": "Mother Africa",
+          "artist": "Solar Phasing",
+          "duration": 288,
+          "artworkUrl": "https://val008.open-audio-validator.com/content/01JSGV2CDKN17QME3ZMFAQTQRR/480x480.jpg",
+          "externalUrl": "https://audius.co/SolarPhasing/mother-africa",
           "genre": "World",
-          "mood": "Upbeat",
+          "mood": "Empowering",
           "streamable": true
         },
         {
@@ -1273,7 +1272,7 @@
           "title": "New Groove Blvd",
           "artist": "Allan Kingdom",
           "duration": 117,
-          "artworkUrl": "https://val012.open-audio-validator.com/content/QmWf4QaE1DqJ4ZHK5WpB6RoDrYqaFRNXPCU2PmxdRvTBb6/480x480.jpg",
+          "artworkUrl": "https://audius-content-13.figment.io/content/QmWf4QaE1DqJ4ZHK5WpB6RoDrYqaFRNXPCU2PmxdRvTBb6/480x480.jpg",
           "externalUrl": "https://audius.co/AllanKingdom/new-groove-blvd",
           "genre": "World",
           "mood": "Easygoing",
