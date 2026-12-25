@@ -46,22 +46,28 @@ const BASE = 'http://127.0.0.1:8765/human-practice-prototype/';
     const heading = (await page.locator('#vpSectionTitle').textContent()).trim();
     assert.equal(heading, 'Podcasts', 'Section heading should be Podcasts');
 
+    const allTotal = Number(await page.locator('.vp-table').getAttribute('data-total-count'));
     const allRows = await page.locator('.vp-tr').count();
-    assert.equal(allRows, badgeCount, 'All language tab should render all podcast episodes');
+    assert.equal(allTotal, badgeCount, 'All language tab should account for all podcast episodes');
+    assert.equal(allRows, 40, 'All language tab should initially mount first 40 chunked rows');
 
     // Switch to English tab
     await page.click('[data-filter-type="podcast-lang"][data-filter-val="en"]');
     const enShowPills = await page.locator('[data-filter-type="podcast-show"]').count();
     assert.equal(enShowPills, 7, 'English tab should show All Shows + 6 English shows');
+    const enTotal = Number(await page.locator('.vp-table').getAttribute('data-total-count'));
     const enRows = await page.locator('.vp-tr').count();
-    assert.equal(enRows, 60, 'English tab should render 60 episodes');
+    assert.equal(enTotal, 60, 'English tab total should be 60 episodes');
+    assert.equal(enRows, 40, 'English tab should initially mount first 40 chunked rows');
 
     // Switch to Tamil tab
     await page.click('[data-filter-type="podcast-lang"][data-filter-val="ta"]');
     const taShowPills = await page.locator('[data-filter-type="podcast-show"]').count();
     assert.equal(taShowPills, 6, 'Tamil tab should show All Shows + 5 Tamil shows');
+    const taTotal = Number(await page.locator('.vp-table').getAttribute('data-total-count'));
     const taRows = await page.locator('.vp-tr').count();
-    assert.equal(taRows, 50, 'Tamil tab should render 50 episodes');
+    assert.equal(taTotal, 50, 'Tamil tab total should be 50 episodes');
+    assert.equal(taRows, 40, 'Tamil tab should initially mount first 40 chunked rows');
 
     // Filter to a specific Tamil show
     await page.click('[data-filter-type="podcast-show"][data-filter-val="sbs-tamil"]');
@@ -74,7 +80,7 @@ const BASE = 'http://127.0.0.1:8765/human-practice-prototype/';
     assert.equal(queueBadge, '1', 'Queue badge should increment to 1 after queuing a Tamil podcast episode');
 
     assert.equal(errors.length, 0, 'Unexpected page errors: ' + errors.join('; '));
-    console.log(`PASS: hc-podcasts-browser.cjs (Sidebar Podcasts nav, EN=${enRows}, TA=${taRows}, dynamic show chips, + Queue)`);
+    console.log(`PASS: hc-podcasts-browser.cjs (Sidebar Podcasts nav, EN=${enTotal}, TA=${taTotal}, chunked=40, dynamic show chips, + Queue)`);
   } finally {
     await browser.close();
   }
