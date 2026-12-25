@@ -228,6 +228,7 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.equal(await firstPlBtn.evaluate((el) => el.classList.contains('is-saved')), true, '+ Playlist must add track');
 
       await page.locator('#vpSearchInput').fill('rahman');
+      await page.waitForFunction(() => document.getElementById('vpSectionTitle')?.textContent === 'Search Results' && document.querySelectorAll('.vp-tr[data-row-idx]').length >= 1);
       assert.ok((await page.locator('.vp-tr[data-row-idx]').count()) >= 1, 'Search must match R2 AR Rahman tracks');
       await page.locator('#vpAudiusSection [data-audius-idx="0"]').waitFor({ state: 'visible' });
       assert.match(await page.locator('#vpAudiusSection').innerText(), /Midnight Lofi Breeze/);
@@ -267,7 +268,9 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
 
       // Audiobooks: verify 28-chapter Human + 120-chapter Shadows (148 total) & exact timestamp persistence
       await page.locator('.vp-sidebar [data-nav="audiobooks"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 148, 'Audiobooks must list 28 Human + 60 EN + 60 Tamil = 148 chapters');
+      assert.equal(Number(await page.locator('.vp-table').getAttribute('data-total-count')), 148, 'Audiobooks must list 28 Human + 60 EN + 60 Tamil = 148 chapters');
+      assert.equal(await page.locator('.vp-tr').count(), 40, 'Audiobooks should mount first 40 chunked rows');
+      assert.match(await page.locator('#vpSectionSubtitle').innerText(), /^148 /);
       await page.locator('[data-filter-type="audiobook"][data-filter-val="human"]').click();
       assert.equal(await page.locator('.vp-tr').count(), 28, 'Human filter must list all 28 chapters');
       await page.locator('.vp-tr').nth(3).click();
@@ -293,16 +296,19 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
 
       // Scriptures: Quran (114), Bible (50), Gita (18) + inline reader
       await page.locator('.vp-sidebar [data-nav="scriptures"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 341);
+      assert.equal(Number(await page.locator('.vp-table').getAttribute('data-total-count')), 341);
+      assert.equal(await page.locator('.vp-tr').count(), 40);
       await page.locator('[data-filter-type="scripture"][data-filter-val="quran"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 114);
+      assert.equal(Number(await page.locator('.vp-table').getAttribute('data-total-count')), 114);
+      assert.equal(await page.locator('.vp-tr').count(), 40);
       await page.locator('[data-read-scripture="quran:1"]').click();
       await page.locator('#vpScriptureReader').waitFor({ state: 'visible' });
       await page.locator('#vpReaderBody .vp-verse').first().waitFor({ state: 'visible' });
       assert.equal(await page.locator('#vpReaderBody .vp-verse').count(), 7);
 
       await page.locator('[data-filter-type="scripture"][data-filter-val="bible"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 50);
+      assert.equal(Number(await page.locator('.vp-table').getAttribute('data-total-count')), 50);
+      assert.equal(await page.locator('.vp-tr').count(), 40);
       await page.locator('[data-read-scripture="bible:1"]').click();
       assert.match(await page.locator('#vpReaderBody').innerText(), /God creates light/);
 
@@ -312,7 +318,8 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       await page.locator('[data-reader-mode="lessons"]').click();
       assert.ok((await page.locator('#vpReaderBody .vp-verse').count()) >= 4);
       await page.locator('[data-filter-type="scripture"][data-filter-val="thirukkural"]').click();
-      assert.equal(await page.locator('.vp-tr').count(), 133);
+      assert.equal(Number(await page.locator('.vp-table').getAttribute('data-total-count')), 133);
+      assert.equal(await page.locator('.vp-tr').count(), 40);
       await page.locator('[data-read-scripture="thirukkural:1"]').click();
       await page.locator('#vpScriptureReader').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#vpReaderBody .vp-verse').count(), 10);
@@ -321,8 +328,10 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
 
       // Instant offline search finds 28-chapter Human titles, Nature sounds, and Scriptures
       await page.locator('#vpSearchInput').fill('missing subtitle');
+      await page.waitForFunction(() => (document.getElementById('vpSectionSubtitle')?.textContent || '').includes('missing subtitle') && document.querySelectorAll('.vp-tr').length >= 1);
       assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Search must find Human Chapter 3 ("The Missing Subtitle")');
       await page.locator('#vpSearchInput').fill('ocean waves');
+      await page.waitForFunction(() => (document.getElementById('vpSectionSubtitle')?.textContent || '').includes('ocean waves') && document.querySelectorAll('.vp-tr').length >= 1);
       assert.ok((await page.locator('.vp-tr').count()) >= 1, 'Search must find Ocean Waves nature track');
       await page.locator('#vpSearchClear').click();
 
@@ -437,10 +446,10 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
       assert.equal(await page.locator('.vp-routine-card').count(), 1);
       assert.equal(await page.locator('.vp-routine-switcher-pill').count(), 2);
 
-      // Mobile: tap 1-click Switch pill -> Music (640 real songs, real cover at row #1, Log Out never clipped)
+      // Mobile: tap 1-click Switch pill -> Music (640+ real songs, chunked 40 initial rows, real cover at row #1, Log Out never clipped)
       assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'Music');
       await page.locator('#vpQuickSwitchBtn').click();
-      await page.waitForFunction(() => document.querySelectorAll('.vp-tr').length >= 50);
+      await page.waitForFunction(() => document.querySelectorAll('.vp-tr').length === 40 && Number(document.querySelector('.vp-table')?.dataset.totalCount || 0) >= 640);
       assert.equal(await page.locator('#vpSectionTitle').innerText(), 'VaultPlay');
       assert.equal(await page.locator('#vpQuickSwitchLabel').innerText(), 'HeartClear');
       const mobCoverSrc = await page.locator('.vp-tr').first().locator('img.vp-row-cover').getAttribute('src');

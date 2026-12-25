@@ -106,7 +106,8 @@
     musicMoodFilter: 'all',
     musicAgeFilter: 'all',
     musicAlbumFilter: 'all',
-    musicDisplayLimit: 1000,
+    musicDisplayLimit: 40,
+    renderedRowCount: 0,
     eqPreset: 'flat',
     crossfadeEnabled: false,
     sleepEndsAt: 0,
@@ -1161,6 +1162,8 @@
   const LYRICS_CACHE_KEY = 'hc:lyricsCache:v1';
   const FLIGHT_PACK_KEY = 'hc:flightPackReady:v1';
   const MUSIC_BATCH_SIZE = 50;
+  const LIST_CHUNK_SIZE = 40;
+  const SEARCH_DEBOUNCE_MS = 130;
 
   const EQ_PRESETS = {
     flat:       { label: 'Flat',            low: 0,    mid: 0,    midFreq: 1000, high: 0,    highFreq: 6000 },
@@ -2194,7 +2197,7 @@
       if (tr && tr.coverUrl) {
         if (iconEl.dataset.cover !== tr.coverUrl) {
           iconEl.dataset.cover = tr.coverUrl;
-          iconEl.innerHTML = '<img class="vp-player-art" src="' + esc(tr.coverUrl) + '" alt="" />';
+          iconEl.innerHTML = '<img class="vp-player-art" src="' + esc(tr.coverUrl) + '" alt="" loading="lazy" decoding="async" />';
         }
       } else if (iconEl.dataset.cover) {
         delete iconEl.dataset.cover;
@@ -2895,80 +2898,113 @@
     return state.catalog;
   }
 
+  const catalogLoadPromises = {};
+
+  function dedupeLoad(key, loaderFn) {
+    if (!catalogLoadPromises[key]) {
+      catalogLoadPromises[key] = Promise.resolve()
+        .then(loaderFn)
+        .finally(() => { delete catalogLoadPromises[key]; });
+    }
+    return catalogLoadPromises[key];
+  }
+
+  function scheduleIdleTask(fn, timeoutMs) {
+    if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(fn, { timeout: timeoutMs || 800 });
+    } else {
+      setTimeout(fn, Math.min(timeoutMs || 200, 200));
+    }
+  }
+
   async function ensureR2MusicLoaded() {
     if (state.r2Music) return state.r2Music;
-    try {
-      const res = await fetch(R2_MUSIC_URL);
-      if (res.ok) state.r2Music = await res.json();
-    } catch (_) {}
-    if (!state.r2Music && state.catalog?.r2MusicManifestRemote) {
+    return dedupeLoad('r2Music', async () => {
       try {
-        const res = await fetch(state.catalog.r2MusicManifestRemote);
+        const res = await fetch(R2_MUSIC_URL);
         if (res.ok) state.r2Music = await res.json();
       } catch (_) {}
-    }
-    return state.r2Music;
+      if (!state.r2Music && state.catalog?.r2MusicManifestRemote) {
+        try {
+          const res = await fetch(state.catalog.r2MusicManifestRemote);
+          if (res.ok) state.r2Music = await res.json();
+        } catch (_) {}
+      }
+      return state.r2Music;
+    });
   }
 
   async function ensureThirukkuralLoaded() {
     if (state.thirukkuralData) return state.thirukkuralData;
-    try {
-      const res = await fetch(THIRUKKURAL_URL);
-      if (res.ok) state.thirukkuralData = await res.json();
-    } catch (_) {}
-    return state.thirukkuralData;
+    return dedupeLoad('thirukkural', async () => {
+      try {
+        const res = await fetch(THIRUKKURAL_URL);
+        if (res.ok) state.thirukkuralData = await res.json();
+      } catch (_) {}
+      return state.thirukkuralData;
+    });
   }
 
   async function ensureBuddhaLoaded() {
     if (state.buddhaData) return state.buddhaData;
-    try {
-      const res = await fetch(BUDDHA_URL);
-      if (res.ok) state.buddhaData = await res.json();
-    } catch (_) {}
-    return state.buddhaData;
+    return dedupeLoad('buddha', async () => {
+      try {
+        const res = await fetch(BUDDHA_URL);
+        if (res.ok) state.buddhaData = await res.json();
+      } catch (_) {}
+      return state.buddhaData;
+    });
   }
 
   async function ensurePodcastsLoaded() {
     if (state.podcastsData) return state.podcastsData;
-    try {
-      const res = await fetch(PODCASTS_URL);
-      if (res.ok) state.podcastsData = await res.json();
-    } catch (_) {}
-    return state.podcastsData;
+    return dedupeLoad('podcasts', async () => {
+      try {
+        const res = await fetch(PODCASTS_URL);
+        if (res.ok) state.podcastsData = await res.json();
+      } catch (_) {}
+      return state.podcastsData;
+    });
   }
 
   async function ensureScripturesLoaded() {
-    const jobs = [];
-    if (!state.scripturesData) {
-      jobs.push(fetch(SCRIPTURES_URL).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) state.scripturesData = j; }).catch(() => {}));
-    }
-    if (!state.thirukkuralData) jobs.push(ensureThirukkuralLoaded());
-    if (!state.buddhaData) jobs.push(ensureBuddhaLoaded());
-    if (jobs.length) await Promise.all(jobs);
-    return state.scripturesData;
+    if (state.scripturesData && state.thirukkuralData && state.buddhaData) return state.scripturesData;
+    return dedupeLoad('scriptures', async () => {
+      const jobs = [];
+      if (!state.scripturesData) {
+        jobs.push(fetch(SCRIPTURES_URL).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) state.scripturesData = j; }).catch(() => {}));
+      }
+      if (!state.thirukkuralData) jobs.push(ensureThirukkuralLoaded());
+      if (!state.buddhaData) jobs.push(ensureBuddhaLoaded());
+      if (jobs.length) await Promise.all(jobs);
+      return state.scripturesData;
+    });
   }
 
   async function ensureShadowsLoaded() {
     const ab = state.catalog?.audiobooks?.find((a) => a.id === 'ab-shadows-of-truth');
     if (!ab) return;
-    const tasks = [];
-    if (!state.shadowsEn && ab.manifestEn) {
-      tasks.push(
-        fetch(ab.manifestEn)
-          .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d) state.shadowsEn = d; })
-          .catch(() => {})
-      );
-    }
-    if (!state.shadowsTa && ab.manifestTa) {
-      tasks.push(
-        fetch(ab.manifestTa)
-          .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d) state.shadowsTa = d; })
-          .catch(() => {})
-      );
-    }
-    if (tasks.length) await Promise.all(tasks);
+    if (state.shadowsEn && state.shadowsTa) return;
+    return dedupeLoad('shadows', async () => {
+      const tasks = [];
+      if (!state.shadowsEn && ab.manifestEn) {
+        tasks.push(
+          fetch(ab.manifestEn)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) => { if (d) state.shadowsEn = d; })
+            .catch(() => {})
+        );
+      }
+      if (!state.shadowsTa && ab.manifestTa) {
+        tasks.push(
+          fetch(ab.manifestTa)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) => { if (d) state.shadowsTa = d; })
+            .catch(() => {})
+        );
+      }
+      if (tasks.length) await Promise.all(tasks);
+    });
   }
 
   function rebuildLibraryIndex() {
@@ -3321,6 +3357,11 @@
       }
     }
 
+    for (let i = 0; i < items.length; i++) {
+      const st = items[i]._searchText || items[i].searchText || '';
+      items[i]._searchText = st;
+      items[i].searchText = st;
+    }
     state.allItems = items;
     return items;
   }
@@ -3806,17 +3847,19 @@
 
   async function ensureDailyNewsLoaded() {
     if (state.dailyNews) return state.dailyNews;
-    try {
-      const res = await fetch(NEWS_URL, { cache: 'no-cache' });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && Array.isArray(data.items) && data.items.length) {
-          state.dailyNews = data;
-          return data;
+    return dedupeLoad('dailyNews', async () => {
+      try {
+        const res = await fetch(NEWS_URL, { cache: 'no-cache' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.items) && data.items.length) {
+            state.dailyNews = data;
+            return data;
+          }
         }
-      }
-    } catch (_) {}
-    return null;
+      } catch (_) {}
+      return null;
+    });
   }
 
   function fmtRelativeTime(isoStr) {
@@ -4391,20 +4434,108 @@
     updateFlowOverlayUI();
   }
 
+  function resetListChunkWindow() {
+    state.musicDisplayLimit = LIST_CHUNK_SIZE;
+    state.renderedRowCount = 0;
+  }
+
   let listBatchObserver = null;
-  function attachListBatchObserver(totalCount) {
+  function disconnectListBatchObserver() {
     if (listBatchObserver) {
       listBatchObserver.disconnect();
       listBatchObserver = null;
     }
+  }
+
+  function renderTrackRowHtml(item, idx, progressMap) {
+    const iconSvg = ICONS[item.icon] || ICONS.headphones;
+    const hoverGlyph = item.kind === 'book' ? ICONS.open : ICONS.play;
+    const actionsHtml = renderRowActions(item);
+    const prog = progressMap[item.id];
+    const resumeChip = (prog && prog.currentTime >= 5)
+      ? (' <span class="vp-resume-badge">Resume ' + fmtTime(prog.currentTime) + '</span>')
+      : '';
+    const offlineBadge = (item.isUserLocal || state.offlineIdbMap.has(item.id))
+      ? ' <span class="vp-offline-pill">Saved Offline</span>'
+      : '';
+    const coverHtml = item.coverUrl
+      ? '<img class="vp-row-cover" src="' + esc(item.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
+      : '<span class="vp-row-icon vp-row-icon--' + esc(item.icon) + '" aria-hidden="true">' + iconSvg + '</span>';
+    const pinNote = state.memoryPins[item.id];
+    const pinHtml = pinNote
+      ? '<span class="vp-pin-note" title="Private memory pin">' + esc(pinNote) + '</span>'
+      : '';
+
+    return (
+      '<div class="vp-tr" role="row" tabindex="0" data-row-id="' + esc(item.id) + '" data-row-idx="' + idx + '">' +
+        '<div class="vp-td vp-td--num" role="cell">' +
+          '<span class="vp-num-text">' + (idx + 1) + '</span>' +
+          '<span class="vp-num-hover" aria-hidden="true">' + hoverGlyph + '</span>' +
+          '<span class="vp-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        '</div>' +
+        '<div class="vp-td vp-td--title" role="cell">' +
+          coverHtml +
+          '<div class="vp-row-text">' +
+            '<span class="vp-row-title">' + esc(item.title) + resumeChip + offlineBadge + '</span>' +
+            '<span class="vp-row-sub">' + esc(item.subtitle) + '</span>' +
+            pinHtml +
+          '</div>' +
+        '</div>' +
+        '<div class="vp-td vp-td--cat" role="cell">' + esc(item.categoryLabel) + '</div>' +
+        '<div class="vp-td vp-td--dur" role="cell">' + esc(item.durationLabel) + '</div>' +
+        '<div class="vp-td vp-td--actions" role="cell">' + actionsHtml + '</div>' +
+      '</div>'
+    );
+  }
+
+  function appendNextListChunk() {
+    const tbody = document.getElementById('vpTableBody');
+    const items = state.visibleItems || [];
+    if (!tbody || !items.length) return 0;
+    const start = state.renderedRowCount || tbody.children.length;
+    if (start >= items.length) {
+      disconnectListBatchObserver();
+      document.getElementById('vpListSentinel')?.remove();
+      return 0;
+    }
+    const end = Math.min(start + LIST_CHUNK_SIZE, items.length);
+    const progressMap = readAllProgress();
+    const parts = new Array(end - start);
+    for (let i = start; i < end; i++) {
+      parts[i - start] = renderTrackRowHtml(items[i], i, progressMap);
+    }
+    const tpl = document.createElement('template');
+    tpl.innerHTML = parts.join('');
+    tbody.appendChild(tpl.content);
+    state.renderedRowCount = end;
+    state.musicDisplayLimit = end;
+    const table = tbody.closest('.vp-table');
+    if (table) table.dataset.renderedCount = String(end);
+
+    const remaining = items.length - end;
+    const sentinel = document.getElementById('vpListSentinel');
+    if (remaining <= 0) {
+      disconnectListBatchObserver();
+      if (sentinel) sentinel.remove();
+    } else {
+      const btn = document.getElementById('vpShowMoreBtn');
+      if (btn) {
+        btn.textContent = 'Load Next ' + Math.min(LIST_CHUNK_SIZE, remaining) + ' (' + remaining + ' remaining)';
+      }
+    }
+    highlightActiveRows();
+    return end - start;
+  }
+
+  function attachListBatchObserver(totalCount) {
+    disconnectListBatchObserver();
     const sentinel = document.getElementById('vpListSentinel');
     if (!sentinel || typeof IntersectionObserver === 'undefined') return;
     listBatchObserver = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting) && state.musicDisplayLimit < totalCount) {
-        state.musicDisplayLimit += MUSIC_BATCH_SIZE;
-        renderCurrentView();
+      if (entries.some((e) => e.isIntersecting) && (state.renderedRowCount || 0) < totalCount) {
+        appendNextListChunk();
       }
-    }, { rootMargin: '240px' });
+    }, { rootMargin: '280px' });
     listBatchObserver.observe(sentinel);
   }
 
@@ -5087,7 +5218,7 @@
 
     // Matching Cinema films (100% in-app Theater)
     const matchingCinema = (state.cinemaItems || []).filter((f) => {
-      const hay = [f.title, f.tamilTitle, f.director, f.shelf, f.curatorNote, f.channel].join(' ').toLowerCase();
+      const hay = f._searchText || (f._searchText = [f.title, f.tamilTitle, f.director, f.shelf, f.curatorNote, f.channel].join(' ').toLowerCase());
       return matchTokens.some((tok) => hay.includes(tok));
     }).slice(0, 4);
 
@@ -5097,7 +5228,7 @@
           '<h3 class="vp-unified-group-title">Cinema (' + matchingCinema.length + ')</h3>' +
           '<div class="vp-unified-strip">' + matchingCinema.map((f) =>
             '<button type="button" class="vp-unified-mini-card" data-unified-cinema="' + esc(f.id) + '">' +
-              (f.posterUrl ? '<img class="vp-unified-mini-thumb" src="' + esc(f.posterUrl) + '" alt="" loading="lazy" />' : '') +
+              (f.posterUrl ? '<img class="vp-unified-mini-thumb" src="' + esc(f.posterUrl) + '" alt="" loading="lazy" decoding="async" />' : '') +
               '<span class="vp-unified-mini-copy"><strong>' + esc(f.title) + '</strong><small>' + esc([f.director, f.year].filter(Boolean).join(' · ')) + '</small></span>' +
             '</button>'
           ).join('') + '</div>' +
@@ -5108,7 +5239,7 @@
     const matchingReels = (feel && feel.lifeReels && feel.lifeReels.length)
       ? feel.lifeReels
       : (state.reelsCatalog || []).filter((r) => {
-          const hay = [r.title, r.channel, r.category, r.language === 'ta' ? 'tamil' : 'english'].join(' ').toLowerCase();
+          const hay = r._searchText || (r._searchText = [r.title, r.channel, r.category, r.language === 'ta' ? 'tamil' : 'english'].join(' ').toLowerCase());
           return matchTokens.some((tok) => hay.includes(tok));
         }).slice(0, 4);
 
@@ -5118,7 +5249,7 @@
           '<h3 class="vp-unified-group-title">Reels &amp; Life Study (' + matchingReels.length + ')</h3>' +
           '<div class="vp-unified-strip">' + matchingReels.map((r) =>
             '<button type="button" class="vp-unified-mini-card" data-ai-reel="' + esc(r.id) + '">' +
-              (r.thumbnail ? '<img class="vp-unified-mini-thumb" src="' + esc(r.thumbnail) + '" alt="" loading="lazy" />' : '') +
+              (r.thumbnail ? '<img class="vp-unified-mini-thumb" src="' + esc(r.thumbnail) + '" alt="" loading="lazy" decoding="async" />' : '') +
               '<span class="vp-unified-mini-copy"><strong>' + esc(r.title) + '</strong><small>' + esc(r.channel || r.category) + '</small></span>' +
             '</button>'
           ).join('') + '</div>' +
@@ -5166,16 +5297,28 @@
     const q = state.searchQuery.trim().toLowerCase();
     if (q) {
       const tokens = q.split(/\s+/).filter(Boolean);
-      const exact = state.allItems.filter((it) => tokens.every((tok) => it.searchText.includes(tok)));
+      const exact = state.allItems.filter((it) => {
+        const hay = it._searchText || it.searchText || '';
+        for (let i = 0; i < tokens.length; i++) {
+          if (!hay.includes(tokens[i])) return false;
+        }
+        return true;
+      });
       if (exact.length || tokens.length === 1) return exact;
       // Multi-word natural-language / cross-section combinations (e.g., "Rahman sleep", "AR Rahman music, I feel sad")
       const meaningful = tokens.filter((t) => t.length >= 3 && !STOP_WORDS.has(t));
       if (!meaningful.length) return [];
-      return state.allItems
-        .map((it) => ({ it, score: meaningful.reduce((s, tok) => s + (it.searchText.includes(tok) ? 1 : 0), 0) }))
-        .filter((x) => x.score > 0)
-        .sort((a, b) => b.score - a.score)
-        .map((x) => x.it);
+      const scored = [];
+      for (let i = 0; i < state.allItems.length; i++) {
+        const it = state.allItems[i];
+        const hay = it._searchText || it.searchText || '';
+        let score = 0;
+        for (let j = 0; j < meaningful.length; j++) {
+          if (hay.includes(meaningful[j])) score++;
+        }
+        if (score > 0) scored.push({ it, score });
+      }
+      return scored.sort((a, b) => b.score - a.score).map((x) => x.it);
     }
 
     if (state.view === 'home') return [];
@@ -5234,6 +5377,7 @@
             durationLabel: p.durationLabel || fmtTime(p.duration || 0),
             url: p.url,
             coverUrl: p.coverUrl || '',
+            _searchText: (p.title + ' ' + (p.artist || '')).toLowerCase(),
             searchText: (p.title + ' ' + (p.artist || '')).toLowerCase()
           };
         });
@@ -5243,6 +5387,7 @@
         const existingIds = new Set(offlineList.map((x) => x.id));
         for (const rec of state.offlineIdbMap.values()) {
           if (!existingIds.has(rec.id) && rec.section === 'music') {
+            const st = (rec.title + ' ' + (rec.artist || '')).toLowerCase();
             offlineList.push({
               id: rec.id,
               section: 'music',
@@ -5258,7 +5403,8 @@
               durationLabel: rec.durationLabel || fmtTime(rec.duration || 0),
               url: rec.url,
               coverUrl: rec.coverBlobUrl || rec.coverUrl || '',
-              searchText: (rec.title + ' ' + (rec.artist || '')).toLowerCase()
+              _searchText: st,
+              searchText: st
             });
           }
         }
@@ -5754,7 +5900,7 @@
       const saved = isSavedOffline(tr.url, tr.id);
       const inPl = isInMyPlaylist(tr.id);
       const thumbHtml = tr.coverUrl
-        ? '<img class="vp-row-cover" src="' + esc(tr.coverUrl) + '" alt="" loading="lazy" />'
+        ? '<img class="vp-row-cover" src="' + esc(tr.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
         : '<span class="vp-row-icon vp-row-icon--music" aria-hidden="true">' + ICONS.music + '</span>';
       return (
         '<div class="vp-tr" role="row" tabindex="0" data-row-id="' + esc(tr.id) + '" data-audius-idx="' + idx + '">' +
@@ -5897,14 +6043,21 @@
 
   async function ensureCinemaLoaded() {
     if (state.cinemaItems.length) return state.cinemaItems;
-    try {
-      const res = await fetch(CINEMA_URL);
-      if (res.ok) {
-        const data = await res.json();
-        state.cinemaItems = Array.isArray(data?.items) ? data.items : [];
-      }
-    } catch (_) {}
-    return state.cinemaItems;
+    return dedupeLoad('cinema', async () => {
+      try {
+        const res = await fetch(CINEMA_URL);
+        if (res.ok) {
+          const data = await res.json();
+          const list = Array.isArray(data?.items) ? data.items : [];
+          for (let i = 0; i < list.length; i++) {
+            const f = list[i];
+            f._searchText = [f.title, f.tamilTitle, f.director, f.shelf, f.curatorNote, f.channel].join(' ').toLowerCase();
+          }
+          state.cinemaItems = list;
+        }
+      } catch (_) {}
+      return state.cinemaItems;
+    });
   }
 
   function getCinemaSeriesPeers(film) {
@@ -6157,9 +6310,11 @@
   function renderCurrentView() {
     const stage = document.getElementById('vpStage');
     if (!stage || !state.catalog) return;
+    disconnectListBatchObserver();
 
     if (state.view === 'home' && !state.searchQuery.trim()) {
       state.visibleItems = state.allItems.filter((it) => it.section === 'breathwork');
+      state.renderedRowCount = 0;
       updateHeader(state.visibleItems);
       renderHomeView(stage);
       highlightActiveRows();
@@ -6168,6 +6323,7 @@
 
     if (state.view === 'cinema' && !state.searchQuery.trim()) {
       state.visibleItems = [];
+      state.renderedRowCount = 0;
       updateHeader(state.cinemaItems);
       renderCinemaView(stage);
       return;
@@ -6175,6 +6331,7 @@
 
     if (state.view === 'settings' && !state.searchQuery.trim()) {
       state.visibleItems = [];
+      state.renderedRowCount = 0;
       updateHeader(state.visibleItems);
       renderSettingsView(stage);
       return;
@@ -6190,6 +6347,7 @@
     const audiusHtml = renderAudiusBlockHtml();
 
     if (!items.length) {
+      state.renderedRowCount = 0;
       stage.innerHTML =
         continueHtml +
         aiFeelHtml +
@@ -6208,54 +6366,15 @@
       return;
     }
 
-    const limit = state.searchQuery.trim()
-      ? 1000
-      : ((state.view === 'music' || state.view === 'all') ? Math.max(state.musicDisplayLimit, 1000) : 1000);
-    const displayedItems = items.length > limit ? items.slice(0, limit) : items;
+    const initialLimit = Math.max(LIST_CHUNK_SIZE, state.musicDisplayLimit || LIST_CHUNK_SIZE);
+    const displayedItems = items.length > initialLimit ? items.slice(0, initialLimit) : items;
+    state.renderedRowCount = displayedItems.length;
     const progressMap = readAllProgress();
-    const rowsHtml = displayedItems.map((item, idx) => {
-      const iconSvg = ICONS[item.icon] || ICONS.headphones;
-      const hoverGlyph = item.kind === 'book' ? ICONS.open : ICONS.play;
-      const actionsHtml = renderRowActions(item);
-      const prog = progressMap[item.id];
-      const resumeChip = (prog && prog.currentTime >= 5)
-        ? (' <span class="vp-resume-badge">Resume ' + fmtTime(prog.currentTime) + '</span>')
-        : '';
-      const offlineBadge = (item.isUserLocal || state.offlineIdbMap.has(item.id))
-        ? ' <span class="vp-offline-pill">Saved Offline</span>'
-        : '';
-      const coverHtml = item.coverUrl
-        ? '<img class="vp-row-cover" src="' + esc(item.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
-        : '<span class="vp-row-icon vp-row-icon--' + esc(item.icon) + '" aria-hidden="true">' + iconSvg + '</span>';
-      const pinNote = state.memoryPins[item.id];
-      const pinHtml = pinNote
-        ? '<span class="vp-pin-note" title="Private memory pin">' + esc(pinNote) + '</span>'
-        : '';
+    const rowsHtml = displayedItems.map((item, idx) => renderTrackRowHtml(item, idx, progressMap)).join('');
 
-      return (
-        '<div class="vp-tr" role="row" tabindex="0" data-row-id="' + esc(item.id) + '" data-row-idx="' + idx + '">' +
-          '<div class="vp-td vp-td--num" role="cell">' +
-            '<span class="vp-num-text">' + (idx + 1) + '</span>' +
-            '<span class="vp-num-hover" aria-hidden="true">' + hoverGlyph + '</span>' +
-            '<span class="vp-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
-          '</div>' +
-          '<div class="vp-td vp-td--title" role="cell">' +
-            coverHtml +
-            '<div class="vp-row-text">' +
-              '<span class="vp-row-title">' + esc(item.title) + resumeChip + offlineBadge + '</span>' +
-              '<span class="vp-row-sub">' + esc(item.subtitle) + '</span>' +
-              pinHtml +
-            '</div>' +
-          '</div>' +
-          '<div class="vp-td vp-td--cat" role="cell">' + esc(item.categoryLabel) + '</div>' +
-          '<div class="vp-td vp-td--dur" role="cell">' + esc(item.durationLabel) + '</div>' +
-          '<div class="vp-td vp-td--actions" role="cell">' + actionsHtml + '</div>' +
-        '</div>'
-      );
-    }).join('');
-
-    const showMoreHtml = items.length > displayedItems.length
-      ? '<div id="vpListSentinel" class="vp-show-more-wrap"><button type="button" id="vpShowMoreBtn" class="vp-portal-btn">Load Next ' + Math.min(MUSIC_BATCH_SIZE, items.length - displayedItems.length) + ' (' + (items.length - displayedItems.length) + ' remaining)</button></div>'
+    const remaining = items.length - displayedItems.length;
+    const showMoreHtml = remaining > 0
+      ? '<div id="vpListSentinel" class="vp-show-more-wrap"><button type="button" id="vpShowMoreBtn" class="vp-portal-btn">Load Next ' + Math.min(LIST_CHUNK_SIZE, remaining) + ' (' + remaining + ' remaining)</button></div>'
       : '';
     const pacerHtml = renderBreathPacerHtml();
 
@@ -6264,7 +6383,7 @@
       aiFeelHtml +
       pacerHtml +
       filtersHtml +
-      '<div class="vp-table" role="table" aria-label="Library items">' +
+      '<div class="vp-table" role="table" aria-label="Library items" data-total-count="' + items.length + '" data-rendered-count="' + displayedItems.length + '">' +
         '<div class="vp-table-head" role="row">' +
           '<div class="vp-th vp-th--num" role="columnheader">#</div>' +
           '<div class="vp-th vp-th--title" role="columnheader">Title</div>' +
@@ -6272,7 +6391,7 @@
           '<div class="vp-th vp-th--dur" role="columnheader">Duration</div>' +
           '<div class="vp-th vp-th--actions" role="columnheader">Actions</div>' +
         '</div>' +
-        '<div class="vp-table-body" role="rowgroup">' + rowsHtml + '</div>' +
+        '<div id="vpTableBody" class="vp-table-body" role="rowgroup">' + rowsHtml + '</div>' +
       '</div>' +
       showMoreHtml +
       audiusHtml;
@@ -6313,7 +6432,7 @@
       btn.addEventListener('click', () => {
         const type = btn.dataset.filterType;
         const val = btn.dataset.filterVal;
-        state.musicDisplayLimit = MUSIC_BATCH_SIZE;
+        resetListChunkWindow();
         if (type === 'all') {
           state.allFilter = val;
           if (val !== 'podcasts') state.podcastShowFilter = 'all';
@@ -6378,7 +6497,7 @@
       plSelect.addEventListener('change', () => {
         state.musicPlaylistFilter = plSelect.value || 'all';
         if (state.musicPlaylistFilter !== 'all') state.musicFilter = 'latest';
-        state.musicDisplayLimit = 250;
+        resetListChunkWindow();
         renderCurrentView();
       });
     }
@@ -6388,7 +6507,7 @@
       albSelect.addEventListener('change', () => {
         state.musicAlbumFilter = albSelect.value || 'all';
         if (state.musicAlbumFilter !== 'all') state.musicFilter = 'latest';
-        state.musicDisplayLimit = 250;
+        resetListChunkWindow();
         renderCurrentView();
       });
     }
@@ -6398,16 +6517,7 @@
     });
 
     document.getElementById('vpShowMoreBtn')?.addEventListener('click', () => {
-      state.musicDisplayLimit += MUSIC_BATCH_SIZE;
-      renderCurrentView();
-    });
-
-    root.querySelectorAll('[data-pin-id]').forEach((btn) => {
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        const item = state.visibleItems.find((x) => x.id === btn.dataset.pinId) || state.allItems.find((x) => x.id === btn.dataset.pinId);
-        if (item) openPinModal(item);
-      });
+      appendNextListChunk();
     });
 
     root.querySelectorAll('[data-pacer-mode]').forEach((btn) => {
@@ -6458,30 +6568,6 @@
       });
     });
 
-    root.querySelectorAll('[data-queue-add-id]').forEach((btn) => {
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        const item = state.visibleItems.find((x) => x.id === btn.dataset.queueAddId) || state.allItems.find((x) => x.id === btn.dataset.queueAddId);
-        if (item) addToUpNextQueue(item);
-      });
-    });
-
-    root.querySelectorAll('[data-playlist-id]').forEach((btn) => {
-      if (btn.dataset.audiusPl != null) return;
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        const item = state.visibleItems.find((x) => x.id === btn.dataset.playlistId) || state.allItems.find((x) => x.id === btn.dataset.playlistId);
-        if (item) toggleMyPlaylist(item);
-      });
-    });
-
-    root.querySelectorAll('[data-delete-user-song]').forEach((btn) => {
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        deleteUserSong(btn.dataset.deleteUserSong);
-      });
-    });
-
     root.querySelectorAll('[data-resume-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = state.allItems.find((x) => x.id === btn.dataset.resumeId);
@@ -6496,43 +6582,76 @@
       });
     });
 
-    root.querySelectorAll('[data-read-scripture]').forEach((btn) => {
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        const [trad, num] = btn.dataset.readScripture.split(':');
-        openScriptureReader(trad, Number(num));
+    // Single delegated listener on #vpTableBody so incremental 40-row appends need zero per-row listener wiring
+    const tbody = document.getElementById('vpTableBody');
+    if (tbody) {
+      tbody.addEventListener('click', (ev) => {
+        const target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+        if (target.closest('[data-routine-star]')) return;
+        if (target.closest('[data-row-link]')) {
+          ev.stopPropagation();
+          return;
+        }
+        const pinBtn = target.closest('[data-pin-id]');
+        if (pinBtn) {
+          ev.stopPropagation();
+          const item = state.visibleItems.find((x) => x.id === pinBtn.dataset.pinId) || state.allItems.find((x) => x.id === pinBtn.dataset.pinId);
+          if (item) openPinModal(item);
+          return;
+        }
+        const queueBtn = target.closest('[data-queue-add-id]');
+        if (queueBtn) {
+          ev.stopPropagation();
+          const item = state.visibleItems.find((x) => x.id === queueBtn.dataset.queueAddId) || state.allItems.find((x) => x.id === queueBtn.dataset.queueAddId);
+          if (item) addToUpNextQueue(item);
+          return;
+        }
+        const plBtn = target.closest('[data-playlist-id]');
+        if (plBtn && plBtn.dataset.audiusPl == null) {
+          ev.stopPropagation();
+          const item = state.visibleItems.find((x) => x.id === plBtn.dataset.playlistId) || state.allItems.find((x) => x.id === plBtn.dataset.playlistId);
+          if (item) toggleMyPlaylist(item);
+          return;
+        }
+        const delBtn = target.closest('[data-delete-user-song]');
+        if (delBtn) {
+          ev.stopPropagation();
+          deleteUserSong(delBtn.dataset.deleteUserSong);
+          return;
+        }
+        const readBtn = target.closest('[data-read-scripture]');
+        if (readBtn) {
+          ev.stopPropagation();
+          const [trad, num] = readBtn.dataset.readScripture.split(':');
+          openScriptureReader(trad, Number(num));
+          return;
+        }
+        const offlineBtn = target.closest('[data-offline-id]');
+        if (offlineBtn && offlineBtn.dataset.audiusSave == null) {
+          ev.stopPropagation();
+          const id = offlineBtn.dataset.offlineId;
+          const item = state.visibleItems.find((x) => x.id === id) || state.allItems.find((x) => x.id === id);
+          toggleSaveOffline(item || offlineBtn.dataset.offlineUrl);
+          return;
+        }
+        const row = target.closest('[data-row-idx]');
+        if (row && tbody.contains(row)) {
+          const item = state.visibleItems[Number(row.dataset.rowIdx)];
+          activateItem(item);
+        }
       });
-    });
 
-    root.querySelectorAll('[data-offline-id]').forEach((btn) => {
-      if (btn.dataset.audiusSave != null) return;
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        const id = btn.dataset.offlineId;
-        const item = state.visibleItems.find((x) => x.id === id) || state.allItems.find((x) => x.id === id);
-        toggleSaveOffline(item || btn.dataset.offlineUrl);
-      });
-    });
-
-    root.querySelectorAll('[data-row-link]').forEach((link) => {
-      link.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-      });
-    });
-
-    root.querySelectorAll('[data-row-idx]').forEach((row) => {
-      row.addEventListener('click', () => {
-        const item = state.visibleItems[Number(row.dataset.rowIdx)];
-        activateItem(item);
-      });
-      row.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
+      tbody.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        const row = ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('[data-row-idx]') : null;
+        if (row && ev.target === row && tbody.contains(row)) {
           ev.preventDefault();
           const item = state.visibleItems[Number(row.dataset.rowIdx)];
           activateItem(item);
         }
       });
-    });
+    }
   }
 
   /* =========================
@@ -6868,45 +6987,51 @@
 
   async function ensureReelsLoaded() {
     if (state.reelsLoaded && state.reelsCatalog.length) return state.reelsCatalog;
-    let items = [];
-    // 1. Primary: Zero-Storage Auto-Refreshing RSS Reels Hub (reels-catalog.json, 0 MB R2)
-    try {
-      const res = await fetch(REELS_CATALOG_URL, { cache: 'no-cache' });
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data?.topics) && data.topics.length) state.reelsTopics = data.topics;
-        if (Array.isArray(data?.items) && data.items.length) {
-          items = data.items.map((r) => ({
-            id: r.id || ('yt-reel-' + r.youtubeId),
-            youtubeId: r.youtubeId || '',
-            title: r.title || 'Conscious Short',
-            channel: r.channel || '',
-            category: r.topic || r.category || 'consciousness',
-            language: r.language === 'ta' ? 'ta' : 'en',
-            thumbnail: r.thumbnail || ('https://i.ytimg.com/vi/' + r.youtubeId + '/hqdefault.jpg'),
-            published: r.published || '',
-            sourceType: 'youtube'
-          })).filter((r) => r.youtubeId);
-        }
-      }
-    } catch (_) {}
-
-    // 2. Fallback: R2 / local direct manifest if reels-catalog.json unavailable
-    if (!items.length) {
+    return dedupeLoad('reels', async () => {
+      let items = [];
+      // 1. Primary: Zero-Storage Auto-Refreshing RSS Reels Hub (reels-catalog.json, 0 MB R2)
       try {
-        const fbRes = await fetch(REELS_FALLBACK_URL, { cache: 'no-cache' });
-        if (fbRes.ok) {
-          const fbJson = await fbRes.json();
-          items = normalizeReelsList(fbJson);
+        const res = await fetch(REELS_CATALOG_URL, { cache: 'no-cache' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.topics) && data.topics.length) state.reelsTopics = data.topics;
+          if (Array.isArray(data?.items) && data.items.length) {
+            items = data.items.map((r) => ({
+              id: r.id || ('yt-reel-' + r.youtubeId),
+              youtubeId: r.youtubeId || '',
+              title: r.title || 'Conscious Short',
+              channel: r.channel || '',
+              category: r.topic || r.category || 'consciousness',
+              language: r.language === 'ta' ? 'ta' : 'en',
+              thumbnail: r.thumbnail || ('https://i.ytimg.com/vi/' + r.youtubeId + '/hqdefault.jpg'),
+              published: r.published || '',
+              sourceType: 'youtube'
+            })).filter((r) => r.youtubeId);
+          }
         }
       } catch (_) {}
-    }
 
-    state.reelsCatalog = items;
-    state.reelsLoaded = true;
-    renderReelsDynamicFilterBar();
-    updateSidebarCounts();
-    return items;
+      // 2. Fallback: R2 / local direct manifest if reels-catalog.json unavailable
+      if (!items.length) {
+        try {
+          const fbRes = await fetch(REELS_FALLBACK_URL, { cache: 'no-cache' });
+          if (fbRes.ok) {
+            const fbJson = await fbRes.json();
+            items = normalizeReelsList(fbJson);
+          }
+        } catch (_) {}
+      }
+
+      for (let i = 0; i < items.length; i++) {
+        const r = items[i];
+        r._searchText = [r.title, r.channel, r.category, r.language === 'ta' ? 'tamil' : 'english'].join(' ').toLowerCase();
+      }
+      state.reelsCatalog = items;
+      state.reelsLoaded = true;
+      renderReelsDynamicFilterBar();
+      updateSidebarCounts();
+      return items;
+    });
   }
 
   function clearReelsWatchTimer() {
@@ -7478,6 +7603,65 @@
     });
   }
 
+  function getLoadersForView(view) {
+    if (view === 'home') return [ensureDailyNewsLoaded, ensureLocalWeatherLoaded, ensureR2MusicLoaded];
+    if (view === 'music') return [ensureR2MusicLoaded];
+    if (view === 'podcasts') return [ensurePodcastsLoaded];
+    if (view === 'scriptures') return [ensureScripturesLoaded];
+    if (view === 'audiobooks') return [ensureShadowsLoaded];
+    if (view === 'cinema') return [ensureCinemaLoaded];
+    if (view === 'reels') return [ensureReelsLoaded];
+    if (view === 'all') return [ensureR2MusicLoaded, ensurePodcastsLoaded, ensureScripturesLoaded, ensureShadowsLoaded];
+    return [];
+  }
+
+  function isViewCatalogReady(view) {
+    if (view === 'home') return Boolean(state.dailyNews && state.r2Music);
+    if (view === 'music') return Boolean(state.r2Music);
+    if (view === 'podcasts') return Boolean(state.podcastsData);
+    if (view === 'scriptures') return Boolean(state.scripturesData && state.thirukkuralData && state.buddhaData);
+    if (view === 'audiobooks') return Boolean(state.shadowsEn && state.shadowsTa);
+    if (view === 'cinema') return state.cinemaItems.length > 0;
+    if (view === 'reels') return state.reelsLoaded;
+    if (view === 'all') return Boolean(state.r2Music && state.podcastsData && state.scripturesData && state.thirukkuralData && state.buddhaData && state.shadowsEn && state.shadowsTa);
+    return true;
+  }
+
+  function ensureViewCatalogsOnDemand(view) {
+    if (isViewCatalogReady(view)) return Promise.resolve();
+    const loaders = getLoadersForView(view);
+    if (!loaders.length) return Promise.resolve();
+    return Promise.all(loaders.map((fn) => fn())).then(() => {
+      rebuildLibraryIndex();
+      updateSidebarCounts();
+      if (state.view === view && view !== 'reels') {
+        renderCurrentView();
+      } else if (state.view === 'home' && !state.searchQuery.trim()) {
+        updateHeader(state.visibleItems);
+      }
+    });
+  }
+
+  function ensureAllCatalogsForSearch() {
+    const missing = [];
+    if (!state.r2Music) missing.push(ensureR2MusicLoaded);
+    if (!state.podcastsData) missing.push(ensurePodcastsLoaded);
+    if (!state.scripturesData || !state.thirukkuralData || !state.buddhaData) missing.push(ensureScripturesLoaded);
+    if (!state.shadowsEn || !state.shadowsTa) missing.push(ensureShadowsLoaded);
+    if (!state.cinemaItems.length) missing.push(ensureCinemaLoaded);
+    if (!state.reelsLoaded) missing.push(ensureReelsLoaded);
+    if (!missing.length) return Promise.resolve();
+    return Promise.all(missing.map((fn) => fn())).then(() => {
+      rebuildLibraryIndex();
+      updateSidebarCounts();
+      if (state.searchQuery.trim()) {
+        renderCurrentView();
+      }
+    });
+  }
+
+  let searchRenderTimer = null;
+
   function navigate(nextView, options) {
     let normalized = nextView === 'vaultplay' ? 'music' : nextView;
     if (normalized === 'reels' && !isReelsLocallyEnabled()) {
@@ -7486,6 +7670,11 @@
     if (!SECTION_META[normalized]) return;
     closePortalOverlay();
     closeScriptureReader();
+    resetListChunkWindow();
+    if (searchRenderTimer) {
+      clearTimeout(searchRenderTimer);
+      searchRenderTimer = null;
+    }
     if (normalized !== 'music' && normalized !== 'reels' && normalized !== 'settings') {
       state.lastHeartClearView = normalized;
     }
@@ -7511,6 +7700,7 @@
     } else {
       closeReelsScreen();
       renderCurrentView();
+      ensureViewCatalogsOnDemand(normalized);
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }
@@ -7631,20 +7821,44 @@
     const searchClear = document.getElementById('vpSearchClear');
     if (searchInput) {
       searchInput.addEventListener('input', () => {
-        state.searchQuery = searchInput.value || '';
-        if (searchClear) searchClear.hidden = !state.searchQuery.length;
-        scheduleAudiusSearch(state.searchQuery);
-        renderCurrentView();
+        const rawVal = searchInput.value || '';
+        if (searchClear) searchClear.hidden = !rawVal.length;
+        if (searchRenderTimer) {
+          clearTimeout(searchRenderTimer);
+          searchRenderTimer = null;
+        }
+        if (!rawVal.trim()) {
+          state.searchQuery = '';
+          state.audiusResults = [];
+          state.audiusLoading = false;
+          state.audiusError = '';
+          resetListChunkWindow();
+          renderCurrentView();
+          return;
+        }
+        ensureAllCatalogsForSearch();
+        scheduleAudiusSearch(rawVal);
+        searchRenderTimer = setTimeout(() => {
+          searchRenderTimer = null;
+          state.searchQuery = searchInput.value || '';
+          resetListChunkWindow();
+          renderCurrentView();
+        }, SEARCH_DEBOUNCE_MS);
       });
     }
     if (searchClear) {
       searchClear.addEventListener('click', () => {
+        if (searchRenderTimer) {
+          clearTimeout(searchRenderTimer);
+          searchRenderTimer = null;
+        }
         state.searchQuery = '';
         state.audiusResults = [];
         state.audiusLoading = false;
         state.audiusError = '';
         if (searchInput) searchInput.value = '';
         searchClear.hidden = true;
+        resetListChunkWindow();
         renderCurrentView();
         searchInput?.focus();
       });
@@ -7664,10 +7878,15 @@
       if (ev.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
         ev.preventDefault();
         searchInput?.focus();
-      } else if (ev.key === 'Escape' && document.activeElement === searchInput && state.searchQuery) {
+      } else if (ev.key === 'Escape' && document.activeElement === searchInput && (state.searchQuery || searchInput.value)) {
+        if (searchRenderTimer) {
+          clearTimeout(searchRenderTimer);
+          searchRenderTimer = null;
+        }
         state.searchQuery = '';
         searchInput.value = '';
         if (searchClear) searchClear.hidden = true;
+        resetListChunkWindow();
         renderCurrentView();
       }
     });
@@ -7922,12 +8141,35 @@
       updatePlayerUI();
       hydrateOfflineStores();
 
-      // Hydrate R2 640-track Music, Public RSS Podcasts, Legal HD Cinema, Conscious Reels, Daily Shakthi TV News, Live Local Weather, Scriptures & Shadows EN/TA manifests in background
-      Promise.all([ensureR2MusicLoaded(), ensurePodcastsLoaded(), ensureCinemaLoaded(), ensureReelsLoaded(), ensureDailyNewsLoaded(), ensureLocalWeatherLoaded(), ensureScripturesLoaded(), ensureShadowsLoaded()]).then(() => {
-        rebuildLibraryIndex();
-        updateSidebarCounts();
-        if (state.view !== 'reels') renderCurrentView();
-      });
+      // Load only the active view's data first to keep Home / first paint fast,
+      // then defer heavy non-active catalogs (Scriptures, Audiobooks, Podcasts, Cinema, Reels) to browser idle time.
+      const initialView = state.view;
+      ensureViewCatalogsOnDemand(initialView);
+
+      scheduleIdleTask(() => {
+        const deferredLoaders = [
+          ensureR2MusicLoaded,
+          ensurePodcastsLoaded,
+          ensureScripturesLoaded,
+          ensureShadowsLoaded,
+          ensureCinemaLoaded,
+          ensureReelsLoaded,
+          ensureDailyNewsLoaded,
+          ensureLocalWeatherLoaded
+        ];
+        Promise.all(deferredLoaders.map((fn) => fn())).then(() => {
+          const prevViewCount = state.visibleItems.length;
+          rebuildLibraryIndex();
+          updateSidebarCounts();
+          if (state.view === 'home' && !state.searchQuery.trim()) {
+            updateHeader(state.visibleItems);
+          } else if (state.searchQuery.trim() || state.view === 'all') {
+            if (getFilteredItems().length !== prevViewCount) renderCurrentView();
+          } else if (state.view !== 'reels' && getFilteredItems().length !== prevViewCount) {
+            renderCurrentView();
+          }
+        });
+      }, 600);
     } catch (err) {
       const stage = document.getElementById('vpStage');
       if (stage) {

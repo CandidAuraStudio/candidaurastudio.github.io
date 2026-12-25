@@ -47,22 +47,31 @@ async function runViewportCheck(browser, label, viewport) {
   assert.equal(taOptions, 7, `${label}: Tamil dropdown should have All + 6 playlists`);
   const taChips = await page.locator('[data-filter-type="music-playlist"]').count();
   assert.equal(taChips, 7, `${label}: Tamil chips should show All Tamil + 6 playlists`);
+  const taTotal = Number(await page.locator('.vp-table').getAttribute('data-total-count'));
   const taRows = await page.locator('.vp-tr').count();
-  assert.equal(taRows, 315, `${label}: Tamil tab should show 315 tracks`);
+  assert.equal(taTotal, 315, `${label}: Tamil tab total should be 315 tracks`);
+  assert.equal(taRows, 40, `${label}: Tamil tab should mount first 40 chunked rows`);
+  assert.match((await page.locator('#vpSectionSubtitle').textContent()).trim(), /^315 songs/);
 
   // Click English tab
   await page.click('[data-filter-type="music-lang"][data-filter-val="english"]');
   const enOptions = await page.locator('#vpMusicPlaylistSelect option').count();
   assert.equal(enOptions, 7, `${label}: English dropdown should have All + 6 playlists`);
+  const enTotal = Number(await page.locator('.vp-table').getAttribute('data-total-count'));
   const enRows = await page.locator('.vp-tr').count();
-  assert.equal(enRows, 137, `${label}: English tab should show 137 tracks`);
+  assert.equal(enTotal, 137, `${label}: English tab total should be 137 tracks`);
+  assert.equal(enRows, 40, `${label}: English tab should mount first 40 chunked rows`);
+  assert.match((await page.locator('#vpSectionSubtitle').textContent()).trim(), /^137 songs/);
 
   // Click Other tab
   await page.click('[data-filter-type="music-lang"][data-filter-val="other"]');
   const otherOptions = await page.locator('#vpMusicPlaylistSelect option').count();
   assert.equal(otherOptions, 15, `${label}: Other dropdown should have All + 14 playlists`);
+  const otherTotal = Number(await page.locator('.vp-table').getAttribute('data-total-count'));
   const otherRows = await page.locator('.vp-tr').count();
-  assert.equal(otherRows, 375, `${label}: Other tab should show 375 tracks`);
+  assert.equal(otherTotal, 375, `${label}: Other tab total should be 375 tracks`);
+  assert.equal(otherRows, 40, `${label}: Other tab should mount first 40 chunked rows`);
+  assert.match((await page.locator('#vpSectionSubtitle').textContent()).trim(), /^375 songs/);
 
   // Back to Tamil -> filter to a single playlist chip -> verify + Queue works
   await page.click('[data-filter-type="music-lang"][data-filter-val="tamil"]');
