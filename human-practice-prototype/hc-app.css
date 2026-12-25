@@ -4982,23 +4982,21 @@ body.vp-flow-mode #vpStage {
 }
 
 /* =========================================================
-   PLAYBACK QUEUE ("UP NEXT") — HEARTCLEAR WARM PALETTE
-   Background #100e0b · Surface #211b15 · Raised #2a241d
-   Border #514333 · Warm White #f5f1e8 · Gold #d8b477
+   PLAYBACK QUEUE ("UP NEXT") — VAULTPLAY DARK DESIGN TOKENS
    ========================================================= */
 .vp-queue-toggle {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   white-space: nowrap;
-  border-color: #514333;
-  color: #f5f1e8;
+  border-color: var(--vp-border-solid);
+  color: var(--vp-text);
 }
 
 .vp-queue-toggle:hover,
 .vp-queue-toggle.has-items {
-  border-color: #d8b477;
-  color: #d8b477;
+  border-color: var(--vp-accent);
+  color: var(--vp-accent);
 }
 
 .vp-ctrl-queue-mobile {
@@ -5007,7 +5005,7 @@ body.vp-flow-mode #vpStage {
   min-width: 34px;
   height: 34px;
   padding: 0 5px;
-  color: #f5f1e8;
+  color: var(--vp-text);
 }
 
 .vp-ctrl-queue-mobile svg {
@@ -5017,7 +5015,7 @@ body.vp-flow-mode #vpStage {
 }
 
 .vp-ctrl-queue-mobile.has-items {
-  color: #d8b477;
+  color: var(--vp-accent);
 }
 
 .vp-queue-badge {
@@ -5028,8 +5026,8 @@ body.vp-flow-mode #vpStage {
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #d8b477;
-  color: #100e0b;
+  background: var(--vp-accent);
+  color: var(--vp-bg);
   font-size: 10.5px;
   font-weight: 700;
   line-height: 1;
@@ -5057,20 +5055,20 @@ body.vp-flow-mode #vpStage {
 }
 
 .vp-queue-add-btn {
-  border-color: #514333;
-  color: #f5f1e8;
+  border-color: var(--vp-border-solid);
+  color: var(--vp-text);
   white-space: nowrap;
 }
 
 .vp-queue-add-btn:hover {
-  border-color: #d8b477;
-  color: #d8b477;
-  background: #2a241d;
+  border-color: var(--vp-accent);
+  color: var(--vp-accent);
+  background: var(--vp-elevated);
 }
 
 .vp-queue-backdrop {
   z-index: 10020;
-  background: rgba(16, 14, 11, 0.78);
+  background: rgba(10, 12, 14, 0.78);
   align-items: flex-end;
   justify-content: flex-end;
   padding: 16px;
@@ -5080,10 +5078,10 @@ body.vp-flow-mode #vpStage {
   width: 100%;
   max-width: 440px;
   max-height: min(82vh, 680px);
-  background: #100e0b;
-  border: 1px solid #514333;
+  background: var(--vp-bg);
+  border: 1px solid var(--vp-border-solid);
   border-radius: 18px;
-  color: #f5f1e8;
+  color: var(--vp-text);
   padding: 18px;
   gap: 14px;
   overflow: hidden;
@@ -5095,7 +5093,7 @@ body.vp-flow-mode #vpStage {
 .vp-queue-head {
   align-items: center;
   padding-bottom: 10px;
-  border-bottom: 1px solid #514333;
+  border-bottom: 1px solid var(--vp-border-solid);
 }
 
 .vp-queue-kicker {
@@ -5104,19 +5102,19 @@ body.vp-flow-mode #vpStage {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #d8b477;
+  color: var(--vp-accent);
 }
 
 .vp-queue-title {
   margin: 2px 0 0;
   font-size: 18px;
   font-weight: 700;
-  color: #f5f1e8;
+  color: var(--vp-text);
 }
 
 .vp-queue-sub {
   font-size: 12px;
-  color: rgba(245, 241, 232, 0.68);
+  color: var(--vp-text-secondary);
 }
 
 .vp-queue-head-actions {
@@ -5129,9 +5127,9 @@ body.vp-flow-mode #vpStage {
 .vp-queue-clear-btn {
   padding: 6px 11px;
   border-radius: 999px;
-  border: 1px solid #514333;
-  background: #211b15;
-  color: #d8b477;
+  border: 1px solid var(--vp-border-solid);
+  background: var(--vp-surface);
+  color: var(--vp-accent);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -5140,8 +5138,8 @@ body.vp-flow-mode #vpStage {
 }
 
 .vp-queue-clear-btn:hover {
-  background: #2a241d;
-  border-color: #d8b477;
+  background: var(--vp-elevated);
+  border-color: var(--vp-accent);
 }
 
 .vp-queue-clear-btn[hidden] {
@@ -5152,9 +5150,9 @@ body.vp-flow-mode #vpStage {
   width: 32px;
   height: 32px;
   border-radius: 999px;
-  border: 1px solid #514333;
-  background: #211b15;
-  color: #f5f1e8;
+  border: 1px solid var(--vp-border-solid);
+  background: var(--vp-surface);
+  color: var(--vp-text);
   font-size: 18px;
   line-height: 1;
   display: grid;
@@ -5163,9 +5161,9 @@ body.vp-flow-mode #vpStage {
 }
 
 .vp-queue-close-btn:hover {
-  background: #2a241d;
-  border-color: #d8b477;
-  color: #d8b477;
+  background: var(--vp-elevated);
+  border-color: var(--vp-accent);
+  color: var(--vp-accent);
 }
 
 .vp-queue-section {
@@ -5191,12 +5189,12 @@ body.vp-flow-mode #vpStage {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #d8b477;
+  color: var(--vp-accent);
 }
 
 .vp-queue-count-label {
   font-size: 11.5px;
-  color: rgba(245, 241, 232, 0.65);
+  color: var(--vp-text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -5206,13 +5204,13 @@ body.vp-flow-mode #vpStage {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #211b15;
-  border: 1px solid #514333;
+  background: var(--vp-surface);
+  border: 1px solid var(--vp-border-solid);
 }
 
 .vp-queue-now-empty {
   font-size: 13px;
-  color: rgba(245, 241, 232, 0.62);
+  color: var(--vp-text-muted);
 }
 
 .vp-queue-list {
@@ -5229,11 +5227,11 @@ body.vp-flow-mode #vpStage {
 .vp-queue-empty {
   padding: 18px 14px;
   border-radius: 12px;
-  background: #211b15;
-  border: 1px dashed #514333;
+  background: var(--vp-surface);
+  border: 1px dashed var(--vp-border-solid);
   text-align: center;
   font-size: 13px;
-  color: rgba(245, 241, 232, 0.72);
+  color: var(--vp-text-secondary);
   line-height: 1.45;
 }
 
@@ -5243,20 +5241,20 @@ body.vp-flow-mode #vpStage {
   gap: 10px;
   padding: 8px 10px;
   border-radius: 11px;
-  background: #211b15;
-  border: 1px solid #514333;
+  background: var(--vp-surface);
+  border: 1px solid var(--vp-border-solid);
   transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
   user-select: none;
   position: relative;
 }
 
 .vp-queue-item:hover {
-  background: #2a241d;
+  background: var(--vp-elevated);
 }
 
 .vp-queue-item.is-dragging {
-  background: #2a241d;
-  border-color: #d8b477;
+  background: var(--vp-elevated);
+  border-color: var(--vp-accent);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
   z-index: 5;
   opacity: 0.96;
@@ -5270,7 +5268,7 @@ body.vp-flow-mode #vpStage {
   right: 8px;
   height: 2px;
   border-radius: 999px;
-  background: #d8b477;
+  background: var(--vp-accent);
   pointer-events: none;
 }
 
@@ -5289,7 +5287,7 @@ body.vp-flow-mode #vpStage {
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #d8b477;
+  color: var(--vp-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5301,7 +5299,7 @@ body.vp-flow-mode #vpStage {
 .vp-queue-handle:active,
 .vp-queue-item.is-dragging .vp-queue-handle {
   cursor: grabbing;
-  background: rgba(216, 180, 119, 0.14);
+  background: var(--vp-accent-soft);
 }
 
 .vp-queue-handle svg {
@@ -5326,7 +5324,7 @@ body.vp-flow-mode #vpStage {
 .vp-queue-item-title {
   font-size: 13.5px;
   font-weight: 600;
-  color: #f5f1e8;
+  color: var(--vp-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -5334,7 +5332,7 @@ body.vp-flow-mode #vpStage {
 
 .vp-queue-item-meta {
   font-size: 11.5px;
-  color: rgba(245, 241, 232, 0.68);
+  color: var(--vp-text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -5345,9 +5343,9 @@ body.vp-flow-mode #vpStage {
   margin-left: 6px;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #2a241d;
-  border: 1px solid #514333;
-  color: #d8b477;
+  background: var(--vp-elevated);
+  border: 1px solid var(--vp-border-solid);
+  color: var(--vp-accent);
   font-size: 10px;
   font-weight: 600;
   vertical-align: middle;
@@ -5360,7 +5358,7 @@ body.vp-flow-mode #vpStage {
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: rgba(245, 241, 232, 0.72);
+  color: var(--vp-text-secondary);
   font-size: 17px;
   line-height: 1;
   display: grid;
@@ -5369,9 +5367,9 @@ body.vp-flow-mode #vpStage {
 }
 
 .vp-queue-remove-btn:hover {
-  background: #100e0b;
-  border-color: #514333;
-  color: #d8b477;
+  background: var(--vp-bg);
+  border-color: var(--vp-border-solid);
+  color: var(--vp-accent);
 }
 
 .vp-queue-toast-region {
@@ -5387,9 +5385,9 @@ body.vp-flow-mode #vpStage {
 .vp-queue-toast {
   padding: 9px 15px;
   border-radius: 999px;
-  background: #211b15;
-  border: 1px solid #d8b477;
-  color: #f5f1e8;
+  background: var(--vp-surface);
+  border: 1px solid var(--vp-accent);
+  color: var(--vp-text);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
