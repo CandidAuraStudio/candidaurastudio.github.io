@@ -62,6 +62,7 @@
     all: { title: 'All Library', desc: 'songs, podcasts, breathwork, scriptures & books' },
     breathwork: { title: 'Breathwork', desc: 'clean vocal sessions 1–10, Sound Lab & nature' },
     music: { title: 'VaultPlay', desc: 'songs · Language & Playlist Library' },
+    podcasts: { title: 'Podcasts', desc: 'English & Tamil public RSS shows' },
     reels: { title: 'Conscious Reels', desc: 'vertical awareness shorts' },
     cinema: { title: 'Legal HD Cinema', desc: 'official HD films & documentaries (0 MB R2)' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible, Bhagavad Gita & Thirukkural' },
@@ -94,9 +95,11 @@
     lastHeartClearView: 'home',
     portalOpen: false,
     allFilter: 'all',
+    podcastLangFilter: 'all',
     podcastShowFilter: 'all',
     medFilter: 'all',
     musicFilter: 'latest',
+    musicLangTab: 'all',
     musicPlaylistFilter: 'all',
     musicComposerFilter: 'all',
     musicEraFilter: 'all',
@@ -1181,25 +1184,57 @@
     'bhagavadgitaclass.com'
   ]);
 
-  function isNonCorsAudioSrc(src) {
-    if (!src || src.startsWith('blob:') || src.startsWith('data:')) return false;
+  function isCorsEnabledR2OrLocalSrc(src) {
+    if (!src || src.startsWith('blob:') || src.startsWith('data:')) return true;
     try {
       const u = new URL(src, window.location.href);
-      if (u.origin === window.location.origin) return false;
-      return NON_CORS_AUDIO_HOSTS.has(u.hostname.toLowerCase());
+      if (u.origin === window.location.origin) return true;
+      const host = u.hostname.toLowerCase();
+      return (
+        host.endsWith('.r2.dev') ||
+        host === 'd2ol7oe51mr4n9.cloudfront.net' ||
+        host === 'api.audius.co' ||
+        host.endsWith('.audius.co')
+      );
     } catch (_) {
       return false;
     }
   }
 
-  function applyAudioCorsMode(el, src, forceAnonymous) {
+  function isNonCorsAudioSrc(src, track) {
+    if (!src || src.startsWith('blob:') || src.startsWith('data:')) return false;
+    if (track && (track.section === 'podcasts' || track.subGroup === 'podcast')) {
+      try {
+        const u = new URL(src, window.location.href);
+        if (u.origin !== window.location.origin) return true;
+      } catch (_) {
+        return true;
+      }
+    }
+    try {
+      const u = new URL(src, window.location.href);
+      if (u.origin === window.location.origin) return false;
+      const host = u.hostname.toLowerCase();
+      if (NON_CORS_AUDIO_HOSTS.has(host)) return true;
+      return !isCorsEnabledR2OrLocalSrc(src);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyAudioCorsMode(el, src, forceAnonymous, track) {
     if (!el) return;
     try {
-      if (forceAnonymous || !isNonCorsAudioSrc(src)) {
+      const directNoCors = isNonCorsAudioSrc(src, track);
+      const isPodcast = Boolean(track && (track.section === 'podcasts' || track.subGroup === 'podcast'));
+      if (isPodcast || directNoCors) {
+        el.removeAttribute('crossorigin');
+        el.crossOrigin = null;
+      } else if (forceAnonymous || isCorsEnabledR2OrLocalSrc(src)) {
         el.crossOrigin = 'anonymous';
       } else {
-        el.crossOrigin = null;
         el.removeAttribute('crossorigin');
+        el.crossOrigin = null;
       }
     } catch (_) {}
   }
@@ -1241,8 +1276,9 @@
     if (!next || next.id === state.currentTrack?.id) return;
     const offlineRec = state.offlineIdbMap.get(next.id);
     const nextSrc = next.localBlobUrl || offlineRec?.audioBlobUrl || next.url;
+    if (nextSrc && isNonCorsAudioSrc(nextSrc, next)) return;
     if (nextSrc && nextPrewarmEl.src !== nextSrc) {
-      applyAudioCorsMode(nextPrewarmEl, nextSrc, false);
+      applyAudioCorsMode(nextPrewarmEl, nextSrc, false, next);
       nextPrewarmEl.src = nextSrc;
     }
   }
@@ -1338,10 +1374,10 @@
     }
     const p = EQ_PRESETS[key];
     const activeSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
-    const activeNonCors = !audioGraph.ready && isNonCorsAudioSrc(activeSrc);
+    const activeNonCors = !audioGraph.ready && isNonCorsAudioSrc(activeSrc, state.currentTrack);
     if (key !== 'flat' && !audioGraph.ready) {
       if (activeNonCors) {
-        showAudioNotice('EQ saved for the next compatible track. This scripture host plays in direct mode.');
+        showAudioNotice('EQ saved for the next compatible track. This stream plays in direct mode.');
       } else {
         ensureAudioGraph();
       }
@@ -1380,7 +1416,7 @@
       return;
     }
     const activeSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
-    if (!isNonCorsAudioSrc(activeSrc)) {
+    if (!isNonCorsAudioSrc(activeSrc, state.currentTrack)) {
       ensureAudioGraph();
     }
     restoreMasterGain();
@@ -1448,8 +1484,8 @@
     // which stalls auto-next. Native single-element `ended` transitions work reliably in background tabs.
     if (document.hidden || !state.crossfadeEnabled || audioGraph.xfadeInProgress) return;
     const cur = state.currentTrack;
-    // Strictly Music-only crossfade: NEVER crossfade Breathwork, Meditation, Scriptures, or Audiobooks
-    if (!cur || cur.section !== 'music') return;
+    // Strictly Music-only crossfade: NEVER crossfade Podcasts, Breathwork, Meditation, Scriptures, or Audiobooks
+    if (!cur || cur.section !== 'music' || cur.subGroup === 'podcast') return;
     const fromUpNext = state.upNextQueue.length > 0;
     let next = null;
     if (fromUpNext) {
@@ -1458,7 +1494,7 @@
       if (!state.queue.length || state.queueIndex < 0 || state.queueIndex + 1 >= state.queue.length) return;
       next = state.queue[state.queueIndex + 1];
     }
-    if (!next || next.section !== 'music' || (!next.url && !next.localBlobUrl)) return;
+    if (!next || next.section !== 'music' || next.subGroup === 'podcast' || (!next.url && !next.localBlobUrl)) return;
     const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
     const pos = audioEl.currentTime || 0;
     if (dur < 15 || (dur - pos) > 3.1 || (dur - pos) < 0.4) return;
@@ -1898,10 +1934,10 @@
     if (!track || (!track.url && !track.localBlobUrl)) return;
     const preOfflineRec = state.offlineIdbMap.get(track.id);
     const targetSrc = track.localBlobUrl || preOfflineRec?.audioBlobUrl || track.url;
-    const targetNonCors = isNonCorsAudioSrc(targetSrc);
-    // Keep audioEl on the native OS media pipeline when EQ is flat (or for non-CORS hosts) so Safari/Chrome
-    // never suspend AudioContext in background tabs or silence untainted cross-origin streams.
-    if ((!targetNonCors && state.eqPreset !== 'flat') || audioGraph.ready) {
+    const targetNonCors = isNonCorsAudioSrc(targetSrc, track);
+    // Keep audioEl on the native OS media pipeline when EQ is flat (or for external podcasts / non-CORS hosts)
+    // so Safari/Chrome never suspend AudioContext in background tabs or block/silence cross-origin streams.
+    if (!targetNonCors && (state.eqPreset !== 'flat' || audioGraph.ready)) {
       ensureAudioGraph();
     }
     if (!state.sleepEndsAt) restoreMasterGain();
@@ -1945,14 +1981,14 @@
     cancelActiveCrossfade();
     if (!sameSrc) {
       state.pendingResumeSec = Number.isFinite(resumeTarget) && resumeTarget > 0 ? resumeTarget : null;
-      applyAudioCorsMode(audioEl, playbackSrc, audioGraph.ready);
+      applyAudioCorsMode(audioEl, playbackSrc, audioGraph.ready && !targetNonCors, track);
       audioEl.src = playbackSrc;
       audioEl.playbackRate = SPEEDS[state.speedIndex];
     } else if (Number.isFinite(opts?.seekTo)) {
       try { audioEl.currentTime = opts.seekTo; } catch (_) {}
     }
     if (audioGraph.ready && targetNonCors) {
-      showAudioNotice('This scripture host needs direct playback. Set EQ to Flat and reload this tab to listen.');
+      showAudioNotice('This stream needs direct playback. Set EQ to Flat and reload this tab to listen.');
     }
 
     const playPromise = audioEl.play();
@@ -1994,6 +2030,7 @@
     return {
       id: item.id,
       section: item.section || 'all',
+      subGroup: item.subGroup || '',
       title: item.title,
       artist: cleanArtistName(item.artist || ''),
       album: item.album || item.playlist || '',
@@ -2346,8 +2383,8 @@
   audioEl.addEventListener('error', () => {
     if (!state.currentTrack || !audioEl.getAttribute('src')) return;
     const curSrc = audioEl.currentSrc || audioEl.src || state.currentTrack?.url || '';
-    if (audioGraph.ready && isNonCorsAudioSrc(curSrc)) {
-      showAudioNotice('This scripture host needs direct playback. Set EQ to Flat and reload this tab to listen.');
+    if (audioGraph.ready && isNonCorsAudioSrc(curSrc, state.currentTrack)) {
+      showAudioNotice('This stream needs direct playback. Set EQ to Flat and reload this tab to listen.');
     } else {
       showAudioNotice('Could not load this audio stream. Check connection or try another language.');
     }
@@ -3259,11 +3296,13 @@
       for (const ep of state.podcastsData.episodes) {
         if (!ep || !ep.audioUrl) continue;
         const dur = Math.round(Number(ep.durationSec) || 0);
+        const lang = ep.language === 'ta' ? 'ta' : 'en';
         items.push({
           id: ep.id,
           section: 'podcasts',
           kind: 'audio',
           subGroup: 'podcast',
+          language: lang,
           podcastShowId: ep.showId || '',
           podcastShow: ep.show || 'Podcast',
           pubDate: ep.pubDate || '',
@@ -3271,13 +3310,13 @@
           title: ep.title,
           artist: ep.show || '',
           subtitle: [ep.show, ep.pubDate, ep.description].filter(Boolean).join(' · '),
-          categoryLabel: 'Podcast',
+          categoryLabel: lang === 'ta' ? 'Podcast · தமிழ்' : 'Podcast · EN',
           icon: 'headphones',
           coverUrl: ep.artwork || '',
           duration: dur,
           durationLabel: ep.durationLabel || fmtTime(dur),
           url: ep.audioUrl,
-          searchText: [ep.title, ep.show, ep.publisher, ep.description, 'podcast'].filter(Boolean).join(' ').toLowerCase()
+          searchText: [ep.title, ep.show, ep.publisher, ep.description, lang === 'ta' ? 'tamil தமிழ்' : 'english', 'podcast'].filter(Boolean).join(' ').toLowerCase()
         });
       }
     }
@@ -5092,6 +5131,37 @@
   /* =========================
      FILTERING & VIEW LOGIC
      ========================= */
+  function getTrackLangGroup(track) {
+    const lang = String(track?.language || '').trim().toLowerCase();
+    if (lang === 'tamil') return 'tamil';
+    if (lang === 'english') return 'english';
+    return 'other';
+  }
+
+  function getPlaylistLangGroup(pl, r2Songs) {
+    if (pl && (pl.languageGroup === 'tamil' || pl.languageGroup === 'english' || pl.languageGroup === 'other')) {
+      return pl.languageGroup;
+    }
+    const name = String(pl?.name || '');
+    const counts = { tamil: 0, english: 0, other: 0 };
+    if (Array.isArray(r2Songs)) {
+      for (const t of r2Songs) {
+        if (Array.isArray(t.playlists) && t.playlists.includes(name)) {
+          counts[getTrackLangGroup(t)] += 1;
+        }
+      }
+    }
+    const total = counts.tamil + counts.english + counts.other;
+    if (total > 0) {
+      if (counts.tamil >= counts.english && counts.tamil >= counts.other && counts.tamil > 0) return 'tamil';
+      if (counts.english >= counts.tamil && counts.english >= counts.other && counts.english > 0) return 'english';
+      return 'other';
+    }
+    if (/\b(tamil|ilaiyaraaja|subbulakshmi|carnatic)\b/i.test(name)) return 'tamil';
+    if (/\benglish\b/i.test(name)) return 'english';
+    return 'other';
+  }
+
   function getFilteredItems() {
     const q = state.searchQuery.trim().toLowerCase();
     if (q) {
@@ -5118,6 +5188,13 @@
       list = list.filter((it) => it.kind === 'audio' && isSavedOffline(it.url, it.id));
     } else if (state.view === 'all' && state.allFilter === 'podcasts') {
       list = list.filter((it) => it.subGroup === 'podcast');
+      if (state.podcastShowFilter && state.podcastShowFilter !== 'all') {
+        list = list.filter((it) => it.podcastShowId === state.podcastShowFilter);
+      }
+    } else if (state.view === 'podcasts') {
+      if (state.podcastLangFilter === 'en' || state.podcastLangFilter === 'ta') {
+        list = list.filter((it) => (it.language || 'en') === state.podcastLangFilter);
+      }
       if (state.podcastShowFilter && state.podcastShowFilter !== 'all') {
         list = list.filter((it) => it.podcastShowId === state.podcastShowFilter);
       }
@@ -5203,6 +5280,9 @@
           if (!a.isUserLocal && b.isUserLocal) return 1;
           return (a.latestOrder ?? 999999) - (b.latestOrder ?? 999999);
         });
+      }
+      if (state.musicLangTab !== 'all' && !state.musicFilter.startsWith('lang:')) {
+        list = list.filter((t) => getTrackLangGroup(t) === state.musicLangTab);
       }
       if (state.musicPlaylistFilter !== 'all') {
         list = list.filter((t) => Array.isArray(t.playlists) && t.playlists.includes(state.musicPlaylistFilter));
@@ -5293,6 +5373,42 @@
       );
     }
 
+    if (state.view === 'podcasts') {
+      const podItems = state.allItems.filter((it) => it.subGroup === 'podcast');
+      const enCount = podItems.filter((it) => (it.language || 'en') === 'en').length;
+      const taCount = podItems.filter((it) => it.language === 'ta').length;
+      const langPills = [
+        ['all', 'All (' + podItems.length + ')'],
+        ['en', 'English (' + enCount + ')'],
+        ['ta', 'தமிழ் · Tamil (' + taCount + ')']
+      ].map(([k, lbl]) =>
+        '<button type="button" class="vp-pill' + (state.podcastLangFilter === k ? ' is-active' : '') + '" data-filter-type="podcast-lang" data-filter-val="' + k + '">' + lbl + '</button>'
+      ).join('');
+
+      let showRowHtml = '';
+      if (state.podcastsData && Array.isArray(state.podcastsData.shows) && state.podcastsData.shows.length) {
+        const filteredShows = state.podcastsData.shows.filter((sh) =>
+          state.podcastLangFilter === 'all' || (sh.language || 'en') === state.podcastLangFilter
+        );
+        const scopedTotal = state.podcastLangFilter === 'en' ? enCount : (state.podcastLangFilter === 'ta' ? taCount : podItems.length);
+        const showPills = [
+          '<button type="button" class="vp-pill vp-pill--sm' + (state.podcastShowFilter === 'all' ? ' is-active' : '') + '" data-filter-type="podcast-show" data-filter-val="all">All Shows (' + scopedTotal + ')</button>'
+        ].concat(
+          filteredShows.map((sh) =>
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.podcastShowFilter === sh.id ? ' is-active' : '') + '" data-filter-type="podcast-show" data-filter-val="' + esc(sh.id) + '">' + esc(sh.name) + ' (' + (sh.episodeCount || 0) + ')</button>'
+          )
+        ).join('');
+        showRowHtml = '<div class="vp-music-chip-row" role="group" aria-label="Filter podcasts by show">' + showPills + '</div>';
+      }
+
+      return (
+        '<div class="vp-filters" role="group" aria-label="Filter podcasts by language">' +
+          langPills +
+        '</div>' +
+        showRowHtml
+      );
+    }
+
     if (state.view === 'breathwork') {
       const soundLabCount = state.allItems.filter((it) => it.section === 'breathwork' && it.subGroup === 'soundlab').length;
       const natureCount = state.allItems.filter((it) => it.section === 'breathwork' && it.soundLabGroup === 'nature').length;
@@ -5337,10 +5453,49 @@
       pills.push(['offline', 'Saved Offline (' + savedCount + ')']);
 
       const r2Playlists = state.r2Music?.playlists || [];
-      const plSelectHtml = r2Playlists.length
+      const classifiedPlaylists = r2Playlists.map((pl) => ({
+        pl,
+        langGroup: getPlaylistLangGroup(pl, r2Songs)
+      }));
+      const plCountsByLang = {
+        all: classifiedPlaylists.length,
+        tamil: classifiedPlaylists.filter((x) => x.langGroup === 'tamil').length,
+        english: classifiedPlaylists.filter((x) => x.langGroup === 'english').length,
+        other: classifiedPlaylists.filter((x) => x.langGroup === 'other').length
+      };
+      const visiblePlaylists = state.musicLangTab === 'all'
+        ? classifiedPlaylists.map((x) => x.pl)
+        : classifiedPlaylists.filter((x) => x.langGroup === state.musicLangTab).map((x) => x.pl);
+
+      const langTabLabels = [
+        ['all', 'All (' + plCountsByLang.all + ')'],
+        ['tamil', 'Tamil (' + plCountsByLang.tamil + ')'],
+        ['english', 'English (' + plCountsByLang.english + ')'],
+        ['other', 'Other (' + plCountsByLang.other + ')']
+      ];
+      const musicLangTabsHtml =
+        '<div class="vp-music-lang-tabs" role="tablist" aria-label="Filter VaultPlay playlists by language">' +
+          langTabLabels.map(([k, lbl]) =>
+            '<button type="button" role="tab" aria-selected="' + (state.musicLangTab === k ? 'true' : 'false') + '" class="vp-pill' + (state.musicLangTab === k ? ' is-active' : '') + '" data-filter-type="music-lang" data-filter-val="' + k + '">' + lbl + '</button>'
+          ).join('') +
+        '</div>';
+
+      const playlistChipsHtml = (state.musicLangTab !== 'all' && visiblePlaylists.length)
+        ? '<div class="vp-music-chip-row vp-music-playlist-chips" role="group" aria-label="Filtered playlists">' +
+            '<button type="button" class="vp-pill vp-pill--sm' + (state.musicPlaylistFilter === 'all' ? ' is-active' : '') + '" data-filter-type="music-playlist" data-filter-val="all">All ' + esc(state.musicLangTab.charAt(0).toUpperCase() + state.musicLangTab.slice(1)) + ' (' + visiblePlaylists.length + ')</button>' +
+            visiblePlaylists.map((pl) =>
+              '<button type="button" class="vp-pill vp-pill--sm' + (state.musicPlaylistFilter === pl.name ? ' is-active' : '') + '" data-filter-type="music-playlist" data-filter-val="' + esc(pl.name) + '">' + esc(pl.name) + ' (' + pl.count + ')</button>'
+            ).join('') +
+          '</div>'
+        : '';
+
+      const scopedAllLabel = state.musicLangTab === 'all'
+        ? 'All ' + visiblePlaylists.length + ' Playlists'
+        : 'All ' + visiblePlaylists.length + ' ' + state.musicLangTab.charAt(0).toUpperCase() + state.musicLangTab.slice(1) + ' Playlists';
+      const plSelectHtml = visiblePlaylists.length
         ? '<select id="vpMusicPlaylistSelect" class="vp-select" aria-label="Filter by playlist">' +
-            '<option value="all"' + (state.musicPlaylistFilter === 'all' ? ' selected' : '') + '>All ' + r2Playlists.length + ' Playlists</option>' +
-            r2Playlists.map((pl) =>
+            '<option value="all"' + (state.musicPlaylistFilter === 'all' ? ' selected' : '') + '>' + esc(scopedAllLabel) + '</option>' +
+            visiblePlaylists.map((pl) =>
               '<option value="' + esc(pl.name) + '"' + (state.musicPlaylistFilter === pl.name ? ' selected' : '') + '>' + esc(pl.name) + ' (' + pl.count + ')</option>'
             ).join('') +
           '</select>'
@@ -5392,6 +5547,8 @@
 
       return (
         '<div class="vp-music-toolbar">' +
+          musicLangTabsHtml +
+          playlistChipsHtml +
           '<div class="vp-filters" role="group" aria-label="Filter Music by latest, language, or playlist">' +
             pills.map(([k, lbl]) =>
               '<button type="button" class="vp-pill' + (state.musicFilter === k ? ' is-active' : '') + '" data-filter-type="music" data-filter-val="' + k + '">' + lbl + '</button>'
@@ -6161,10 +6318,29 @@
           state.allFilter = val;
           if (val !== 'podcasts') state.podcastShowFilter = 'all';
         }
+        else if (type === 'podcast-lang') {
+          state.podcastLangFilter = val;
+          state.podcastShowFilter = 'all';
+        }
         else if (type === 'podcast-show') state.podcastShowFilter = val;
         else if (type === 'med') state.medFilter = val;
+        else if (type === 'music-lang') {
+          state.musicLangTab = val;
+          state.musicPlaylistFilter = 'all';
+          if (state.musicFilter !== 'latest' && state.musicFilter !== 'all') {
+            state.musicFilter = 'latest';
+          }
+        }
+        else if (type === 'music-playlist') {
+          state.musicPlaylistFilter = val;
+          if (val !== 'all') state.musicFilter = 'latest';
+        }
         else if (type === 'music') {
           state.musicFilter = val;
+          if (val === 'lang:Tamil') state.musicLangTab = 'tamil';
+          else if (val === 'lang:English') state.musicLangTab = 'english';
+          else if (val === 'lang:Hindi' || val === 'lang:Soundtracks') state.musicLangTab = 'other';
+          else if (val === 'latest' || val === 'all') state.musicLangTab = 'all';
           if (val !== 'latest' && val !== 'all') state.musicPlaylistFilter = 'all';
         }
         else if (type === 'composer') {
