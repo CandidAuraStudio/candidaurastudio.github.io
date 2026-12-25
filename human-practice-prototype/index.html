@@ -421,6 +421,10 @@
 
     <div class="vp-player-center">
       <div class="vp-player-controls">
+        <button type="button" id="vpQueueBtnMobile" class="vp-ctrl-btn vp-ctrl-queue-mobile" aria-label="Open Up Next queue" aria-expanded="false" aria-controls="vpQueueDrawer" title="Up Next Queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/><path d="M17 15v6"/><path d="M14 18h6"/></svg>
+          <span id="vpQueueBadgeMobile" class="vp-queue-badge" hidden>0</span>
+        </button>
         <button type="button" id="vpBtnBack15" class="vp-ctrl-btn vp-ctrl-skip" aria-label="Skip back 15 seconds" title="Back 15s">-15s</button>
         <button type="button" id="vpBtnPrev" class="vp-ctrl-btn" aria-label="Previous track" title="Previous">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
@@ -442,6 +446,10 @@
     </div>
 
     <div class="vp-player-right">
+      <button type="button" id="vpQueueBtn" class="vp-save-btn vp-tool-btn vp-queue-toggle" aria-label="Open Up Next queue" aria-expanded="false" aria-controls="vpQueueDrawer" title="Up Next Queue">
+        <span>Queue</span>
+        <span id="vpQueueBadge" class="vp-queue-badge" hidden>0</span>
+      </button>
       <button type="button" id="vpLyricsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open lyrics and meaning" title="Tamil Lyrics &amp; Meaning">Lyrics</button>
       <button type="button" id="vpAudioToolsBtn" class="vp-save-btn vp-tool-btn" aria-label="Open EQ, Crossfade and Sleep Timer" title="EQ · Crossfade · Sleep">EQ</button>
       <button type="button" id="vpShareTrackBtn" class="vp-save-btn vp-tool-btn" aria-label="Copy share link for current item" title="Copy Link">Share</button>
@@ -566,6 +574,41 @@
         <button type="button" id="vpPinSaveBtn" class="vp-play-all-btn">Save Pin</button>
       </div>
     </div>
+  </div>
+
+  <!-- Playback Queue ("Up Next") Drawer -->
+  <div id="vpQueueDrawer" class="vp-drawer-backdrop vp-queue-backdrop" role="dialog" aria-modal="true" aria-labelledby="vpQueueDrawerTitle" hidden>
+    <div class="vp-drawer-panel vp-queue-panel">
+      <div class="vp-drawer-head vp-queue-head">
+        <div>
+          <span class="vp-queue-kicker">Playback Queue</span>
+          <h3 id="vpQueueDrawerTitle" class="vp-queue-title">Up Next</h3>
+          <small id="vpQueueSub" class="vp-queue-sub">Drag handle to reorder</small>
+        </div>
+        <div class="vp-queue-head-actions">
+          <button type="button" id="vpQueueClearBtn" class="vp-queue-clear-btn" hidden>Clear Queue</button>
+          <button type="button" id="vpQueueCloseBtn" class="vp-queue-close-btn" aria-label="Close queue drawer">&times;</button>
+        </div>
+      </div>
+
+      <div class="vp-queue-section">
+        <div class="vp-queue-section-label">Now Playing</div>
+        <div id="vpQueueNowPlaying" class="vp-queue-now-playing"></div>
+      </div>
+
+      <div class="vp-queue-section vp-queue-section--list">
+        <div class="vp-queue-section-head">
+          <span class="vp-queue-section-label">Up Next</span>
+          <span id="vpQueueCountLabel" class="vp-queue-count-label">0 tracks</span>
+        </div>
+        <div id="vpQueueList" class="vp-queue-list" role="list" aria-label="Up Next tracks"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-intrusive Queue Toast Notification Region -->
+  <div id="vpQueueToastRegion" class="vp-queue-toast-region" role="region" aria-label="Queue notifications">
+    <div id="vpQueueToast" class="vp-queue-toast" role="status" aria-live="polite" hidden></div>
   </div>
 
   <!-- Compact Mobile Bottom Nav -->
