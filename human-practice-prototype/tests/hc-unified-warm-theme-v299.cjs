@@ -90,12 +90,16 @@ assert.match(manifest, /"purpose":\s*"maskable"/);
 assert.equal(manifest.trim(), manifestJson.trim(), 'manifest.json and manifest.webmanifest must stay in sync');
 assert.ok(fs.existsSync(path.join(root, 'apple-touch-icon.png')), 'apple-touch-icon.png must exist');
 assert.ok(fs.existsSync(path.join(root, 'icon-maskable-512.png')), 'icon-maskable-512.png must exist');
-assert.match(html, /href="\.\/apple-touch-icon\.png\?v=376"/);
+const _hcSwText = require('fs').readFileSync(require('path').join(__dirname, '..', 'sw.js'), 'utf8');
+const _hcVerMatch = _hcSwText.match(/const APP_CACHE='heartclear-v(\d+)-vaultplay'/);
+assert.ok(_hcVerMatch, 'sw.js must define APP_CACHE=heartclear-vNNN-vaultplay');
+const _hcVer = _hcVerMatch[1];
+assert.ok(html.includes('href="./apple-touch-icon.png?v=' + _hcVer + '"'), 'apple-touch-icon must match v' + _hcVer);
 assert.match(html, /apple-mobile-web-app-title"\s+content="HeartClear"/);
 
 // 6. Consolidated runtime & Service Worker v358 auto-update contract (Background-Tab Auto-Next Fix)
-assert.match(html, /href="\.\/hc-app\.css\?v=376"/);
-assert.match(html, /src="\.\/hc-app\.js\?v=376"/);
+assert.ok(html.includes('href="./hc-app.css?v=' + _hcVer + '"'), 'hc-app.css must match v' + _hcVer);
+assert.ok(html.includes('src="./hc-app.js?v=' + _hcVer + '"'), 'hc-app.js must match v' + _hcVer);
 assert.match(html, /HC_CF_ANALYTICS_TOKEN/);
 assert.match(html, /vpShareTrackBtn/);
 assert.match(js, /HC_GRATITUDE_URL/);
@@ -146,24 +150,24 @@ assert.ok(Array.isArray(dailyNews.items) && dailyNews.items.length >= 1, 'news-l
 
 const shell = html.match(/navigator\.serviceWorker\.register\('\.\/sw\.js\?v=(\d+)',\s*\{\s*updateViaCache:\s*'none'\s*\}\)/);
 assert.ok(shell, 'Versioned service worker registration with updateViaCache: "none" must exist');
-assert.equal(shell[1], '376', 'App shell version must be 376');
+assert.equal(shell[1], _hcVer, 'App shell version must match sw.js v' + _hcVer);
 assert.match(html, /controllerchange/);
-assert.match(html, /HeartClear · HC v376/);
-assert.match(sw, /const APP_CACHE='heartclear-v376-vaultplay'/);
+assert.ok(html.includes('HeartClear · HC v' + _hcVer), 'Version label must match v' + _hcVer);
+assert.ok(sw.includes("const APP_CACHE='heartclear-v" + _hcVer + "-vaultplay'"), 'APP_CACHE must match v' + _hcVer);
 assert.match(sw, /const MEDIA_CACHE='heartclear-media-v1'/, 'Saved offline media cache must remain unchanged');
 assert.match(sw, /self\.skipWaiting\(\)/);
 assert.match(sw, /self\.clients\.claim\(\)/);
-assert.match(sw, /'\.\/hc-app\.css\?v=376'/);
-assert.match(sw, /'\.\/hc-app\.js\?v=376'/);
-assert.match(sw, /'\.\/hc-content-catalog\.json\?v=376'/);
-assert.match(sw, /'\.\/hc-r2-music-manifest\.json\?v=376'/);
-assert.match(sw, /'\.\/hc-reels-direct-sources-v1\.json\?v=376'/);
-assert.match(sw, /'\.\/reels-catalog\.json\?v=376'/);
-assert.match(sw, /'\.\/reels-sources\.json\?v=376'/);
-assert.match(sw, /'\.\/hc-scriptures-data\.json\?v=376'/);
-assert.match(sw, /'\.\/cinema-catalog\.json\?v=376'/);
-assert.match(sw, /'\.\/news-latest\.json\?v=376'/);
-assert.match(sw, /'\.\/news-sources\.json\?v=376'/);
+assert.ok(sw.includes("'./hc-app.css?v=" + _hcVer + "'"), 'sw.js must precache hc-app.css?v=' + _hcVer);
+assert.ok(sw.includes("'./hc-app.js?v=" + _hcVer + "'"), 'sw.js must precache hc-app.js?v=' + _hcVer);
+assert.ok(sw.includes("'./hc-content-catalog.json?v=" + _hcVer + "'"), 'sw.js must precache hc-content-catalog.json?v=' + _hcVer);
+assert.ok(sw.includes("'./hc-r2-music-manifest.json?v=" + _hcVer + "'"), 'sw.js must precache hc-r2-music-manifest.json?v=' + _hcVer);
+assert.ok(sw.includes("'./hc-reels-direct-sources-v1.json?v=" + _hcVer + "'"), 'sw.js must precache hc-reels-direct-sources-v1.json?v=' + _hcVer);
+assert.ok(sw.includes("'./reels-catalog.json?v=" + _hcVer + "'"), 'sw.js must precache reels-catalog.json?v=' + _hcVer);
+assert.ok(sw.includes("'./reels-sources.json?v=" + _hcVer + "'"), 'sw.js must precache reels-sources.json?v=' + _hcVer);
+assert.ok(sw.includes("'./hc-scriptures-data.json?v=" + _hcVer + "'"), 'sw.js must precache hc-scriptures-data.json?v=' + _hcVer);
+assert.ok(sw.includes("'./cinema-catalog.json?v=" + _hcVer + "'"), 'sw.js must precache cinema-catalog.json?v=' + _hcVer);
+assert.ok(sw.includes("'./news-latest.json?v=" + _hcVer + "'"), 'sw.js must precache news-latest.json?v=' + _hcVer);
+assert.ok(sw.includes("'./news-sources.json?v=" + _hcVer + "'"), 'sw.js must precache news-sources.json?v=' + _hcVer);
 
 // 6a-2. Zero-storage RSS Reels Hub catalog verification (balanced EN+TA, <=3 per channel, 0 blocked/diet, 0 MB R2)
 const reelsHub = JSON.parse(read('reels-catalog.json'));
@@ -276,7 +280,7 @@ assert.equal(scripturesData.quran.surahs.length, 114);
 assert.equal(scripturesData.bible.chapters.length, 50);
 assert.equal(scripturesData.gita.chapters.length, 18);
 assert.ok(scripturesData.gita.lessons.length >= 4);
-assert.match(sw, /'\.\/hc-thirukkural-data\.json\?v=376'/);
+assert.ok(sw.includes("'./hc-thirukkural-data.json?v=" + _hcVer + "'"), 'sw.js must precache hc-thirukkural-data.json?v=' + _hcVer);
 const thirukkuralData = JSON.parse(read('hc-thirukkural-data.json'));
 assert.equal(thirukkuralData.totalCouplets, 1330);
 assert.equal(thirukkuralData.totalChapters, 133);

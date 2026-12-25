@@ -18,7 +18,8 @@ assert.match(html, /class="hc-boot-screen"/, 'Boot splash element must exist');
 const firstHead = html.indexOf('</head>');
 const splash = html.indexOf('class="hc-boot-screen"');
 const loader = html.indexOf('id="hcBootSafety"');
-const finalStyle = html.indexOf('href="./hc-app.css?v=374"');
+const _hcFinalStyleMatch = html.match(/href="\.\/hc-app\.css\?v=\d+"/);
+const finalStyle = _hcFinalStyleMatch ? _hcFinalStyleMatch.index : -1;
 assert.ok(
   firstHead >= 0 && splash > firstHead && loader > splash && loader < splash + 1000 && finalStyle > splash,
   'Splash and boot safety must precede hc-app.css'
