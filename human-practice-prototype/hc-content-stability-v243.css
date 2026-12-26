@@ -264,3 +264,21 @@ body.hc-flow-enabled #sacredDetail.active #hcSacredDriveLibrary :is(button,summa
    min-width:55px!important;max-width:55px!important;font-size:12px!important;
  }
 }
+
+/* HC v395: Keep Morning hero card at natural height and scroll My Favourites */
+#home .vp-hero-split {
+  align-items: start;
+}
+#home .vp-hero-split > * {
+  align-self: start;
+}
+#home #vpDailyRoutine #routine-list {
+  max-height: 280px;
+  overflow-y: auto;
+}
+#home .vp-sidebar-ver,
+.vp-sidebar-ver {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
