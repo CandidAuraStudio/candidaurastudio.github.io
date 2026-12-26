@@ -2,23 +2,23 @@
   "version": 2,
   "generatedAt": "2026-12-23T19:59:25.140437Z",
   "r2PublicBase": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev",
-  "totalTracks": 827,
+  "totalTracks": 819,
   "languages": [
     {
       "name": "Tamil",
-      "count": 314
+      "count": 312
     },
     {
       "name": "Hindi",
-      "count": 129
+      "count": 127
     },
     {
       "name": "English",
-      "count": 137
+      "count": 134
     },
     {
       "name": "Soundtracks",
-      "count": 246
+      "count": 245
     },
     {
       "name": "Sanskrit",
@@ -164,28 +164,6 @@
         "15–35 · Trending Hindi (Arijit, Pritam & Indie)"
       ],
       "sourceUrl": "https://www.youtube.com/watch?v=3EJGAKPifNs"
-    },
-    {
-      "id": "r2-mus-23d14b47-ad6",
-      "trackId": "23d14b47-ad61-45f6-801d-45f326a02abd",
-      "title": "The Weeknd - Save Your Tears",
-      "artist": "The Weeknd",
-      "album": "Global Trending English Hits (2016–2026)",
-      "language": "English",
-      "composer": "",
-      "year": 2024,
-      "era": "2020s",
-      "mood": "Uplifting",
-      "createdAt": "2026-12-23T19:57:03.833110Z",
-      "duration": 215,
-      "durationLabel": "3:35",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/23d14b47-ad61-45f6-801d-45f326a02abd.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/23d14b47-ad61-45f6-801d-45f326a02abd.jpg",
-      "ageGroup": "15-35",
-      "playlists": [
-        "15–35 · Trending English Pop & Chill"
-      ],
-      "sourceUrl": "https://www.youtube.com/watch?v=d1ef6w2oVyg"
     },
     {
       "id": "r2-mus-9ca190cd-59c",
@@ -362,28 +340,6 @@
         "15–35 · Trending Hindi (Arijit, Pritam & Indie)"
       ],
       "sourceUrl": "https://www.youtube.com/watch?v=u2NAuswnTKs"
-    },
-    {
-      "id": "r2-mus-565437aa-319",
-      "trackId": "565437aa-3191-4069-9765-ef7e483c5f8e",
-      "title": "Raataan Lambiyan",
-      "artist": "Pritam",
-      "album": "Modern Bollywood & Indie (2016–2026)",
-      "language": "Hindi",
-      "composer": "Pritam",
-      "year": 2021,
-      "era": "2020s",
-      "mood": "",
-      "createdAt": "2026-12-23T18:08:51.350355Z",
-      "duration": 234,
-      "durationLabel": "3:54",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/565437aa-3191-4069-9765-ef7e483c5f8e.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/565437aa-3191-4069-9765-ef7e483c5f8e.jpg",
-      "ageGroup": "15-35",
-      "playlists": [
-        "15–35 · Trending Hindi (Arijit, Pritam & Indie)"
-      ],
-      "sourceUrl": "https://www.youtube.com/watch?v=orYf6VDtj_k"
     },
     {
       "id": "r2-mus-ce94c1b6-382",
@@ -782,50 +738,6 @@
       "sourceUrl": "https://www.youtube.com/watch?v=V1Pl8CzNzCw"
     },
     {
-      "id": "r2-mus-9fad7fd3-80c",
-      "trackId": "9fad7fd3-80c8-45a6-a7ae-191865200fe2",
-      "title": "Lady Gaga, Bruno Mars - Die With A Smile",
-      "artist": "Lady Gaga",
-      "album": "Global Trending English Hits (2016–2026)",
-      "language": "English",
-      "composer": "",
-      "year": 2025,
-      "era": "2020s",
-      "mood": "Uplifting",
-      "createdAt": "2026-12-23T17:55:39.273748Z",
-      "duration": 252,
-      "durationLabel": "4:12",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/9fad7fd3-80c8-45a6-a7ae-191865200fe2.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/9fad7fd3-80c8-45a6-a7ae-191865200fe2.jpg",
-      "ageGroup": "15-35",
-      "playlists": [
-        "15–35 · Trending English Pop & Chill"
-      ],
-      "sourceUrl": "https://www.youtube.com/watch?v=PfH7jq_uSCM"
-    },
-    {
-      "id": "r2-mus-aaa1f84e-0ed",
-      "trackId": "aaa1f84e-0edb-4d5a-a4fb-72268405e9ae",
-      "title": "Hozier - Too Sweet",
-      "artist": "Hozier",
-      "album": "Global Trending English Hits (2016–2026)",
-      "language": "English",
-      "composer": "",
-      "year": 2024,
-      "era": "2020s",
-      "mood": "Uplifting",
-      "createdAt": "2026-12-23T17:55:39.273748Z",
-      "duration": 248,
-      "durationLabel": "4:08",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/aaa1f84e-0edb-4d5a-a4fb-72268405e9ae.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/aaa1f84e-0edb-4d5a-a4fb-72268405e9ae.jpg",
-      "ageGroup": "15-35",
-      "playlists": [
-        "15–35 · Trending English Pop & Chill"
-      ],
-      "sourceUrl": "https://www.youtube.com/watch?v=NTpbbQUBbuo"
-    },
-    {
       "id": "r2-mus-35993d06-ba6",
       "trackId": "35993d06-ba63-4308-b6de-a8001ba9fc9c",
       "title": "Harry Styles - As It Was",
@@ -1217,7 +1129,8 @@
       "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/008f9982-49b8-4c6d-a9fe-584cc0d58c05.jpg",
       "ageGroup": "35-60",
       "playlists": [
-        "35–60 · 90s–2000s Tamil Evergreen"
+        "35–60 · 90s–2000s Tamil Evergreen",
+        "AR Rahman Tamil Hits 1992~2026"
       ],
       "sourceUrl": "https://www.youtube.com/watch?v=mn5GRRTAgtE"
     },
@@ -1393,7 +1306,8 @@
       "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/b647243b-43fe-4ad9-97d7-0a4d2970113d.jpg",
       "ageGroup": "35-60",
       "playlists": [
-        "35–60 · 90s–2000s Tamil Evergreen"
+        "35–60 · 90s–2000s Tamil Evergreen",
+        "AR Rahman Tamil Hits 1992~2026"
       ],
       "sourceUrl": "https://www.youtube.com/watch?v=4mfHT0YYLEo"
     },
@@ -5589,7 +5503,8 @@
       "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/f55ed9ed-6c7c-4c0e-8308-8539918828c7.m4a",
       "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/f55ed9ed-6c7c-4c0e-8308-8539918828c7.jpg",
       "playlists": [
-        "The Odyssey 2026 Soundtrack"
+        "The Odyssey 2026 Soundtrack",
+        "Hans Zimmer Radio"
       ],
       "composer": "",
       "era": "2020s",
@@ -10033,27 +9948,6 @@
       "tasteTag": "family-favorites"
     },
     {
-      "id": "r2-mus-ba5aa3cc-8f2",
-      "trackId": "ba5aa3cc-8f2b-4e5b-97ed-3a0856e5f10e",
-      "title": "Barsaat",
-      "artist": "Banjaare, Roni",
-      "album": "Barsaat",
-      "language": "Hindi",
-      "createdAt": "2026-12-20T16:12:03.737Z",
-      "duration": 185,
-      "durationLabel": "3:05",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/ba5aa3cc-8f2b-4e5b-97ed-3a0856e5f10e.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/ba5aa3cc-8f2b-4e5b-97ed-3a0856e5f10e.jpg",
-      "playlists": [
-        "Liked Songs"
-      ],
-      "composer": "",
-      "era": "2020s",
-      "mood": "",
-      "year": 2026,
-      "tasteTag": "family-favorites"
-    },
-    {
       "id": "r2-mus-22c3c697-130",
       "trackId": "22c3c697-130e-4e11-bfe7-c64ff663a9e6",
       "title": "Soar (Main Title Theme from 'Masters of the Air')",
@@ -10276,27 +10170,6 @@
       "era": "2010s",
       "mood": "Uplifting",
       "year": 2011
-    },
-    {
-      "id": "r2-mus-dade013b-c80",
-      "trackId": "dade013b-c80f-42d2-8b60-167438f3adf8",
-      "title": "The Odyssey Trailer Music - Epic Version",
-      "artist": "PianoPrinceOfAnime",
-      "album": "The Odyssey Trailer Music - Epic Version",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:03.533Z",
-      "duration": 138,
-      "durationLabel": "2:18",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/dade013b-c80f-42d2-8b60-167438f3adf8.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/dade013b-c80f-42d2-8b60-167438f3adf8.jpg",
-      "playlists": [
-        "The Odyssey 2026 Soundtrack",
-        "Hans Zimmer Radio"
-      ],
-      "composer": "Hans Zimmer",
-      "era": "2020s",
-      "mood": "Uplifting",
-      "year": 2025
     },
     {
       "id": "r2-mus-7ada519e-dcf",
@@ -16281,26 +16154,6 @@
       "year": 1998
     },
     {
-      "id": "r2-mus-508143d8-74c",
-      "trackId": "508143d8-74ce-49aa-8c4b-39622b026d1b",
-      "title": "Pachai Nirame",
-      "artist": "Hariharan, Clinton Cerejo",
-      "album": "Alaipayuthey",
-      "language": "Tamil",
-      "createdAt": "2026-12-20T16:11:54.280Z",
-      "duration": 359,
-      "durationLabel": "5:59",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/508143d8-74ce-49aa-8c4b-39622b026d1b.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/508143d8-74ce-49aa-8c4b-39622b026d1b.jpg",
-      "playlists": [
-        "AR Rahman Tamil Hits 1992~2026"
-      ],
-      "composer": "A.R. Rahman",
-      "era": "2000s",
-      "mood": "Melody",
-      "year": 2000
-    },
-    {
       "id": "r2-mus-4661ab88-670",
       "trackId": "4661ab88-670e-46a9-a760-8050d00d1fa0",
       "title": "Vennilave Vennilave Vinnai",
@@ -16822,26 +16675,6 @@
       "era": "2010s",
       "mood": "Melody",
       "year": 2010
-    },
-    {
-      "id": "r2-mus-c24df395-f46",
-      "trackId": "c24df395-f46e-4e6a-b384-b91f1e0ce8fd",
-      "title": "Newyork Nagaram",
-      "artist": "A.R. Rahman, Vaali",
-      "album": "Sillunu Oru Kadhal (Original Motion Picture Soundtrack)",
-      "language": "Tamil",
-      "createdAt": "2026-12-20T16:11:53.838Z",
-      "duration": 382,
-      "durationLabel": "6:22",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/c24df395-f46e-4e6a-b384-b91f1e0ce8fd.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/c24df395-f46e-4e6a-b384-b91f1e0ce8fd.jpg",
-      "playlists": [
-        "AR Rahman Tamil Hits 1992~2026"
-      ],
-      "composer": "A.R. Rahman",
-      "era": "2000s",
-      "mood": "Melody",
-      "year": 2006
     },
     {
       "id": "r2-mus-8fd8aaf1-282",
