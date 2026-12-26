@@ -2545,8 +2545,8 @@
       }
     }
     list.push(
-      { src: absUrl('./icon-192.png?v=388'), sizes: '192x192', type: 'image/png' },
-      { src: absUrl('./icon-512.png?v=388'), sizes: '512x512', type: 'image/png' }
+      { src: absUrl('./icon-192.png?v=389'), sizes: '192x192', type: 'image/png' },
+      { src: absUrl('./icon-512.png?v=389'), sizes: '512x512', type: 'image/png' }
     );
     return list;
   }
