@@ -1,11 +1,25 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-25T21:45:03.414077Z",
+  "updatedAt": "2026-12-26T09:38:53.890465Z",
   "tabs": [
     {
       "id": "sl-ta",
       "label": "Sri Lanka தமிழ்",
       "videos": [
+        {
+          "id": "news-aOhXoqnxUAo",
+          "mode": "video",
+          "videoId": "aOhXoqnxUAo",
+          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+          "channelName": "Shakthi TV · News 1st Tamil",
+          "title": "News 1st: Prime Time Tamil News - 10.00 PM | (25-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/aOhXoqnxUAo?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=aOhXoqnxUAo",
+          "thumbnail": "https://i.ytimg.com/vi/aOhXoqnxUAo/hqdefault.jpg",
+          "publishedAt": "2026-12-26T05:26:10+00:00"
+        },
         {
           "id": "news-QW_G7fXD4pQ",
           "mode": "video",
@@ -19,20 +33,6 @@
           "watchUrl": "https://www.youtube.com/watch?v=QW_G7fXD4pQ",
           "thumbnail": "https://i.ytimg.com/vi/QW_G7fXD4pQ/hqdefault.jpg",
           "publishedAt": "2026-12-25T19:57:38+00:00"
-        },
-        {
-          "id": "news-aOhXoqnxUAo",
-          "mode": "video",
-          "videoId": "aOhXoqnxUAo",
-          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-          "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "News 1st: Prime Time Tamil News - 10.00 PM | (25-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/aOhXoqnxUAo?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=aOhXoqnxUAo",
-          "thumbnail": "https://i.ytimg.com/vi/aOhXoqnxUAo/hqdefault.jpg",
-          "publishedAt": "2026-12-25T16:12:12+00:00"
         },
         {
           "id": "news-q-oo9_48k5c",
@@ -49,62 +49,62 @@
           "publishedAt": "2026-12-25T15:10:10+00:00"
         },
         {
-          "id": "news-cWWE7tR1fuU",
+          "id": "news-2qGSeXEw3Pc",
           "mode": "video",
-          "videoId": "cWWE7tR1fuU",
+          "videoId": "2qGSeXEw3Pc",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "TOP TEN NEWS",
+          "title": "நியூஸ்பெஸ்ட் 'வின்டர் பியஸ்டா',  இரண்டாவது நாளாகவும் இன்றும் நுவரெலியாவில்...",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/cWWE7tR1fuU?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=cWWE7tR1fuU",
-          "thumbnail": "https://i.ytimg.com/vi/cWWE7tR1fuU/hqdefault.jpg",
-          "publishedAt": "2026-12-25T20:30:07+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/2qGSeXEw3Pc?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=2qGSeXEw3Pc",
+          "thumbnail": "https://i.ytimg.com/vi/2qGSeXEw3Pc/hqdefault.jpg",
+          "publishedAt": "2026-12-26T09:22:16+00:00"
         }
       ],
       "headlines": [
         {
-          "title": "கோவை பெண் ஐ.டி. ஊழியர் கொலை வழக்கு: சந்தேக நபர் கோவாவில் இருந்ததை கண்டுபிடித்து கைது செய்தது எப்படி? காவல்துறை தகவல்",
+          "title": "சிங்கப்பூர் துப்பாக்கிச் சூட்டில் உயிரிழந்த தமிழர் யார்? அவரது குடும்பத்தினர் கூறுவது என்ன?",
           "source": "BBC தமிழ்",
-          "summary": "கோவையில் தலை துண்டிக்கப்பட்ட இளம்பெண்ணின் உடல் மீட்கப்பட்டுள்ள நிலையில், சந்தேகிக்கப்படும் இளைஞர் கோவாவில் கைது செய்யப்பட்டுள்ளார். இதனை அம்மாநில க…",
-          "url": "https://www.bbc.com/tamil/articles/cq077g95vmdjo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-25T17:02:28Z"
+          "summary": "சிங்கப்பூரில், டிசம்பர் 23ஆம் தேதி பல வாகனங்கள் மீது மோதியபடி ஒரு தனியார் பேருந்தை ஓட்டிச் சென்ற நபர் சிங்கப்பூர் காவல்துறையால் சுட்டுக் கொல்லப்பட்…",
+          "url": "https://www.bbc.com/tamil/articles/credd863vew3o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-26T08:21:40Z"
         },
         {
-          "title": "கோவை இளம்பெண் கொலை: துண்டிக்கப்பட்ட தலை கிடைக்காவிட்டால் என்ன நடக்கும்? அதிகம் பேசப்பட்ட 3 வழக்குகள்",
+          "title": "நாகப்பட்டினம் சுனாமி குடியிருப்புகளில் இடிந்து விழும் நிலையில் 150 வீடுகள் - அச்சத்தில் வாழும் மக்கள்",
           "source": "BBC தமிழ்",
-          "summary": "\"உடலின் அடையாளமாக தலை உள்ளது. அது கிடைக்காவிட்டால் பிரேதப் பரிசோதனையில் முழுமையான அறிக்கை தயாராகிவிட்டதாகக் கூற முடியாது. கைரேகை போன்றவற்றை வைத்து…",
-          "url": "https://www.bbc.com/tamil/articles/cw8rrjd1vj6vo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-25T15:04:37Z"
+          "summary": "நாகப்பட்டினம் அருகே சுனாமியால் பாதிக்கப்பட்டவர்களுக்குக் கட்டப்பட்ட வீட்டின் மேற்கூரை பெயர்ந்து விழுந்ததில் ஒன்றரை வயது குழந்தை உயிரிழந்தது. அம்பேத…",
+          "url": "https://www.bbc.com/tamil/articles/cw0kk44p7jldo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-26T04:37:26Z"
         },
         {
-          "title": "ரஃபேலுக்கு நிகராகுமா? வங்கதேசம் சீனாவிடம் போர் விமானங்களை வாங்குவதால் இந்தியாவுக்கு புதிய சவால்",
+          "title": "உடலில் சோடியம் குறைந்தால் என்ன நடக்கும்? அறிகுறிகள் என்ன? அதிக தண்ணீர் குடிப்பதால் ஏற்படும் பாதிப்புகள்",
           "source": "BBC தமிழ்",
-          "summary": "வங்கதேசமும் சீனாவும் வியாழக்கிழமை ஜே-10சிஇ போர் விமானங்களைக் கொள்முதல் செய்வதற்கான ஒப்பந்தத்தில் கையெழுத்திட்டதாக, வங்கதேச ஆயுதப் படைகளின் மக்கள் த…",
-          "url": "https://www.bbc.com/tamil/articles/c8622l2l7kxro?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-25T16:12:48Z"
+          "summary": "உடலில் சோடியம் குறைவதற்கும் அதிகரிப்பதற்கும் என்ன காரணங்கள்? அதன் அறிகுறிகள், ஆபத்துகள் மற்றும் சிகிச்சை முறைகள் என்ன?",
+          "url": "https://www.bbc.com/tamil/articles/ck4ggz99ny80o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-26T06:02:49Z"
         },
         {
-          "title": "'நண்பரின் அறையில் தூங்கியவர் கைது'- சௌதியில் இந்தியருக்கு மரண தண்டனை ஏன்?",
+          "title": "2026இல் நிகழ்ந்த மிக முக்கியமான 7 அறிவியல் கண்டுபிடிப்புகள்",
           "source": "BBC தமிழ்",
-          "summary": "\"ஆரம்பத்தில் நரிந்தரின் நண்பர் ஒருவர் எங்களைத் தொலைபேசியில் அழைத்தார். அவர் தங்கியிருந்த கட்டடத்தில் காவல்துறையினர் சோதனை நடத்தி, அங்கு வசித்த அனைவ…",
-          "url": "https://www.bbc.com/tamil/articles/crvggwgy43qjo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-25T12:27:39Z"
+          "summary": "சிறிய துகள்கள் முதல் புதிய உயிரினங்கள் வரை, 2026ஆம் ஆண்டு கொண்டாடத்தக்க பல அறிவியல் கண்டுபிடிப்புகளை நமக்கு வழங்கியுள்ளது. அதில் மிகவும் முக்கியமான…",
+          "url": "https://www.bbc.com/tamil/articles/cwr775pp175xo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-26T07:57:45Z"
         },
         {
-          "title": "சச்சின் சாதனையை நெருங்கும் இங்கிலாந்து வீரர் - எப்போது முறியடிக்கக் கூடும்?",
+          "title": "இந்துவாக பிறந்து இஸ்லாமியராக 'ஆங்கிலேயரை எதிர்த்து சொந்த நாட்டுக்காக போராடிய' மருதநாயகம்",
           "source": "BBC தமிழ்",
-          "summary": "ஜோகன்னஸ்பர்க்கில் ஆட்டமிழக்காமல் 148 ரன்கள் எடுத்த ஜோ ரூட், சமீபகாலமாக ரன்கள் குவிக்கத் தடுமாறி வந்தார். இந்நிலையில், டெஸ்ட் கிரிக்கெட்டில் அதிக ரன…",
-          "url": "https://www.bbc.com/tamil/articles/cm0rrnwv5xg5o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-25T11:04:04Z"
+          "summary": "யூசுப் கான், இன்றைய ராமநாதபுரம் மாவட்டம் பரமக்குடி தாலுகாவில் உள்ள பனையூரில், வேளாளர் சமூகத்தைச் சேர்ந்த ஒரு விவசாயக் குடும்பத்தில் பிறந்தார். பெற்…",
+          "url": "https://www.bbc.com/tamil/articles/cqe990jn7mego?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-26T02:53:30Z"
         },
         {
-          "title": "அரிசிமலை காணி பிரச்னை: இலங்கையில் பௌத்த பிக்கு - முஸ்லிம் இடையே என்ன நடந்தது?",
+          "title": "'பத்தா, டோரதி, தாய்க்கிழவி…' – 2026ஆம் ஆண்டு தமிழ்த் திரையுலகம் புதிய மாற்றத்தைக் கண்டுள்ளதா?",
           "source": "BBC தமிழ்",
-          "summary": "திருகோணமலை - புல்மோட்டை - அரிசிமலை பகுதியிலுள்ள காணியொன்று தொடர்பில் பௌத்த பிக்கு (பௌத்த மத குரு) ஒருவருக்கும், முஸ்லிம் தரப்பினருக்கும் இடையில் எழ…",
-          "url": "https://www.bbc.com/tamil/articles/cxj00j12n5pmo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-25T10:38:51Z"
+          "summary": "2026ஆம் ஆண்டு வெளியான சில தமிழ்த் திரைப்படங்கள், வழக்கமான கதாநாயக பிம்பங்கள், பெண்களின் சித்தரிப்பு மற்றும் கதை சொல்லும் முறைகளில் புதிய மாற்றங்களை…",
+          "url": "https://www.bbc.com/tamil/articles/cx62237gl4jro?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-26T01:35:41Z"
         }
       ]
     },
@@ -124,93 +124,51 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/W-kWktLPsdI?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=W-kWktLPsdI",
           "thumbnail": "https://i.ytimg.com/vi/W-kWktLPsdI/hqdefault.jpg",
-          "publishedAt": "2026-12-25T15:29:53+00:00"
-        },
-        {
-          "id": "news-KND8e3nF0N0",
-          "mode": "video",
-          "videoId": "KND8e3nF0N0",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "Ada Derana First At 9.00 - English News 25.12.2026 | Ada Derana",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/KND8e3nF0N0?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=KND8e3nF0N0",
-          "thumbnail": "https://i.ytimg.com/vi/KND8e3nF0N0/hqdefault.jpg",
-          "publishedAt": "2026-12-25T17:19:46+00:00"
-        },
-        {
-          "id": "news-NQi94f9lAAw",
-          "mode": "video",
-          "videoId": "NQi94f9lAAw",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "Christmas celebrations from across the world Religious services and festivities take centre stage",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/NQi94f9lAAw?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=NQi94f9lAAw",
-          "thumbnail": "https://i.ytimg.com/vi/NQi94f9lAAw/hqdefault.jpg",
-          "publishedAt": "2026-12-25T16:22:14+00:00"
-        },
-        {
-          "id": "news-bSmdOYJrpAY",
-          "mode": "video",
-          "videoId": "bSmdOYJrpAY",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "Adverse weather delayed shipments and distribution  - Litro Chairman speaks out on gas shortage",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/bSmdOYJrpAY?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=bSmdOYJrpAY",
-          "thumbnail": "https://i.ytimg.com/vi/bSmdOYJrpAY/hqdefault.jpg",
-          "publishedAt": "2026-12-25T16:09:20+00:00"
+          "publishedAt": "2026-12-26T04:14:22+00:00"
         }
       ],
       "headlines": [
         {
-          "title": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka - Mongabay",
-          "source": "Sri Lanka News",
-          "summary": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka Mongabay",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPc3RtcEktNG9SSV9BSGNibXFNRkRXNU5UcE13NFRRQ0V3bWRDR3J3YVRRYkNjM005UW9feWNUZWJwajJpdkY2TndobkhqLTdfb0NMMkZKVGNPTDF2anZKYnFmbktEbklfQ1N2TE5VS0QzZzN5SEhsQWJJcVVjZWxQM045ZnJzNnlYRlRQc3pLd21QaXQwdWVxVTlTX0lCR0VXMS1rdldjSDFMOTllVEE1NE41TjFpVlFuM1dGbWt6TXrSAcYBQVVfeXFMTXlhZl81QjFueVdHR3dIbVg3ZkduY1BNbXBIazFJMktUREJrd1hWWTY5aDFVUTBQLVRpSElhamtuUjMxZEZDZ0JMT1lwOHhfYWR5NmZpMXNBeEJQdG1QaWNIVFBGR01qR2lfRzhONU1KVHBoX05Xc0phdDc4S1NfQWNKX2VtYml4cUpEVTVmTnJMV1YtY0stdEN4OEV2elh6RTZCV1AyVERicXhIejZteHl5UXNQUXd6YVAwbkRsaHd0NFo3anJB?oc=5",
-          "publishedAt": "2026-12-24T22:59:15Z"
+          "title": "Sri Lanka records over 2.3 million tourist arrivals in 2026",
+          "source": "Ada Derana",
+          "summary": "",
+          "url": "https://adaderana.lk/news/253915",
+          "publishedAt": "2026-12-26T09:10:52Z"
         },
         {
-          "title": "India beat Sri Lanka by 30 runs - India vs Sri Lanka 2nd T20I Match Summary, Report | ESPN.com - ESPN",
-          "source": "Sri Lanka News",
-          "summary": "India beat Sri Lanka by 30 runs - India vs Sri Lanka 2nd T20I Match Summary, Report | ESPN.com ESPN",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQanplaGJOZGt6dXRSenBmbkFuYXdvMVU4Y3ZOX0NTSTF6WXhIM2ZVUEZGeTVwN28wc3FQOVFDLWV3REwzcGUyanlTQWhicnZ3eXJrNzJuY0tvVGxiMGJzUWlTbGJfS3h4M1N2Yzh5Ykk3YjZEZ3FXejRZZ2kxZlFITUdHdTRleFk1c2EyZXZ6RGhNUQ?oc=5",
-          "publishedAt": "2026-11-01T15:41:19Z"
+          "title": "NBRI issues landslide early warning for several areas",
+          "source": "Ada Derana",
+          "summary": "",
+          "url": "https://adaderana.lk/news/253914",
+          "publishedAt": "2026-12-26T08:43:36Z"
         },
         {
-          "title": "'Has been in and out for a long time': Mohammed Siraj should get a chance in last T20I against Sri Lanka, says Ajit Agarkar - Yahoo Sports",
-          "source": "Sri Lanka News",
-          "summary": "'Has been in and out for a long time': Mohammed Siraj should get a chance in last T20I against Sri Lanka, says Ajit Agarkar Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOSVlqWkxWLVRXZk9xUlhLb3Z2VUpFTklSd0kwQ29FeUpfTnhsUF9NQ21PN2hHYXBfdzNVaHNsZE4ybWNUNFR0SVFrOXBOZkkzODM0U3BTYWloR2o5SHVJblp0Z3JTWWJIajQ1clpZZ1BRaEc5Vml0MkhFdXVId3lwSDNnVmg1dmJZQmNwNnRXbUlfZw?oc=5",
-          "publishedAt": "2026-12-25T16:01:00Z"
+          "title": "Advisory issued for severe lightning",
+          "source": "Ada Derana",
+          "summary": "",
+          "url": "https://adaderana.lk/news/253913",
+          "publishedAt": "2026-12-26T07:48:15Z"
         },
         {
-          "title": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 - Al Jazeera",
-          "source": "Sri Lanka News",
-          "summary": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 Al Jazeera",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzhMR2lkczJqLTVlNWU4cXp1akZ2MTdIT2p1MU9rdzNqOW9MU0xYOWJDclB5eXdJbnZ4ekhfS0JfV250ZmJFWnNPWFF6TmQ0NVc4UjhCT3I0VkhpLUNtZnpEaUlvZTBXakdNS1B3MG40OG0zRFROcF84Mk84ZkZjTHIyRktvc2pXaS0tVVVxc2pzZkFkRjg4U3hmc3ppdmvSAaQBQVVfeXFMTXZwU2FWMlJvLXhHRndDNERYNVVabmFoY0dGYWVrVC1TamNYc1VlRUVtODZCaGgyOG9ldFc5czVYYWRNZjh3MFFVdjZKbDUxU19jNGppZHlic3BCNlVkMC11amdteFlJYVI1Nko3ZklpRENkck53NzgzVXZQVWtDZHJaWkVSQnZmNWV6OWh2ZTlrMjZIQUJWbERZRnZ2WFZuNEx4Ymg?oc=5",
-          "publishedAt": "2026-12-24T18:04:39Z"
+          "title": "At least 14 elderly killed in retirement home fire in southern Brazil",
+          "source": "Ada Derana",
+          "summary": "",
+          "url": "https://adaderana.lk/news/253911",
+          "publishedAt": "2026-12-26T07:42:49Z"
         },
         {
-          "title": "Sri Lanka to crack down on visa overstays, illegal tourism business - Reuters",
-          "source": "Sri Lanka News",
-          "summary": "Sri Lanka to crack down on visa overstays, illegal tourism business Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONkJyNmNjQndWWjZEZDRkLTVqOVZyRUVhTzNVUDdRYm5OOUQ5X1VaOTJnYlo2RlhSM19MeUhnZ25XdGs1aUFGTWdwanZtQmtrZlFWMmw0a3JRQy1MNVVRYzNscFdLbGlraGpzc0lKSlYyLWdPOWgzdHgzVGgyQzBlRkF5dHdtVVJKWktuMXN2NVlwVjRVTFJpaS1kYURUNzJJWTNwU0c1NVNWQVNJd18yTkktaGJjUQ?oc=5",
-          "publishedAt": "2026-12-22T12:34:09Z"
+          "title": "Navy personnel rescue elephant from drowning in Kirinda",
+          "source": "Ada Derana",
+          "summary": "",
+          "url": "https://adaderana.lk/news/253910",
+          "publishedAt": "2026-12-26T06:13:21Z"
         },
         {
-          "title": "19 Iranian Tankers Still Lying Empty off Sri Lanka - The Maritime Executive",
-          "source": "Sri Lanka News",
-          "summary": "19 Iranian Tankers Still Lying Empty off Sri Lanka The Maritime Executive",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMWJGckNvS3FBaUwzYlVJT3dzMTA1S1dUQkxpbW5wVjNZSXZzVTk4eC1FbTR3TXFLeUI3Z3FIbzIyUDdtb2Rkcl9IT1NyRGdJS3BPM2FhbUxIVjBLRHh2c0lhNzBMMUtKdVhHT1ZVbmRGbklFek12bFRDOHdPaFdsd3Q5RW9tU1NMNG9HUVhKMm5iSzQ?oc=5",
-          "publishedAt": "2026-12-23T17:03:37Z"
+          "title": "Cedric Doumbe hands Jake Paul another devastating knockout loss",
+          "source": "Ada Derana",
+          "summary": "",
+          "url": "https://adaderana.lk/news/253885",
+          "publishedAt": "2026-12-25T06:23:02Z"
         }
       ]
     },
@@ -229,7 +187,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/LuKwFajn37U?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=LuKwFajn37U",
           "thumbnail": "https://i.ytimg.com/vi/LuKwFajn37U/hqdefault.jpg",
-          "publishedAt": "2026-12-25T21:45:02.537342Z"
+          "publishedAt": "2026-12-26T09:38:53.499438Z"
         },
         {
           "id": "live-HvZt-nh9sGg",
@@ -242,7 +200,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/HvZt-nh9sGg?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
           "thumbnail": "https://i.ytimg.com/vi/HvZt-nh9sGg/hqdefault.jpg",
-          "publishedAt": "2026-12-25T21:45:02.628061Z"
+          "publishedAt": "2026-12-26T09:38:53.538833Z"
         },
         {
           "id": "live-gCNeDWCI0vo",
@@ -255,7 +213,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/gCNeDWCI0vo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
           "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hqdefault.jpg",
-          "publishedAt": "2026-12-25T21:45:02.703684Z"
+          "publishedAt": "2026-12-26T09:38:53.578615Z"
         },
         {
           "id": "live-pykpO5kQJ98",
@@ -268,16 +226,23 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/pykpO5kQJ98?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=pykpO5kQJ98",
           "thumbnail": "https://i.ytimg.com/vi/pykpO5kQJ98/hqdefault.jpg",
-          "publishedAt": "2026-12-25T21:45:02.770734Z"
+          "publishedAt": "2026-12-26T09:38:53.630836Z"
         }
       ],
       "headlines": [
         {
-          "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+          "title": "Russia resumes strikes across Ukraine after ceasefire ends",
           "source": "BBC World",
-          "summary": "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
+          "summary": "One person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odessa.",
           "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-25T21:14:34Z"
+          "publishedAt": "2026-12-26T09:35:19Z"
+        },
+        {
+          "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+          "source": "BBC World",
+          "summary": "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations.",
+          "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-26T08:34:20Z"
         },
         {
           "title": "China warns of global economic chaos over US chip law",
@@ -294,30 +259,37 @@
           "publishedAt": "2026-12-25T21:15:05Z"
         },
         {
-          "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
-          "source": "BBC World",
-          "summary": "The pontiff spoke of the darkness of ongoing conflicts, as well as that experienced by the lonely and the homeless.",
-          "url": "https://www.bbc.co.uk/news/articles/crp331wp7gnlo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-25T16:09:00Z"
-        },
-        {
-          "title": "Demand for cash jumps in Canada after cyber-attack warning",
-          "source": "BBC World",
-          "summary": "Some Canadians have reported problems withdrawing cash after Ottawa advised residents to keep some on hand in case a cyber-attack or digital outage…",
-          "url": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-24T19:16:27Z"
-        },
-        {
           "title": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
           "source": "BBC World",
           "summary": "Police say Mpisane, a fitness influencer and reality TV star, had been stabbed.",
           "url": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
           "publishedAt": "2026-12-25T19:26:38Z"
+        },
+        {
+          "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+          "source": "BBC World",
+          "summary": "Sheikh Hasina insists she will return, in spite of being sentenced to death after she was found guilty of crimes against humanity.",
+          "url": "https://www.bbc.co.uk/news/articles/cqj33m7vg8exo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-25T00:22:28Z"
         }
       ]
     }
   ],
   "items": [
+    {
+      "id": "news-aOhXoqnxUAo",
+      "mode": "video",
+      "videoId": "aOhXoqnxUAo",
+      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+      "channelName": "Shakthi TV · News 1st Tamil",
+      "title": "News 1st: Prime Time Tamil News - 10.00 PM | (25-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/aOhXoqnxUAo?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=aOhXoqnxUAo",
+      "thumbnail": "https://i.ytimg.com/vi/aOhXoqnxUAo/hqdefault.jpg",
+      "publishedAt": "2026-12-26T05:26:10+00:00"
+    },
     {
       "id": "news-QW_G7fXD4pQ",
       "mode": "video",
@@ -331,20 +303,6 @@
       "watchUrl": "https://www.youtube.com/watch?v=QW_G7fXD4pQ",
       "thumbnail": "https://i.ytimg.com/vi/QW_G7fXD4pQ/hqdefault.jpg",
       "publishedAt": "2026-12-25T19:57:38+00:00"
-    },
-    {
-      "id": "news-aOhXoqnxUAo",
-      "mode": "video",
-      "videoId": "aOhXoqnxUAo",
-      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-      "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "News 1st: Prime Time Tamil News - 10.00 PM | (25-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
-      "label": "Prime Bulletin",
-      "isMain": true,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/aOhXoqnxUAo?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=aOhXoqnxUAo",
-      "thumbnail": "https://i.ytimg.com/vi/aOhXoqnxUAo/hqdefault.jpg",
-      "publishedAt": "2026-12-25T16:12:12+00:00"
     },
     {
       "id": "news-q-oo9_48k5c",
@@ -361,18 +319,18 @@
       "publishedAt": "2026-12-25T15:10:10+00:00"
     },
     {
-      "id": "news-cWWE7tR1fuU",
+      "id": "news-2qGSeXEw3Pc",
       "mode": "video",
-      "videoId": "cWWE7tR1fuU",
+      "videoId": "2qGSeXEw3Pc",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "TOP TEN NEWS",
+      "title": "நியூஸ்பெஸ்ட் 'வின்டர் பியஸ்டா',  இரண்டாவது நாளாகவும் இன்றும் நுவரெலியாவில்...",
       "label": "Latest Update",
       "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/cWWE7tR1fuU?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=cWWE7tR1fuU",
-      "thumbnail": "https://i.ytimg.com/vi/cWWE7tR1fuU/hqdefault.jpg",
-      "publishedAt": "2026-12-25T20:30:07+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/2qGSeXEw3Pc?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=2qGSeXEw3Pc",
+      "thumbnail": "https://i.ytimg.com/vi/2qGSeXEw3Pc/hqdefault.jpg",
+      "publishedAt": "2026-12-26T09:22:16+00:00"
     }
   ]
 }
