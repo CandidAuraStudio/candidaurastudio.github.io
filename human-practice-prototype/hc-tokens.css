@@ -38,3 +38,31 @@ i.ph {
   vertical-align: middle;
   line-height: 1;
 }
+
+.hc-thumb-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  flex: 0 0 36px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.82);
+}
+.hc-thumb-fallback--meditation {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.28);
+  color: #fbbf24;
+}
+.hc-thumb-fallback--music {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(129, 140, 248, 0.28);
+  color: #a5b4fc;
+}
+.hc-thumb-ico {
+  width: 16px;
+  height: 16px;
+  display: block;
+}

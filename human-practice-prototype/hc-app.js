@@ -1,3 +1,40 @@
+
+const HC_ICON_MEDITATION = '<svg class="hc-thumb-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c2.2 2.4 2.2 5.2 0 7.6-2.2-2.4-2.2-5.2 0-7.6Z"/><path d="M4 15.5c2.7 0 5-.9 8-3.5 3 2.6 5.3 3.5 8 3.5"/><path d="M6.5 19c2 .5 3.8.3 5.5-.6 1.7.9 3.5 1.1 5.5.6"/></svg>';
+const HC_ICON_HEADPHONES = '<svg class="hc-thumb-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0v6a2 2 0 0 1-2 2h-1v-7h3"/><path d="M4 13v6a2 2 0 0 0 2 2h1v-7H4Z"/></svg>';
+
+function hcFallbackKind(item = {}) {
+  const hay = `${item.section || ""} ${item.view || ""} ${item.category || ""} ${item.tag || ""} ${item.title || ""} ${item.subtitle || ""}`.toLowerCase();
+  if (/breath|meditat|mantra|bansuri|adhkar|sleep|kundalini|session|calm|morning|evening|stillness|yoga/.test(hay)) {
+    return "meditation";
+  }
+  return "music";
+}
+
+function hcCoverFallbackHtml(item = {}, extraClass = "") {
+  const kind = hcFallbackKind(item);
+  const svg = kind === "meditation" ? HC_ICON_MEDITATION : HC_ICON_HEADPHONES;
+  return `<span class="hc-thumb-fallback hc-thumb-fallback--${kind} ${extraClass}" aria-hidden="true">${svg}</span>`;
+}
+
+function hcBindThumbFallbacks(root = document) {
+  root.querySelectorAll("img[data-hc-thumb]").forEach((img) => {
+    if (img.dataset.hcBound) return;
+    img.dataset.hcBound = "1";
+    const swap = () => {
+      if (img.dataset.hcSwapped) return;
+      img.dataset.hcSwapped = "1";
+      const kind = img.dataset.hcKind || "music";
+      const wrap = document.createElement("span");
+      wrap.className = `hc-thumb-fallback hc-thumb-fallback--${kind}`;
+      wrap.setAttribute("aria-hidden", "true");
+      wrap.innerHTML = kind === "meditation" ? HC_ICON_MEDITATION : HC_ICON_HEADPHONES;
+      img.replaceWith(wrap);
+    };
+    img.addEventListener("error", swap, { once: true });
+    if (img.complete && img.naturalWidth === 0) swap();
+  });
+}
+
 /* HeartClear · VaultPlay · Conscious Reels — Unified Runtime (hc-app.js v366) */
 (function () {
   'use strict';
@@ -4359,7 +4396,7 @@
     if (mode === 'watch' && curVid) {
       const mqFallback = curVid.videoId ? ('https://i.ytimg.com/vi/' + encodeURIComponent(curVid.videoId) + '/mqdefault.jpg') : '';
       const thumbHtml = curVid.thumbnail
-        ? '<img class="vp-news-thumb" src="' + esc(curVid.thumbnail) + '" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(mqFallback) + '\';}else{this.style.display=\'none\';}" />'
+        ? '<img data-hc-thumb="1" data-hc-kind="meditation" class="vp-news-thumb" src="' + esc(curVid.thumbnail) + '" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(mqFallback) + '\';}else{this.style.display=\'none\';}" />'
         : '<div class="vp-news-live-poster"><span>24/7 LIVE</span><strong>' + esc(curVid.channelName || activeTab.label) + '</strong></div>';
 
       const facadeOrPlayer = state.newsPlayerOpen
@@ -5724,7 +5761,7 @@
           '<h3 class="vp-unified-group-title">Cinema (' + matchingCinema.length + ')</h3>' +
           '<div class="vp-unified-strip">' + matchingCinema.map((f) =>
             '<button type="button" class="vp-unified-mini-card" data-unified-cinema="' + esc(f.id) + '">' +
-              (f.posterUrl ? '<img class="vp-unified-mini-thumb" src="' + esc(f.posterUrl) + '" alt="" loading="lazy" decoding="async" />' : '') +
+              (f.posterUrl ? '<img data-hc-thumb="1" data-hc-kind="meditation" class="vp-unified-mini-thumb" src="' + esc(f.posterUrl) + '" alt="" loading="lazy" decoding="async" />' : '') +
               '<span class="vp-unified-mini-copy"><strong>' + esc(f.title) + '</strong><small>' + esc([f.director, f.year].filter(Boolean).join(' · ')) + '</small></span>' +
             '</button>'
           ).join('') + '</div>' +
@@ -5745,7 +5782,7 @@
           '<h3 class="vp-unified-group-title">Reels &amp; Life Study (' + matchingReels.length + ')</h3>' +
           '<div class="vp-unified-strip">' + matchingReels.map((r) =>
             '<button type="button" class="vp-unified-mini-card" data-ai-reel="' + esc(r.id) + '">' +
-              (r.thumbnail ? '<img class="vp-unified-mini-thumb" src="' + esc(r.thumbnail) + '" alt="" loading="lazy" decoding="async" />' : '') +
+              (r.thumbnail ? '<img data-hc-thumb="1" data-hc-kind="meditation" class="vp-unified-mini-thumb" src="' + esc(r.thumbnail) + '" alt="" loading="lazy" decoding="async" />' : '') +
               '<span class="vp-unified-mini-copy"><strong>' + esc(r.title) + '</strong><small>' + esc(r.channel || r.category) + '</small></span>' +
             '</button>'
           ).join('') + '</div>' +
@@ -7849,7 +7886,7 @@
       const langLabel = reel.language === 'ta' ? 'தமிழ்' : 'EN';
       const isSaved = Boolean(state.savedReels[reel.id]);
       const mediaHtml = reel.youtubeId
-        ? '<img class="vp-reel-thumb" src="' + esc(reel.thumbnail || ('https://i.ytimg.com/vi/' + reel.youtubeId + '/hqdefault.jpg')) + '" alt="" loading="lazy" decoding="async" />' +
+        ? '<img data-hc-thumb="1" data-hc-kind="meditation" class="vp-reel-thumb" src="' + esc(reel.thumbnail || ('https://i.ytimg.com/vi/' + reel.youtubeId + '/hqdefault.jpg')) + '" alt="" loading="lazy" decoding="async" />' +
           '<div class="vp-reel-iframe-slot"></div>'
         : '<video class="vp-reel-video" data-src="' + esc(reel.url) + '" preload="metadata" playsinline webkit-playsinline></video>';
       return (
