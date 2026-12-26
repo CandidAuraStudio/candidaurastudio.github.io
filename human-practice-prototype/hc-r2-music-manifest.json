@@ -2,7 +2,7 @@
   "version": 2,
   "generatedAt": "2026-12-23T19:59:25.140437Z",
   "r2PublicBase": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev",
-  "totalTracks": 819,
+  "totalTracks": 815,
   "languages": [
     {
       "name": "Tamil",
@@ -10,15 +10,15 @@
     },
     {
       "name": "Hindi",
-      "count": 127
+      "count": 126
     },
     {
       "name": "English",
-      "count": 134
+      "count": 133
     },
     {
       "name": "Soundtracks",
-      "count": 245
+      "count": 243
     },
     {
       "name": "Sanskrit",
@@ -736,28 +736,6 @@
         "15–35 · Trending English Pop & Chill"
       ],
       "sourceUrl": "https://www.youtube.com/watch?v=V1Pl8CzNzCw"
-    },
-    {
-      "id": "r2-mus-35993d06-ba6",
-      "trackId": "35993d06-ba63-4308-b6de-a8001ba9fc9c",
-      "title": "Harry Styles - As It Was",
-      "artist": "Harry Styles",
-      "album": "Global Trending English Hits (2016–2026)",
-      "language": "English",
-      "composer": "",
-      "year": 2022,
-      "era": "2020s",
-      "mood": "Uplifting",
-      "createdAt": "2026-12-23T17:55:39.273748Z",
-      "duration": 166,
-      "durationLabel": "2:46",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/35993d06-ba63-4308-b6de-a8001ba9fc9c.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/35993d06-ba63-4308-b6de-a8001ba9fc9c.jpg",
-      "ageGroup": "15-35",
-      "playlists": [
-        "15–35 · Trending English Pop & Chill"
-      ],
-      "sourceUrl": "https://www.youtube.com/watch?v=H5v3kku4y6Q"
     },
     {
       "id": "r2-mus-ad8078f0-91c",
@@ -1556,7 +1534,7 @@
     {
       "id": "r2-mus-f69ee508-341",
       "trackId": "f69ee508-3414-4c0d-ba11-db2d42435745",
-      "title": "Tum Se Hi Lyrcial",
+      "title": "Tum Se Hi",
       "artist": "A.R. Rahman",
       "album": "2000s Hindi Cinema Classics",
       "language": "Hindi",
@@ -4720,26 +4698,6 @@
       "durationLabel": "5:20",
       "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/60f35e13-bc49-41d9-97d1-6e23ab73bc2f.m4a",
       "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/60f35e13-bc49-41d9-97d1-6e23ab73bc2f.jpg",
-      "playlists": [
-        "Tere Paas Main - Male Version (From Main Vaapas Aaunga)"
-      ],
-      "composer": "A.R. Rahman",
-      "era": "2020s",
-      "mood": "",
-      "year": 2026
-    },
-    {
-      "id": "r2-mus-84aa1dda-c60",
-      "trackId": "84aa1dda-c604-4a0e-b3b3-6ddd35cce8d5",
-      "title": "Ravana Tandav (From \"Ramayana\") [HINDI]",
-      "artist": "A.R. Rahman, Vishal Dadlani, Kumar Vishwas",
-      "album": "Ravana Tandav (From \"Ramayana\") [HINDI]",
-      "language": "Hindi",
-      "createdAt": "2026-12-20T16:12:10.776Z",
-      "duration": 191,
-      "durationLabel": "3:11",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/84aa1dda-c604-4a0e-b3b3-6ddd35cce8d5.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/84aa1dda-c604-4a0e-b3b3-6ddd35cce8d5.jpg",
       "playlists": [
         "Tere Paas Main - Male Version (From Main Vaapas Aaunga)"
       ],
@@ -8404,7 +8362,8 @@
       "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/7bd617e2-0e7c-4a22-8d98-cb912932c1da.m4a",
       "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/7bd617e2-0e7c-4a22-8d98-cb912932c1da.jpg",
       "playlists": [
-        "Summer Hits 2026"
+        "Summer Hits 2026",
+        "15–35 · Trending English Pop & Chill"
       ],
       "composer": "",
       "era": "2020s",
@@ -8832,26 +8791,6 @@
       "year": 2014
     },
     {
-      "id": "r2-mus-456a6aa6-37c",
-      "trackId": "456a6aa6-37c6-4898-818d-d7437166ccd0",
-      "title": "Stay",
-      "artist": "Hans Zimmer",
-      "album": "Interstellar (Original Motion Picture Soundtrack) [Expanded Edition]",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:04.701Z",
-      "duration": 384,
-      "durationLabel": "6:24",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/456a6aa6-37c6-4898-818d-d7437166ccd0.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/456a6aa6-37c6-4898-818d-d7437166ccd0.jpg",
-      "playlists": [
-        "Saved Albums"
-      ],
-      "composer": "Hans Zimmer",
-      "era": "2010s",
-      "mood": "Peaceful",
-      "year": 2014
-    },
-    {
       "id": "r2-mus-ce85c890-75a",
       "trackId": "ce85c890-75af-4c8a-aa06-c666a6a90c65",
       "title": "Dust",
@@ -9120,27 +9059,6 @@
       "era": "2020s",
       "mood": "Peaceful",
       "year": 2025,
-      "tasteTag": "evening-calm"
-    },
-    {
-      "id": "r2-mus-b0788889-75c",
-      "trackId": "b0788889-75c4-47de-8400-844b9028768d",
-      "title": "Happiness Does Not Wait - 2021 Version",
-      "artist": "Ólafur Arnalds",
-      "album": "Happiness Does Not Wait (2021 Version)",
-      "language": "Soundtracks",
-      "createdAt": "2026-12-20T16:12:04.450Z",
-      "duration": 196,
-      "durationLabel": "3:16",
-      "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/b0788889-75c4-47de-8400-844b9028768d.m4a",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/b0788889-75c4-47de-8400-844b9028768d.jpg",
-      "playlists": [
-        "Ludovico Einaudi Radio"
-      ],
-      "composer": "Ludovico Einaudi",
-      "era": "2020s",
-      "mood": "Peaceful",
-      "year": 2021,
       "tasteTag": "evening-calm"
     },
     {
@@ -11121,7 +11039,8 @@
       "url": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music/ee0a939b-1c38-45eb-b172-a2c9082077eb.m4a",
       "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/music-covers/ee0a939b-1c38-45eb-b172-a2c9082077eb.jpg",
       "playlists": [
-        "Breathwork Session"
+        "Breathwork Session",
+        "Ludovico Einaudi Radio"
       ],
       "composer": "",
       "era": "2010s",
