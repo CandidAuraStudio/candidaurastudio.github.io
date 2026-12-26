@@ -282,3 +282,19 @@ body.hc-flow-enabled #sacredDetail.active #hcSacredDriveLibrary :is(button,summa
   opacity: 1;
   visibility: visible;
 }
+
+/* HC v396: Keep sidebar footer reachable on shorter viewports & surface version in topbar */
+.vp-sidebar {
+  overflow-y: auto;
+}
+.vp-sidebar-bottom {
+  flex-shrink: 0;
+}
+.vp-topbar-heading::after {
+  content: attr(data-hc-ver);
+  font-size: 11px;
+  color: var(--vp-text-muted);
+  opacity: 0.8;
+  margin-left: 8px;
+  font-weight: 500;
+}
