@@ -33,6 +33,14 @@ button:hover,.btn:hover{border-color:rgba(255,255,255,.18);background:#20262C}
 button[aria-selected=true]{color:#0A0C0E;background:var(--hc-ui-accent);border-color:var(--hc-ui-accent);font-weight:700}
 button[aria-selected=true]:hover{background:var(--hc-ui-accent-hover);border-color:var(--hc-ui-accent-hover)}
 section[hidden]{display:none!important}section{min-width:0}
+.letter-audio-library{margin:18px 0 24px;padding:16px;border:1px solid var(--hc-ui-border);border-radius:14px;background:var(--hc-ui-surface)}
+.letter-audio-library>p{margin:0 0 14px;color:var(--hc-ui-secondary);font-size:.9rem}
+.letter-audio-track{padding:14px;border:1px solid var(--hc-ui-border);border-radius:12px;background:var(--hc-ui-raised)}
+.letter-audio-track+.letter-audio-track{margin-top:12px}
+.letter-audio-track h3{margin:0 0 5px;font-size:1rem;line-height:1.45;color:var(--hc-ui-type)}
+.letter-audio-track p{margin:0;color:var(--hc-ui-secondary);font-size:.82rem}
+.letter-audio-track audio{display:block;width:100%;max-width:100%;margin-top:12px;min-height:44px}
+.letter-audio-host-note{margin-top:12px!important;font-size:.78rem!important;color:var(--hc-ui-muted)!important}
 .reading-prose{font-size:clamp(1.03rem,2.8vw,1.12rem);line-height:1.82;color:var(--hc-ui-type);overflow-wrap:break-word}
 .reading-prose p{margin:0 0 1.25em}
 .reading-prose p:first-child{color:var(--hc-ui-accent);font-size:.96rem;padding-bottom:10px;border-bottom:1px solid var(--hc-ui-border)}
@@ -69,6 +77,7 @@ footer{color:var(--hc-ui-muted);font-size:.77rem;margin:28px 0 10px}
 <nav role="tablist" aria-label="Letter reader sections">
 <button id="tabEnglish" role="tab" aria-controls="sectionEnglish" aria-selected="true" type="button">English</button>
 <button id="tabTamil" role="tab" aria-controls="sectionTamil" aria-selected="false" type="button" lang="ta">தமிழ்</button>
+<button id="tabAudio" role="tab" aria-controls="sectionAudio" aria-selected="false" type="button">Audiobook</button>
 <button id="tabArabic" role="tab" aria-controls="sectionArabic" aria-selected="false" type="button" lang="ar">العربية</button>
 <button id="tabNotes" role="tab" aria-controls="sectionNotes" aria-selected="false" type="button">Private Notes</button>
 </nav>
@@ -95,6 +104,23 @@ footer{color:var(--hc-ui-muted);font-size:.77rem;margin:28px 0 10px}
 <div class="actions"><button id="saveNote" type="button">Save on this device</button><span id="noteStatus" aria-live="polite"></span></div>
 <p class="disclaimer">Saved privately in this browser's storage. It does not synchronize across devices or accounts. Clearing browser data may erase it.</p>
 </section>
+<section id="sectionAudio" role="tabpanel" aria-labelledby="tabAudio" hidden>
+<h2>Listen to Letter 31</h2>
+<p>Choose the complete narration in English or Tamil. Your reading position in the text and audiobook playback are kept separate.</p>
+<div class="letter-audio-library" aria-label="Imam Ali Letter 31 audiobook recordings">
+  <article class="letter-audio-track" lang="en">
+    <h3>A Letter to a Son — Imam Ali’s Letter 31 · English</h3>
+    <p>Complete English narration · 25:08</p>
+    <audio id="letter31AudioEnglish" controls preload="metadata" src="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/human-knowledge/letter-31/a-letter-to-a-son-english.mp3" aria-label="Listen to A Letter to a Son, Imam Ali’s Letter 31, in English">Your browser does not support audio playback.</audio>
+  </article>
+  <article class="letter-audio-track" lang="ta">
+    <h3 lang="ta">மகனுக்கு ஒரு கடிதம் — இமாம் அலியின் கடிதம் 31 · தமிழ்</h3>
+    <p lang="ta">முழுமையான தமிழ் ஒலிவடிவ வாசிப்பு · 40:21</p>
+    <audio id="letter31AudioTamil" controls preload="metadata" src="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/human-knowledge/letter-31/a-letter-to-a-son-tamil.mp3" aria-label="இமாம் அலியின் கடிதம் 31 — தமிழ் ஒலிவடிவம்">Your browser does not support audio playback.</audio>
+  </article>
+  <p class="letter-audio-host-note">Audio is streamed from HeartClear’s Cloudflare R2 storage. An internet connection is required.</p>
+</div>
+</section>
 <hr>
 <aside id="sourceFooter" class="source-footer" aria-label="Source and External Reference">
 <h2>Source &amp; External Reference</h2>
@@ -113,7 +139,7 @@ footer{color:var(--hc-ui-muted);font-size:.77rem;margin:28px 0 10px}
 <script>
 (function(){
 'use strict';
-var pages={tabEnglish:'sectionEnglish',tabTamil:'sectionTamil',tabArabic:'sectionArabic',tabNotes:'sectionNotes'};
+var pages={tabEnglish:'sectionEnglish',tabTamil:'sectionTamil',tabAudio:'sectionAudio',tabArabic:'sectionArabic',tabNotes:'sectionNotes'};
 var tabs=Object.keys(pages);
 function preferredTab(){
  try{if(localStorage.getItem('hcAppLanguageV245')==='ta')return 'tabTamil'}catch(_){}
