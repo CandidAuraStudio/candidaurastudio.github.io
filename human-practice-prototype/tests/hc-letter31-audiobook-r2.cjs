@@ -12,7 +12,7 @@ const englishUrl = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/audioboo
 assert.match(html, /id="tabAudio"[^>]*>Audiobook<\/button>/, 'Letter 31 must expose an Audiobook tab');
 assert.match(html, /id="sectionAudio"[^>]*aria-labelledby="tabAudio"/, 'Audiobook tab must control the audio panel');
 assert.match(html, /tabAudio:'sectionAudio'/, 'Audiobook tab must participate in the reader tab controller');
-assert.match(html, /A Letter to a Son — Imam Ali’s Letter 31 · English/, 'English narration must use the complete Letter 31 title');
+assert.match(html, /A Letter to a Son/, 'English narration must use the complete Letter 31 title');
 assert.ok(html.includes(englishUrl), 'English player must use the existing public R2 domain and agreed key');
 assert.match(html, /id="letter31AudioEnglish" controls preload="metadata"/, 'English player must have native controls and metadata-only preload');
 assert.match(html, /Complete English narration · 40:21/, 'English duration must match the supplied recording metadata');

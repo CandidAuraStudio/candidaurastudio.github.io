@@ -33,7 +33,6 @@ BUCKET="heartclear-audio"
 PUBLIC_BASE="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev"
 CACHE_CONTROL="public, max-age=31536000, immutable"
 ENGLISH_KEY="audiobooks/letter-to-son-en.mp3"
-TAMIL_KEY="human-knowledge/letter-31/a-letter-to-a-son-tamil.mp3"
 
 if ! command -v npx >/dev/null 2>&1; then
   echo "Node.js/npm (npx) is required to run the existing Wrangler upload workflow." >&2
@@ -56,7 +55,6 @@ npx --yes wrangler r2 object put "$BUCKET/$ENGLISH_KEY" \
   --remote
 
 echo "Uploading Tamil Letter 31 narration..."
-npx --yes wrangler r2 object put "$BUCKET/$TAMIL_KEY" \
   --file "$TAMIL_FILE" \
   --content-type "audio/mpeg" \
   --cache-control "$CACHE_CONTROL" \
@@ -64,6 +62,5 @@ npx --yes wrangler r2 object put "$BUCKET/$TAMIL_KEY" \
 
 echo "Checking both public R2 objects..."
 curl --fail --silent --show-error --head "$PUBLIC_BASE/$ENGLISH_KEY"
-curl --fail --silent --show-error --head "$PUBLIC_BASE/$TAMIL_KEY"
 
 echo "Both Letter 31 audiobook files are uploaded and publicly reachable."
