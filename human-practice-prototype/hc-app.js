@@ -41,23 +41,23 @@ function hcBindThumbFallbacks(root = document) {
   if (window.__hcVaultPlayAppLoaded) return;
   window.__hcVaultPlayAppLoaded = true;
 
-  const CATALOG_URL = './hc-content-catalog.json?v=366';
-  const SCRIPTURES_URL = './hc-scriptures-data.json?v=371';
-  const THIRUKKURAL_URL = './hc-thirukkural-data.json?v=371';
-  const BUDDHA_URL = './hc-buddha-data.json?v=374';
-  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=367';
+  const CATALOG_URL = './hc-content-catalog.json?v=399';
+  const SCRIPTURES_URL = './hc-scriptures-data.json?v=399';
+  const THIRUKKURAL_URL = './hc-thirukkural-data.json?v=399';
+  const BUDDHA_URL = './hc-buddha-data.json?v=399';
+  const R2_MUSIC_URL = './hc-r2-music-manifest.json?v=399';
   const KITCHEN_RADIO_LOCAL_URL = './data/kitchen-radio-manifest.json';
   const KITCHEN_RADIO_REMOTE_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/kitchen-radio/kitchen-radio-manifest.json';
   const KITCHEN_RADIO_PLAYLIST = 'Kitchen Radio';
-  const CINEMA_URL = './cinema-catalog.json?v=366';
+  const CINEMA_URL = './cinema-catalog.json?v=399';
   const CINEMA_STATE_KEY = 'hc_cinema_state_v1';
-  const NEWS_URL = './news-latest.json?v=366';
+  const NEWS_URL = './news-latest.json?v=399';
   const NEWS_TAB_KEY = 'hc:newsTab:v1';
   const NEWS_MODE_KEY = 'hc:newsMode:v1';
-  const REELS_CATALOG_URL = './reels-catalog.json?v=376';
+  const REELS_CATALOG_URL = './reels-catalog.json?v=399';
   const PODCASTS_URL = './data/podcasts.json';
   const REELS_MANIFEST_URL = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/reels-manifest.json';
-  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=369';
+  const REELS_FALLBACK_URL = './hc-reels-direct-sources-v1.json?v=399';
   const GUESTBOOK_KEY = 'hc:guestbook:v1';
   const HC_GRATITUDE_URL = String(window.HC_GRATITUDE_URL || '').trim();
   const WATCHED_REELS_KEY = 'hc:watchedReels:v1';
@@ -2582,8 +2582,8 @@ function hcBindThumbFallbacks(root = document) {
       }
     }
     list.push(
-      { src: absUrl('./icon-192.png?v=397'), sizes: '192x192', type: 'image/png' },
-      { src: absUrl('./icon-512.png?v=397'), sizes: '512x512', type: 'image/png' }
+      { src: absUrl('./icon-192.png?v=399'), sizes: '192x192', type: 'image/png' },
+      { src: absUrl('./icon-512.png?v=399'), sizes: '512x512', type: 'image/png' }
     );
     return list;
   }
@@ -4225,8 +4225,8 @@ function hcBindThumbFallbacks(root = document) {
           if (reg && typeof reg.showNotification === 'function') {
             await reg.showNotification(title, {
               body,
-              icon: './icon-192.png?v=295',
-              badge: './icon-192.png?v=295',
+              icon: './icon-192.png?v=399',
+              badge: './icon-192.png?v=399',
               tag: 'heartclear-conscious-insight',
               data: { url: './index.html#home' }
             });
@@ -4235,7 +4235,7 @@ function hcBindThumbFallbacks(root = document) {
         } catch (_) {}
       }
       if (!shown) {
-        new Notification(title, { body, icon: './icon-192.png?v=295' });
+        new Notification(title, { body, icon: './icon-192.png?v=399' });
       }
       state.notifyStatusMsg = 'Sent conscious notification (' + group.label + ') for ' + getLocalTimezone() + '!';
     } catch (_) {
@@ -5520,7 +5520,7 @@ function hcBindThumbFallbacks(root = document) {
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v386</strong><small>Cache: heartclear-v386-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v386</strong><small>Cache: heartclear-v399-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
