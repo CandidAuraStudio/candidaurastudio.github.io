@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-27T19:57:44.099717Z",
+  "updatedAt": "2026-12-27T21:12:07.770574Z",
   "tabs": [
     {
       "id": "sl-ta",
@@ -35,6 +35,20 @@
           "publishedAt": "2026-12-27T15:05:15+00:00"
         },
         {
+          "id": "news-vszXkJb6Oqg",
+          "mode": "video",
+          "videoId": "vszXkJb6Oqg",
+          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+          "channelName": "Shakthi TV · News 1st Tamil",
+          "title": "News Top Ten | 27.12.2026",
+          "label": "Latest Update",
+          "isMain": false,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/vszXkJb6Oqg?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=vszXkJb6Oqg",
+          "thumbnail": "https://i.ytimg.com/vi/vszXkJb6Oqg/hqdefault.jpg",
+          "publishedAt": "2026-12-27T20:30:06+00:00"
+        },
+        {
           "id": "news-Te8W4rOEHGg",
           "mode": "video",
           "videoId": "Te8W4rOEHGg",
@@ -47,20 +61,6 @@
           "watchUrl": "https://www.youtube.com/watch?v=Te8W4rOEHGg",
           "thumbnail": "https://i.ytimg.com/vi/Te8W4rOEHGg/hqdefault.jpg",
           "publishedAt": "2026-12-27T17:28:23+00:00"
-        },
-        {
-          "id": "news-VY9Gv1OUx4w",
-          "mode": "video",
-          "videoId": "VY9Gv1OUx4w",
-          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-          "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "எந்தவொரு போதைப்பொருள் கடத்தல்காரருக்கும் இனிமேல் அரசியல் பாதுகாப்பு வழங்கப்பட மாட்டாது - பிரதமர்",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/VY9Gv1OUx4w?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=VY9Gv1OUx4w",
-          "thumbnail": "https://i.ytimg.com/vi/VY9Gv1OUx4w/hqdefault.jpg",
-          "publishedAt": "2026-12-27T17:05:30+00:00"
         }
       ],
       "headlines": [
@@ -141,6 +141,20 @@
           "publishedAt": "2026-12-27T14:26:24+00:00"
         },
         {
+          "id": "news-dDbBtPrGVzg",
+          "mode": "video",
+          "videoId": "dDbBtPrGVzg",
+          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
+          "channelName": "Ada Derana English",
+          "title": "Ada Derana First At 9.00 - English News 28.11.2026 | Ada Derana",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/dDbBtPrGVzg?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=dDbBtPrGVzg",
+          "thumbnail": "https://i.ytimg.com/vi/dDbBtPrGVzg/hqdefault.jpg",
+          "publishedAt": "2026-12-27T19:51:12+00:00"
+        },
+        {
           "id": "news-0OQbxYB0GRU",
           "mode": "video",
           "videoId": "0OQbxYB0GRU",
@@ -178,11 +192,11 @@
           "publishedAt": "2026-12-27T17:49:00Z"
         },
         {
-          "title": "IND vs SL 3rd T20I 2026 live scorecard, toss winner, winning probability, result and highlights from Pune - Yahoo Sports",
+          "title": "Sri Lanka's 'aggressive' batter names MS Dhoni as his role model, backs attacking game - Yahoo Sports",
           "source": "Sri Lanka News",
-          "summary": "IND vs SL 3rd T20I 2026 live scorecard, toss winner, winning probability, result and highlights from Pune Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNbDFiRUhyalg1S2JQOGh1Z21uTURnYzVoRXpkVFNRT0NiYy1ETDRxM1pyaFlPSlBaNGFZeFp4RXd3N0tWRW5xbDd4WHJWMVQtUy1Sd1NrOEM5eGxDVml2SHBXUXloMlEzRFRlb1hEOEs0Q1A0d1ZwWGJrc21ic3p5Ng?oc=5",
-          "publishedAt": "2026-12-27T12:43:18Z"
+          "summary": "Sri Lanka's 'aggressive' batter names MS Dhoni as his role model, backs attacking game Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQVBvcEdPSlQ4M1JZWm02Nkp3WE96Z21TVllpRGctMUVxZ1ZVVkZkdVBfNVVPbUc1ZGYycTFnN0hFU2ZzbXZqZWRuWjl3Zy1TbmgwOVFtZm1HYXBNak5oLWl4Q3E0aC1SLWxkT20tdmd2dEJxNE1fYVQ0bjU1RFVhUXRmYlFFNUhacC1yUk1fNmtCVEhFbEE?oc=5",
+          "publishedAt": "2026-12-27T19:47:00Z"
         },
         {
           "title": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka - Mongabay",
@@ -206,11 +220,11 @@
           "publishedAt": "2026-12-24T12:39:26Z"
         },
         {
-          "title": "Sri Lanka seizure highlights growing trade in unprotected insects and invertebrates - Mongabay",
+          "title": "IND vs SL 3rd T20I 2026 live scorecard, toss winner, winning probability, result and highlights from Pune - Yahoo Sports",
           "source": "Sri Lanka News",
-          "summary": "Sri Lanka seizure highlights growing trade in unprotected insects and invertebrates Mongabay",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNXNKVzdmenVYU0tOeXFzM21OQkVDbTV4SnVRNXRETHg4VkZjU1lONTBwY0xIUWtfSWYxU3R1Q3pfZkZfaWdGVDAzeUtfS0hJVnZicWswZ2FhbnpFRGlVdGt0ZHd1MHpPUjFOVlZ3Nkh1dk1TWUJGS2x3czhWbkYyVnI3RTlncmIzdFlQX1QxamE5R1BXOU9mYVpVT2dZUDVyUFltUWlHeGt6ellaQXMxS1ZvTVBqc2t1ZFZMODlvQ0xFQQ?oc=5",
-          "publishedAt": "2026-12-24T15:38:09Z"
+          "summary": "IND vs SL 3rd T20I 2026 live scorecard, toss winner, winning probability, result and highlights from Pune Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNbDFiRUhyalg1S2JQOGh1Z21uTURnYzVoRXpkVFNRT0NiYy1ETDRxM1pyaFlPSlBaNGFZeFp4RXd3N0tWRW5xbDd4WHJWMVQtUy1Sd1NrOEM5eGxDVml2SHBXUXloMlEzRFRlb1hEOEs0Q1A0d1ZwWGJrc21ic3p5Ng?oc=5",
+          "publishedAt": "2026-12-27T12:43:18Z"
         }
       ]
     },
@@ -229,7 +243,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/LuKwFajn37U?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=LuKwFajn37U",
           "thumbnail": "https://i.ytimg.com/vi/LuKwFajn37U/hqdefault.jpg",
-          "publishedAt": "2026-12-27T19:57:43.419986Z"
+          "publishedAt": "2026-12-27T21:12:07.284535Z"
         },
         {
           "id": "live-HvZt-nh9sGg",
@@ -242,7 +256,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/HvZt-nh9sGg?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
           "thumbnail": "https://i.ytimg.com/vi/HvZt-nh9sGg/hqdefault.jpg",
-          "publishedAt": "2026-12-27T19:57:43.451362Z"
+          "publishedAt": "2026-12-27T21:12:07.323547Z"
         },
         {
           "id": "live-gCNeDWCI0vo",
@@ -255,7 +269,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/gCNeDWCI0vo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
           "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hqdefault.jpg",
-          "publishedAt": "2026-12-27T19:57:43.485612Z"
+          "publishedAt": "2026-12-27T21:12:07.358157Z"
         },
         {
           "id": "live-pykpO5kQJ98",
@@ -268,7 +282,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/pykpO5kQJ98?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=pykpO5kQJ98",
           "thumbnail": "https://i.ytimg.com/vi/pykpO5kQJ98/hqdefault.jpg",
-          "publishedAt": "2026-12-27T19:57:43.511601Z"
+          "publishedAt": "2026-12-27T21:12:07.399963Z"
         }
       ],
       "headlines": [
@@ -278,6 +292,13 @@
           "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
           "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
           "publishedAt": "2026-12-27T17:51:10Z"
+        },
+        {
+          "title": "Serbia's student-led movement declares victory in presidential election",
+          "source": "BBC World",
+          "summary": "Student List candidate Radomir Saičić secured 83.7% of the vote, according to preliminary data from pollster CRTA.",
+          "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-27T21:08:48Z"
         },
         {
           "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
@@ -306,13 +327,6 @@
           "summary": "People started pushing at the entrance of the venue, resulting in some falling and being trampled on, witnesses say.",
           "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
           "publishedAt": "2026-12-27T15:37:15Z"
-        },
-        {
-          "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
-          "source": "BBC World",
-          "summary": "Riot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway.",
-          "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-27T09:13:58Z"
         }
       ]
     }
@@ -347,6 +361,20 @@
       "publishedAt": "2026-12-27T15:05:15+00:00"
     },
     {
+      "id": "news-vszXkJb6Oqg",
+      "mode": "video",
+      "videoId": "vszXkJb6Oqg",
+      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+      "channelName": "Shakthi TV · News 1st Tamil",
+      "title": "News Top Ten | 27.12.2026",
+      "label": "Latest Update",
+      "isMain": false,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/vszXkJb6Oqg?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=vszXkJb6Oqg",
+      "thumbnail": "https://i.ytimg.com/vi/vszXkJb6Oqg/hqdefault.jpg",
+      "publishedAt": "2026-12-27T20:30:06+00:00"
+    },
+    {
       "id": "news-Te8W4rOEHGg",
       "mode": "video",
       "videoId": "Te8W4rOEHGg",
@@ -359,20 +387,6 @@
       "watchUrl": "https://www.youtube.com/watch?v=Te8W4rOEHGg",
       "thumbnail": "https://i.ytimg.com/vi/Te8W4rOEHGg/hqdefault.jpg",
       "publishedAt": "2026-12-27T17:28:23+00:00"
-    },
-    {
-      "id": "news-VY9Gv1OUx4w",
-      "mode": "video",
-      "videoId": "VY9Gv1OUx4w",
-      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-      "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "எந்தவொரு போதைப்பொருள் கடத்தல்காரருக்கும் இனிமேல் அரசியல் பாதுகாப்பு வழங்கப்பட மாட்டாது - பிரதமர்",
-      "label": "Latest Update",
-      "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/VY9Gv1OUx4w?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=VY9Gv1OUx4w",
-      "thumbnail": "https://i.ytimg.com/vi/VY9Gv1OUx4w/hqdefault.jpg",
-      "publishedAt": "2026-12-27T17:05:30+00:00"
     }
   ]
 }
