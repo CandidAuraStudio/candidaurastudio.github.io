@@ -20,10 +20,13 @@ for source_file in "$ENGLISH_FILE" "$TAMIL_FILE"; do
     echo "Audio file not found: $source_file" >&2
     exit 2
   fi
-  if [[ "${source_file,,}" != *.mp3 ]]; then
-    echo "Expected MP3 input: $source_file" >&2
-    exit 2
-  fi
+  case "$source_file" in
+    *.mp3|*.MP3) ;;
+    *)
+      echo "Expected MP3 input: $source_file" >&2
+      exit 2
+      ;;
+  esac
 done
 
 BUCKET="heartclear-reels"
