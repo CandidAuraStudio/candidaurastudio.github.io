@@ -76,6 +76,7 @@ function hcBindThumbFallbacks(root = document) {
   const SUPABASE_AUTH_KEY = 'sb-usowucqnxbzwleoyngty-auth-token';
   const HISTORY_KEY = 'hc:vaultplay:history:v1';
   const PROGRESS_KEY = 'hc:progress:v1';
+  const AUDIOBOOKS_EXPANDED_KEY = 'hc:audiobooks-expanded:v1';
   const LAST_MEDIA_KEY = 'hc:lastMedia';
   const VOLUME_KEY = 'hc:vaultplay:volume:v1';
   const SPOKEN_SPEED_KEY = 'hc:vaultplay:spokenSpeed:v1';
@@ -112,6 +113,7 @@ function hcBindThumbFallbacks(root = document) {
     cinema: { title: 'Legal HD Cinema', desc: 'official HD films & documentaries (0 MB R2)' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible, Bhagavad Gita & Thirukkural' },
     audiobooks: { title: 'Audiobooks', desc: 'Human (28 ch) & Shadows of Truth (120 ch)' },
+    'human-tamil': { title: 'Human Tamil', desc: 'Tamil audiobook shelf' },
     read: { title: 'Read', desc: 'interactive books & letters' },
     settings: { title: 'Settings', desc: 'Account, offline media & app preferences' }
   };
@@ -195,6 +197,8 @@ function hcBindThumbFallbacks(root = document) {
     readerState: null,
     readerCache: {},
     audiobookFilter: 'all',
+    audiobooksChild: '',
+    audiobooksExpanded: false,
     searchQuery: '',
     audiusResults: [],
     audiusLoading: false,
@@ -5861,6 +5865,10 @@ function hcBindThumbFallbacks(root = document) {
       ? state.allItems.slice()
       : state.allItems.filter((it) => it.section === state.view);
 
+    if (state.view === 'read' && state.audiobooksChild === 'letter-to-son') {
+      list = list.filter((it) => it.id === 'book-ali-letter-31');
+    }
+
     if (state.view === 'all' && state.allFilter === 'offline') {
       list = list.filter((it) => it.kind === 'audio' && isSavedOffline(it.url, it.id));
     } else if (state.view === 'all' && state.allFilter === 'podcasts') {
@@ -6358,7 +6366,9 @@ function hcBindThumbFallbacks(root = document) {
       if (titleEl) titleEl.textContent = 'Search Results';
       if (subEl) subEl.textContent = items.length + (items.length === 1 ? ' match' : ' matches') + ' for "' + q + '" across your offline library';
     } else {
-      const meta = SECTION_META[state.view] || SECTION_META.home;
+      const meta = state.audiobooksChild === 'letter-to-son'
+        ? { title: 'Letter to Son', desc: "Imam Ali's Letter 31 · existing reader" }
+        : (SECTION_META[state.view] || SECTION_META.home);
       const counts = computeSectionCounts();
       if (titleEl) titleEl.textContent = meta.title;
       if (subEl) {
@@ -7044,7 +7054,12 @@ function hcBindThumbFallbacks(root = document) {
           }
         }
         else if (type === 'scripture') state.scriptureFilter = val;
-        else if (type === 'audiobook') state.audiobookFilter = val;
+        else if (type === 'audiobook') {
+          state.audiobookFilter = val;
+          state.audiobooksChild = val === 'all' ? '' : val;
+          setAudiobooksExpanded(true);
+          updateActiveNav();
+        }
         renderCurrentView();
       });
     });
@@ -8106,13 +8121,55 @@ function hcBindThumbFallbacks(root = document) {
   /* =========================
      NAVIGATION & PORTAL MODE SWITCHING
      ========================= */
+  function setAudiobooksExpanded(expanded) {
+    state.audiobooksExpanded = Boolean(expanded);
+    try {
+      localStorage.setItem(AUDIOBOOKS_EXPANDED_KEY, state.audiobooksExpanded ? 'true' : 'false');
+    } catch (_) {}
+  }
+
   function updateActiveNav() {
+    const audiobookContext = state.view === 'audiobooks' ||
+      state.view === 'human-tamil' ||
+      state.audiobooksChild === 'letter-to-son';
+
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       const target = btn.dataset.nav;
-      const active = target === state.view;
+      let active = target === state.view;
+      if (target === 'audiobooks') {
+        active = audiobookContext;
+        if (btn.classList.contains('vp-mob-chip')) {
+          active = state.view === 'audiobooks' && state.audiobookFilter === 'all';
+        }
+      } else if (target === 'letter-to-son') {
+        active = state.audiobooksChild === 'letter-to-son';
+      } else if (target === 'human-tamil') {
+        active = state.view === 'human-tamil';
+      } else if (target === 'read' && state.audiobooksChild === 'letter-to-son') {
+        active = false;
+      }
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
+
+    document.querySelectorAll('[data-audiobook-filter]').forEach((btn) => {
+      const active = state.view === 'audiobooks' && state.audiobookFilter === btn.dataset.audiobookFilter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-current', active ? 'page' : 'false');
+    });
+
+    const group = document.querySelector('[data-nav-group="audiobooks"]');
+    const subnav = document.getElementById('vpAudiobooksSubnav');
+    const toggle = document.querySelector('[data-nav-group-toggle="audiobooks"]');
+    if (group) {
+      group.classList.toggle('is-expanded', state.audiobooksExpanded);
+      group.classList.toggle('is-active', audiobookContext);
+    }
+    if (subnav) subnav.hidden = !state.audiobooksExpanded;
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', state.audiobooksExpanded ? 'true' : 'false');
+      toggle.setAttribute('aria-label', state.audiobooksExpanded ? 'Collapse Audiobooks' : 'Expand Audiobooks');
+    }
 
     const activeMode = state.view === 'music' ? 'vaultplay' : (state.view === 'reels' ? 'reels' : 'heartclear');
     document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
@@ -8147,6 +8204,7 @@ function hcBindThumbFallbacks(root = document) {
     const raw = String(window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
     if (!raw) return null;
     if (raw === 'vaultplay') return 'music';
+    if (raw === 'letter-to-son') return 'letter-to-son';
     return SECTION_META[raw] ? raw : null;
   }
 
@@ -8220,11 +8278,30 @@ function hcBindThumbFallbacks(root = document) {
   let searchRenderTimer = null;
 
   function navigate(nextView, options) {
-    let normalized = nextView === 'vaultplay' ? 'music' : nextView;
+    const requested = nextView === 'vaultplay' ? 'music' : nextView;
+    const isLetterToSon = requested === 'letter-to-son';
+    let normalized = isLetterToSon ? 'read' : requested;
     if (normalized === 'reels' && !isReelsLocallyEnabled()) {
       normalized = 'home';
     }
     if (!SECTION_META[normalized]) return;
+
+    if (normalized === 'audiobooks') {
+      const requestedFilter = options?.audiobookFilter || 'all';
+      const validFilters = ['human', 'shadows-en', 'shadows-ta'];
+      state.audiobookFilter = validFilters.includes(requestedFilter) ? requestedFilter : 'all';
+      state.audiobooksChild = state.audiobookFilter === 'all' ? '' : state.audiobookFilter;
+      setAudiobooksExpanded(true);
+    } else if (isLetterToSon) {
+      state.audiobooksChild = 'letter-to-son';
+      setAudiobooksExpanded(true);
+    } else if (normalized === 'human-tamil') {
+      state.audiobooksChild = 'human-tamil';
+      setAudiobooksExpanded(true);
+    } else {
+      state.audiobooksChild = '';
+    }
+
     closePortalOverlay();
     closeScriptureReader();
     resetListChunkWindow();
@@ -8246,9 +8323,10 @@ function hcBindThumbFallbacks(root = document) {
       if (inp) inp.value = '';
       if (clr) clr.hidden = true;
     }
-    if (!options?.skipHash && window.location.hash !== '#' + normalized) {
+    const routeHash = isLetterToSon ? 'letter-to-son' : normalized;
+    if (!options?.skipHash && window.location.hash !== '#' + routeHash) {
       try {
-        window.history.replaceState(null, '', normalized === 'home' ? window.location.pathname + window.location.search : '#' + normalized);
+        window.history.replaceState(null, '', routeHash === 'home' ? window.location.pathname + window.location.search : '#' + routeHash);
       } catch (_) {}
     }
     updateActiveNav();
@@ -8268,6 +8346,19 @@ function hcBindThumbFallbacks(root = document) {
   function wireShellControls() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.addEventListener('click', () => navigate(btn.dataset.nav));
+    });
+
+    document.querySelectorAll('[data-audiobook-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigate('audiobooks', { audiobookFilter: btn.dataset.audiobookFilter });
+      });
+    });
+
+    document.querySelector('[data-nav-group-toggle="audiobooks"]')?.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      setAudiobooksExpanded(!state.audiobooksExpanded);
+      updateActiveNav();
     });
 
     document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
@@ -8713,7 +8804,7 @@ function hcBindThumbFallbacks(root = document) {
 
     window.addEventListener('hashchange', () => {
       const target = viewFromHash();
-      if (target && target !== state.view) navigate(target, { skipHash: true });
+      if (target && (target !== state.view || (target === 'read' && state.audiobooksChild === 'letter-to-son'))) navigate(target, { skipHash: true });
     });
   }
 
@@ -8765,7 +8856,23 @@ function hcBindThumbFallbacks(root = document) {
     updateAudioToolsUI();
     updateQueueBadgeUI();
     const initialHashView = viewFromHash();
-    if (initialHashView) state.view = (initialHashView === 'reels' && !isReelsLocallyEnabled()) ? 'home' : initialHashView;
+    if (initialHashView === 'letter-to-son') {
+      state.view = 'read';
+      state.audiobooksChild = 'letter-to-son';
+    } else if (initialHashView) {
+      state.view = (initialHashView === 'reels' && !isReelsLocallyEnabled()) ? 'home' : initialHashView;
+      if (state.view === 'human-tamil') state.audiobooksChild = 'human-tamil';
+    }
+    try {
+      const savedExpanded = localStorage.getItem(AUDIOBOOKS_EXPANDED_KEY);
+      if (savedExpanded === 'true' || savedExpanded === 'false') {
+        state.audiobooksExpanded = savedExpanded === 'true';
+      } else {
+        state.audiobooksExpanded = ['audiobooks', 'letter-to-son', 'human-tamil'].includes(initialHashView);
+      }
+    } catch (_) {
+      state.audiobooksExpanded = ['audiobooks', 'letter-to-son', 'human-tamil'].includes(initialHashView);
+    }
     applyReelsGateUI();
     wireShellControls();
     renderProfileUI();
