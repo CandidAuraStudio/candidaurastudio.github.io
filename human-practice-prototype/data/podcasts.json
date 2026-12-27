@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T21:18:11.488Z",
+  "updatedAt": "2026-12-27T11:09:39.786Z",
   "maxEpisodesPerShow": 10,
   "shows": [
     {
@@ -90,8 +90,8 @@
       "publisher": "Theja Sublime · Tamil Yoga",
       "language": "ta",
       "feedUrl": "https://anchor.fm/s/11ba408dc/podcast/rss",
-      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1797857924814-0feff3b6a2f268.jpg",
-      "episodeCount": 6
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg",
+      "episodeCount": 7
     },
     {
       "id": "jkrishnamurti-tamil",
@@ -105,6 +105,21 @@
   ],
   "episodes": [
     {
+      "id": "pod-patanjali-yoga-tamil-c0acbb88d6",
+      "showId": "patanjali-yoga-tamil",
+      "show": "கர்ம & பதஞ்சலி யோகம் · Simple Tamil Yoga",
+      "publisher": "Theja Sublime · Tamil Yoga",
+      "language": "ta",
+      "title": "அத்தியாயம் 8: கர்ம யோகத்தின் இலட்சியம் - 26 டிசம்பர் 2026",
+      "description": "மீராவும் அர்ஜுனும் எட்டாவது அத்தியாயம் கர்ம யோகத்தின் இலட்சியத்தை எளிய தமிழில் விளக்குகிறார்கள். தேஜா சப்லைம் வழங்குகிறது. மூலம்: கர்ம யோகம்.",
+      "durationSec": 591,
+      "durationLabel": "9:51",
+      "pubDate": "2026-12-26",
+      "pubDateIso": "2026-12-26T16:20:58.000Z",
+      "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/132270449/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-26%2Ff4f0fe90-a007-da4e-9bf6-267a8cef91da.mp3",
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
+    },
+    {
       "id": "pod-patanjali-yoga-tamil-6df1e5e764",
       "showId": "patanjali-yoga-tamil",
       "show": "கர்ம & பதஞ்சலி யோகம் · Simple Tamil Yoga",
@@ -117,7 +132,7 @@
       "pubDate": "2026-12-25",
       "pubDateIso": "2026-12-25T16:16:38.000Z",
       "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/132218642/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-25%2F95620a56-bb79-83a5-f704-23e57176a90b.mp3",
-      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1797857924814-0feff3b6a2f268.jpg"
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
     },
     {
       "id": "pod-plum-village-way-out-is-in-587840a067",
@@ -162,7 +177,7 @@
       "pubDate": "2026-12-24",
       "pubDateIso": "2026-12-24T16:20:13.000Z",
       "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/132145656/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-24%2F0b1fb0d8-e7df-5451-ac5c-297c4b0c858b.mp3",
-      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1797857924814-0feff3b6a2f268.jpg"
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
     },
     {
       "id": "pod-abc-soul-search-b7379947b3",
@@ -192,7 +207,7 @@
       "pubDate": "2026-12-23",
       "pubDateIso": "2026-12-23T16:19:03.000Z",
       "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/132077506/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-23%2F38b31a93-19dd-ec07-808b-58d8280e866d.mp3",
-      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1797857924814-0feff3b6a2f268.jpg"
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
     },
     {
       "id": "pod-patanjali-yoga-tamil-e12faccbd9",
@@ -207,7 +222,7 @@
       "pubDate": "2026-12-22",
       "pubDateIso": "2026-12-22T16:20:08.000Z",
       "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/132001194/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2Fe988b8fd-559b-507f-d094-4282b138c575.mp3",
-      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1797857924814-0feff3b6a2f268.jpg"
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
     },
     {
       "id": "pod-being-well-rick-hanson-695db55efe",
@@ -237,7 +252,7 @@
       "pubDate": "2026-12-21",
       "pubDateIso": "2026-12-21T07:34:34.000Z",
       "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/131879245/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-21%2F7668478a-5260-f702-073f-2e7d11b230f2.mp3",
-      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1797857924814-0feff3b6a2f268.jpg"
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
     },
     {
       "id": "pod-idhayathin-kural-d04f9365ef",
@@ -267,7 +282,7 @@
       "pubDate": "2026-12-19",
       "pubDateIso": "2026-12-19T19:03:07.000Z",
       "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/131778749/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-19%2F6c38912d-4eca-7c10-5b28-e95ca809d2b0.mp3",
-      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1797857924814-0feff3b6a2f268.jpg"
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
     },
     {
       "id": "pod-abc-all-in-the-mind-f06f2fb76e",
