@@ -4910,9 +4910,10 @@ function hcBindThumbFallbacks(root = document) {
     const offlineBadge = (item.isUserLocal || state.offlineIdbMap.has(item.id))
       ? ' <span class="vp-offline-pill">Saved Offline</span>'
       : '';
+    const thumbKind = hcFallbackKind(item);
     const coverHtml = item.coverUrl
-      ? '<img class="vp-row-cover" src="' + esc(item.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
-      : '<span class="vp-row-icon vp-row-icon--' + esc(item.icon) + '" aria-hidden="true">' + iconSvg + '</span>';
+      ? '<img class="vp-row-cover" data-hc-thumb="1" data-hc-kind="' + thumbKind + '" src="' + esc(item.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
+      : hcCoverFallbackHtml(item, 'vp-row-icon vp-row-icon--' + esc(item.icon));
     const pinNote = state.memoryPins[item.id];
     const pinHtml = pinNote
       ? '<span class="vp-pin-note" title="Private memory pin">' + esc(pinNote) + '</span>'
@@ -6859,6 +6860,14 @@ function hcBindThumbFallbacks(root = document) {
     const stage = document.getElementById('vpStage');
     if (!stage || !state.catalog) return;
     disconnectListBatchObserver();
+
+    if (state.view === 'human-tamil') {
+      state.visibleItems = [];
+      state.renderedRowCount = 0;
+      updateHeader([]);
+      stage.innerHTML = '<div class="vp-empty-state"><h3>Human Tamil</h3><p>Tamil audiobook shelf is ready. Attach your Human Tamil source file to populate chapters here.</p></div>';
+      return;
+    }
 
     if (state.view === 'home' && !state.searchQuery.trim()) {
       state.visibleItems = state.allItems.filter((it) => it.section === 'breathwork');
