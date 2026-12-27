@@ -265,9 +265,9 @@ const LAUNCHER = 'http://127.0.0.1:8765/launcher.html';
 
       // Audiobooks: verify 28-chapter Human + 120-chapter Shadows (148 total) & exact timestamp persistence
       await page.locator('.vp-sidebar [data-nav="audiobooks"]').click();
-      assert.equal(Number(await page.locator('.vp-table').getAttribute('data-total-count')), 150, 'Audiobooks must list 28 Human + 61 EN + 61 Tamil = 150 chapters');
+      assert.equal(Number(await page.locator('.vp-table').getAttribute('data-total-count')), 148, 'Audiobooks must list 28 Human + 60 EN + 60 Tamil = 148 chapters');
       assert.equal(await page.locator('.vp-tr').count(), 40, 'Audiobooks should mount first 40 chunked rows');
-      assert.match(await page.locator('#vpSectionSubtitle').innerText(), /^150 /);
+      assert.match(await page.locator('#vpSectionSubtitle').innerText(), /^148 /);
       await page.locator('[data-filter-type="audiobook"][data-filter-val="human"]').click();
       assert.equal(await page.locator('.vp-tr').count(), 28, 'Human filter must list all 28 chapters');
       await page.locator('.vp-tr').nth(3).click();

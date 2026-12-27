@@ -632,16 +632,6 @@
       "lufsMeasured": -18.02,
       "audioUrl": "./media/audiobook/shadows-of-truth-ta/ch-60.mp3",
       "status": "ready"
-    },
-    {
-      "chapterNumber": 61,
-      "title": "இமாம் அலியின் மகனுக்கு எழுதிய கடிதம் (தமிழ்)",
-      "act": "கூடுதல் — காலத்தால் அழியாத ஞானம்",
-      "actNumber": 99,
-      "durationSec": 2420.98,
-      "lufsMeasured": -16.0,
-      "audioUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/audiobooks/ali-letter-ta-192k.m4a",
-      "status": "ready"
     }
   ]
 }
