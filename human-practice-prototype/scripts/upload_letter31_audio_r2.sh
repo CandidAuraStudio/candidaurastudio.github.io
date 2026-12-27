@@ -29,10 +29,10 @@ for source_file in "$ENGLISH_FILE" "$TAMIL_FILE"; do
   esac
 done
 
-BUCKET="heartclear-reels"
+BUCKET="heartclear-audio"
 PUBLIC_BASE="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev"
 CACHE_CONTROL="public, max-age=31536000, immutable"
-ENGLISH_KEY="human-knowledge/letter-31/a-letter-to-a-son-english.mp3"
+ENGLISH_KEY="audiobooks/letter-to-son-en.mp3"
 TAMIL_KEY="human-knowledge/letter-31/a-letter-to-a-son-tamil.mp3"
 
 if ! command -v npx >/dev/null 2>&1; then
