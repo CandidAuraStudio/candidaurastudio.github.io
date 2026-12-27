@@ -8,7 +8,7 @@
   "album": "Shadows of Truth (English Audiobook)",
   "language": "en",
   "coverUrl": "./books/shadows-of-truth-cover.jpg",
-  "totalChapters": 60,
+  "totalChapters": 61,
   "totalDurationSec": 23022.41,
   "totalSizeMB": 263.53,
   "acts": [
@@ -630,6 +630,16 @@
       "durationSec": 936.69,
       "lufsMeasured": -18.09,
       "audioUrl": "./media/audiobook/shadows-of-truth-en/ch-60-explained-in-detail.mp3",
+      "status": "ready"
+    },
+    {
+      "chapterNumber": 61,
+      "title": "Letter of Imam Ali to His Son (English)",
+      "act": "Bonus — Timeless Wisdom",
+      "actNumber": 99,
+      "durationSec": 1507.92,
+      "lufsMeasured": -16.0,
+      "audioUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/audiobooks/ali-letter-en-192k.m4a",
       "status": "ready"
     }
   ]
