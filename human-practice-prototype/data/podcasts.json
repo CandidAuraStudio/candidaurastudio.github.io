@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T11:09:39.786Z",
+  "updatedAt": "2026-12-28T13:04:12.907Z",
   "maxEpisodesPerShow": 10,
   "shows": [
     {
@@ -91,7 +91,7 @@
       "language": "ta",
       "feedUrl": "https://anchor.fm/s/11ba408dc/podcast/rss",
       "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg",
-      "episodeCount": 7
+      "episodeCount": 8
     },
     {
       "id": "jkrishnamurti-tamil",
@@ -104,6 +104,51 @@
     }
   ],
   "episodes": [
+    {
+      "id": "pod-patanjali-yoga-tamil-e012632177",
+      "showId": "patanjali-yoga-tamil",
+      "show": "கர்ம & பதஞ்சலி யோகம் · Simple Tamil Yoga",
+      "publisher": "Theja Sublime · Tamil Yoga",
+      "language": "ta",
+      "title": "பக்தி யோகம் அத்தியாயம் 1: பக்தியின் வரையறை - 28 டிசம்பர் 2026",
+      "description": "மீராவும் அர்ஜுனும் பக்தி யோகம் முதல் அத்தியாயம் பக்தியின் வரையறையை எளிய தமிழில் விளக்குகிறார்கள். திருத்தப்பட்ட ஆடியோ. விவேகானந்த யோகத் தொடரின் ஒரு பகுதி — கர்ம யோகத்திற்கு அடுத்த பாதை. தேஜா சப்லைம் வழங்குகிறது. மூலம்: பக்தி யோகம்.",
+      "durationSec": 568,
+      "durationLabel": "9:28",
+      "pubDate": "2026-12-28",
+      "pubDateIso": "2026-12-28T11:41:38.000Z",
+      "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/132419591/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-28%2F4621c29d-4743-e3a9-f56e-956d00c5bed9.mp3",
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
+    },
+    {
+      "id": "pod-being-well-rick-hanson-817b78cf55",
+      "showId": "being-well-rick-hanson",
+      "show": "Being Well",
+      "publisher": "Dr. Rick Hanson & Forrest Hanson",
+      "language": "en",
+      "title": "How to Change Your Life in a Year",
+      "description": "Most New Year's resolutions get written by the most self-critical part of us. This means they feel bad, so they fall apart by February. In this episode, Dr. Rick and Forrest pull together the best of what they've said over the years about…",
+      "durationSec": 4674,
+      "durationLabel": "1:17:54",
+      "pubDate": "2026-12-28",
+      "pubDateIso": "2026-12-28T09:00:00.000Z",
+      "audioUrl": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/211/traffic.megaphone.fm/BEING9934953405.mp3",
+      "artwork": "https://megaphone-images.spotifycdn.com/podcasts/29c0137e-b6fb-11ee-8b98-972782997553/image/367a270febbb547b30aa6399eb94f34b.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
+    },
+    {
+      "id": "pod-idhayathin-kural-b752df28ac",
+      "showId": "idhayathin-kural",
+      "show": "இதயத்தின் குரல் · Idhayathin Kural",
+      "publisher": "Naveen Vigneshwar",
+      "language": "ta",
+      "title": "Are You Living or Just Surviving? It's Time to Start Living! | Tamil Podcast",
+      "description": "Stop Surviving. Start Living. Life Is Meant to Be Lived! ❤️ We spend so much of our lives chasing deadlines, fulfilling responsibilities, managing expectations and worrying about tomorrow. Somewhere along the way, we forget to actually…",
+      "durationSec": 542,
+      "durationLabel": "9:02",
+      "pubDate": "2026-12-27",
+      "pubDateIso": "2026-12-27T12:05:13.000Z",
+      "audioUrl": "https://anchor.fm/s/2dce90c8/podcast/play/132344510/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-27%2Fa0b5dc5a-baff-ea87-5ac1-116c28498eef.mp3",
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/7585122/7585122-1798372978475-4469c651b7f08.jpg"
+    },
     {
       "id": "pod-patanjali-yoga-tamil-c0acbb88d6",
       "showId": "patanjali-yoga-tamil",
@@ -930,21 +975,6 @@
       "artwork": "https://content.production.cdn.art19.com/images/b8/cd/bc/08/b8cdbc08-ece4-4faa-b575-2a5e48f87f12/fb4d2788b60be43321e405a763f9a9e1bd7769d23d293a482c5135ee2896c9b107cfe18cd339967532491894b6630f4b95596ab57106f7fca7c4d143f9bf749a.jpeg"
     },
     {
-      "id": "pod-being-well-rick-hanson-ea236b618c",
-      "showId": "being-well-rick-hanson",
-      "show": "Being Well",
-      "publisher": "Dr. Rick Hanson & Forrest Hanson",
-      "language": "en",
-      "title": "How to Fix Insomnia: CBT-I with Dr. Ashley Mason",
-      "description": "Forrest is joined by Dr. Ashley Mason, a clinical psychologist and sleep researcher at UCSF, to discuss Cognitive Behavioral Therapy for insomnia (CBT-I). They talk about what separates insomnia from a few rough nights, why people with…",
-      "durationSec": 4566,
-      "durationLabel": "1:16:06",
-      "pubDate": "2026-10-19",
-      "pubDateIso": "2026-10-19T08:00:00.000Z",
-      "audioUrl": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/211/traffic.megaphone.fm/BEING8334249023.mp3",
-      "artwork": "https://megaphone-images.spotifycdn.com/podcasts/29c0137e-b6fb-11ee-8b98-972782997553/image/367a270febbb547b30aa6399eb94f34b.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
-    },
-    {
       "id": "pod-abc-all-in-the-mind-5aa72dcbe4",
       "showId": "abc-all-in-the-mind",
       "show": "ABC: All in the Mind",
@@ -1258,21 +1288,6 @@
       "pubDateIso": "2026-07-08T05:33:00.000Z",
       "audioUrl": "https://traffic.megaphone.fm/ISHAFOUNDATIONINC4565906600.mp3",
       "artwork": "https://megaphone-images.spotifycdn.com/podcasts/8a443b2c-7a8e-11f1-b399-772fdb7d0196/image/9db7978e05aaab2825e96b529ecb2a15.jpeg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
-    },
-    {
-      "id": "pod-idhayathin-kural-653a30d804",
-      "showId": "idhayathin-kural",
-      "show": "இதயத்தின் குரல் · Idhayathin Kural",
-      "publisher": "Naveen Vigneshwar",
-      "language": "ta",
-      "title": "Appa ❤️ | A Father's Silent Journey (Tamil Father's Day Special) | Idhayathin Kural | Naveen Vigneshwar | Feel Good Tamil Podcast",
-      "description": "A heartfelt Tamil Father&#39;s Day tribute dedicated to every father who loved, sacrificed, protected, and dreamed silently for his children. While a mother carries a child in her womb, a father carries that same child in his heart,…",
-      "durationSec": 467,
-      "durationLabel": "7:47",
-      "pubDate": "2026-06-21",
-      "pubDateIso": "2026-06-21T13:57:32.000Z",
-      "audioUrl": "https://anchor.fm/s/2dce90c8/podcast/play/121783466/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-21%2Fbf4291e7-331d-20d1-b92a-b01f048c8168.mp3",
-      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/7585122/7585122-1782049887023-ca4cfb380ca8b.jpg"
     },
     {
       "id": "pod-sadhguru-tamil-a8368f1c6d",
