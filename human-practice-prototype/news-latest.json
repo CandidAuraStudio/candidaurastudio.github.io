@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-28T11:04:44.630007Z",
+  "updatedAt": "2026-12-29T00:17:00.648849Z",
   "tabs": [
     {
       "id": "sl-ta",
@@ -18,21 +18,35 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/SdyKs3ifJkE?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=SdyKs3ifJkE",
           "thumbnail": "https://i.ytimg.com/vi/SdyKs3ifJkE/hqdefault.jpg",
-          "publishedAt": "2026-12-28T07:00:12+00:00"
+          "publishedAt": "2026-12-28T19:58:28+00:00"
         },
         {
-          "id": "news-nBIX3YYQeRA",
+          "id": "news-9MWJl7umqOo",
           "mode": "video",
-          "videoId": "nBIX3YYQeRA",
+          "videoId": "9MWJl7umqOo",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "தோப்பூர், தாயிப் நகர் கிராமத்தில் வீடொன்றை சேதப்படுத்திய காட்டு யானை #Thoppur #WildElephantIssue",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/nBIX3YYQeRA?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=nBIX3YYQeRA",
-          "thumbnail": "https://i.ytimg.com/vi/nBIX3YYQeRA/hqdefault.jpg",
-          "publishedAt": "2026-12-28T10:38:52+00:00"
+          "title": "News 1st: Prime Time Tamil News - 10.00 PM | (28-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/9MWJl7umqOo?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=9MWJl7umqOo",
+          "thumbnail": "https://i.ytimg.com/vi/9MWJl7umqOo/hqdefault.jpg",
+          "publishedAt": "2026-12-28T18:09:35+00:00"
+        },
+        {
+          "id": "news-c0GiyC0NFZQ",
+          "mode": "video",
+          "videoId": "c0GiyC0NFZQ",
+          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+          "channelName": "Shakthi TV · News 1st Tamil",
+          "title": "News 1st: Prime Time Tamil News - 8 PM | (28-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/c0GiyC0NFZQ?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=c0GiyC0NFZQ",
+          "thumbnail": "https://i.ytimg.com/vi/c0GiyC0NFZQ/hqdefault.jpg",
+          "publishedAt": "2026-12-28T15:09:15+00:00"
         },
         {
           "id": "news-SESr-TRspiI",
@@ -46,51 +60,51 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/SESr-TRspiI?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=SESr-TRspiI",
           "thumbnail": "https://i.ytimg.com/vi/SESr-TRspiI/hqdefault.jpg",
-          "publishedAt": "2026-12-28T10:32:50+00:00"
+          "publishedAt": "2026-12-28T20:30:10+00:00"
         }
       ],
       "headlines": [
         {
-          "title": "கியூபா மீது அமெரிக்கா ராணுவத் தாக்குதல் நடத்தியதாக டிரம்ப் அறிவிப்பு",
+          "title": "கியூபா மீது ராணுவத் தாக்குதல் நடத்தியதாக அறிவித்த டிரம்ப் - என்ன நடக்கிறது? சமீபத்திய தகவல்கள்",
           "source": "BBC தமிழ்",
-          "summary": "",
+          "summary": "கியூபா மீது அமெரிக்கா ராணுவத் தாக்குதல் நடத்தியதாக டிரம்ப் அறிவிப்பு",
           "url": "https://www.bbc.com/tamil/articles/cmq55gpdxlg7o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-28T08:46:34Z"
+          "publishedAt": "2026-12-28T15:50:17Z"
         },
         {
-          "title": "மேகேதாட்டு அணை: விஜய் தலைமையிலான அனைத்துக் கட்சிக் கூட்டத்தில் நிறைவேற்றப்பட்ட 6 தீர்மானங்கள்",
+          "title": "மேகேதாட்டு அணை: 'விஜய் தலைமையில் பிரதமரை நேரில் சந்திக்க முடிவு' - 6 தீர்மானங்கள் என்ன?",
           "source": "BBC தமிழ்",
           "summary": "மேகேதாட்டு அணை விவகாரத்தில் கர்நாடகத்தின் நடவடிக்கைகளை எதிர்த்து முதலமைச்சர் விஜய் அனைத்துக் கட்சிக் கூட்டத்தில் வரைவு தீர்மானம் முன்மொழிந்தார்.",
           "url": "https://www.bbc.com/tamil/articles/cq3dd5l3z744o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-28T10:43:40Z"
+          "publishedAt": "2026-12-28T12:01:40Z"
         },
         {
-          "title": "எல்லை வரை சென்றும் வங்கதேசத்திற்குள் நுழையாத ஷேக் ஹசீனா - காரணம் என்ன?",
+          "title": "எல்லை வரை சென்றும் வங்கதேசத்திற்குள் நுழையாத ஷேக் ஹசீனா - என்ன நடந்தது?",
           "source": "BBC தமிழ்",
           "summary": "நாடு திரும்பும் முயற்சியாக இந்தியா - வங்தேச எல்லைப்பகுதியை அடைந்த ஷேக் ஹசீனாவால் வங்கதேசத்திற்குள் நுழைய முடியவில்லை.",
           "url": "https://www.bbc.com/tamil/articles/cqm229rmxd1no?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-28T10:03:55Z"
+          "publishedAt": "2026-12-28T16:08:41Z"
         },
         {
-          "title": "அறிவியல் புனைவில் காதலைப் பேசும் 'இரண்டு வானம்' எப்படி இருக்கிறது? - ஊடக விமர்சனம்",
+          "title": "தோனி முதல் ஸ்டோக்ஸ் வரை: 2026-ல் ஓய்வை அறிவித்த 6 முக்கிய கிரிக்கெட் வீரர்கள்",
           "source": "BBC தமிழ்",
-          "summary": "இயக்குநர் ராம் குமாரின் இயக்கத்தில் விஷ்ணு விஷால், மமிதா பைஜு நடிப்பில் வெளியாகியுள்ள இரண்டு வானம் திரைப்படம், அறிவியல் புனைக்கதைக்கான அம்சத்தைப் ப…",
-          "url": "https://www.bbc.com/tamil/articles/c5j991pjgx4yo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-28T10:25:32Z"
+          "summary": "2026 ஆம் ஆண்டு தோனி முதல் உஸ்மான் கவாஜா வரை பல முன்னணி கிரிக்கெட் வீரர்கள் ஓய்வறிவிப்பை வெளியிட்டுள்ளனர். இந்த ஆண்டு ஓய்வை அறிவித்த முக்கிய 6 வீரர்…",
+          "url": "https://www.bbc.com/tamil/articles/cj3vvp0zq7pzo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-28T16:14:44Z"
         },
         {
-          "title": "வைபவ் சூர்யவன்ஷி - ஷனகா அதிரடியால் புதிய சாதனை படைத்த இந்தியா - இலங்கை போட்டி",
+          "title": "நீதிபதி ஜி.ஆர். சுவாமிநாதனை பதவி நீக்கக் கோரும் நோட்டீஸ்: திமுகவின் குற்றச்சாட்டுகள் என்ன? நடைமுறை என்ன?",
           "source": "BBC தமிழ்",
-          "summary": "இந்தியா - இலங்கை மோதிய 3வது போட்டி, டி-20 கிரிக்கெட்டில் அதிக சிக்சர்கள் அடிக்கப்பட்ட போட்டியாக அமைந்தது.",
-          "url": "https://www.bbc.com/tamil/articles/ckyvv415vnmlo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-28T08:10:21Z"
+          "summary": "நீதிபதி ஜி.ஆர்.சுவாமிநாதனை பதவி நீக்கக் கோரும் நோட்டீஸ் மீது நடவடிக்கை எடுக்கக் கோரி மக்களவைத் தலைவரை திமுக உறுப்பினர்கள் சந்தித்துள்ளனர்.",
+          "url": "https://www.bbc.com/tamil/articles/c68xxqned7jqo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-28T14:10:28Z"
         },
         {
-          "title": "அதிமுக பொதுக்குழுவில் பங்கேற்காத எஸ்.பி.வேலுமணி, சி.வி. சண்முகம் - பழனிசாமிக்கு பலமா?, கட்சிக்கு பலவீனமா?",
+          "title": "அன்றாட நிர்வாகப் பணிகளை வேறொருவர் செய்வதற்காக மாதம் ரூ.30,000 செலுத்தும் பெண் - இந்த நிறுவனங்கள் என்ன செய்கின்றன?",
           "source": "BBC தமிழ்",
-          "summary": "அதிமுக பொதுச் செயலாளர் எடப்பாடி பழனிசாமி மீது அதிருப்தியில் இருக்கும் சிவி சண்முகம், வேலுமணி உள்ளிட்டோர் அதிமுக பொதுக்குழுக் கூட்டத்தில் பங்கேற்கவி…",
-          "url": "https://www.bbc.com/tamil/articles/cmg445vrqrxxo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-28T05:27:22Z"
+          "summary": "யார்க்ஷையரின் வேக்ஃபீல்டைச் சேர்ந்த இரண்டு பெண்களால் 2025ஆம் ஆண்டு தொடங்கப்பட்ட இந்த நிறுவனம், ஒருவரது அன்றாட நிர்வாகப் பணிகள் அனைத்தையும் பணம் பெற…",
+          "url": "https://www.bbc.com/tamil/articles/cv2d95klep0xo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-28T15:24:53Z"
         }
       ]
     },
@@ -99,118 +113,76 @@
       "label": "Sri Lanka English",
       "videos": [
         {
-          "id": "news-HgA3tTYvYKE",
+          "id": "news-bQSU242eIXU",
           "mode": "video",
-          "videoId": "HgA3tTYvYKE",
+          "videoId": "bQSU242eIXU",
           "channelId": "UCgnFSj7jQffD5V5m05j4dPw",
           "channelName": "News 1st English",
-          "title": "🔴 LIVE  :  News 1st: Prime Time English News - 9 PM | (27-12-2026)",
+          "title": "🔴 LIVE  :  News 1st: Prime Time English News - 9 PM | (28-12-2026)",
           "label": "Prime Bulletin",
           "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/HgA3tTYvYKE?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=HgA3tTYvYKE",
-          "thumbnail": "https://i.ytimg.com/vi/HgA3tTYvYKE/hqdefault.jpg",
-          "publishedAt": "2026-12-27T15:18:06+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/bQSU242eIXU?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=bQSU242eIXU",
+          "thumbnail": "https://i.ytimg.com/vi/bQSU242eIXU/hqdefault.jpg",
+          "publishedAt": "2026-12-28T15:25:27+00:00"
         },
         {
-          "id": "news-EXNyzY5pd7k",
+          "id": "news-GbL1qNzhu7E",
           "mode": "video",
-          "videoId": "EXNyzY5pd7k",
-          "channelId": "UCgnFSj7jQffD5V5m05j4dPw",
-          "channelName": "News 1st English",
-          "title": "The global situation in 2027. Nilanthan Niruthan on Face To Face.",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/EXNyzY5pd7k?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=EXNyzY5pd7k",
-          "thumbnail": "https://i.ytimg.com/vi/EXNyzY5pd7k/hqdefault.jpg",
-          "publishedAt": "2026-12-27T14:26:24+00:00"
-        },
-        {
-          "id": "news-dDbBtPrGVzg",
-          "mode": "video",
-          "videoId": "dDbBtPrGVzg",
+          "videoId": "GbL1qNzhu7E",
           "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
           "channelName": "Ada Derana English",
           "title": "Ada Derana First At 9.00 - English News 28.11.2026 | Ada Derana",
           "label": "Prime Bulletin",
           "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/dDbBtPrGVzg?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=dDbBtPrGVzg",
-          "thumbnail": "https://i.ytimg.com/vi/dDbBtPrGVzg/hqdefault.jpg",
-          "publishedAt": "2026-12-27T19:51:12+00:00"
-        },
-        {
-          "id": "news-0OQbxYB0GRU",
-          "mode": "video",
-          "videoId": "0OQbxYB0GRU",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "“Sri Lanka’s consent vital for global ocean research”",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/0OQbxYB0GRU?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=0OQbxYB0GRU",
-          "thumbnail": "https://i.ytimg.com/vi/0OQbxYB0GRU/hqdefault.jpg",
-          "publishedAt": "2026-12-27T17:49:26+00:00"
-        },
-        {
-          "id": "news-JkxElqiLgz0",
-          "mode": "video",
-          "videoId": "JkxElqiLgz0",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "Vegetable prices hit the roof, carrots at Rs. 1,200 a kilo Egg prices also soar amidst festivities",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/JkxElqiLgz0?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=JkxElqiLgz0",
-          "thumbnail": "https://i.ytimg.com/vi/JkxElqiLgz0/hqdefault.jpg",
-          "publishedAt": "2026-12-27T17:46:12+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/GbL1qNzhu7E?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=GbL1qNzhu7E",
+          "thumbnail": "https://i.ytimg.com/vi/GbL1qNzhu7E/hqdefault.jpg",
+          "publishedAt": "2026-12-28T20:48:24+00:00"
         }
       ],
       "headlines": [
         {
-          "title": "'Scoreboard records victory, character defines team': Gautam Gambhir's message after India's Sri Lanka whitewash - Yahoo Sports",
+          "title": "Sri Lanka's 'aggressive' batter names MS Dhoni as his role model, backs attacking game - Yahoo Sports",
           "source": "Sri Lanka News",
-          "summary": "'Scoreboard records victory, character defines team': Gautam Gambhir's message after India's Sri Lanka whitewash Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObENjbTdqSFh2LWJHTXJTRFRmOW4zLThCZjlHVjU5bnlzYVBzZWwtTlZHczBZal9VdnBRdFMwOHhINTNmREZlNDBFZm1OSWFzM0hyWmxTd29oVWdtV0lsTmttWG9zZllJUkdjMG1EaDVWN1dvTVdLTWV5a3Faay1kYndmTkxTYkdjU0JOTERTaDhxTFFMdVIyYWFURzZESEk2aHkw?oc=5",
-          "publishedAt": "2026-12-28T10:32:00Z"
+          "summary": "Sri Lanka's 'aggressive' batter names MS Dhoni as his role model, backs attacking game Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNQVBvcEdPSlQ4M1JZWm02Nkp3WE96Z21TVllpRGctMUVxZ1ZVVkZkdVBfNVVPbUc1ZGYycTFnN0hFU2ZzbXZqZWRuWjl3Zy1TbmgwOVFtZm1HYXBNak5oLWl4Q3E0aC1SLWxkT20tdmd2dEJxNE1fYVQ0bjU1RFVhUXRmYlFFNUhacC1yUk1fNmtCVEhFbEE?oc=5",
+          "publishedAt": "2026-12-27T19:47:00Z"
         },
         {
-          "title": "3rd T20I (N), Sri Lanka tour of India at Pune, Dec 27 2026 - ESPN",
+          "title": "Sri Lankan sailors rescue elephant at sea - Israel National News",
           "source": "Sri Lanka News",
-          "summary": "3rd T20I (N), Sri Lanka tour of India at Pune, Dec 27 2026 ESPN",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPYWx2SXdkVnA3MFd0MFg2WFpKenY3OF9OYmY5TWVMSkpiREpHQjNfeTRjd0psOE9jZ1NZQjFyWldzMUVZZ0JQaTlkaURyVEV4azZwWTFoV2hyQVBCOHVrcmxqOEd0V3RTQ0JSeUpYWFRXQmpCeGVvLTFpbXRGYVpmVGxORzdDTGNPNHUxTkprVk9fMDkwTnNEOQ?oc=5",
-          "publishedAt": "2026-12-02T04:55:41Z"
+          "summary": "Sri Lankan sailors rescue elephant at sea Israel National News",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1BM0VtTUo0YUVBWFpfZHFwbWcyT3VSQzhkdFlrbllXWlFpSjl6ZVlKSFNyYUtDek1sQVpEajIxb3RWSGJyejEyMkd1Nm5YZlZkV0xJTVE3U3o0Zw?oc=5",
+          "publishedAt": "2026-12-28T13:14:49Z"
         },
         {
-          "title": "India beat Sri Lanka by 30 runs: Second T20 International – as it happened - Al Jazeera",
+          "title": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka - Mongabay",
           "source": "Sri Lanka News",
-          "summary": "India beat Sri Lanka by 30 runs: Second T20 International – as it happened Al Jazeera",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPVlhFZEtCb3ZSZzYwX0hwZDg3Z2FFdXRxXzRod2Z6WEN4RFBXc0J3RW1pQUJfbFJVSFB1Q2M1T0RQRkhucVVVQkZFYXFMUzBZMlBfekpHNTg3VUNkVTVIejkyX1FLLVZiTWJMdHFzaFpqc044M2dPWnZpemNrR29wY05OWExRQ0JlQUVicFBRT3B0TDlzNlI4RXpnRC1WVTBGS2Iw0gGoAUFVX3lxTE9uWVdMcmVvM0piamhrVFJQRlQ0QlBWNXVWSnVqY2Q5dFZfNk5QYmtqTlQzQ0xiZ211RW1vMnZ4X1JSaDJEMUZEZmo4SlZJbU8yR25KNVBRRTZtdlVMcUNtUmh1WEdrbkEyOHRoNkFOekhLRGZYYndiTmdIRjByb1dPejZMZ0pwRTNwbUFqanJrZVQwcDJOOTRSZ0tGWlItU2FCd3d1SkZqTQ?oc=5",
-          "publishedAt": "2026-12-24T12:39:26Z"
+          "summary": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka Mongabay",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPc3RtcEktNG9SSV9BSGNibXFNRkRXNU5UcE13NFRRQ0V3bWRDR3J3YVRRYkNjM005UW9feWNUZWJwajJpdkY2TndobkhqLTdfb0NMMkZKVGNPTDF2anZKYnFmbktEbklfQ1N2TE5VS0QzZzN5SEhsQWJJcVVjZWxQM045ZnJzNnlYRlRQc3pLd21QaXQwdWVxVTlTX0lCR0VXMS1rdldjSDFMOTllVEE1NE41TjFpVlFuM1dGbWt6TXrSAcYBQVVfeXFMTXlhZl81QjFueVdHR3dIbVg3ZkduY1BNbXBIazFJMktUREJrd1hWWTY5aDFVUTBQLVRpSElhamtuUjMxZEZDZ0JMT1lwOHhfYWR5NmZpMXNBeEJQdG1QaWNIVFBGR01qR2lfRzhONU1KVHBoX05Xc0phdDc4S1NfQWNKX2VtYml4cUpEVTVmTnJMV1YtY0stdEN4OEV2elh6RTZCV1AyVERicXhIejZteHl5UXNQUXd6YVAwbkRsaHd0NFo3anJB?oc=5",
+          "publishedAt": "2026-12-24T22:59:15Z"
         },
         {
-          "title": "India sweep T20I series against Sri Lanka - Jamaica Gleaner",
+          "title": "19 Iranian Tankers Still Lying Empty off Sri Lanka - The Maritime Executive",
           "source": "Sri Lanka News",
-          "summary": "India sweep T20I series against Sri Lanka Jamaica Gleaner",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWG94NmkwYWJpYlZPYjZ0VXRqdk5GMUVDWXNSNXFUVVpTWW5YdVV5NGptclNBOHE3djcwbmVtQk5pVHROTlRTVXRNZFFsbWZmWUtSRURQa3RES01Bb05rYlNKdEN1bk03cjdMVVp6Wl9maEFZR3hVMDJhOVJqQjZfcHpoV0VrS2JORFltenNyX0UzTFFjRkhv?oc=5",
-          "publishedAt": "2026-12-28T06:06:18Z"
+          "summary": "19 Iranian Tankers Still Lying Empty off Sri Lanka The Maritime Executive",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMWJGckNvS3FBaUwzYlVJT3dzMTA1S1dUQkxpbW5wVjNZSXZzVTk4eC1FbTR3TXFLeUI3Z3FIbzIyUDdtb2Rkcl9IT1NyRGdJS3BPM2FhbUxIVjBLRHh2c0lhNzBMMUtKdVhHT1ZVbmRGbklFek12bFRDOHdPaFdsd3Q5RW9tU1NMNG9HUVhKMm5iSzQ?oc=5",
+          "publishedAt": "2026-12-23T17:03:37Z"
         },
         {
-          "title": "IND vs SL T20 2026: Vaibhav Sooryavanshi sizzles as India beat Sri Lanka in third match to create new record - Olympics",
+          "title": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 - Al Jazeera",
           "source": "Sri Lanka News",
-          "summary": "IND vs SL T20 2026: Vaibhav Sooryavanshi sizzles as India beat Sri Lanka in third match to create new record Olympics",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZkNrckRlaXlvMnRJQmZONm9RdEtnOVBzdU5IbG9PbjRQbVlRNk14NmNGN1FLdXVPTTFMZlladUQ5SDdQUERrU1Q3RDkwbnBxS3dmeHE4WXJWUTdRUmZFSEdfOV8xb2dkQURQRnZwSlNsbzNHSDR1MTlvcXRPRF8wTEs1ZHp3U2VmTGhj?oc=5",
-          "publishedAt": "2026-12-27T17:38:00Z"
+          "summary": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzhMR2lkczJqLTVlNWU4cXp1akZ2MTdIT2p1MU9rdzNqOW9MU0xYOWJDclB5eXdJbnZ4ekhfS0JfV250ZmJFWnNPWFF6TmQ0NVc4UjhCT3I0VkhpLUNtZnpEaUlvZTBXakdNS1B3MG40OG0zRFROcF84Mk84ZkZjTHIyRktvc2pXaS0tVVVxc2pzZkFkRjg4U3hmc3ppdmvSAaQBQVVfeXFMTXZwU2FWMlJvLXhHRndDNERYNVVabmFoY0dGYWVrVC1TamNYc1VlRUVtODZCaGgyOG9ldFc5czVYYWRNZjh3MFFVdjZKbDUxU19jNGppZHlic3BCNlVkMC11amdteFlJYVI1Nko3ZklpRENkck53NzgzVXZQVWtDZHJaWkVSQnZmNWV6OWh2ZTlrMjZIQUJWbERZRnZ2WFZuNEx4Ymg?oc=5",
+          "publishedAt": "2026-12-24T18:04:39Z"
         },
         {
-          "title": "'Just kept going after every ball': Sunil Gavaskar drops big verdict on Vaibhav Sooryavanshi - The Times of India",
+          "title": "Cyclone lashes Maldives after triggering floods in Sri Lanka - BBC",
           "source": "Sri Lanka News",
-          "summary": "'Just kept going after every ball': Sunil Gavaskar drops big verdict on Vaibhav Sooryavanshi The Times of India",
-          "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNT0JreGk0VW5CWi1FSzFkYm96SFRhaExySzVFZUpFbzFhOENjUDMwX2Exbl85Slh3UFRXOGJwZlFmU04xdUdnYXg2Y2pEdC1nVEk4UUhLSGNQdHUzN0RPSnFDeWU2QklsclBRakFhR0ZrOVBzLXpteERIcFVfS3VKcmNLR3Z0bERVYmh1MnVqZ2NIZ2hWbXA4Wno4NnNVdzJRQnl5dUw5WTI0MGExTnVDWmo5dEZIR2FIbjNqYm5vRWZOWFNUXzNMNl80NDhfOXo3RDRyaWdWRVFwcUJYV3dnUHA1WVRneW1ZSUxvWjVxUkJoX09EcmFOR3Q2ZDh1UUpxWDdQTVlHQlAtb3JPQ2JROWNTWdIBmAJBVV95cUxNOERRaVFYOHFlUE5RV2FXWjJEdjREVktuYjkwSXQzMTNHOGhCY2FBRDJucmFjVFdweC1wNy1MSzlOUlVUcUtkbnJKYzRBZ1dWaXBxUEpCeHg3YjNHaEJIMTVSSldrNnlOb0J1UUlzb2lTM1VSU2RDSHVoTUhKNDZaQkdKcVBUTzF6Ni1CN1lSN251U3R4NFRoR2ZRSUl4bkUzdE9teTdHR1NnTWthWm5RSFE1UC1HcUJHaERaOWpNNXR4cUFyVjFPUlBuWWp6U3BuUDFvZUlHcTIxTzc4dHhoZzNzMVVWN0cyVjhTOXlVSWh1UzFQRzJLRG5jQVhJMy00c2FlOUlQcEloVkZDeEpIVzFhVGk4WWdp?oc=5",
-          "publishedAt": "2026-12-28T10:07:00Z"
+          "summary": "Cyclone lashes Maldives after triggering floods in Sri Lanka BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51Zk9ILV9vcGlGYjhFZlk0MTdkcnhhWjkyc1JKNFd6TEhGUGZZdldCMVFRbk5Va2hKRU9tRlZLTlo1dHgxMllLOXRvUGtSNEM0RHpNUGZ0WVpzSnM?oc=5",
+          "publishedAt": "2026-12-11T08:00:00Z"
         }
       ]
     },
@@ -229,7 +201,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/LuKwFajn37U?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=LuKwFajn37U",
           "thumbnail": "https://i.ytimg.com/vi/LuKwFajn37U/hqdefault.jpg",
-          "publishedAt": "2026-12-28T11:04:43.602396Z"
+          "publishedAt": "2026-12-29T00:16:57.037336Z"
         },
         {
           "id": "live-HvZt-nh9sGg",
@@ -242,7 +214,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/HvZt-nh9sGg?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
           "thumbnail": "https://i.ytimg.com/vi/HvZt-nh9sGg/hqdefault.jpg",
-          "publishedAt": "2026-12-28T11:04:43.681270Z"
+          "publishedAt": "2026-12-29T00:16:57.132585Z"
         },
         {
           "id": "live-gCNeDWCI0vo",
@@ -255,7 +227,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/gCNeDWCI0vo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
           "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hqdefault.jpg",
-          "publishedAt": "2026-12-28T11:04:43.743589Z"
+          "publishedAt": "2026-12-29T00:16:57.230587Z"
         },
         {
           "id": "live-pykpO5kQJ98",
@@ -268,10 +240,17 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/pykpO5kQJ98?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=pykpO5kQJ98",
           "thumbnail": "https://i.ytimg.com/vi/pykpO5kQJ98/hqdefault.jpg",
-          "publishedAt": "2026-12-28T11:04:43.818648Z"
+          "publishedAt": "2026-12-29T00:16:57.315457Z"
         }
       ],
       "headlines": [
+        {
+          "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+          "source": "BBC World",
+          "summary": "Hasina’s failed homecoming exposes India’s risky bet on the Awami League and strains ties with Dhaka.",
+          "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-29T00:02:30Z"
+        },
         {
           "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
           "source": "BBC World",
@@ -306,13 +285,6 @@
           "summary": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
           "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
           "publishedAt": "2026-12-28T01:13:42Z"
-        },
-        {
-          "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-          "source": "BBC World",
-          "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
-          "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-27T17:51:10Z"
         }
       ]
     }
@@ -330,21 +302,35 @@
       "embedUrl": "https://www.youtube-nocookie.com/embed/SdyKs3ifJkE?autoplay=1&rel=0&playsinline=1",
       "watchUrl": "https://www.youtube.com/watch?v=SdyKs3ifJkE",
       "thumbnail": "https://i.ytimg.com/vi/SdyKs3ifJkE/hqdefault.jpg",
-      "publishedAt": "2026-12-28T07:00:12+00:00"
+      "publishedAt": "2026-12-28T19:58:28+00:00"
     },
     {
-      "id": "news-nBIX3YYQeRA",
+      "id": "news-9MWJl7umqOo",
       "mode": "video",
-      "videoId": "nBIX3YYQeRA",
+      "videoId": "9MWJl7umqOo",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "தோப்பூர், தாயிப் நகர் கிராமத்தில் வீடொன்றை சேதப்படுத்திய காட்டு யானை #Thoppur #WildElephantIssue",
-      "label": "Latest Update",
-      "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/nBIX3YYQeRA?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=nBIX3YYQeRA",
-      "thumbnail": "https://i.ytimg.com/vi/nBIX3YYQeRA/hqdefault.jpg",
-      "publishedAt": "2026-12-28T10:38:52+00:00"
+      "title": "News 1st: Prime Time Tamil News - 10.00 PM | (28-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/9MWJl7umqOo?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=9MWJl7umqOo",
+      "thumbnail": "https://i.ytimg.com/vi/9MWJl7umqOo/hqdefault.jpg",
+      "publishedAt": "2026-12-28T18:09:35+00:00"
+    },
+    {
+      "id": "news-c0GiyC0NFZQ",
+      "mode": "video",
+      "videoId": "c0GiyC0NFZQ",
+      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+      "channelName": "Shakthi TV · News 1st Tamil",
+      "title": "News 1st: Prime Time Tamil News - 8 PM | (28-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/c0GiyC0NFZQ?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=c0GiyC0NFZQ",
+      "thumbnail": "https://i.ytimg.com/vi/c0GiyC0NFZQ/hqdefault.jpg",
+      "publishedAt": "2026-12-28T15:09:15+00:00"
     },
     {
       "id": "news-SESr-TRspiI",
@@ -358,7 +344,7 @@
       "embedUrl": "https://www.youtube-nocookie.com/embed/SESr-TRspiI?autoplay=1&rel=0&playsinline=1",
       "watchUrl": "https://www.youtube.com/watch?v=SESr-TRspiI",
       "thumbnail": "https://i.ytimg.com/vi/SESr-TRspiI/hqdefault.jpg",
-      "publishedAt": "2026-12-28T10:32:50+00:00"
+      "publishedAt": "2026-12-28T20:30:10+00:00"
     }
   ]
 }
