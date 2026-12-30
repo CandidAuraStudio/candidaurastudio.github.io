@@ -1,11 +1,25 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-29T22:32:35.412138Z",
+  "updatedAt": "2026-12-30T10:29:51.095432Z",
   "tabs": [
     {
       "id": "sl-ta",
       "label": "Sri Lanka தமிழ்",
       "videos": [
+        {
+          "id": "news-15zjdr3SrTQ",
+          "mode": "video",
+          "videoId": "15zjdr3SrTQ",
+          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+          "channelName": "Shakthi TV · News 1st Tamil",
+          "title": "News 1st: Lunch Time Tamil News | (30.12.2026) சக்தியின் நண்பகல் பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/15zjdr3SrTQ?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=15zjdr3SrTQ",
+          "thumbnail": "https://i.ytimg.com/vi/15zjdr3SrTQ/hqdefault.jpg",
+          "publishedAt": "2026-12-30T07:02:20+00:00"
+        },
         {
           "id": "news-Tvye7bQjAA4",
           "mode": "video",
@@ -18,21 +32,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/Tvye7bQjAA4?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=Tvye7bQjAA4",
           "thumbnail": "https://i.ytimg.com/vi/Tvye7bQjAA4/hqdefault.jpg",
-          "publishedAt": "2026-12-29T16:11:28+00:00"
-        },
-        {
-          "id": "news-nERM47dZ0Os",
-          "mode": "video",
-          "videoId": "nERM47dZ0Os",
-          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-          "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "News 1st: Breakfast News Tamil | (29-12-2026) சக்தியின் காலைநேர பிரதான செய்திகள்",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/nERM47dZ0Os?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=nERM47dZ0Os",
-          "thumbnail": "https://i.ytimg.com/vi/nERM47dZ0Os/hqdefault.jpg",
-          "publishedAt": "2026-12-29T16:21:10+00:00"
+          "publishedAt": "2026-12-30T05:18:10+00:00"
         },
         {
           "id": "news-vnmqK8gyEUo",
@@ -46,65 +46,65 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/vnmqK8gyEUo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=vnmqK8gyEUo",
           "thumbnail": "https://i.ytimg.com/vi/vnmqK8gyEUo/hqdefault.jpg",
-          "publishedAt": "2026-12-29T14:06:17+00:00"
+          "publishedAt": "2026-12-30T03:08:41+00:00"
         },
         {
-          "id": "news-fL9CUrezzqs",
+          "id": "news-c9rHCQDRDgQ",
           "mode": "video",
-          "videoId": "fL9CUrezzqs",
+          "videoId": "c9rHCQDRDgQ",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "சிவநேசதுரை சந்திரகாந்தன் உள்ளிட்ட 03 சந்தேகநபர்கள் தொடர்ந்தும் விளக்கமறியலில்..",
+          "title": "கொலன்னாவை எரிபொருள் முனையத்தில் 02 புதிய எரிபொருள் சேமிப்பு தாங்கிகள்.. #kolonnawa #lka #srilanka",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/fL9CUrezzqs?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=fL9CUrezzqs",
-          "thumbnail": "https://i.ytimg.com/vi/fL9CUrezzqs/hqdefault.jpg",
-          "publishedAt": "2026-12-29T17:25:01+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/c9rHCQDRDgQ?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=c9rHCQDRDgQ",
+          "thumbnail": "https://i.ytimg.com/vi/c9rHCQDRDgQ/hqdefault.jpg",
+          "publishedAt": "2026-12-30T08:52:04+00:00"
         }
       ],
       "headlines": [
         {
-          "title": "இந்தியர்கள் சென்ற கப்பல் மீது டிரோன் தாக்குதல் - உயிரிழந்த தூத்துக்குடி மாலுமி யார்? குடும்ப பின்னணி",
+          "title": "'7 மாதங்களுக்குப் பின் வெளியான அரசாணைகள்': முதல்வர் விஜய்யின் ஆலோசகர்கள் நியமனங்களில் சர்ச்சை ஏன்?",
           "source": "BBC தமிழ்",
-          "summary": "துபையில் இருந்து ஓமனுக்கு சென்று கொண்டிருந்த ஓஷன் ஃபிரீடம் கப்பல் மீது நடத்தப்பட்ட டிரோன் தாக்குதலில் இந்திய மாலுமி டியூடர் பெல்லார்மின் பெர்னான்டோ…",
-          "url": "https://www.bbc.com/tamil/articles/cjzxx70rpw3ko?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T15:32:27Z"
+          "summary": "தமிழக முதல்வர் விஜய்யின் சிறப்பு ஆலோசகர்களாக விஷ்ணு ரெட்டி, ஜான் அரோக்கியசாமி நியமிக்கப்பட்டது தொடர்பான அரசாணைகள், நியமன விதிமுறைகள் மற்றும் நிபந்த…",
+          "url": "https://www.bbc.com/tamil/articles/cq3dd8j40vxeo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T10:02:41Z"
         },
         {
-          "title": "கார்ல்சன், பிரக்ஞானந்தாவை முந்தி உலக ரேபிட் செஸ் சாம்பியனான தமிழர் - யார் இந்த பிரணவ் வெங்கடேஷ்?",
+          "title": "சென்னை விமான நிலையத்திலிருந்து திருப்பி அனுப்பப்பட்ட மாலத்தீவு அதிபரின் நெருங்கிய உதவியாளர் - என்ன சர்ச்சை?",
           "source": "BBC தமிழ்",
-          "summary": "சென்னையைச் சேர்ந்த 20 வயதான பிரணவ் வெங்கடேஷ், ஃபிடே உலக ரேபிட் செஸ் சாம்பியன் பட்டத்தை வென்றுள்ளார். இறுதிச்சுற்றில் பிரக்ஞானந்தாவை வீழ்த்திய அவர்,…",
-          "url": "https://www.bbc.com/tamil/articles/cqy00dw82l4ko?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T11:40:47Z"
+          "summary": "மாலத்தீவு அதிபர் முகமது முய்ஸுவின் நெருங்கிய உதவியாளர் சென்னை விமான நிலையத்தில் இந்தியாவுக்குள் நுழைய அனுமதிக்கப்படாமல் திருப்பி அனுப்பப்பட்டார். எ…",
+          "url": "https://www.bbc.com/tamil/articles/cvkgg80g55ryo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T04:28:05Z"
         },
         {
-          "title": "யுபிஐ, வாட்ஸ்ஆப், ஆதார், பழைய வாகன விற்பனை: ஜன.1 முதல் வரும் 6 புதிய மாற்றங்கள்",
+          "title": "உலகம் உண்மையிலேயே அழியப்போகிறதா? அல்லது மிகைப்படுத்தப்பட்ட கற்பனையா?",
           "source": "BBC தமிழ்",
-          "summary": "புத்தாண்டு நெருங்கும் நிலையில், ஜனவரி 1 முதல் வங்கி, யுபிஐ பரிவர்த்தனைகள், ஆதார் அட்டை உள்ளிட்டவை தொடர்பான சில விதிமுறைகளில் மாற்றங்கள் வரவுள்ளன. 2…",
-          "url": "https://www.bbc.com/tamil/articles/c6n448l0082xo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T12:58:18Z"
+          "summary": "2026-ஆம் ஆண்டு, உலகம் அழியப் போகிறது என்ற அச்சம் (Doomerism) பொதுமக்கள் மத்தியில் பரவலாகப் பேசப்பட்ட ஆண்டாக அமைந்தது என்று கூறலாம்.",
+          "url": "https://www.bbc.com/tamil/articles/c9zrrnz3r1kdo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T07:50:07Z"
         },
         {
-          "title": "பாரதிராஜா, பாக்யராஜ், தேவா உள்பட 2026-ல் மறைந்த சினிமா பிரபலங்கள்",
+          "title": "'கிங்': புர்கா அணிந்த பெண் தொடர்பான காட்சியால் சர்ச்சை ஏன்? ஷாருக்கான் செய்தது என்ன?",
           "source": "BBC தமிழ்",
-          "summary": "2026ல் மறைந்த பாரதிராஜா, கே.பாக்யராஜ், தேவா, எஸ்.ஜானகி உள்ளிட்ட திரையுலகப் பிரபலங்கள் யார்? அவர்களின் கலைப் பயணத்தையும் பங்களிப்புகளையும் திரும்பிப…",
-          "url": "https://www.bbc.com/tamil/articles/c3y005yxllq8o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T16:44:25Z"
+          "summary": "ஷாருக்கானின் 'கிங்' படத்தில் புர்கா அணிந்த பெண் வெடிகுண்டுத் தாக்குதல் நடத்துவதுபோல் வரும் காட்சிக்கு எதிர்ப்பு எழுந்துள்ளது. இதற்கிடையே, படத்தின்…",
+          "url": "https://www.bbc.com/tamil/articles/c85yy4ze3e01o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T05:46:44Z"
         },
         {
-          "title": "அம்பை: விஜய் சந்தித்த காணி பழங்குடிகள் யார்? தமிழ்நாட்டில் எத்தனை பேர் உள்ளனர்?",
+          "title": "கியூபா ஏவுகணை நெருக்கடி: அணு ஆயுதப் போரின் விளிம்புக்குச் சென்ற உலகம் - தவிர்க்கப்பட்டது எப்படி?",
           "source": "BBC தமிழ்",
-          "summary": "திருநெல்வேலி மாவட்டத்தில் அம்பை அருகே சின்னமைலார் காணி பழங்குடியினக் குடியிருப்புக்குச் சென்று மக்களைச் சந்தித்தார் விஜய். இந்தச் சந்திப்பு ஏன் முக…",
-          "url": "https://www.bbc.com/tamil/articles/c6p99y0dy9rno?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T14:19:45Z"
+          "summary": "பனிப்போர் காலகட்டத்திலும் அமெரிக்கா, சோவியத் யூனியன் என்கிற இரு நாடுகளுக்கு இடையே கியூபா ஒரு 'மோதல் புள்ளியாக' மாறியது. அப்போது நடந்தது என்ன? கிட்ட…",
+          "url": "https://www.bbc.com/tamil/articles/c6wyyjwd14vpo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T01:57:33Z"
         },
         {
-          "title": "சாதனை படைத்த இரு இந்திய வீரர்களின் மாறுபட்ட பயணம் - இருவரும் எதிரெதிரே மோதிய போது என்ன நடந்தது?",
+          "title": "'டாக்சிக்' நபர்களுடன் பழகுவதால் உயிரியல் வயது அதிகரிக்குமா? பாதுகாத்துக்கொள்வது எப்படி?",
           "source": "BBC தமிழ்",
-          "summary": "டிசம்பர் 27-ஆம் தேதி இரவு, புனேவில் நடைபெற்ற போட்டியில் இலங்கையை வீழ்த்திய இந்திய அணி, தொடரை 3-0 என்ற கணக்கில் கைப்பற்றியது. போட்டிக்குப் பிறகு பரி…",
-          "url": "https://www.bbc.com/tamil/articles/cwr5528m6791o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T14:57:45Z"
+          "summary": "உங்கள் வாழ்க்கையில் இருக்கும் ஒவ்வொரு மோசமான எண்ணங்கள் கொண்ட நபரும் (டாக்சிக் நபர்) உங்கள் உயிரியல் வயதை 5.7 மாதங்கள் அதிகரிக்கக்கூடும். இதில் இருந…",
+          "url": "https://www.bbc.com/tamil/articles/cw999nmrv3gyo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T01:15:20Z"
         }
       ]
     },
@@ -157,13 +157,6 @@
       ],
       "headlines": [
         {
-          "title": "Sri Lankan sailors rescue elephant at sea - Israel National News",
-          "source": "Sri Lanka News",
-          "summary": "Sri Lankan sailors rescue elephant at sea Israel National News",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1BM0VtTUo0YUVBWFpfZHFwbWcyT3VSQzhkdFlrbllXWlFpSjl6ZVlKSFNyYUtDek1sQVpEajIxb3RWSGJyejEyMkd1Nm5YZlZkV0xJTVE3U3o0Zw?oc=5",
-          "publishedAt": "2026-12-28T13:14:00Z"
-        },
-        {
           "title": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka - Mongabay",
           "source": "Sri Lanka News",
           "summary": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka Mongabay",
@@ -178,6 +171,20 @@
           "publishedAt": "2026-12-23T17:03:37Z"
         },
         {
+          "title": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 - Al Jazeera",
+          "source": "Sri Lanka News",
+          "summary": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzhMR2lkczJqLTVlNWU4cXp1akZ2MTdIT2p1MU9rdzNqOW9MU0xYOWJDclB5eXdJbnZ4ekhfS0JfV250ZmJFWnNPWFF6TmQ0NVc4UjhCT3I0VkhpLUNtZnpEaUlvZTBXakdNS1B3MG40OG0zRFROcF84Mk84ZkZjTHIyRktvc2pXaS0tVVVxc2pzZkFkRjg4U3hmc3ppdmvSAaQBQVVfeXFMTXZwU2FWMlJvLXhHRndDNERYNVVabmFoY0dGYWVrVC1TamNYc1VlRUVtODZCaGgyOG9ldFc5czVYYWRNZjh3MFFVdjZKbDUxU19jNGppZHlic3BCNlVkMC11amdteFlJYVI1Nko3ZklpRENkck53NzgzVXZQVWtDZHJaWkVSQnZmNWV6OWh2ZTlrMjZIQUJWbERZRnZ2WFZuNEx4Ymg?oc=5",
+          "publishedAt": "2026-12-24T18:04:39Z"
+        },
+        {
+          "title": "Sri Lanka drop Hasaranga and Theekshana for New Zealand ODIs - ESPN",
+          "source": "Sri Lanka News",
+          "summary": "Sri Lanka drop Hasaranga and Theekshana for New Zealand ODIs ESPN",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZWJfS19ZRmdvYXhyb1dKREFYX3JwY3dyZDczMDViTFJyZ0hGSU5NZnEyXzNGTmJEbmJGY09vVmpBVkFqalhMOFA2WUl6XzBlc09VY3h0MENYLUVZTXdDM0lxUzBRMWdfbGFTRnQ1YkpRVTBMRTJfV1c4bkx0M0I3TnBFazJ3eWhMaUdZYXRJb2V0Wmk5a2dISUhMSzBjX282OGFSRHpsaUU4NzdrMVNnSXRNVXlVbEctMnN0RQ?oc=5",
+          "publishedAt": "2026-12-30T08:56:15Z"
+        },
+        {
           "title": "Inside the Sri Lankan ‘academy’ running Britain’s AI hate machine - The Times",
           "source": "Sri Lanka News",
           "summary": "Inside the Sri Lankan ‘academy’ running Britain’s AI hate machine The Times",
@@ -190,13 +197,6 @@
           "summary": "Sri Lankan navy confirms island's rise as Indian Ocean drug hub Nikkei Asia",
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc3FQN1FTel9pdVo4R0NSSU1sa1ZveVEwczBJTDJDVE96cjhobHRLZ2JzRkRPb2lRWUxaeUg4SFNEdDcyblU0S0VNVDBGSXJGXzNfY0F5RWpqRDBvc2VFLTlhMXg3THRBTWNpNGVDenRnc1pXUGJrbE9HNlpCd0c3TDRHVlc0R1Y0eWRieldjYWxlc0t1Y2dlcmJwM3NKY01oaWoyLTZDVE1mbXVDeWZYUw?oc=5",
           "publishedAt": "2026-12-29T02:27:00Z"
-        },
-        {
-          "title": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 - Al Jazeera",
-          "source": "Sri Lanka News",
-          "summary": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 Al Jazeera",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzhMR2lkczJqLTVlNWU4cXp1akZ2MTdIT2p1MU9rdzNqOW9MU0xYOWJDclB5eXdJbnZ4ekhfS0JfV250ZmJFWnNPWFF6TmQ0NVc4UjhCT3I0VkhpLUNtZnpEaUlvZTBXakdNS1B3MG40OG0zRFROcF84Mk84ZkZjTHIyRktvc2pXaS0tVVVxc2pzZkFkRjg4U3hmc3ppdmvSAaQBQVVfeXFMTXZwU2FWMlJvLXhHRndDNERYNVVabmFoY0dGYWVrVC1TamNYc1VlRUVtODZCaGgyOG9ldFc5czVYYWRNZjh3MFFVdjZKbDUxU19jNGppZHlic3BCNlVkMC11amdteFlJYVI1Nko3ZklpRENkck53NzgzVXZQVWtDZHJaWkVSQnZmNWV6OWh2ZTlrMjZIQUJWbERZRnZ2WFZuNEx4Ymg?oc=5",
-          "publishedAt": "2026-12-24T18:04:39Z"
         }
       ]
     },
@@ -215,7 +215,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/LuKwFajn37U?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=LuKwFajn37U",
           "thumbnail": "https://i.ytimg.com/vi/LuKwFajn37U/hqdefault.jpg",
-          "publishedAt": "2026-12-29T22:32:34.706743Z"
+          "publishedAt": "2026-12-30T10:29:50.331092Z"
         },
         {
           "id": "live-HvZt-nh9sGg",
@@ -228,7 +228,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/HvZt-nh9sGg?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
           "thumbnail": "https://i.ytimg.com/vi/HvZt-nh9sGg/hqdefault.jpg",
-          "publishedAt": "2026-12-29T22:32:34.787796Z"
+          "publishedAt": "2026-12-30T10:29:50.370326Z"
         },
         {
           "id": "live-gCNeDWCI0vo",
@@ -241,7 +241,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/gCNeDWCI0vo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
           "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hqdefault.jpg",
-          "publishedAt": "2026-12-29T22:32:34.866693Z"
+          "publishedAt": "2026-12-30T10:29:50.410146Z"
         },
         {
           "id": "live-pykpO5kQJ98",
@@ -254,16 +254,23 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/pykpO5kQJ98?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=pykpO5kQJ98",
           "thumbnail": "https://i.ytimg.com/vi/pykpO5kQJ98/hqdefault.jpg",
-          "publishedAt": "2026-12-29T22:32:34.949448Z"
+          "publishedAt": "2026-12-30T10:29:50.460692Z"
         }
       ],
       "headlines": [
         {
-          "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+          "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
           "source": "BBC World",
-          "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
+          "summary": "The strikes have drawn fierce international criticism, with UN chief Guterres saying they were in \"violation of international law\".",
           "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T20:40:58Z"
+          "publishedAt": "2026-12-30T07:34:28Z"
+        },
+        {
+          "title": "Cuba backlash puts distance between US and European allies",
+          "source": "BBC World",
+          "summary": "The BBC's Tom Bateman explains how the emergency UN meeting seemed to put distance between US and its European allies.",
+          "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T01:33:11Z"
         },
         {
           "title": "Cubans tell of anxiety and fears over what could follow US strikes",
@@ -273,37 +280,44 @@
           "publishedAt": "2026-12-29T21:34:32Z"
         },
         {
-          "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+          "title": "Google says cutting-edge AI code stolen in Christmas hack",
           "source": "BBC World",
-          "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
-          "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T01:41:10Z"
+          "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
+          "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T03:43:45Z"
         },
         {
-          "title": "One dead and five injured after California Sikh temple shooting",
+          "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
           "source": "BBC World",
-          "summary": "Police say Sunday's incident appears to have been isolated and there is currently nothing to indicate the Sikh community was intentionally targeted.",
-          "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T14:27:41Z"
+          "summary": "Since the 1950s, South Korea has sent some 170,000 children and babies abroad for adoption.",
+          "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T08:25:19Z"
         },
         {
-          "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+          "title": "The end of the world? Why some experts are worried - and others aren't",
           "source": "BBC World",
-          "summary": "The Dalai Lama publicly recognised the child as the latest in the Bogd lineage in 2023.",
-          "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T17:54:00Z"
-        },
-        {
-          "title": "Pope welcomes Chow Chow puppy Max to Vatican",
-          "source": "BBC World",
-          "summary": "The six-month-old puppy has been spotted travelling with Pope Leo after being given to him as a gift.",
-          "url": "https://www.bbc.co.uk/news/articles/cq7778nxlre4o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T11:19:52Z"
+          "summary": "2026 saw apocalyptic predictions about the end of the world. What are the real threats?",
+          "url": "https://www.bbc.co.uk/news/articles/cw300l7240gdo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T01:03:49Z"
         }
       ]
     }
   ],
   "items": [
+    {
+      "id": "news-15zjdr3SrTQ",
+      "mode": "video",
+      "videoId": "15zjdr3SrTQ",
+      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+      "channelName": "Shakthi TV · News 1st Tamil",
+      "title": "News 1st: Lunch Time Tamil News | (30.12.2026) சக்தியின் நண்பகல் பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/15zjdr3SrTQ?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=15zjdr3SrTQ",
+      "thumbnail": "https://i.ytimg.com/vi/15zjdr3SrTQ/hqdefault.jpg",
+      "publishedAt": "2026-12-30T07:02:20+00:00"
+    },
     {
       "id": "news-Tvye7bQjAA4",
       "mode": "video",
@@ -316,21 +330,7 @@
       "embedUrl": "https://www.youtube-nocookie.com/embed/Tvye7bQjAA4?autoplay=1&rel=0&playsinline=1",
       "watchUrl": "https://www.youtube.com/watch?v=Tvye7bQjAA4",
       "thumbnail": "https://i.ytimg.com/vi/Tvye7bQjAA4/hqdefault.jpg",
-      "publishedAt": "2026-12-29T16:11:28+00:00"
-    },
-    {
-      "id": "news-nERM47dZ0Os",
-      "mode": "video",
-      "videoId": "nERM47dZ0Os",
-      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-      "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "News 1st: Breakfast News Tamil | (29-12-2026) சக்தியின் காலைநேர பிரதான செய்திகள்",
-      "label": "Prime Bulletin",
-      "isMain": true,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/nERM47dZ0Os?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=nERM47dZ0Os",
-      "thumbnail": "https://i.ytimg.com/vi/nERM47dZ0Os/hqdefault.jpg",
-      "publishedAt": "2026-12-29T16:21:10+00:00"
+      "publishedAt": "2026-12-30T05:18:10+00:00"
     },
     {
       "id": "news-vnmqK8gyEUo",
@@ -344,21 +344,21 @@
       "embedUrl": "https://www.youtube-nocookie.com/embed/vnmqK8gyEUo?autoplay=1&rel=0&playsinline=1",
       "watchUrl": "https://www.youtube.com/watch?v=vnmqK8gyEUo",
       "thumbnail": "https://i.ytimg.com/vi/vnmqK8gyEUo/hqdefault.jpg",
-      "publishedAt": "2026-12-29T14:06:17+00:00"
+      "publishedAt": "2026-12-30T03:08:41+00:00"
     },
     {
-      "id": "news-fL9CUrezzqs",
+      "id": "news-c9rHCQDRDgQ",
       "mode": "video",
-      "videoId": "fL9CUrezzqs",
+      "videoId": "c9rHCQDRDgQ",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "சிவநேசதுரை சந்திரகாந்தன் உள்ளிட்ட 03 சந்தேகநபர்கள் தொடர்ந்தும் விளக்கமறியலில்..",
+      "title": "கொலன்னாவை எரிபொருள் முனையத்தில் 02 புதிய எரிபொருள் சேமிப்பு தாங்கிகள்.. #kolonnawa #lka #srilanka",
       "label": "Latest Update",
       "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/fL9CUrezzqs?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=fL9CUrezzqs",
-      "thumbnail": "https://i.ytimg.com/vi/fL9CUrezzqs/hqdefault.jpg",
-      "publishedAt": "2026-12-29T17:25:01+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/c9rHCQDRDgQ?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=c9rHCQDRDgQ",
+      "thumbnail": "https://i.ytimg.com/vi/c9rHCQDRDgQ/hqdefault.jpg",
+      "publishedAt": "2026-12-30T08:52:04+00:00"
     }
   ]
 }
