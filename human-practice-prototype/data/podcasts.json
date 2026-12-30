@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T13:04:12.907Z",
+  "updatedAt": "2026-12-30T11:52:30.597Z",
   "maxEpisodesPerShow": 10,
   "shows": [
     {
@@ -91,7 +91,7 @@
       "language": "ta",
       "feedUrl": "https://anchor.fm/s/11ba408dc/podcast/rss",
       "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg",
-      "episodeCount": 8
+      "episodeCount": 9
     },
     {
       "id": "jkrishnamurti-tamil",
@@ -104,6 +104,21 @@
     }
   ],
   "episodes": [
+    {
+      "id": "pod-patanjali-yoga-tamil-625cfe7c49",
+      "showId": "patanjali-yoga-tamil",
+      "show": "கர்ம & பதஞ்சலி யோகம் · Simple Tamil Yoga",
+      "publisher": "Theja Sublime · Tamil Yoga",
+      "language": "ta",
+      "title": "பக்தி யோகம் அத்தியாயம் 2: ஈஸ்வர தத்துவம் - 30 டிசம்பர் 2026",
+      "description": "இந்த அத்தியாயத்தில் மீராவும் அர்ஜுனும் அதே தொடரை பக்தி யோகம் அத்தியாயம் 2 உடன் தொடர்ந்து, ஈஸ்வர தத்துவத்தை எளிய சொற்களில் விளக்குகிறார்கள். இது தொடரின் அடுத்த பாதை, புதிய புத்தகம் அல்ல. மீராவும் அர்ஜுனும் AI குரல்களைப் பயன்படுத்துகிறார்கள்.",
+      "durationSec": 505,
+      "durationLabel": "8:25",
+      "pubDate": "2026-12-29",
+      "pubDateIso": "2026-12-29T21:06:15.000Z",
+      "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/132561521/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-29%2Fffdf5f5a-1189-54a5-22c7-505873ef915b.mp3",
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
+    },
     {
       "id": "pod-patanjali-yoga-tamil-e012632177",
       "showId": "patanjali-yoga-tamil",
