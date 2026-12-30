@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "updatedAt": "2026-12-30T10:29:51.095432Z",
+  "updatedAt": "2026-12-30T21:36:42.733214Z",
   "tabs": [
     {
       "id": "sl-ta",
@@ -18,52 +18,66 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/15zjdr3SrTQ?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=15zjdr3SrTQ",
           "thumbnail": "https://i.ytimg.com/vi/15zjdr3SrTQ/hqdefault.jpg",
-          "publishedAt": "2026-12-30T07:02:20+00:00"
+          "publishedAt": "2026-12-30T19:54:36+00:00"
         },
         {
-          "id": "news-Tvye7bQjAA4",
+          "id": "news-CwfFSSvv4NQ",
           "mode": "video",
-          "videoId": "Tvye7bQjAA4",
+          "videoId": "CwfFSSvv4NQ",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "News 1st: Prime Time Tamil News - 10.00 PM | (29-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
+          "title": "News 1st: Prime Time Tamil News - 10.00 PM | (30-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
           "label": "Prime Bulletin",
           "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/Tvye7bQjAA4?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=Tvye7bQjAA4",
-          "thumbnail": "https://i.ytimg.com/vi/Tvye7bQjAA4/hqdefault.jpg",
-          "publishedAt": "2026-12-30T05:18:10+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/CwfFSSvv4NQ?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=CwfFSSvv4NQ",
+          "thumbnail": "https://i.ytimg.com/vi/CwfFSSvv4NQ/hqdefault.jpg",
+          "publishedAt": "2026-12-30T16:18:26+00:00"
         },
         {
-          "id": "news-vnmqK8gyEUo",
+          "id": "news-r1SRxSO3GUc",
           "mode": "video",
-          "videoId": "vnmqK8gyEUo",
+          "videoId": "r1SRxSO3GUc",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "News 1st: Prime Time Tamil News - 8 PM | (29-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
-          "label": "Prime Bulletin",
-          "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/vnmqK8gyEUo?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=vnmqK8gyEUo",
-          "thumbnail": "https://i.ytimg.com/vi/vnmqK8gyEUo/hqdefault.jpg",
-          "publishedAt": "2026-12-30T03:08:41+00:00"
-        },
-        {
-          "id": "news-c9rHCQDRDgQ",
-          "mode": "video",
-          "videoId": "c9rHCQDRDgQ",
-          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-          "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "கொலன்னாவை எரிபொருள் முனையத்தில் 02 புதிய எரிபொருள் சேமிப்பு தாங்கிகள்.. #kolonnawa #lka #srilanka",
+          "title": "போதைப்பொருள் கடத்தல்காரரான ஞானப்பிரகாசம் சுலக்ஸனின் 443 மில்லியன் ரூபா சொத்து பயன்பாட்டிற்கு தடை",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/c9rHCQDRDgQ?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=c9rHCQDRDgQ",
-          "thumbnail": "https://i.ytimg.com/vi/c9rHCQDRDgQ/hqdefault.jpg",
-          "publishedAt": "2026-12-30T08:52:04+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/r1SRxSO3GUc?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=r1SRxSO3GUc",
+          "thumbnail": "https://i.ytimg.com/vi/r1SRxSO3GUc/hqdefault.jpg",
+          "publishedAt": "2026-12-30T17:35:01+00:00"
+        },
+        {
+          "id": "news-cmMD6fHo73Q",
+          "mode": "video",
+          "videoId": "cmMD6fHo73Q",
+          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+          "channelName": "Shakthi TV · News 1st Tamil",
+          "title": "ஹோமாகம தலைமையக பொலிஸ் நிலையத்தின் சிறைக்கூடத்தில்  ஒருவர் உயிரிழந்த விவகாரம்",
+          "label": "Latest Update",
+          "isMain": false,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/cmMD6fHo73Q?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=cmMD6fHo73Q",
+          "thumbnail": "https://i.ytimg.com/vi/cmMD6fHo73Q/hqdefault.jpg",
+          "publishedAt": "2026-12-30T17:33:00+00:00"
         }
       ],
       "headlines": [
+        {
+          "title": "மதுரை மத்திய சிறையில் கைதிகள் போராட்டத்தில் இருவர் காயம்",
+          "source": "BBC தமிழ்",
+          "summary": "மதுரை மத்திய சிறையில் மருத்துவ வசதிகள் தொடர்பான குறைபாடுகளைக் கண்டித்து கைதிகள் போராட்டத்தில் ஈடுபட்டனர். இந்தச் சம்பவத்தில் இருவர் காயமடைந்து அரசு…",
+          "url": "https://www.bbc.com/tamil/articles/c69qqwve1prno?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T16:11:39Z"
+        },
+        {
+          "title": "விராட் கோலி மீதான ரசிகர்களின் அன்பு எப்போது அத்துமீறலாக மாறுகிறது?",
+          "source": "BBC தமிழ்",
+          "summary": "கர்நாடகாவில் குடும்பத்துடன் பயணம் மேற்கொண்ட போது, ரசிகர்கள் சிலர் தங்களது தனியுரிமையை மீறும் விதமாக நடந்துகொண்டதாக விராட் கோலி சமூக ஊடகங்களில் பதிவ…",
+          "url": "https://www.bbc.com/tamil/articles/c6999n98ydv2o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T14:27:15Z"
+        },
         {
           "title": "'7 மாதங்களுக்குப் பின் வெளியான அரசாணைகள்': முதல்வர் விஜய்யின் ஆலோசகர்கள் நியமனங்களில் சர்ச்சை ஏன்?",
           "source": "BBC தமிழ்",
@@ -72,39 +86,25 @@
           "publishedAt": "2026-12-30T10:02:41Z"
         },
         {
-          "title": "சென்னை விமான நிலையத்திலிருந்து திருப்பி அனுப்பப்பட்ட மாலத்தீவு அதிபரின் நெருங்கிய உதவியாளர் - என்ன சர்ச்சை?",
+          "title": "திருப்பதியில் திருப்தியான தரிசனம் கிடைக்காததற்கு 'ஒரே வாசல்' தான் காரணமா? - 'நேத்ர துவாரங்கள் திட்டம்' என்ன ஆனது?",
           "source": "BBC தமிழ்",
-          "summary": "மாலத்தீவு அதிபர் முகமது முய்ஸுவின் நெருங்கிய உதவியாளர் சென்னை விமான நிலையத்தில் இந்தியாவுக்குள் நுழைய அனுமதிக்கப்படாமல் திருப்பி அனுப்பப்பட்டார். எ…",
-          "url": "https://www.bbc.com/tamil/articles/cvkgg80g55ryo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T04:28:05Z"
+          "summary": "திருமலை திருப்பதி தேவஸ்தானத்தின் வரலாற்றிலேயே முதன்முறையாக, விஐபி பிரேக் தரிசனங்கள் தொடர்ந்து மூன்று நாட்களுக்கு ரத்து செய்யப்பட்டுள்ளதாக அறநிலையத்…",
+          "url": "https://www.bbc.com/tamil/articles/cvn004dx7w8no?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T12:50:34Z"
         },
         {
-          "title": "உலகம் உண்மையிலேயே அழியப்போகிறதா? அல்லது மிகைப்படுத்தப்பட்ட கற்பனையா?",
+          "title": "ஷேக் ஹசீனா எல்லைக்கு வந்ததை வங்கதேசத்தில் எப்படிப் பார்க்கிறார்கள்?",
           "source": "BBC தமிழ்",
-          "summary": "2026-ஆம் ஆண்டு, உலகம் அழியப் போகிறது என்ற அச்சம் (Doomerism) பொதுமக்கள் மத்தியில் பரவலாகப் பேசப்பட்ட ஆண்டாக அமைந்தது என்று கூறலாம்.",
-          "url": "https://www.bbc.com/tamil/articles/c9zrrnz3r1kdo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T07:50:07Z"
+          "summary": "வங்கதேசத்தின் முன்னாள் பிரதமர் ஷேக் ஹசீனா இந்தியாவில் தங்கியிருப்பது, இரு நாடுகளுக்கு இடையிலான உறவுகளில் தொடர்ந்து பெரும் ராஜதந்திர சவாலாக இருந்து…",
+          "url": "https://www.bbc.com/tamil/articles/cx244108j963o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T11:51:42Z"
         },
         {
-          "title": "'கிங்': புர்கா அணிந்த பெண் தொடர்பான காட்சியால் சர்ச்சை ஏன்? ஷாருக்கான் செய்தது என்ன?",
+          "title": "கோவை பெண் கொலை: கைதானவருக்கு ஆதரவாக கருத்துக் கூறும் மனநிலைக்கு என்ன காரணம்?",
           "source": "BBC தமிழ்",
-          "summary": "ஷாருக்கானின் 'கிங்' படத்தில் புர்கா அணிந்த பெண் வெடிகுண்டுத் தாக்குதல் நடத்துவதுபோல் வரும் காட்சிக்கு எதிர்ப்பு எழுந்துள்ளது. இதற்கிடையே, படத்தின்…",
-          "url": "https://www.bbc.com/tamil/articles/c85yy4ze3e01o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T05:46:44Z"
-        },
-        {
-          "title": "கியூபா ஏவுகணை நெருக்கடி: அணு ஆயுதப் போரின் விளிம்புக்குச் சென்ற உலகம் - தவிர்க்கப்பட்டது எப்படி?",
-          "source": "BBC தமிழ்",
-          "summary": "பனிப்போர் காலகட்டத்திலும் அமெரிக்கா, சோவியத் யூனியன் என்கிற இரு நாடுகளுக்கு இடையே கியூபா ஒரு 'மோதல் புள்ளியாக' மாறியது. அப்போது நடந்தது என்ன? கிட்ட…",
-          "url": "https://www.bbc.com/tamil/articles/c6wyyjwd14vpo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T01:57:33Z"
-        },
-        {
-          "title": "'டாக்சிக்' நபர்களுடன் பழகுவதால் உயிரியல் வயது அதிகரிக்குமா? பாதுகாத்துக்கொள்வது எப்படி?",
-          "source": "BBC தமிழ்",
-          "summary": "உங்கள் வாழ்க்கையில் இருக்கும் ஒவ்வொரு மோசமான எண்ணங்கள் கொண்ட நபரும் (டாக்சிக் நபர்) உங்கள் உயிரியல் வயதை 5.7 மாதங்கள் அதிகரிக்கக்கூடும். இதில் இருந…",
-          "url": "https://www.bbc.com/tamil/articles/cw999nmrv3gyo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T01:15:20Z"
+          "summary": "கோவை பெண் கொலை வழக்கில் கைதான சஞ்சய்க்கு ஆதரவாக சமூக ஊடகங்களில் கருத்துகளை சிலர் பதிவிடுகின்றனர். அதிர்ச்சியூட்டும் வகையில் நடந்த கொலை, கொலையான பெண…",
+          "url": "https://www.bbc.com/tamil/articles/cmn552k0ny02o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T10:50:12Z"
         }
       ]
     },
@@ -113,76 +113,97 @@
       "label": "Sri Lanka English",
       "videos": [
         {
-          "id": "news-IaBuXAUNpMQ",
+          "id": "news-4fasAFI5znU",
           "mode": "video",
-          "videoId": "IaBuXAUNpMQ",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "Ada Derana First At 9.00 - English News 29.12.2026",
+          "videoId": "4fasAFI5znU",
+          "channelId": "UCgnFSj7jQffD5V5m05j4dPw",
+          "channelName": "News 1st English",
+          "title": "🔴 LIVE  :  News 1st: Prime Time English News - 9 PM | (30-12-2026)",
           "label": "Prime Bulletin",
           "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/IaBuXAUNpMQ?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=IaBuXAUNpMQ",
-          "thumbnail": "https://i.ytimg.com/vi/IaBuXAUNpMQ/hqdefault.jpg",
-          "publishedAt": "2026-12-29T17:49:53+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/4fasAFI5znU?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=4fasAFI5znU",
+          "thumbnail": "https://i.ytimg.com/vi/4fasAFI5znU/hqdefault.jpg",
+          "publishedAt": "2026-12-30T15:14:54+00:00"
         },
         {
-          "id": "news-GNKPGkIqrw0",
+          "id": "news-TqQf1QrU96k",
           "mode": "video",
-          "videoId": "GNKPGkIqrw0",
-          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
-          "channelName": "Ada Derana English",
-          "title": "US attack on Cuba sparks global condemnation; Further action will depend on Cuba's response: Trump",
+          "videoId": "TqQf1QrU96k",
+          "channelId": "UCgnFSj7jQffD5V5m05j4dPw",
+          "channelName": "News 1st English",
+          "title": "The urgent need to regulate Artificial Intelligence. Asela Waidyalankara on Face To Face.",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/GNKPGkIqrw0?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=GNKPGkIqrw0",
-          "thumbnail": "https://i.ytimg.com/vi/GNKPGkIqrw0/hqdefault.jpg",
-          "publishedAt": "2026-12-29T17:08:02+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/TqQf1QrU96k?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=TqQf1QrU96k",
+          "thumbnail": "https://i.ytimg.com/vi/TqQf1QrU96k/hqdefault.jpg",
+          "publishedAt": "2026-12-30T14:13:02+00:00"
         },
         {
-          "id": "news-E0KFLK1xeVg",
+          "id": "news-WtZ_fBs7ZLg",
           "mode": "video",
-          "videoId": "E0KFLK1xeVg",
+          "videoId": "WtZ_fBs7ZLg",
           "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
           "channelName": "Ada Derana English",
-          "title": "Three SriLankan Airlines flights delayed due to strike; Disciplinary action looms for striking staff",
+          "title": "Ada Derana First At 9.00 - English News 30.12.2026 | Ada Derana",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/WtZ_fBs7ZLg?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=WtZ_fBs7ZLg",
+          "thumbnail": "https://i.ytimg.com/vi/WtZ_fBs7ZLg/hqdefault.jpg",
+          "publishedAt": "2026-12-30T17:58:00+00:00"
+        },
+        {
+          "id": "news-Hy6hwLA3Qu8",
+          "mode": "video",
+          "videoId": "Hy6hwLA3Qu8",
+          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
+          "channelName": "Ada Derana English",
+          "title": "Govt and opposition members react to resignation of Kaduwela Mayor Ranjan Jayalal",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/E0KFLK1xeVg?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=E0KFLK1xeVg",
-          "thumbnail": "https://i.ytimg.com/vi/E0KFLK1xeVg/hqdefault.jpg",
-          "publishedAt": "2026-12-29T17:07:22+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Hy6hwLA3Qu8?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=Hy6hwLA3Qu8",
+          "thumbnail": "https://i.ytimg.com/vi/Hy6hwLA3Qu8/hqdefault.jpg",
+          "publishedAt": "2026-12-30T17:11:45+00:00"
+        },
+        {
+          "id": "news-KYHHLnMUhKQ",
+          "mode": "video",
+          "videoId": "KYHHLnMUhKQ",
+          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
+          "channelName": "Ada Derana English",
+          "title": "President chairs meeting with senior Southern Province police officers on combating drug menace",
+          "label": "Latest Update",
+          "isMain": false,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KYHHLnMUhKQ?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=KYHHLnMUhKQ",
+          "thumbnail": "https://i.ytimg.com/vi/KYHHLnMUhKQ/hqdefault.jpg",
+          "publishedAt": "2026-12-30T17:00:20+00:00"
         }
       ],
       "headlines": [
+        {
+          "title": "Sea turtle tagged off India swims over 4,300 miles on a journey toward Sri Lanka and back - Yahoo",
+          "source": "Sri Lanka News",
+          "summary": "Sea turtle tagged off India swims over 4,300 miles on a journey toward Sri Lanka and back Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbFo0N1JUVUVaZTYwRkdvdUVtNnZWOHpIb1dJeWF1U2FTQnhyNWo2SWlpQUZSYzR1S0l6Q3RvVm42WkdKb2JiVHFvbElDOFgxV3docllZdTJ6WnB4aV8xU2YtUzA0MnlaU0NjaFBTdXhRam9QVFZRVXNwLVllN2t5XzRQOHBVS2lkVm5va2NHWQ?oc=5",
+          "publishedAt": "2026-12-30T19:32:00Z"
+        },
+        {
+          "title": "Swimming elephant rescued from the sea in Sri Lanka - upi",
+          "source": "Sri Lanka News",
+          "summary": "Swimming elephant rescued from the sea in Sri Lanka upi",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcGVyRXpoS1Q3NkZvVHFIaXR3MmVtYVJXMnR4dnM3Tzh0NWlabVhmRzJzRi1vc1JCYTIzMTBud3p1Wk5ZbmpJRlJaS3QyR1pmMlpkcVVfU3BvRldaVThhbWdKcmI1LU82M25yLWFFM3gtXzdRYW1ZNUZReUUwV3ZHenlMQnZmdnZIeDc2NVhNdUFaUmkteXdkbGFn0gGfAUFVX3lxTFBqMkdOczZJUW9NeVBIRnVEV2UtZlAxRGplWGU2bk45MGtqb3lKb21qV1Y3WGtjQmotT1g5Y1FmMXR1TWdDTUNaX1dhZmo5SXNPSWl2cjkwdWtEbnFTS0Z1dG8tYVNVMXlQOUZnNmk2djc5MTBNeE91ZVBKXzFHUEZVOVhfdzZtZHBPc3RkNU1Ob04tVXVtMlV3RTZBRFNlRQ?oc=5",
+          "publishedAt": "2026-12-28T13:52:13Z"
+        },
         {
           "title": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka - Mongabay",
           "source": "Sri Lanka News",
           "summary": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka Mongabay",
           "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPc3RtcEktNG9SSV9BSGNibXFNRkRXNU5UcE13NFRRQ0V3bWRDR3J3YVRRYkNjM005UW9feWNUZWJwajJpdkY2TndobkhqLTdfb0NMMkZKVGNPTDF2anZKYnFmbktEbklfQ1N2TE5VS0QzZzN5SEhsQWJJcVVjZWxQM045ZnJzNnlYRlRQc3pLd21QaXQwdWVxVTlTX0lCR0VXMS1rdldjSDFMOTllVEE1NE41TjFpVlFuM1dGbWt6TXrSAcYBQVVfeXFMTXlhZl81QjFueVdHR3dIbVg3ZkduY1BNbXBIazFJMktUREJrd1hWWTY5aDFVUTBQLVRpSElhamtuUjMxZEZDZ0JMT1lwOHhfYWR5NmZpMXNBeEJQdG1QaWNIVFBGR01qR2lfRzhONU1KVHBoX05Xc0phdDc4S1NfQWNKX2VtYml4cUpEVTVmTnJMV1YtY0stdEN4OEV2elh6RTZCV1AyVERicXhIejZteHl5UXNQUXd6YVAwbkRsaHd0NFo3anJB?oc=5",
           "publishedAt": "2026-12-24T22:59:15Z"
-        },
-        {
-          "title": "19 Iranian Tankers Still Lying Empty off Sri Lanka - The Maritime Executive",
-          "source": "Sri Lanka News",
-          "summary": "19 Iranian Tankers Still Lying Empty off Sri Lanka The Maritime Executive",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMWJGckNvS3FBaUwzYlVJT3dzMTA1S1dUQkxpbW5wVjNZSXZzVTk4eC1FbTR3TXFLeUI3Z3FIbzIyUDdtb2Rkcl9IT1NyRGdJS3BPM2FhbUxIVjBLRHh2c0lhNzBMMUtKdVhHT1ZVbmRGbklFek12bFRDOHdPaFdsd3Q5RW9tU1NMNG9HUVhKMm5iSzQ?oc=5",
-          "publishedAt": "2026-12-23T17:03:37Z"
-        },
-        {
-          "title": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 - Al Jazeera",
-          "source": "Sri Lanka News",
-          "summary": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 Al Jazeera",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzhMR2lkczJqLTVlNWU4cXp1akZ2MTdIT2p1MU9rdzNqOW9MU0xYOWJDclB5eXdJbnZ4ekhfS0JfV250ZmJFWnNPWFF6TmQ0NVc4UjhCT3I0VkhpLUNtZnpEaUlvZTBXakdNS1B3MG40OG0zRFROcF84Mk84ZkZjTHIyRktvc2pXaS0tVVVxc2pzZkFkRjg4U3hmc3ppdmvSAaQBQVVfeXFMTXZwU2FWMlJvLXhHRndDNERYNVVabmFoY0dGYWVrVC1TamNYc1VlRUVtODZCaGgyOG9ldFc5czVYYWRNZjh3MFFVdjZKbDUxU19jNGppZHlic3BCNlVkMC11amdteFlJYVI1Nko3ZklpRENkck53NzgzVXZQVWtDZHJaWkVSQnZmNWV6OWh2ZTlrMjZIQUJWbERZRnZ2WFZuNEx4Ymg?oc=5",
-          "publishedAt": "2026-12-24T18:04:39Z"
-        },
-        {
-          "title": "Sri Lanka drop Hasaranga and Theekshana for New Zealand ODIs - ESPN",
-          "source": "Sri Lanka News",
-          "summary": "Sri Lanka drop Hasaranga and Theekshana for New Zealand ODIs ESPN",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZWJfS19ZRmdvYXhyb1dKREFYX3JwY3dyZDczMDViTFJyZ0hGSU5NZnEyXzNGTmJEbmJGY09vVmpBVkFqalhMOFA2WUl6XzBlc09VY3h0MENYLUVZTXdDM0lxUzBRMWdfbGFTRnQ1YkpRVTBMRTJfV1c4bkx0M0I3TnBFazJ3eWhMaUdZYXRJb2V0Wmk5a2dISUhMSzBjX282OGFSRHpsaUU4NzdrMVNnSXRNVXlVbEctMnN0RQ?oc=5",
-          "publishedAt": "2026-12-30T08:56:15Z"
         },
         {
           "title": "Inside the Sri Lankan ‘academy’ running Britain’s AI hate machine - The Times",
@@ -197,6 +218,13 @@
           "summary": "Sri Lankan navy confirms island's rise as Indian Ocean drug hub Nikkei Asia",
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc3FQN1FTel9pdVo4R0NSSU1sa1ZveVEwczBJTDJDVE96cjhobHRLZ2JzRkRPb2lRWUxaeUg4SFNEdDcyblU0S0VNVDBGSXJGXzNfY0F5RWpqRDBvc2VFLTlhMXg3THRBTWNpNGVDenRnc1pXUGJrbE9HNlpCd0c3TDRHVlc0R1Y0eWRieldjYWxlc0t1Y2dlcmJwM3NKY01oaWoyLTZDVE1mbXVDeWZYUw?oc=5",
           "publishedAt": "2026-12-29T02:27:00Z"
+        },
+        {
+          "title": "19 Iranian Tankers Still Lying Empty off Sri Lanka - The Maritime Executive",
+          "source": "Sri Lanka News",
+          "summary": "19 Iranian Tankers Still Lying Empty off Sri Lanka The Maritime Executive",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMWJGckNvS3FBaUwzYlVJT3dzMTA1S1dUQkxpbW5wVjNZSXZzVTk4eC1FbTR3TXFLeUI3Z3FIbzIyUDdtb2Rkcl9IT1NyRGdJS3BPM2FhbUxIVjBLRHh2c0lhNzBMMUtKdVhHT1ZVbmRGbklFek12bFRDOHdPaFdsd3Q5RW9tU1NMNG9HUVhKMm5iSzQ?oc=5",
+          "publishedAt": "2026-12-23T17:03:37Z"
         }
       ]
     },
@@ -215,7 +243,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/LuKwFajn37U?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=LuKwFajn37U",
           "thumbnail": "https://i.ytimg.com/vi/LuKwFajn37U/hqdefault.jpg",
-          "publishedAt": "2026-12-30T10:29:50.331092Z"
+          "publishedAt": "2026-12-30T21:36:41.846243Z"
         },
         {
           "id": "live-HvZt-nh9sGg",
@@ -228,7 +256,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/HvZt-nh9sGg?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
           "thumbnail": "https://i.ytimg.com/vi/HvZt-nh9sGg/hqdefault.jpg",
-          "publishedAt": "2026-12-30T10:29:50.370326Z"
+          "publishedAt": "2026-12-30T21:36:41.920399Z"
         },
         {
           "id": "live-gCNeDWCI0vo",
@@ -241,7 +269,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/gCNeDWCI0vo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
           "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hqdefault.jpg",
-          "publishedAt": "2026-12-30T10:29:50.410146Z"
+          "publishedAt": "2026-12-30T21:36:41.990350Z"
         },
         {
           "id": "live-pykpO5kQJ98",
@@ -254,51 +282,51 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/pykpO5kQJ98?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=pykpO5kQJ98",
           "thumbnail": "https://i.ytimg.com/vi/pykpO5kQJ98/hqdefault.jpg",
-          "publishedAt": "2026-12-30T10:29:50.460692Z"
+          "publishedAt": "2026-12-30T21:36:42.057721Z"
         }
       ],
       "headlines": [
         {
-          "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+          "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
           "source": "BBC World",
-          "summary": "The strikes have drawn fierce international criticism, with UN chief Guterres saying they were in \"violation of international law\".",
-          "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T07:34:28Z"
+          "summary": "The New Year truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
+          "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T21:03:27Z"
         },
         {
-          "title": "Cuba backlash puts distance between US and European allies",
+          "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
           "source": "BBC World",
-          "summary": "The BBC's Tom Bateman explains how the emergency UN meeting seemed to put distance between US and its European allies.",
-          "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T01:33:11Z"
+          "summary": "The Cuban president strikes a defiant note two days after the US military launched an attack against a shipyard in Havana.",
+          "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T16:12:12Z"
         },
         {
-          "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+          "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
           "source": "BBC World",
-          "summary": "The US strike on a Havana shipyard has left Cubans feeling uncertain about what will happen next.",
-          "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-29T21:34:32Z"
+          "summary": "The two potential presidential contenders have to balance Trump’s legacy-defining ambitions with a frustrated Republican base.",
+          "url": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T18:49:24Z"
         },
         {
-          "title": "Google says cutting-edge AI code stolen in Christmas hack",
+          "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
           "source": "BBC World",
-          "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
-          "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T03:43:45Z"
+          "summary": "Kering told media outlets the comments \"do not reflect the substance or spirit of the discussion\".",
+          "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T16:27:31Z"
         },
         {
-          "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+          "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
           "source": "BBC World",
-          "summary": "Since the 1950s, South Korea has sent some 170,000 children and babies abroad for adoption.",
-          "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T08:25:19Z"
+          "summary": "The firm said it would introduce features such as daily screen-time limits to teens in some US states.",
+          "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T18:02:06Z"
         },
         {
-          "title": "The end of the world? Why some experts are worried - and others aren't",
+          "title": "Bishop says more than 30 Christians beheaded in Mozambique",
           "source": "BBC World",
-          "summary": "2026 saw apocalyptic predictions about the end of the world. What are the real threats?",
-          "url": "https://www.bbc.co.uk/news/articles/cw300l7240gdo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-30T01:03:49Z"
+          "summary": "The latest attacks have drawn condemnation from countries around the world.",
+          "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2026-12-30T15:35:16Z"
         }
       ]
     }
@@ -316,49 +344,49 @@
       "embedUrl": "https://www.youtube-nocookie.com/embed/15zjdr3SrTQ?autoplay=1&rel=0&playsinline=1",
       "watchUrl": "https://www.youtube.com/watch?v=15zjdr3SrTQ",
       "thumbnail": "https://i.ytimg.com/vi/15zjdr3SrTQ/hqdefault.jpg",
-      "publishedAt": "2026-12-30T07:02:20+00:00"
+      "publishedAt": "2026-12-30T19:54:36+00:00"
     },
     {
-      "id": "news-Tvye7bQjAA4",
+      "id": "news-CwfFSSvv4NQ",
       "mode": "video",
-      "videoId": "Tvye7bQjAA4",
+      "videoId": "CwfFSSvv4NQ",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "News 1st: Prime Time Tamil News - 10.00 PM | (29-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
+      "title": "News 1st: Prime Time Tamil News - 10.00 PM | (30-12-2026) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
       "label": "Prime Bulletin",
       "isMain": true,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/Tvye7bQjAA4?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=Tvye7bQjAA4",
-      "thumbnail": "https://i.ytimg.com/vi/Tvye7bQjAA4/hqdefault.jpg",
-      "publishedAt": "2026-12-30T05:18:10+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/CwfFSSvv4NQ?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=CwfFSSvv4NQ",
+      "thumbnail": "https://i.ytimg.com/vi/CwfFSSvv4NQ/hqdefault.jpg",
+      "publishedAt": "2026-12-30T16:18:26+00:00"
     },
     {
-      "id": "news-vnmqK8gyEUo",
+      "id": "news-r1SRxSO3GUc",
       "mode": "video",
-      "videoId": "vnmqK8gyEUo",
+      "videoId": "r1SRxSO3GUc",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "News 1st: Prime Time Tamil News - 8 PM | (29-12-2026) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
-      "label": "Prime Bulletin",
-      "isMain": true,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/vnmqK8gyEUo?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=vnmqK8gyEUo",
-      "thumbnail": "https://i.ytimg.com/vi/vnmqK8gyEUo/hqdefault.jpg",
-      "publishedAt": "2026-12-30T03:08:41+00:00"
-    },
-    {
-      "id": "news-c9rHCQDRDgQ",
-      "mode": "video",
-      "videoId": "c9rHCQDRDgQ",
-      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
-      "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "கொலன்னாவை எரிபொருள் முனையத்தில் 02 புதிய எரிபொருள் சேமிப்பு தாங்கிகள்.. #kolonnawa #lka #srilanka",
+      "title": "போதைப்பொருள் கடத்தல்காரரான ஞானப்பிரகாசம் சுலக்ஸனின் 443 மில்லியன் ரூபா சொத்து பயன்பாட்டிற்கு தடை",
       "label": "Latest Update",
       "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/c9rHCQDRDgQ?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=c9rHCQDRDgQ",
-      "thumbnail": "https://i.ytimg.com/vi/c9rHCQDRDgQ/hqdefault.jpg",
-      "publishedAt": "2026-12-30T08:52:04+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/r1SRxSO3GUc?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=r1SRxSO3GUc",
+      "thumbnail": "https://i.ytimg.com/vi/r1SRxSO3GUc/hqdefault.jpg",
+      "publishedAt": "2026-12-30T17:35:01+00:00"
+    },
+    {
+      "id": "news-cmMD6fHo73Q",
+      "mode": "video",
+      "videoId": "cmMD6fHo73Q",
+      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+      "channelName": "Shakthi TV · News 1st Tamil",
+      "title": "ஹோமாகம தலைமையக பொலிஸ் நிலையத்தின் சிறைக்கூடத்தில்  ஒருவர் உயிரிழந்த விவகாரம்",
+      "label": "Latest Update",
+      "isMain": false,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/cmMD6fHo73Q?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=cmMD6fHo73Q",
+      "thumbnail": "https://i.ytimg.com/vi/cmMD6fHo73Q/hqdefault.jpg",
+      "publishedAt": "2026-12-30T17:33:00+00:00"
     }
   ]
 }
