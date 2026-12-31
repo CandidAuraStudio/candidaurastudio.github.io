@@ -5526,7 +5526,7 @@ function hcBindThumbFallbacks(root = document) {
         '<section class="vp-settings-card">' +
           '<span class="vp-kicker">Offline Media &amp; Conscious Reminders</span>' +
           '<div class="vp-settings-stats">' +
-            '<div><strong>HeartClear · HC v401</strong><small>Cache: heartclear-v401-vaultplay (Auto-update active)</small></div>' +
+            '<div><strong>HeartClear · HC v400</strong><small>Cache: heartclear-v400-vaultplay (Auto-update active)</small></div>' +
             '<div><strong>' + (state.offlineIdbMap.size + state.savedOfflineUrls.size) + ' Offline Saved Item(s) · ' + state.userSongs.length + ' My Device Song(s)</strong><small>Stored in IndexedDB + heartclear-media-v1 (preserved across updates)</small></div>' +
             '<div><strong>' + histCount + ' Listening History Item' + (histCount === 1 ? '' : 's') + '</strong><small>' + esc(getActiveAtmosphereBadge()) + ' · Path: ' + esc(getCurrentInsightBundle().group.label) + '</small></div>' +
           '</div>' +
@@ -6871,40 +6871,17 @@ function hcBindThumbFallbacks(root = document) {
       state.visibleItems = [];
       state.renderedRowCount = 0;
       updateHeader([]);
-      const tamilTrack = {
-        id: 'ab-human-ta-full',
-        title: 'மனிதன் — நீ தனியாக இருக்கும்போது (Tamil Audiobook)',
-        subtitle: 'அக்மல் முகமது ஜாபிர் · 3:27:16 · தமிழ் ஒலிப்புத்தகம்',
-        badge: 'Human Tamil',
-        section: 'audiobooks',
-        subGroup: 'human-tamil',
-        kind: 'audio',
-        duration: 12436,
-        durationLabel: '3:27:16',
-        url: 'https://pub-c3d247a37d0849739b34019b16e6492a.r2.dev/audiobooks/the_human_tamil_192k_tagged.mp3'
-      };
       stage.innerHTML =
-        '<section class="vp-embedded-reader-wrap vp-tamil-reader-shell" aria-label="Human Tamil">' +
-          '<div class="vp-tamil-hero">' +
-            '<img class="vp-tamil-hero-cover" src="./books/human-cover.svg" alt="மனிதன் — தமிழ் நூல் அட்டை" />' +
-            '<div class="vp-tamil-hero-copy">' +
-              '<span class="vp-tamil-hero-badge">27 தமிழ் அத்தியாயங்கள் · 3:27:16 தமிழ் ஒலிப்புத்தகம்</span>' +
+        '<section class="vp-embedded-reader-wrap" aria-label="Human Tamil">' +
+          '<div class="vp-embedded-reader-bar">' +
+            '<div>' +
               '<h3>மனிதன் — நீ தனியாக இருக்கும்போது (Human Tamil)</h3>' +
-              '<p>அக்மல் முகமது ஜாபிர் · Pure Tamil Audiobook &amp; Interactive Reader</p>' +
-              '<div class="vp-tamil-hero-actions">' +
-                '<button type="button" class="vp-routine-start" id="vpHumanTamilPlayBtn">' + ICONS.play + '<span>Play Tamil Audio</span></button>' +
-                '<a class="vp-action-btn" href="./books/human-when-you-are-alone-tamil.html">Open Full Page</a>' +
-              '</div>' +
+              '<p>27 Tamil chapters with audio player</p>' +
             '</div>' +
+            '<a class="vp-action-btn" href="./books/human-when-you-are-alone-tamil.html">Open Full Page</a>' +
           '</div>' +
           '<iframe class="vp-embedded-reader" src="./books/human-when-you-are-alone-tamil.html" title="Human Tamil Reader"></iframe>' +
         '</section>';
-      const playBtn = document.getElementById('vpHumanTamilPlayBtn');
-      if (playBtn) {
-        playBtn.addEventListener('click', () => {
-          playAudioTrack(tamilTrack, [tamilTrack]);
-        });
-      }
       return;
     }
 
@@ -8165,27 +8142,12 @@ function hcBindThumbFallbacks(root = document) {
   /* =========================
      NAVIGATION & PORTAL MODE SWITCHING
      ========================= */
-  function openSidebarAccordion(accId, submenuId, toggleId) {
-    const acc = document.getElementById(accId);
-    if (!acc) return;
-    acc.classList.add('is-open');
-    const sub = document.getElementById(submenuId);
-    const tgl = document.getElementById(toggleId);
-    const trig = acc.querySelector('.vp-nav-accordion-trigger');
-    if (sub) sub.hidden = false;
-    if (tgl) tgl.setAttribute('aria-expanded', 'true');
-    if (trig) trig.setAttribute('aria-expanded', 'true');
-  }
-
   function updateActiveNav() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       const target = btn.dataset.nav;
-      const scFilter = btn.dataset.scriptureFilter;
-      const active = scFilter
-        ? (state.view === 'scriptures' && state.scriptureFilter === scFilter)
-        : target === 'audiobooks'
-          ? (state.view === 'audiobooks' || state.view === 'human-tamil')
-          : target === state.view;
+      const active = target === 'audiobooks'
+        ? (state.view === 'audiobooks' || state.view === 'human-tamil')
+        : target === state.view;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
@@ -8194,11 +8156,15 @@ function hcBindThumbFallbacks(root = document) {
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
-    if (state.view === 'audiobooks' || state.view === 'human-tamil') {
-      openSidebarAccordion('vpAudiobooksAccordion', 'vpAudiobooksSubmenu', 'vpAudiobooksToggle');
-    }
-    if (state.view === 'scriptures') {
-      openSidebarAccordion('vpScripturesAccordion', 'vpScripturesSubmenu', 'vpScripturesToggle');
+    const abAcc = document.getElementById('vpAudiobooksAccordion');
+    if (abAcc && (state.view === 'audiobooks' || state.view === 'human-tamil')) {
+      abAcc.classList.add('is-open');
+      const sub = document.getElementById('vpAudiobooksSubmenu');
+      const tgl = document.getElementById('vpAudiobooksToggle');
+      const trig = abAcc.querySelector('.vp-nav-accordion-trigger');
+      if (sub) sub.hidden = false;
+      if (tgl) tgl.setAttribute('aria-expanded', 'true');
+      if (trig) trig.setAttribute('aria-expanded', 'true');
     }
 
     const activeMode = state.view === 'music' ? 'vaultplay' : (state.view === 'reels' ? 'reels' : 'heartclear');
@@ -8352,30 +8318,11 @@ function hcBindThumbFallbacks(root = document) {
   /* =========================
      SHELL CONTROLS & BOOT
      ========================= */
-  function wireAccordionToggle(toggleId, accId, submenuId) {
-    const toggle = document.getElementById(toggleId);
-    if (!toggle) return;
-    toggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const acc = document.getElementById(accId);
-      const sub = document.getElementById(submenuId);
-      const trig = acc?.querySelector('.vp-nav-accordion-trigger');
-      if (!acc || !sub) return;
-      const nextOpen = !acc.classList.contains('is-open');
-      acc.classList.toggle('is-open', nextOpen);
-      sub.hidden = !nextOpen;
-      toggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-      if (trig) trig.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-    });
-  }
-
   function wireShellControls() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (btn.dataset.nav === 'audiobooks') {
           state.audiobookFilter = 'all';
-        } else if (btn.dataset.nav === 'scriptures') {
-          state.scriptureFilter = btn.dataset.scriptureFilter || 'all';
         }
         navigate(btn.dataset.nav);
       });
@@ -8388,8 +8335,21 @@ function hcBindThumbFallbacks(root = document) {
       });
     });
 
-    wireAccordionToggle('vpAudiobooksToggle', 'vpAudiobooksAccordion', 'vpAudiobooksSubmenu');
-    wireAccordionToggle('vpScripturesToggle', 'vpScripturesAccordion', 'vpScripturesSubmenu');
+    const abToggle = document.getElementById('vpAudiobooksToggle');
+    if (abToggle) {
+      abToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const acc = document.getElementById('vpAudiobooksAccordion');
+        const sub = document.getElementById('vpAudiobooksSubmenu');
+        const trig = acc?.querySelector('.vp-nav-accordion-trigger');
+        if (!acc || !sub) return;
+        const nextOpen = !acc.classList.contains('is-open');
+        acc.classList.toggle('is-open', nextOpen);
+        sub.hidden = !nextOpen;
+        abToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        if (trig) trig.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+    }
 
     document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
       btn.addEventListener('click', () => {
