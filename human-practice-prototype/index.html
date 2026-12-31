@@ -211,7 +211,7 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v400">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v401">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
@@ -266,11 +266,26 @@
           <span class="vp-nav-label">Cinema</span>
           <span class="vp-nav-count" data-count-for="cinema"></span>
         </button>
-        <button type="button" class="vp-nav-item" data-nav="scriptures">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          <span class="vp-nav-label">Scriptures</span>
-          <span class="vp-nav-count" data-count-for="scriptures"></span>
-        </button>
+        <div class="vp-nav-accordion" id="vpScripturesAccordion">
+          <div class="vp-nav-accordion-head">
+            <button type="button" class="vp-nav-item vp-nav-accordion-trigger" data-nav="scriptures" aria-expanded="false" aria-controls="vpScripturesSubmenu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span class="vp-nav-label">Scriptures</span>
+              <span class="vp-nav-count" data-count-for="scriptures"></span>
+            </button>
+            <button type="button" class="vp-nav-accordion-toggle" id="vpScripturesToggle" aria-label="Toggle Scriptures submenu" aria-expanded="false" aria-controls="vpScripturesSubmenu">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="vp-nav-sublist" id="vpScripturesSubmenu" role="group" aria-label="Scriptures">
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="scriptures" data-scripture-filter="quran">
+              <span class="vp-nav-label">Quran</span>
+            </button>
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="scriptures" data-scripture-filter="bible">
+              <span class="vp-nav-label">Bible</span>
+            </button>
+          </div>
+        </div>
         <div class="vp-nav-accordion is-open" id="vpAudiobooksAccordion">
           <div class="vp-nav-accordion-head">
             <button type="button" class="vp-nav-item vp-nav-accordion-trigger" data-nav="audiobooks" aria-expanded="true" aria-controls="vpAudiobooksSubmenu">
@@ -292,15 +307,15 @@
             <button type="button" class="vp-nav-item vp-nav-subitem" data-audiobook-route="shadows-en">
               <span class="vp-nav-label">Shadows of Truth</span>
             </button>
-            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="letter-to-son">
-              <span class="vp-nav-label">Letter to Son</span>
-            </button>
           </div>
         </div>
         <button type="button" class="vp-nav-item" data-nav="read">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>
           <span class="vp-nav-label">Read</span>
           <span class="vp-nav-count" data-count-for="read"></span>
+        </button>
+        <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="letter-to-son">
+          <span class="vp-nav-label">Letter to Son</span>
         </button>
         <button type="button" class="vp-nav-item" data-nav="settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -322,7 +337,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v400</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v401</div>
       </div>
     </aside>
 
@@ -331,7 +346,7 @@
       <!-- Always-Accessible Top Header Bar (Persistent Portal, 1-Click Switch & Log Out in BOTH views) -->
       <header class="vp-topbar">
         <div class="vp-topbar-left">
-          <div class="vp-topbar-heading" data-hc-ver="HC v400">
+          <div class="vp-topbar-heading" data-hc-ver="HC v401">
             <h1 id="vpSectionTitle">Home</h1>
             <span id="vpSectionSubtitle">Loading your audio sanctuary…</span>
           </div>
@@ -722,7 +737,7 @@
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
       var reloading = false;
-      var reloadGuardKey = 'hc_sw_reloaded_v400';
+      var reloadGuardKey = 'hc_sw_reloaded_v401';
 
       function isMediaActive() {
         try {

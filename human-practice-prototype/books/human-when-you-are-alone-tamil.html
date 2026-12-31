@@ -50,7 +50,7 @@ h2#chapterTitle{font:700 24px/1.38 var(--taFont);letter-spacing:-.01em;margin:0 
 </div><div id="settings"><label>தீம் <select id="themeSelect"><option value="night">இரவு (Night)</option><option value="sepia">இளமஞ்சள் (Warm paper)</option><option value="light">வெள்ளை (White)</option></select></label>
 <label>எழுத்து அளவு <select id="fontSelect"><option value="17">சிறியது</option><option value="19">இயல்பு</option><option value="21">பெரியது</option><option value="23">மிகப் பெரியது</option></select></label><button id="resetBtn">அத்தியாயம் முதலில்</button></div></header>
 <section id="coverPanel"><img src="./human-cover.svg" alt="மனிதன் — நீ தனியாக இருக்கும்போது, நூல் அட்டை"><div><h1>மனிதன்<br>நீ தனியாக இருக்கும்போது</h1><p>முரண்பாட்டிற்கு வெளியே வா. அன்பிற்குத் திரும்பு.</p><p>அக்மல் முகமது ஜாபிர்</p><p>முழுத் தமிழ் பதிப்பு · 27 அத்தியாயங்கள்</p></div></section>
-<main><section class="audiobook-bar" aria-label="HUMAN — When You Are Alone ஒலிப்புத்தகம்"><div class="audiobook-top"><span class="audiobook-label">ஒலிப்புத்தகம் · பகுதி வாரியாக (English Audio)</span><span class="audiobook-time" id="audiobookTime">0:00 / 9:57</span></div><div class="audiobook-controls"><select id="audiobookPartSelect" aria-label="ஒலிப்புத்தகப் பகுதியைத் தேர்வு செய்"></select><button type="button" id="audiobookPlayBtn" aria-pressed="false">▶ Play</button></div><div class="audiobook-seek-row"><input type="range" id="audiobookSeek" min="0" max="597" value="0" step="0.1" aria-label="ஒலிப்புத்தக நேரம்"></div><audio id="humanAudiobookAudio" preload="metadata" src="../media/audiobook/human-when-you-are-alone/chapters/part-01.mp3"></audio></section>
+<main><section class="audiobook-bar" aria-label="மனிதன் — தமிழ் ஒலிப்புத்தகம்"><div class="audiobook-top"><span class="audiobook-label">தமிழ் ஒலிப்புத்தகம் · மனிதன் (3:27:16)</span><span class="audiobook-time" id="audiobookTime">0:00 / 207:16</span></div><div class="audiobook-controls"><select id="audiobookPartSelect" aria-label="தமிழ் ஒலிப்புத்தகப் பகுதியைத் தேர்வு செய்"></select><button type="button" id="audiobookPlayBtn" aria-pressed="false">▶ Play</button></div><div class="audiobook-seek-row"><input type="range" id="audiobookSeek" min="0" max="12436" value="0" step="1" aria-label="ஒலிப்புத்தக நேரம்"></div><audio id="humanAudiobookAudio" preload="none" src="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/audiobooks/the_human_tamil_192k_tagged.mp3"></audio></section>
 <div class="chapterhead"><select id="chapterSelect" aria-label="அத்தியாயம் தேர்வு செய்"></select><span id="progressLabel" class="prose-progress">1 / 35</span></div>
 <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
 <article class="bookpage" aria-live="polite"><h2 id="chapterTitle"></h2><div id="pageText"></div><div class="pagefooter"><span id="pageCount"></span><span>அக்மல் முகமது ஜாபிர்</span></div></article>
@@ -106,25 +106,16 @@ window.addEventListener('pagehide',persist);
 render();
 </script>
 <script>(function(){
+ const TAMIL_R2_URL="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/audiobooks/the_human_tamil_192k_tagged.mp3";
  const PARTS=[
-  {label:"Part 0 · Before Part One (Preview · 0:16)",src:"../media/audiobook/human-when-you-are-alone/before-part-one-preview.mp3",dur:16},
-  {label:"Part 1 · 9:57",src:"../media/audiobook/human-when-you-are-alone/chapters/part-01.mp3",dur:597},
-  {label:"Part 2 · 12:06",src:"../media/audiobook/human-when-you-are-alone/chapters/part-02.mp3",dur:726},
-  {label:"Part 3 · 12:10",src:"../media/audiobook/human-when-you-are-alone/chapters/part-03.mp3",dur:730},
-  {label:"Part 4 · 12:34",src:"../media/audiobook/human-when-you-are-alone/chapters/part-04.mp3",dur:754},
-  {label:"Part 5 · 11:22",src:"../media/audiobook/human-when-you-are-alone/chapters/part-05.mp3",dur:681},
-  {label:"Part 6 · 14:47",src:"../media/audiobook/human-when-you-are-alone/chapters/part-06.mp3",dur:887},
-  {label:"Part 7 · 11:56",src:"../media/audiobook/human-when-you-are-alone/chapters/part-07.mp3",dur:716},
-  {label:"Part 8 · 12:48",src:"../media/audiobook/human-when-you-are-alone/chapters/part-08.mp3",dur:768},
-  {label:"Part 9 · 11:15",src:"../media/audiobook/human-when-you-are-alone/chapters/part-09.mp3",dur:675},
-  {label:"Part 10 · 7:15",src:"../media/audiobook/human-when-you-are-alone/chapters/part-10.mp3",dur:435}
+  {label:"முழுத் தமிழ் ஒலிப்புத்தகம் · மனிதன் (3:27:16)",src:TAMIL_R2_URL,dur:12436}
  ];
- const AUDIO_KEY="hc:human-audiobook-v1";
+ const AUDIO_KEY="hc:human-tamil-audiobook-v1";
  const a=document.getElementById("humanAudiobookAudio"),sel=document.getElementById("audiobookPartSelect"),btn=document.getElementById("audiobookPlayBtn"),seek=document.getElementById("audiobookSeek"),timeEl=document.getElementById("audiobookTime");
  if(!a||!sel||!btn||!seek||!timeEl)return;
  PARTS.forEach((p,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=p.label;sel.append(o)});
  function fmt(sec){const s=Math.max(0,Math.floor(sec||0));const m=Math.floor(s/60);const r=s%60;return m+":"+(r<10?"0":"")+r}
- let idx=1,seeking=false;
+ let idx=0,seeking=false;
  try{const saved=JSON.parse(localStorage.getItem(AUDIO_KEY)||"{}");if(Number.isInteger(saved.part)&&saved.part>=0&&saved.part<PARTS.length)idx=saved.part}catch(_){}
  function savePos(){try{localStorage.setItem(AUDIO_KEY,JSON.stringify({part:idx,time:Math.floor(a.currentTime||0)}))}catch(_){}}
  function syncUI(){
@@ -154,5 +145,10 @@ render();
  a.addEventListener("timeupdate",function(){syncUI();if(Math.floor(a.currentTime)%5===0)savePos()});
  a.addEventListener("play",syncUI);
  a.addEventListener("pause",function(){savePos();syncUI()});
+ a.addEventListener("error",function(){
+  const lbl=document.querySelector(".audiobook-label");
+  if(lbl)lbl.textContent="தமிழ் ஒலிப்புத்தகம் R2-இல் பதிவேற்றப்பட உள்ளது (the_human_tamil_192k_tagged.mp3)";
+  syncUI();
+ });
  a.addEventListener("ended",function(){if(idx<PARTS.length-1){loadPart(idx+1,true)}else{syncUI()}});
 })();</script></body></html>

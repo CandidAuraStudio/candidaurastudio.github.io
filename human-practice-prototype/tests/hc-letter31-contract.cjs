@@ -90,7 +90,7 @@ assert(!html.includes('<audio autoplay'),'No unsolicited audio playback');
 assert(html.includes('../icon.svg?v=297'),'Letter 31 reader must use approved gold-gradient infinity-heart icon');
 assert(html.includes('#0A0C0E')&&html.includes('#121518')&&html.includes('#1A1F24')&&html.includes('#FFFFFF')&&html.includes('#A7B0B8')&&html.includes('#1DB954'),'Letter 31 reader must use locked VaultPlay obsidian + green palette tokens');
 
-// 5. Shell, discovery, Library integrity, and VaultPlay v400 alignment.
+// 5. Shell, discovery, Library integrity, and VaultPlay v401 alignment.
 const reader=read('hc-heritage-reader-v189.js');
 assert(reader.includes('human-knowledge/ali-letter-31.html'),'Must be directly discoverable inside Human Knowledge');
 assert(reader.includes('Knowledge Library'),'Existing heritage reader must be preserved');
@@ -100,13 +100,13 @@ const catalog=read('hc-content-catalog.json');
 const sw=read('sw.js');
 const letterRoute='./human-knowledge/ali-letter-31.html';
 assert(app.includes('id="vpAudiobooksAccordion"')&&app.includes('id="vpAudiobooksSubmenu"'),'Sidebar must expose expandable Audiobooks accordion');
-assert(app.includes('data-nav="letter-to-son"'),'Sidebar Audiobooks accordion must include Letter to Son');
+assert(app.includes('data-nav="letter-to-son"'),'Sidebar Read section must include Letter to Son');
 assert(appJs.includes("'letter-to-son'")&&appJs.includes('<iframe class="vp-embedded-reader" src="'+letterRoute+'"'),'Letter to Son route must open embedded Letter 31 reader');
 assert(catalog.includes('"id": "book-ali-letter-31"')&&catalog.includes('"url": "'+letterRoute+'"'),'Catalog must list Letter 31 pointing to the preserved text');
 assert(!app.includes('Book Three · Imam Ali'),'Do not misrepresent Imam Ali as author of a HeartClear original book');
-assert(sw.includes("const APP_CACHE='heartclear-v400-vaultplay';"),'SW APP_CACHE must be heartclear-v400-vaultplay');
+assert(sw.includes("const APP_CACHE='heartclear-v401-vaultplay';"),'SW APP_CACHE must be heartclear-v401-vaultplay');
 assert(sw.includes("const MEDIA_CACHE='heartclear-media-v1';"),'SW MEDIA_CACHE must remain heartclear-media-v1');
 for(const precacheAsset of ['./human-knowledge/ali-letter-31.html','./human-knowledge/ali-letter-31-arabic.js','./human-knowledge/ali-letter-31-english.js','./human-knowledge/ali-letter-31-tamil.js']){
  assert(sw.includes("'"+precacheAsset+"'"),'sw.js must precache '+precacheAsset);
 }
-console.log('HeartClear Letter 31 (HC v400): Arabic SHA-256 (2,488 words), English ('+enWords.length+' words), Tamil ('+taWords.length+' Tamil tokens), reader UI, accordion route, catalog and precache checks passed.');
+console.log('HeartClear Letter 31 (HC v401): Arabic SHA-256 (2,488 words), English ('+enWords.length+' words), Tamil ('+taWords.length+' Tamil tokens), reader UI, accordion route, catalog and precache checks passed.');
