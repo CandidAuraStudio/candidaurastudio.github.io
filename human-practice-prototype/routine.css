@@ -36,7 +36,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  align-items: stretch;
+  align-items: start;
   margin-bottom: 12px;
 }
 @media (max-width: 820px) {
@@ -44,7 +44,7 @@
 }
 .vp-hero-split .vp-routine-card--hero {
   margin: 0;
-  height: 100%;
+  align-self: start;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -63,13 +63,21 @@
 }
 .vp-fav-hero-card {
   margin: 0 !important;
+  align-self: start;
+  min-width: 0;
   padding: 16px;
   border-radius: 14px;
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.1);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+}
+.vp-fav-hero-card .routine-list {
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
 }
 .vp-fav-hero-card .routine-header { margin-bottom: 10px; gap: 8px; }
 .vp-fav-hero-card .routine-title-row h2 { font-size: 16px; }

@@ -112,6 +112,8 @@ function hcBindThumbFallbacks(root = document) {
     cinema: { title: 'Legal HD Cinema', desc: 'official HD films & documentaries (0 MB R2)' },
     scriptures: { title: 'Scriptures', desc: 'Quran, Bible, Bhagavad Gita & Thirukkural' },
     audiobooks: { title: 'Audiobooks', desc: 'Human (28 ch) & Shadows of Truth (120 ch)' },
+    'human-tamil': { title: 'Human Tamil', desc: 'மனிதன் — நீ தனியாக இருக்கும்போது (27 Tamil chapters)' },
+    'letter-to-son': { title: 'Letter to Son', desc: "Imam Ali's Letter 31 · Arabic, English & Tamil + Audio" },
     read: { title: 'Read', desc: 'interactive books & letters' },
     settings: { title: 'Settings', desc: 'Account, offline media & app preferences' }
   };
@@ -2504,7 +2506,8 @@ function hcBindThumbFallbacks(root = document) {
       if (tr && tr.coverUrl) {
         if (iconEl.dataset.cover !== tr.coverUrl) {
           iconEl.dataset.cover = tr.coverUrl;
-          iconEl.innerHTML = '<img class="vp-player-art" src="' + esc(tr.coverUrl) + '" alt="" loading="lazy" decoding="async" />';
+          iconEl.innerHTML = '<img class="vp-player-art" data-hc-thumb="1" data-hc-kind="' + hcFallbackKind(tr) + '" src="' + esc(tr.coverUrl) + '" alt="" loading="lazy" decoding="async" />';
+          hcBindThumbFallbacks(iconEl);
         }
       } else if (iconEl.dataset.cover) {
         delete iconEl.dataset.cover;
@@ -4960,6 +4963,7 @@ function hcBindThumbFallbacks(root = document) {
     const tpl = document.createElement('template');
     tpl.innerHTML = parts.join('');
     tbody.appendChild(tpl.content);
+    hcBindThumbFallbacks(tbody);
     state.renderedRowCount = end;
     state.musicDisplayLimit = end;
     const table = tbody.closest('.vp-table');
@@ -5108,7 +5112,7 @@ function hcBindThumbFallbacks(root = document) {
     const cleanArt = cleanArtistName(song.artist || '');
     const metaLine = [cleanArt, song.year ? String(song.year) : ''].filter(Boolean).join(' · ');
     const coverHtml = song.coverUrl
-      ? '<img class="vp-sotd-cover" src="' + esc(song.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
+      ? '<img class="vp-sotd-cover" data-hc-thumb="1" data-hc-kind="music" src="' + esc(song.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
       : '<span class="vp-sotd-cover vp-sotd-cover--fallback">' + ICONS.music + '</span>';
 
     return (
@@ -6449,7 +6453,7 @@ function hcBindThumbFallbacks(root = document) {
       const saved = isSavedOffline(tr.url, tr.id);
       const inPl = isInMyPlaylist(tr.id);
       const thumbHtml = tr.coverUrl
-        ? '<img class="vp-row-cover" src="' + esc(tr.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
+        ? '<img class="vp-row-cover" data-hc-thumb="1" data-hc-kind="music" src="' + esc(tr.coverUrl) + '" alt="" loading="lazy" decoding="async" />'
         : '<span class="vp-row-icon vp-row-icon--music" aria-hidden="true">' + ICONS.music + '</span>';
       return (
         '<div class="vp-tr" role="row" tabindex="0" data-row-id="' + esc(tr.id) + '" data-audius-idx="' + idx + '">' +
@@ -6779,7 +6783,7 @@ function hcBindThumbFallbacks(root = document) {
           return (
             '<article class="vp-cinema-card" data-cinema-id="' + esc(f.id) + '">' +
               '<button type="button" class="vp-cinema-poster-btn" data-cinema-play="' + esc(f.id) + '" aria-label="Play ' + esc(f.title) + '">' +
-                (posterUrl ? '<img class="vp-cinema-poster" src="' + esc(posterUrl) + '" alt="" loading="lazy" decoding="async" />' : '') +
+                (posterUrl ? '<img class="vp-cinema-poster" data-hc-thumb="1" data-hc-kind="meditation" src="' + esc(posterUrl) + '" alt="" loading="lazy" decoding="async" />' : '') +
                 '<span class="vp-cinema-lang-pill">' + langLabel + '</span>' +
                 (f.adFree
                   ? '<span class="vp-cinema-hd-pill vp-cinema-adfree-pill">Ad-Free</span>'
@@ -6809,6 +6813,7 @@ function hcBindThumbFallbacks(root = document) {
         '</div>';
 
     stage.innerHTML = tabsHtml + cardsHtml;
+    hcBindThumbFallbacks(stage);
 
     stage.querySelectorAll('[data-cinema-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -6865,7 +6870,35 @@ function hcBindThumbFallbacks(root = document) {
       state.visibleItems = [];
       state.renderedRowCount = 0;
       updateHeader([]);
-      stage.innerHTML = '<div class="vp-empty-state"><h3>Human Tamil</h3><p>Tamil audiobook shelf is ready. Attach your Human Tamil source file to populate chapters here.</p></div>';
+      stage.innerHTML =
+        '<section class="vp-embedded-reader-wrap" aria-label="Human Tamil">' +
+          '<div class="vp-embedded-reader-bar">' +
+            '<div>' +
+              '<h3>மனிதன் — நீ தனியாக இருக்கும்போது (Human Tamil)</h3>' +
+              '<p>27 Tamil chapters with audio player</p>' +
+            '</div>' +
+            '<a class="vp-action-btn" href="./books/human-when-you-are-alone-tamil.html">Open Full Page</a>' +
+          '</div>' +
+          '<iframe class="vp-embedded-reader" src="./books/human-when-you-are-alone-tamil.html" title="Human Tamil Reader"></iframe>' +
+        '</section>';
+      return;
+    }
+
+    if (state.view === 'letter-to-son') {
+      state.visibleItems = [];
+      state.renderedRowCount = 0;
+      updateHeader([]);
+      stage.innerHTML =
+        '<section class="vp-embedded-reader-wrap" aria-label="Letter to Son">' +
+          '<div class="vp-embedded-reader-bar">' +
+            '<div>' +
+              '<h3>Imam Ali\'s Letter 31 — Letter to Son</h3>' +
+              '<p>Arabic, English &amp; Tamil reader with English audiobook</p>' +
+            '</div>' +
+            '<a class="vp-action-btn" href="./human-knowledge/ali-letter-31.html">Open Full Page</a>' +
+          '</div>' +
+          '<iframe class="vp-embedded-reader" src="./human-knowledge/ali-letter-31.html" title="Imam Ali Letter 31 — Letter to Son"></iframe>' +
+        '</section>';
       return;
     }
 
@@ -6874,6 +6907,7 @@ function hcBindThumbFallbacks(root = document) {
       state.renderedRowCount = 0;
       updateHeader(state.visibleItems);
       renderHomeView(stage);
+      hcBindThumbFallbacks(stage);
       highlightActiveRows();
       return;
     }
@@ -6954,6 +6988,7 @@ function hcBindThumbFallbacks(root = document) {
       audiusHtml;
 
     wireStageEvents(stage);
+    hcBindThumbFallbacks(stage);
     attachListBatchObserver(items.length);
     if (pacerHtml) updateBreathPacerDOM();
     const asec = document.getElementById('vpAudiusSection');
@@ -8109,10 +8144,28 @@ function hcBindThumbFallbacks(root = document) {
   function updateActiveNav() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       const target = btn.dataset.nav;
-      const active = target === state.view;
+      const abFilter = btn.dataset.audiobookFilter;
+      let active = false;
+      if (abFilter) {
+        active = state.view === 'audiobooks' && state.audiobookFilter === abFilter;
+      } else if (target === 'audiobooks') {
+        active = state.view === 'audiobooks' || state.view === 'human-tamil' || state.view === 'letter-to-son';
+      } else {
+        active = target === state.view;
+      }
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
+    const abAcc = document.getElementById('vpAudiobooksAccordion');
+    if (abAcc && (state.view === 'audiobooks' || state.view === 'human-tamil' || state.view === 'letter-to-son')) {
+      abAcc.classList.add('is-open');
+      const sub = document.getElementById('vpAudiobooksSubmenu');
+      const tgl = document.getElementById('vpAudiobooksToggle');
+      const trig = abAcc.querySelector('.vp-nav-accordion-trigger');
+      if (sub) sub.hidden = false;
+      if (tgl) tgl.setAttribute('aria-expanded', 'true');
+      if (trig) trig.setAttribute('aria-expanded', 'true');
+    }
 
     const activeMode = state.view === 'music' ? 'vaultplay' : (state.view === 'reels' ? 'reels' : 'heartclear');
     document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
@@ -8267,8 +8320,31 @@ function hcBindThumbFallbacks(root = document) {
      ========================= */
   function wireShellControls() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
-      btn.addEventListener('click', () => navigate(btn.dataset.nav));
+      btn.addEventListener('click', () => {
+        if (btn.dataset.audiobookFilter) {
+          state.audiobookFilter = btn.dataset.audiobookFilter;
+        } else if (btn.dataset.nav === 'audiobooks') {
+          state.audiobookFilter = 'all';
+        }
+        navigate(btn.dataset.nav);
+      });
     });
+
+    const abToggle = document.getElementById('vpAudiobooksToggle');
+    if (abToggle) {
+      abToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const acc = document.getElementById('vpAudiobooksAccordion');
+        const sub = document.getElementById('vpAudiobooksSubmenu');
+        const trig = acc?.querySelector('.vp-nav-accordion-trigger');
+        if (!acc || !sub) return;
+        const nextOpen = !acc.classList.contains('is-open');
+        acc.classList.toggle('is-open', nextOpen);
+        sub.hidden = !nextOpen;
+        abToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        if (trig) trig.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+    }
 
     document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
       btn.addEventListener('click', () => {

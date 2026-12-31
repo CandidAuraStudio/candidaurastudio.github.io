@@ -20,7 +20,7 @@
       "durationLabel": "5:00",
       "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/786c6ede-1f00-4a77-ac39-08e26610fb43.mp3",
       "source": "cloudfront",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-ambient.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-cf-horizon",
@@ -31,7 +31,7 @@
       "durationLabel": "7:00",
       "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/1e7ed74c-05be-4554-af16-152684e0bad5.mp3",
       "source": "cloudfront",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-ambient.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-cf-mantra-bed",
@@ -42,7 +42,7 @@
       "durationLabel": "8:00",
       "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/24c10e62-fbde-483b-bb36-5646c5715d2d.mp3",
       "source": "cloudfront",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-ambient.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-cf-deep-stillness",
@@ -53,7 +53,7 @@
       "durationLabel": "17:00",
       "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3IG4Dqurc9uVifJQecwifzNzNg3/e13e7587-23c0-408a-9f0c-b75177ce8fbe.mp3",
       "source": "cloudfront",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-ambient.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-flute-7",
@@ -64,7 +64,7 @@
       "durationLabel": "7:00",
       "url": "./media/HeartClear_Organic_Bansuri_7min_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-bansuri.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-flute-10",
@@ -75,7 +75,7 @@
       "durationLabel": "10:00",
       "url": "./media/HeartClear_Organic_Bansuri_10min_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-bansuri.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-flute-15",
@@ -86,7 +86,7 @@
       "durationLabel": "15:00",
       "url": "./media/HeartClear_Organic_Bansuri_15min_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-bansuri.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-om-ambient",
@@ -97,7 +97,7 @@
       "durationLabel": "18:00",
       "url": "./media/meditations/om-ambient-432hz-18min.mp3",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-om-432.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-om-chanting",
@@ -108,7 +108,7 @@
       "durationLabel": "18:00",
       "url": "./media/meditations/om-chanting-432hz-18min.mp3",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-om-432.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-rain",
@@ -119,7 +119,7 @@
       "durationLabel": "1:18",
       "url": "./media/cc0-nature/rain_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-ocean",
@@ -130,7 +130,7 @@
       "durationLabel": "2:47",
       "url": "./media/cc0-nature/ocean_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-foreststream",
@@ -141,7 +141,7 @@
       "durationLabel": "5:00",
       "url": "./media/cc0-nature/foreststream_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-birds",
@@ -152,7 +152,7 @@
       "durationLabel": "4:05",
       "url": "./media/cc0-nature/birds_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-fire",
@@ -163,7 +163,7 @@
       "durationLabel": "1:00",
       "url": "./media/cc0-nature/fire_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-nightforest",
@@ -174,7 +174,7 @@
       "durationLabel": "0:29",
       "url": "./media/cc0-nature/nightforest_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-storm",
@@ -185,7 +185,7 @@
       "durationLabel": "2:38",
       "url": "./media/cc0-nature/storm_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-thunder",
@@ -196,7 +196,7 @@
       "durationLabel": "0:42",
       "url": "./media/cc0-nature/thunder_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-treewind",
@@ -207,7 +207,7 @@
       "durationLabel": "1:55",
       "url": "./media/cc0-nature/treewind_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-windfield",
@@ -218,7 +218,7 @@
       "durationLabel": "3:24",
       "url": "./media/cc0-nature/windfield_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-countryside",
@@ -229,7 +229,7 @@
       "durationLabel": "1:52",
       "url": "./media/cc0-nature/countryside_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     },
     {
       "id": "mus-nat-frogswater",
@@ -240,7 +240,7 @@
       "durationLabel": "2:29",
       "url": "./media/cc0-nature/frogswater_96k.m4a",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-music-nature.jpg"
+      "coverUrl": ""
     }
   ],
   "meditations": [
@@ -259,7 +259,7 @@
       "sessionLabel": "Breathing Session 1",
       "unadornedVocal": true,
       "noBackgroundMusic": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-01-energy.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-ed-ego-432",
@@ -277,7 +277,7 @@
       "unadornedVocal": true,
       "noBackgroundMusic": true,
       "normalized": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-02-ego.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-ed-retention-15",
@@ -295,7 +295,7 @@
       "unadornedVocal": true,
       "noBackgroundMusic": true,
       "normalized": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-03-retention.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-ed-dmt-15",
@@ -313,7 +313,7 @@
       "unadornedVocal": true,
       "noBackgroundMusic": true,
       "normalized": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-04-release.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-ed-ancient-15",
@@ -331,7 +331,7 @@
       "unadornedVocal": true,
       "noBackgroundMusic": true,
       "normalized": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-05-ancient.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-ed-manifest-15",
@@ -349,7 +349,7 @@
       "unadornedVocal": true,
       "noBackgroundMusic": true,
       "normalized": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-06-gratitude.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-ed-gentle-20",
@@ -367,7 +367,7 @@
       "unadornedVocal": true,
       "noBackgroundMusic": true,
       "normalized": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-07-evening.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-ed-rewire-40",
@@ -385,7 +385,7 @@
       "unadornedVocal": true,
       "noBackgroundMusic": true,
       "normalized": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-08-deep-sleep.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-allahu-akmal",
@@ -402,7 +402,7 @@
       "sessionNumber": 9,
       "sessionLabel": "Breathing Session 9",
       "noBackgroundMusic": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-09-allahu.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-om-ambient",
@@ -415,7 +415,7 @@
       "lang": "instrumental",
       "category": "breathwork",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-om-432.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-om-chanting",
@@ -428,7 +428,7 @@
       "lang": "sa",
       "category": "breathwork",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-om-432.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-bansuri-7",
@@ -441,7 +441,7 @@
       "lang": "instrumental",
       "category": "breathwork",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-bansuri.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-bansuri-10",
@@ -454,7 +454,7 @@
       "lang": "instrumental",
       "category": "breathwork",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-bansuri.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-bansuri-15",
@@ -467,7 +467,7 @@
       "lang": "instrumental",
       "category": "breathwork",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-bansuri.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-sleep-preview",
@@ -480,7 +480,7 @@
       "lang": "instrumental",
       "category": "breathwork",
       "source": "local",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-deep-sleep.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-kundalini-500",
@@ -493,7 +493,7 @@
       "lang": "en",
       "category": "breathwork",
       "source": "r2",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-kundalini.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-favorite-med-65",
@@ -510,7 +510,7 @@
       "sessionLabel": "Breathing Session 10",
       "unadornedVocal": true,
       "noBackgroundMusic": true,
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-session-10-meditation.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-morning-adhkar",
@@ -524,7 +524,7 @@
       "category": "breathwork",
       "source": "cloudfront",
       "routine": "morning",
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-morning-adhkar.jpg"
+      "coverUrl": ""
     },
     {
       "id": "med-sandy-gdiqvpwsxeu",
@@ -990,7 +990,7 @@
       "companionUrl": "./human-knowledge/ali-letter-31.html",
       "companionLabel": "Read Imam Ali's Letter 31",
       "tracks": [],
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-scripture-quran.jpg"
+      "coverUrl": ""
     },
     {
       "id": "scripture-bible",
@@ -1004,7 +1004,7 @@
       "dataSource": "./hc-scriptures-data.json",
       "r2Prefix": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/scriptures/bible/",
       "tracks": [],
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-scripture-bible.jpg"
+      "coverUrl": ""
     },
     {
       "id": "scripture-gita",
@@ -1018,7 +1018,7 @@
       "dataSource": "./hc-scriptures-data.json",
       "r2Prefix": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/scriptures/bhagavad-gita/",
       "tracks": [],
-      "coverUrl": "https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/breathwork-covers/hc-scripture-gita.jpg"
+      "coverUrl": ""
     }
   ],
   "audiobooks": [

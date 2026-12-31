@@ -271,19 +271,32 @@
           <span class="vp-nav-label">Scriptures</span>
           <span class="vp-nav-count" data-count-for="scriptures"></span>
         </button>
-        <button type="button" class="vp-nav-item" data-nav="audiobooks">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-          <span class="vp-nav-label">Audiobooks</span>
-          <span class="vp-nav-count" data-count-for="audiobooks"></span>
-        </button>
-        <button type="button" class="vp-nav-item" data-nav="letter-to-son">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
-          <span class="vp-nav-label">Letter to Son</span>
-        </button>
-        <button type="button" class="vp-nav-item" data-nav="human-tamil">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          <span class="vp-nav-label">Human Tamil</span>
-        </button>
+        <div class="vp-nav-accordion is-open" id="vpAudiobooksAccordion">
+          <div class="vp-nav-accordion-head">
+            <button type="button" class="vp-nav-item vp-nav-accordion-trigger" data-nav="audiobooks" aria-expanded="true" aria-controls="vpAudiobooksSubmenu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              <span class="vp-nav-label">Audiobooks</span>
+              <span class="vp-nav-count" data-count-for="audiobooks"></span>
+            </button>
+            <button type="button" class="vp-nav-accordion-toggle" id="vpAudiobooksToggle" aria-label="Toggle Audiobooks submenu" aria-expanded="true" aria-controls="vpAudiobooksSubmenu">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="vp-nav-sublist" id="vpAudiobooksSubmenu" role="group" aria-label="Audiobooks">
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="audiobooks" data-audiobook-filter="human">
+              <span class="vp-nav-label">Human (English)</span>
+            </button>
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="human-tamil">
+              <span class="vp-nav-label">Human Tamil</span>
+            </button>
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="audiobooks" data-audiobook-filter="shadows-en">
+              <span class="vp-nav-label">Shadows of Truth</span>
+            </button>
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="letter-to-son">
+              <span class="vp-nav-label">Letter to Son</span>
+            </button>
+          </div>
+        </div>
         <button type="button" class="vp-nav-item" data-nav="read">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>
           <span class="vp-nav-label">Read</span>
