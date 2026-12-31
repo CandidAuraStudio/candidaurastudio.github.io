@@ -73,7 +73,7 @@ const asset=async pathname=>{let promise;handlers.fetch({request:new ScopedReque
  assert((await(await navigate('./books/shadows-of-truth-reader.html')).text()).includes('<html'),'Existing offline book still opens');
 
  // A failed optional install must be repairable by opening the reader online for all 3 languages.
- stores.delete('heartclear-v310');online=true;failLetter31Data=true;
+ for(const k of [...stores.keys()]){if(k.startsWith('heartclear-v'))stores.delete(k);}online=true;failLetter31Data=true;
  await lifecycle('install');
  for(const dataPath of letter31DataFiles){
   assert(!(await caches.match(dataPath)),'Reproduce missing asset after transient install failure: '+dataPath);
