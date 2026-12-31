@@ -7,14 +7,17 @@ const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'human-knowledge/ali-letter-31.html'), 'utf8');
 const uploader = fs.readFileSync(path.join(root, 'scripts/upload_letter31_audio_r2.sh'), 'utf8');
 
-const englishUrl = 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/audiobooks/letter-to-son-en.mp3';
+const englishUrl = 'https://pub-c3d247a37d0849739b34019b16e6492a.r2.dev/audiobooks/letter-to-son-en.mp3';
+const tamilUrl = 'https://pub-c3d247a37d0849739b34019b16e6492a.r2.dev/audiobooks/letter-to-son-ta.mp3';
 
 assert.match(html, /id="tabAudio"[^>]*>Audiobook<\/button>/, 'Letter 31 must expose an Audiobook tab');
 assert.match(html, /id="sectionAudio"[^>]*aria-labelledby="tabAudio"/, 'Audiobook tab must control the audio panel');
 assert.match(html, /tabAudio:'sectionAudio'/, 'Audiobook tab must participate in the reader tab controller');
 assert.match(html, /A Letter to a Son/, 'English narration must use the complete Letter 31 title');
-assert.ok(html.includes(englishUrl), 'English player must use the existing public R2 domain and agreed key');
+assert.ok(html.includes(englishUrl), 'English player must use the verified public R2 domain and agreed key');
+assert.ok(html.includes(tamilUrl), 'Tamil player must use the verified public R2 domain and agreed key');
 assert.match(html, /id="letter31AudioEnglish" controls preload="metadata"/, 'English player must have native controls and metadata-only preload');
+assert.match(html, /id="letter31AudioTamil" controls preload="metadata"/, 'Tamil player must have native controls and metadata-only preload');
 assert.match(html, /Complete English narration · 40:21/, 'English duration must match the supplied recording metadata');
 assert.doesNotMatch(html, /<audio[^>]*\bautoplay\b/i, 'Letter 31 narration must never autoplay');
 

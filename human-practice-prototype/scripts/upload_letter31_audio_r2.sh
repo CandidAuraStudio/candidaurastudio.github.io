@@ -30,7 +30,7 @@ for source_file in "$ENGLISH_FILE" "$TAMIL_FILE"; do
 done
 
 BUCKET="heartclear-audio"
-PUBLIC_BASE="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev"
+PUBLIC_BASE="https://pub-c3d247a37d0849739b34019b16e6492a.r2.dev"
 CACHE_CONTROL="public, max-age=31536000, immutable"
 ENGLISH_KEY="audiobooks/letter-to-son-en.mp3"
 TAMIL_KEY="audiobooks/letter-to-son-ta.mp3"
