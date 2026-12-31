@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T11:52:30.597Z",
+  "updatedAt": "2026-12-31T12:18:24.120Z",
   "maxEpisodesPerShow": 10,
   "shows": [
     {
@@ -104,6 +104,36 @@
     }
   ],
   "episodes": [
+    {
+      "id": "pod-abc-soul-search-e6aa8cd95c",
+      "showId": "abc-soul-search",
+      "show": "ABC: Soul Search",
+      "publisher": "ABC Radio National",
+      "language": "en",
+      "title": "How to cultivate inner peace",
+      "description": "What if inner peace is more a discipline, rather than something you feel? Prayer, meditation and even martial arts are disciplines that have long been used to cultivate inner peace in a whole range of traditions. Perhaps there's something…",
+      "durationSec": 3274,
+      "durationLabel": "54:34",
+      "pubDate": "2026-12-31",
+      "pubDateIso": "2026-12-31T04:00:00.000Z",
+      "audioUrl": "https://mediacore-live-production.akamaized.net/audio/02/r1/Z/5o.mp3",
+      "artwork": "https://live-production.wcms.abc-cdn.net.au/05d1245fb5737701b6293ee140ba1115.jpg?src"
+    },
+    {
+      "id": "pod-heart-wisdom-jack-kornfield-979ffe0fa3",
+      "showId": "heart-wisdom-jack-kornfield",
+      "show": "Heart Wisdom with Jack Kornfield",
+      "publisher": "Be Here Now Network",
+      "language": "en",
+      "title": "Ep. 339 – Returning to the Light: Renewal and Loving Awareness",
+      "description": "Exploring our capacity for renewal, Jack invites us to remember our fundamental goodness and live with greater forgiveness, compassion, and loving awareness.",
+      "durationSec": 1769,
+      "durationLabel": "29:29",
+      "pubDate": "2026-12-30",
+      "pubDateIso": "2026-12-30T18:33:00.000Z",
+      "audioUrl": "https://pscrb.fm/rss/p/rss.art19.com/episodes/6e9de2c8-8f96-4c21-a436-126697d031ba.mp3?rss_browser=BAhJIhxIZWFydENsZWFyLVBvZGNhc3QtU3luYwY6BkVU--e017754b862e08c21111af9c4bba34270e3a63b3",
+      "artwork": "https://content.production.cdn.art19.com/images/b8/cd/bc/08/b8cdbc08-ece4-4faa-b575-2a5e48f87f12/fb4d2788b60be43321e405a763f9a9e1bd7769d23d293a482c5135ee2896c9b107cfe18cd339967532491894b6630f4b95596ab57106f7fca7c4d143f9bf749a.jpeg"
+    },
     {
       "id": "pod-patanjali-yoga-tamil-625cfe7c49",
       "showId": "patanjali-yoga-tamil",
@@ -1020,21 +1050,6 @@
       "artwork": "https://plumvillage.org/wp-content/uploads/2022/12/The-Way-Out-Is-In-Podcast-Cover-big-compressed-extra.jpg"
     },
     {
-      "id": "pod-abc-soul-search-0ce7725071",
-      "showId": "abc-soul-search",
-      "show": "ABC: Soul Search",
-      "publisher": "ABC Radio National",
-      "language": "en",
-      "title": "Hildegard — The visionary music of medieval Europe's most remarkable woman",
-      "description": "Saint Hildegard of Bingen is perhaps Medieval Europe's most remarkable woman. She was a prolific writer, a theologian, a mystic, and Europe's first known female composer. It been about 1000 years since she lived, but why is the music she…",
-      "durationSec": 3276,
-      "durationLabel": "54:36",
-      "pubDate": "2026-10-15",
-      "pubDateIso": "2026-10-15T04:00:00.000Z",
-      "audioUrl": "https://mediacore-live-production.akamaized.net/audio/02/pf/Z/aj.mp3",
-      "artwork": "https://live-production.wcms.abc-cdn.net.au/b2a06359bedcf73000c6c64daafa36b6.jpg?src"
-    },
-    {
       "id": "pod-abc-all-in-the-mind-25ca535c1a",
       "showId": "abc-all-in-the-mind",
       "show": "ABC: All in the Mind",
@@ -1213,21 +1228,6 @@
       "pubDateIso": "2026-08-13T22:00:00.000Z",
       "audioUrl": "https://episodes.castos.com/655b5f2e685f74-04154040/2566984/c1e-d3j95fozxnxs0znvo-0v447mwzbzwo-uue3ol.mp3",
       "artwork": "https://plumvillage.org/wp-content/uploads/2022/12/The-Way-Out-Is-In-Podcast-Cover-big-compressed-extra.jpg"
-    },
-    {
-      "id": "pod-heart-wisdom-jack-kornfield-41c5a4b8c3",
-      "showId": "heart-wisdom-jack-kornfield",
-      "show": "Heart Wisdom with Jack Kornfield",
-      "publisher": "Be Here Now Network",
-      "language": "en",
-      "title": "Ep. 329 – Transforming Anger and Judgment into Compassion and Service",
-      "description": "Exploring the gifts hidden within our most difficult emotions, Jack Kornfield shares how anger, judgment, and despair can be transformed into compassion, courage, and selfless service.",
-      "durationSec": 2167,
-      "durationLabel": "36:07",
-      "pubDate": "2026-08-13",
-      "pubDateIso": "2026-08-13T18:53:00.000Z",
-      "audioUrl": "https://pscrb.fm/rss/p/rss.art19.com/episodes/19f52f2d-7431-496e-9b4c-57dab050a037.mp3?rss_browser=BAhJIhxIZWFydENsZWFyLVBvZGNhc3QtU3luYwY6BkVU--e017754b862e08c21111af9c4bba34270e3a63b3",
-      "artwork": "https://content.production.cdn.art19.com/images/b8/cd/bc/08/b8cdbc08-ece4-4faa-b575-2a5e48f87f12/fb4d2788b60be43321e405a763f9a9e1bd7769d23d293a482c5135ee2896c9b107cfe18cd339967532491894b6630f4b95596ab57106f7fca7c4d143f9bf749a.jpeg"
     },
     {
       "id": "pod-yours-positively-tamil-fc38343287",
