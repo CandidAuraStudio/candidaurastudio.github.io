@@ -12,10 +12,10 @@
   <title>HeartClear · VaultPlay</title>
   <link rel="preconnect" href="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev" crossorigin />
   <link rel="dns-prefetch" href="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev" />
-  <link rel="manifest" href="./manifest.webmanifest?v=399" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=399" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=399" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=399" />
+  <link rel="manifest" href="./manifest.webmanifest?v=400" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=400" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=400" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=400" />
   <style id="hc-refresh-first-paint">
     html, body {
       margin: 0;
@@ -59,12 +59,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
-  <link rel="stylesheet" href="./hc-tokens.css?v=399">
+  <link rel="stylesheet" href="./hc-tokens.css?v=400">
 </head>
 <body>
   <!-- First-paint boot splash -->
   <div class="hc-boot-screen" aria-hidden="true">
-    <img class="hc-boot-emblem" src="./icon.svg?v=399" alt="" width="56" height="56" />
+    <img class="hc-boot-emblem" src="./icon.svg?v=400" alt="" width="56" height="56" />
     <div class="hc-boot-title">heartclear</div>
   </div>
   <script id="hcBootSafety">
@@ -76,8 +76,8 @@
   <!-- Consolidated VaultPlay & Conscious Reels Stylesheet -->
   <link
     rel="stylesheet"
-    href="./hc-app.css?v=399" />
-  <link rel="stylesheet" href="./routine.css?v=399"
+    href="./hc-app.css?v=400" />
+  <link rel="stylesheet" href="./routine.css?v=400"
     onload="document.documentElement.classList.remove('hc-booting')"
     onerror="document.documentElement.classList.remove('hc-booting')"
   />
@@ -89,7 +89,7 @@
   <div id="vpLoginGate" class="vp-login-gate" role="dialog" aria-modal="true" aria-labelledby="vpLoginTitle" hidden>
     <div class="vp-login-card">
       <div class="vp-login-emblem-wrap" aria-hidden="true">
-        <img class="vp-login-emblem" src="./icon.svg?v=399" alt="HeartClear" width="68" height="68" />
+        <img class="vp-login-emblem" src="./icon.svg?v=400" alt="HeartClear" width="68" height="68" />
       </div>
       <h1 id="vpLoginTitle" class="vp-login-title">HeartClear</h1>
       <p class="vp-login-sub">Breathwork &middot; Music &middot; Conscious Reels &middot; Scriptures</p>
@@ -211,12 +211,12 @@
     </div>
   </div>
 
-  <div class="vp-shell" data-shell-version="HeartClear · HC v399">
+  <div class="vp-shell" data-shell-version="HeartClear · HC v400">
     <!-- Desktop Fixed Left Sidebar -->
     <aside class="vp-sidebar" aria-label="Primary navigation">
       <div class="vp-brand">
         <div class="vp-brand-mark" aria-hidden="true">
-          <img src="./icon.svg?v=399" alt="" width="30" height="30" />
+          <img src="./icon.svg?v=400" alt="" width="30" height="30" />
         </div>
         <div class="vp-brand-text">
           <strong class="vp-brand-name">HeartClear</strong>
@@ -271,19 +271,32 @@
           <span class="vp-nav-label">Scriptures</span>
           <span class="vp-nav-count" data-count-for="scriptures"></span>
         </button>
-        <button type="button" class="vp-nav-item" data-nav="audiobooks">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-          <span class="vp-nav-label">Audiobooks</span>
-          <span class="vp-nav-count" data-count-for="audiobooks"></span>
-        </button>
-        <button type="button" class="vp-nav-item" data-nav="letter-to-son">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
-          <span class="vp-nav-label">Letter to Son</span>
-        </button>
-        <button type="button" class="vp-nav-item" data-nav="human-tamil">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          <span class="vp-nav-label">Human Tamil</span>
-        </button>
+        <div class="vp-nav-accordion is-open" id="vpAudiobooksAccordion">
+          <div class="vp-nav-accordion-head">
+            <button type="button" class="vp-nav-item vp-nav-accordion-trigger" data-nav="audiobooks" aria-expanded="true" aria-controls="vpAudiobooksSubmenu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              <span class="vp-nav-label">Audiobooks</span>
+              <span class="vp-nav-count" data-count-for="audiobooks"></span>
+            </button>
+            <button type="button" class="vp-nav-accordion-toggle" id="vpAudiobooksToggle" aria-label="Toggle Audiobooks submenu" aria-expanded="true" aria-controls="vpAudiobooksSubmenu">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="vp-nav-sublist" id="vpAudiobooksSubmenu" role="group" aria-label="Audiobooks">
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="audiobooks" data-audiobook-filter="human">
+              <span class="vp-nav-label">Human (English)</span>
+            </button>
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="human-tamil">
+              <span class="vp-nav-label">Human Tamil</span>
+            </button>
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="audiobooks" data-audiobook-filter="shadows-en">
+              <span class="vp-nav-label">Shadows of Truth</span>
+            </button>
+            <button type="button" class="vp-nav-item vp-nav-subitem" data-nav="letter-to-son">
+              <span class="vp-nav-label">Letter to Son</span>
+            </button>
+          </div>
+        </div>
         <button type="button" class="vp-nav-item" data-nav="read">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>
           <span class="vp-nav-label">Read</span>
@@ -309,7 +322,7 @@
           <span>3-Bubble Portal</span>
         </button>
         <a class="vp-portal-link-sub" href="../launcher.html">External Launcher &nearr;</a>
-        <div class="vp-sidebar-ver">HeartClear · HC v399</div>
+        <div class="vp-sidebar-ver">HeartClear · HC v400</div>
       </div>
     </aside>
 
@@ -318,7 +331,7 @@
       <!-- Always-Accessible Top Header Bar (Persistent Portal, 1-Click Switch & Log Out in BOTH views) -->
       <header class="vp-topbar">
         <div class="vp-topbar-left">
-          <div class="vp-topbar-heading" data-hc-ver="HC v399">
+          <div class="vp-topbar-heading" data-hc-ver="HC v400">
             <h1 id="vpSectionTitle">Home</h1>
             <span id="vpSectionSubtitle">Loading your audio sanctuary…</span>
           </div>
@@ -703,13 +716,13 @@
   <input id="vpAddSongsInput" type="file" accept="audio/*" multiple hidden />
 
   <!-- Consolidated VaultPlay & Conscious Reels Runtime -->
-  <script src="./routine.js?v=399" defer></script>
-  <script src="./hc-app.js?v=399" defer></script>
+  <script src="./routine.js?v=400" defer></script>
+  <script src="./hc-app.js?v=400" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       var hadController = Boolean(navigator.serviceWorker.controller);
       var reloading = false;
-      var reloadGuardKey = 'hc_sw_reloaded_v399';
+      var reloadGuardKey = 'hc_sw_reloaded_v400';
 
       function isMediaActive() {
         try {
@@ -734,7 +747,7 @@
       });
 
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=399', { updateViaCache: 'none' }).then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=400', { updateViaCache: 'none' }).then(function (reg) {
           if (reg.waiting) {
             reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           }
@@ -776,11 +789,11 @@
       document.body.appendChild(cfScript);
     }
   </script>
-  <script src="./hc-sync.js?v=399" defer></script>
+  <script src="./hc-sync.js?v=400" defer></script>
   <script src="https://unpkg.com/wavesurfer.js@7" defer></script>
-  <script src="./hc-waveform.js?v=399" defer></script>
-  <script src="./hc-reels-polish.js?v=399" defer></script>
-  <script src="./hc-sanctuary.js?v=399" defer></script>
+  <script src="./hc-waveform.js?v=400" defer></script>
+  <script src="./hc-reels-polish.js?v=400" defer></script>
+  <script src="./hc-sanctuary.js?v=400" defer></script>
 
   <div id="routine-modal" class="routine-modal" hidden>
     <div class="routine-modal-backdrop" data-close-modal></div>

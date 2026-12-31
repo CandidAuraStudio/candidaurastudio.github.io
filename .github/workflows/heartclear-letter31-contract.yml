@@ -1,6 +1,12 @@
 name: HeartClear Letter 31 Source Contract
 
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/heartclear-letter31-contract.yml'
+      - 'human-practice-prototype/human-knowledge/ali-letter-31.html'
+      - 'human-practice-prototype/scripts/upload_letter31_audio_r2.sh'
+      - 'human-practice-prototype/tests/hc-letter31-*.cjs'
   workflow_dispatch:
 
 permissions:
@@ -17,6 +23,8 @@ jobs:
           node-version: '22'
       - name: Verify preserved Arabic, provenance and accessible reader structure
         run: node human-practice-prototype/tests/hc-letter31-contract.cjs
+      - name: Verify Letter 31 English and Tamil R2 audiobook controls and upload mapping
+        run: node human-practice-prototype/tests/hc-letter31-audiobook-r2.cjs
       - name: Verify offline route and preservation of downloaded media
         run: node human-practice-prototype/tests/hc-letter31-offline.cjs
 

@@ -39,7 +39,7 @@ async function blockExternal(context){
   const home=async()=>{
    await page.goto(base,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>!document.documentElement.classList.contains('hc-booting'));
-   await page.locator('#hcCinemaLibrary').waitFor({state:'visible'});
+   await page.locator('.vp-shell').waitFor({state:'visible'});
   };
 
   const checkReaderLoaded=async(expectedTab)=>{
@@ -57,8 +57,8 @@ async function blockExternal(context){
   // 1. EN mode default opens directly to full in-app English reading (no off-site redirect).
   await home();
   await page.evaluate(()=>localStorage.setItem('hcAppLanguageV245','en'));
-  await page.locator('#hcCinemaLibrary').click();
-  await page.locator('#library a[href="./human-knowledge/ali-letter-31.html"]').click();
+  await page.locator('.vp-mob-chip[data-nav="letter-to-son"], [data-nav="letter-to-son"]').first().click();
+  await page.locator('a.vp-action-btn[href="./human-knowledge/ali-letter-31.html"]').click();
   await checkReaderLoaded('tabEnglish');
   assert(await page.locator('#sectionEnglish').isVisible());
   const enText=await page.locator('#englishLetter').innerText();
@@ -132,23 +132,17 @@ async function blockExternal(context){
   }
   await page.setViewportSize({width:390,height:844});
 
-  // 8. Reading Books -> English and Explore -> Human Knowledge route to the same canonical reader.
-  await home();await page.locator('#hcCinemaLibrary').click();
-  await page.locator('#library button[onclick="openCollection(\'readingLanguages\')"]').click();
-  await page.locator('#collection button[onclick="openCollection(\'reading-en\')"]').click();
-  assert.equal(await page.locator('#collectionList > .hc-reading-book-list > .hc-human-reading-entry').count(),3);
-  await page.locator('#collection a[href="./human-knowledge/ali-letter-31.html"]').click();
-  await checkReaderLoaded('tabEnglish');
-
-  await home();await page.locator('#hcCinemaExplore').click();
-  await page.locator('#hcFlowExploreGrid button').filter({hasText:'Human Knowledge'}).click();
-  await page.locator('#hcHeritageMain a[href="./human-knowledge/ali-letter-31.html"]').click();
+  // 8. Sidebar Audiobooks accordion -> Letter to Son -> Open Full Page routes to the canonical reader.
+  await home();
+  await page.locator('.vp-mob-chip[data-nav="letter-to-son"], #vpAudiobooksAccordion [data-nav="letter-to-son"]').first().click();
+  await page.locator('iframe.vp-embedded-reader[src="./human-knowledge/ali-letter-31.html"]').waitFor({state:'visible'});
+  await page.locator('a.vp-action-btn[href="./human-knowledge/ali-letter-31.html"]').click();
   await checkReaderLoaded('tabEnglish');
 
   // Return cleanly to HeartClear via the header Back link.
   await page.locator('header a[href="../"]').click();
   await page.waitForURL(base);
-  await page.locator('#hcCinemaLibrary').waitFor({state:'visible'});
+  await page.locator('.vp-shell').waitFor({state:'visible'});
   await context.close();
 
   // 9. Real Service Worker (heartclear-v308) offline reload for English, Tamil, and Arabic + preserved heartclear-media-v1.
@@ -171,7 +165,7 @@ async function blockExternal(context){
    await saved.put(new URL('./letter31-preservation-probe.mp3',location.href),new Response('saved-original'));
   });
   await reader.waitForFunction(async()=>{
-   const names=await caches.keys();const name=names.find(n=>n==='heartclear-v310');if(!name)return false;
+   const names=await caches.keys();const name=names.find(n=>n==='heartclear-v400-vaultplay');if(!name)return false;
    const cache=await caches.open(name);
    return !!(await cache.match('./human-knowledge/ali-letter-31.html'))
     &&!!(await cache.match('./human-knowledge/ali-letter-31-arabic.js'))
