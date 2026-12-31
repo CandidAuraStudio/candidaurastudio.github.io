@@ -88,7 +88,7 @@ assert(html.includes('HeartClear direct English translation'),'Direct English tr
 assert(html.includes('HeartClear நேரடி நவீன தமிழ் மொழிபெயர்ப்பு'),'Direct Tamil translation must be transparently labelled');
 assert(!html.includes('<audio autoplay'),'No unsolicited audio playback');
 assert(html.includes('../icon.svg?v=297'),'Letter 31 reader must use approved gold-gradient infinity-heart icon');
-assert(html.includes('#100e0b')&&html.includes('#211b15')&&html.includes('#2a241d')&&html.includes('#514333')&&html.includes('#f5f1e8')&&html.includes('#c8bfaf')&&html.includes('#d8b477'),'Letter 31 reader must use locked HeartClear warm palette tokens');
+assert(html.includes('#0A0C0E')&&html.includes('#121518')&&html.includes('#1A1F24')&&html.includes('#FFFFFF')&&html.includes('#A7B0B8')&&html.includes('#1DB954'),'Letter 31 reader must use locked VaultPlay obsidian + green palette tokens');
 
 // 5. Shell, discovery, Library integrity, and VaultPlay v400 alignment.
 const reader=read('hc-heritage-reader-v189.js');
