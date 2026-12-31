@@ -28,7 +28,8 @@ function hcBindThumbFallbacks(root = document) {
       wrap.className = `hc-thumb-fallback hc-thumb-fallback--${kind}`;
       wrap.setAttribute("aria-hidden", "true");
       wrap.innerHTML = kind === "meditation" ? HC_ICON_MEDITATION : HC_ICON_HEADPHONES;
-      img.replaceWith(wrap);
+      img.style.display = "none";
+      img.insertAdjacentElement("afterend", wrap);
     };
     img.addEventListener("error", swap, { once: true });
     if (img.complete && img.naturalWidth === 0) swap();
