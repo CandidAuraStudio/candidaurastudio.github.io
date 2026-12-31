@@ -50,7 +50,7 @@ h2#chapterTitle{font:700 24px/1.38 var(--taFont);letter-spacing:-.01em;margin:0 
 </div><div id="settings"><label>தீம் <select id="themeSelect"><option value="night">இரவு (Night)</option><option value="sepia">இளமஞ்சள் (Warm paper)</option><option value="light">வெள்ளை (White)</option></select></label>
 <label>எழுத்து அளவு <select id="fontSelect"><option value="17">சிறியது</option><option value="19">இயல்பு</option><option value="21">பெரியது</option><option value="23">மிகப் பெரியது</option></select></label><button id="resetBtn">அத்தியாயம் முதலில்</button></div></header>
 <section id="coverPanel"><img src="./human-cover.svg" alt="மனிதன் — நீ தனியாக இருக்கும்போது, நூல் அட்டை"><div><h1>மனிதன்<br>நீ தனியாக இருக்கும்போது</h1><p>முரண்பாட்டிற்கு வெளியே வா. அன்பிற்குத் திரும்பு.</p><p>அக்மல் முகமது ஜாபிர்</p><p>முழுத் தமிழ் பதிப்பு · 27 அத்தியாயங்கள்</p></div></section>
-<main><section class="audiobook-bar" aria-label="மனிதன் — தமிழ் ஒலிப்புத்தகம்"><div class="audiobook-top"><span class="audiobook-label">தமிழ் ஒலிப்புத்தகம் · மனிதன் (3:27:16)</span><span class="audiobook-time" id="audiobookTime">0:00 / 207:16</span></div><div class="audiobook-controls"><select id="audiobookPartSelect" aria-label="தமிழ் ஒலிப்புத்தகப் பகுதியைத் தேர்வு செய்"></select><button type="button" id="audiobookPlayBtn" aria-pressed="false">▶ Play</button></div><div class="audiobook-seek-row"><input type="range" id="audiobookSeek" min="0" max="12436" value="0" step="1" aria-label="ஒலிப்புத்தக நேரம்"></div><audio id="humanAudiobookAudio" preload="none" src="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/audiobooks/the_human_tamil_192k_tagged.mp3"></audio></section>
+<main><section class="audiobook-bar" aria-label="மனிதன் — தமிழ் ஒலிப்புத்தகம்"><div class="audiobook-top"><span class="audiobook-label">தமிழ் ஒலிப்புத்தகம் · மனிதன் (3:27:16)</span><span class="audiobook-time" id="audiobookTime">0:00 / 207:16</span></div><div class="audiobook-controls"><select id="audiobookPartSelect" aria-label="தமிழ் ஒலிப்புத்தகப் பகுதியைத் தேர்வு செய்"></select><button type="button" id="audiobookPlayBtn" aria-pressed="false">▶ Play</button></div><div class="audiobook-seek-row"><input type="range" id="audiobookSeek" min="0" max="12436" value="0" step="1" aria-label="ஒலிப்புத்தக நேரம்"></div><audio id="humanAudiobookAudio" preload="none" src="https://pub-c3d247a37d0849739b34019b16e6492a.r2.dev/audiobooks/the_human_tamil_192k_tagged.mp3"></audio></section>
 <div class="chapterhead"><select id="chapterSelect" aria-label="அத்தியாயம் தேர்வு செய்"></select><span id="progressLabel" class="prose-progress">1 / 35</span></div>
 <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
 <article class="bookpage" aria-live="polite"><h2 id="chapterTitle"></h2><div id="pageText"></div><div class="pagefooter"><span id="pageCount"></span><span>அக்மல் முகமது ஜாபிர்</span></div></article>
@@ -106,7 +106,7 @@ window.addEventListener('pagehide',persist);
 render();
 </script>
 <script>(function(){
- const TAMIL_R2_URL="https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/audiobooks/the_human_tamil_192k_tagged.mp3";
+ const TAMIL_R2_URL="https://pub-c3d247a37d0849739b34019b16e6492a.r2.dev/audiobooks/the_human_tamil_192k_tagged.mp3";
  const PARTS=[
   {label:"முழுத் தமிழ் ஒலிப்புத்தகம் · மனிதன் (3:27:16)",src:TAMIL_R2_URL,dur:12436}
  ];

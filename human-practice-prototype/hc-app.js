@@ -6881,7 +6881,7 @@ function hcBindThumbFallbacks(root = document) {
         kind: 'audio',
         duration: 12436,
         durationLabel: '3:27:16',
-        url: 'https://pub-6ce13904d98e4e60a182eba19372cd65.r2.dev/audiobooks/the_human_tamil_192k_tagged.mp3'
+        url: 'https://pub-c3d247a37d0849739b34019b16e6492a.r2.dev/audiobooks/the_human_tamil_192k_tagged.mp3'
       };
       stage.innerHTML =
         '<section class="vp-embedded-reader-wrap vp-tamil-reader-shell" aria-label="Human Tamil">' +
@@ -8165,12 +8165,27 @@ function hcBindThumbFallbacks(root = document) {
   /* =========================
      NAVIGATION & PORTAL MODE SWITCHING
      ========================= */
+  function openSidebarAccordion(accId, submenuId, toggleId) {
+    const acc = document.getElementById(accId);
+    if (!acc) return;
+    acc.classList.add('is-open');
+    const sub = document.getElementById(submenuId);
+    const tgl = document.getElementById(toggleId);
+    const trig = acc.querySelector('.vp-nav-accordion-trigger');
+    if (sub) sub.hidden = false;
+    if (tgl) tgl.setAttribute('aria-expanded', 'true');
+    if (trig) trig.setAttribute('aria-expanded', 'true');
+  }
+
   function updateActiveNav() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       const target = btn.dataset.nav;
-      const active = target === 'audiobooks'
-        ? (state.view === 'audiobooks' || state.view === 'human-tamil')
-        : target === state.view;
+      const scFilter = btn.dataset.scriptureFilter;
+      const active = scFilter
+        ? (state.view === 'scriptures' && state.scriptureFilter === scFilter)
+        : target === 'audiobooks'
+          ? (state.view === 'audiobooks' || state.view === 'human-tamil')
+          : target === state.view;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
@@ -8179,15 +8194,11 @@ function hcBindThumbFallbacks(root = document) {
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
-    const abAcc = document.getElementById('vpAudiobooksAccordion');
-    if (abAcc && (state.view === 'audiobooks' || state.view === 'human-tamil')) {
-      abAcc.classList.add('is-open');
-      const sub = document.getElementById('vpAudiobooksSubmenu');
-      const tgl = document.getElementById('vpAudiobooksToggle');
-      const trig = abAcc.querySelector('.vp-nav-accordion-trigger');
-      if (sub) sub.hidden = false;
-      if (tgl) tgl.setAttribute('aria-expanded', 'true');
-      if (trig) trig.setAttribute('aria-expanded', 'true');
+    if (state.view === 'audiobooks' || state.view === 'human-tamil') {
+      openSidebarAccordion('vpAudiobooksAccordion', 'vpAudiobooksSubmenu', 'vpAudiobooksToggle');
+    }
+    if (state.view === 'scriptures') {
+      openSidebarAccordion('vpScripturesAccordion', 'vpScripturesSubmenu', 'vpScripturesToggle');
     }
 
     const activeMode = state.view === 'music' ? 'vaultplay' : (state.view === 'reels' ? 'reels' : 'heartclear');
@@ -8341,11 +8352,30 @@ function hcBindThumbFallbacks(root = document) {
   /* =========================
      SHELL CONTROLS & BOOT
      ========================= */
+  function wireAccordionToggle(toggleId, accId, submenuId) {
+    const toggle = document.getElementById(toggleId);
+    if (!toggle) return;
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const acc = document.getElementById(accId);
+      const sub = document.getElementById(submenuId);
+      const trig = acc?.querySelector('.vp-nav-accordion-trigger');
+      if (!acc || !sub) return;
+      const nextOpen = !acc.classList.contains('is-open');
+      acc.classList.toggle('is-open', nextOpen);
+      sub.hidden = !nextOpen;
+      toggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      if (trig) trig.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+  }
+
   function wireShellControls() {
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (btn.dataset.nav === 'audiobooks') {
           state.audiobookFilter = 'all';
+        } else if (btn.dataset.nav === 'scriptures') {
+          state.scriptureFilter = btn.dataset.scriptureFilter || 'all';
         }
         navigate(btn.dataset.nav);
       });
@@ -8358,21 +8388,8 @@ function hcBindThumbFallbacks(root = document) {
       });
     });
 
-    const abToggle = document.getElementById('vpAudiobooksToggle');
-    if (abToggle) {
-      abToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const acc = document.getElementById('vpAudiobooksAccordion');
-        const sub = document.getElementById('vpAudiobooksSubmenu');
-        const trig = acc?.querySelector('.vp-nav-accordion-trigger');
-        if (!acc || !sub) return;
-        const nextOpen = !acc.classList.contains('is-open');
-        acc.classList.toggle('is-open', nextOpen);
-        sub.hidden = !nextOpen;
-        abToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-        if (trig) trig.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-      });
-    }
+    wireAccordionToggle('vpAudiobooksToggle', 'vpAudiobooksAccordion', 'vpAudiobooksSubmenu');
+    wireAccordionToggle('vpScripturesToggle', 'vpScripturesAccordion', 'vpScripturesSubmenu');
 
     document.querySelectorAll('[data-mode-switch]').forEach((btn) => {
       btn.addEventListener('click', () => {
