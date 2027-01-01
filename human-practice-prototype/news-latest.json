@@ -1,54 +1,103 @@
 {
   "schema": 3,
-  "updatedAt": "2027-01-01T10:52:11.831176Z",
+  "updatedAt": "2027-01-01T21:47:42.696920Z",
   "tabs": [
     {
       "id": "sl-ta",
       "label": "Sri Lanka தமிழ்",
       "videos": [
         {
-          "id": "news-YRjHqplqyo4",
+          "id": "news-jj4ji6dfWxg",
           "mode": "video",
-          "videoId": "YRjHqplqyo4",
+          "videoId": "jj4ji6dfWxg",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "தலதா மாளிகையில் வழிபாட்டில் ஈடுபட்ட ஜனாதிபதி",
-          "label": "Latest Update",
-          "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/YRjHqplqyo4?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=YRjHqplqyo4",
-          "thumbnail": "https://i.ytimg.com/vi/YRjHqplqyo4/hqdefault.jpg",
-          "publishedAt": "2027-01-01T09:54:55+00:00"
+          "title": "News 1st: Prime Time Tamil News - 10.00 PM | (01-01-2027) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/jj4ji6dfWxg?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=jj4ji6dfWxg",
+          "thumbnail": "https://i.ytimg.com/vi/jj4ji6dfWxg/hqdefault.jpg",
+          "publishedAt": "2027-01-01T16:22:08+00:00"
         },
         {
-          "id": "news-aURnZYEUYdI",
+          "id": "news-OFgEXedcRUw",
           "mode": "video",
-          "videoId": "aURnZYEUYdI",
+          "videoId": "OFgEXedcRUw",
           "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
           "channelName": "Shakthi TV · News 1st Tamil",
-          "title": "இலங்கை கிரிக்கெட் சட்டத்தில் திருத்தங்களை மேற்கொள்வதற்கான புதிய சட்டமூலம் வர்த்தமானியில் வெளியீடு",
+          "title": "News 1st: Prime Time Tamil News - 8 PM | (01-01-2027) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/OFgEXedcRUw?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=OFgEXedcRUw",
+          "thumbnail": "https://i.ytimg.com/vi/OFgEXedcRUw/hqdefault.jpg",
+          "publishedAt": "2027-01-01T14:04:39+00:00"
+        },
+        {
+          "id": "news-AQK1g-_VnMQ",
+          "mode": "video",
+          "videoId": "AQK1g-_VnMQ",
+          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+          "channelName": "Shakthi TV · News 1st Tamil",
+          "title": "News 1st: Breakfast News Tamil | (01-01-2027) சக்தியின் காலைநேர பிரதான செய்திகள்",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/AQK1g-_VnMQ?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=AQK1g-_VnMQ",
+          "thumbnail": "https://i.ytimg.com/vi/AQK1g-_VnMQ/hqdefault.jpg",
+          "publishedAt": "2027-01-01T13:18:21+00:00"
+        },
+        {
+          "id": "news-sJPErxkysCU",
+          "mode": "video",
+          "videoId": "sJPErxkysCU",
+          "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+          "channelName": "Shakthi TV · News 1st Tamil",
+          "title": "TOP TEN NEWS",
           "label": "Latest Update",
           "isMain": false,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/aURnZYEUYdI?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=aURnZYEUYdI",
-          "thumbnail": "https://i.ytimg.com/vi/aURnZYEUYdI/hqdefault.jpg",
-          "publishedAt": "2027-01-01T09:17:13+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/sJPErxkysCU?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=sJPErxkysCU",
+          "thumbnail": "https://i.ytimg.com/vi/sJPErxkysCU/hqdefault.jpg",
+          "publishedAt": "2027-01-01T17:24:35+00:00"
         }
       ],
       "headlines": [
         {
-          "title": "இந்தியா - வங்கதேசம் உறவில் ஷேக் ஹசீனா தாயகம் திரும்பும் முயற்சி ஏற்படுத்தியுள்ள தாக்கம் என்ன? 4 முக்கிய விஷயங்கள்",
+          "title": "'லா நினா உருவாகும்': 2026-ஐ விட 2027-ல் அதிக வெப்பம் பதிவாக வாய்ப்பு - தமிழ்நாட்டில் மழைப்பொழிவு எப்படி இருக்கக்கூடும்?",
           "source": "BBC தமிழ்",
-          "summary": "இந்தியாவில் தங்கியிருந்த ஷேக் ஹசீனா, வங்கதேச எல்லைக்குச் சென்று நாடு திரும்ப முயன்றது இரு நாடுகளுக்கும் இடையே புதிய பதற்றத்தை ஏற்படுத்தியுள்ளது. இந…",
-          "url": "https://www.bbc.com/tamil/articles/c5djjl8k92evo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T10:09:06Z"
+          "summary": "நாம் கடந்து வந்த 2026-ஆம் ஆண்டைக் காட்டிலும் புதிதாக அடியெடுத்து வைத்துள்ள 2027-ஆம் ஆண்டே அதிக வெப்பமான ஆண்டாக இருக்கும் என்று உலக வானிலை அமைப்பு க…",
+          "url": "https://www.bbc.com/tamil/articles/cv5yy2e63l3no?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T15:54:03Z"
         },
         {
-          "title": "பாகிஸ்தான் அரசியலில் இந்திய உள்துறை அமைச்சர் அமித் ஷா பெயர் பேசப்படுவது ஏன்?",
+          "title": "சிறுமியை பாலியல் தொழிலில் ஈடுபடுத்தியதாக தவெக பிரமுகர் உள்பட 10 பேர் கைது - இதுவரை நடந்தது என்ன?",
           "source": "BBC தமிழ்",
-          "summary": "பாகிஸ்தானில் சிந்து உள்ளிட்ட மாகாணங்களைப் பிரிக்கும் முன்மொழிவால் ஆளும் கூட்டணிக்குள் கருத்து வேறுபாடுகள் எழுந்துள்ளன. அதிபர் ஆசிஃப் அலி சர்தாரி, ப…",
-          "url": "https://www.bbc.com/tamil/articles/cqjddxm00yrno?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T09:54:03Z"
+          "summary": "\"சிறுமி அளித்த வாக்குமூலத்தின் அடிப்படையில் சிறுமியின் தாய், செந்தில் குமார் உள்பட 4 பேர் கைது செய்யப்பட்டனர். அதன் பின்னர், சிறுமியை பாலியல் வன்கொ…",
+          "url": "https://www.bbc.com/tamil/articles/cw4ggrp33dpgo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T14:41:37Z"
+        },
+        {
+          "title": "'இரண்டு வானம்' கயல் கூறும் 'எண்டோமெட்ரியாசிஸ்' யாருக்கெல்லாம் வரக்கூடும்?குணப்படுத்த முடியாத பிரச்னை பற்றிய 6 கேள்வி-பதில்கள்",
+          "source": "BBC தமிழ்",
+          "summary": "இரண்டு வானம் படத்தைப் போலவே படத்தில் நாயகியை வாட்டும் எண்டோமெட்ரியோசிஸ் பற்றியும் சமூக ஊடகங்களில் அதிகம் பேசப்படுகிறது. எண்டோமெட்ரியோசிஸ் என்பது என…",
+          "url": "https://www.bbc.com/tamil/articles/c6pqqe2dwvqzo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T17:16:37Z"
+        },
+        {
+          "title": "'சென்னை நிகழ்வால்' இந்தியாவை குறிவைத்து விமர்சனமா? மாலத்தீவு அதிபர் பேச்சால் சர்ச்சை",
+          "source": "BBC தமிழ்",
+          "summary": "மாலத்தீவின் இறையாண்மையைப் பாதிக்கும் வகையில் எந்தவொரு \"அண்டை நாடும் தலையிடவோ, தனது செல்வாக்கைப் பயன்படுத்தி நாட்டுக்குத் தீங்கு விளைவிக்கவோ\" தமது அ…",
+          "url": "https://www.bbc.com/tamil/articles/c5y44edjn1p4o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T12:03:40Z"
+        },
+        {
+          "title": "மலச்சிக்கலை தீர்ப்பதுடன் பல நன்மைகளையும் தரும் நார்ச்சத்து உள்ள 5 வகை உணவுகள்",
+          "source": "BBC தமிழ்",
+          "summary": "பலவித நன்மைகளை விளைவிக்கும் நார்ச்சத்தின் தினசரி தேவையை பூர்த்தி செய்ய உதவும் 5 வகையான உணவுகள் என்ன? அவற்றை எளிதான வகையில் எப்படி எடுத்துக்கொள்ளலாம்?",
+          "url": "https://www.bbc.com/tamil/articles/c95yygp3m04po?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T10:52:43Z"
         },
         {
           "title": "2026-ல் தமிழ் சினிமாவில் அதிகம் பேசப்பட்ட படங்கள் மற்றும் நடிகர், நடிகைகள்",
@@ -56,27 +105,6 @@
           "summary": "2026ஆம் ஆண்டு தமிழ்ச் சினிமாவில் நிகழ்ந்த மாற்றங்கள் என்னென்ன? எந்த மாதிரியான படங்கள் ரசிகர்களின் வரவேற்பைப் பெற்றன? அதிக வெற்றிகளைக் கொடுத்த நடிகர…",
           "url": "https://www.bbc.com/tamil/articles/c35yy5jnkjzeo?at_medium=RSS&at_campaign=rss",
           "publishedAt": "2027-01-01T09:47:10Z"
-        },
-        {
-          "title": "உங்கள் மனநிலையை சிறப்பாக வைத்துக் கொள்ள உதவும் 3 வகை உணவுகள்",
-          "source": "BBC தமிழ்",
-          "summary": "நாம் உண்ணும் உணவுக்கும் மூளையின் செயல்பாட்டுக்கும் நெருங்கிய தொடர்பு இருப்பதாக ஆய்வுகள் தெரிவிக்கின்றன. நார்ச்சத்து நிறைந்த உணவுகள், தயிர் போன்ற நொ…",
-          "url": "https://www.bbc.com/tamil/articles/cxp88vjq5d1eo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T10:31:16Z"
-        },
-        {
-          "title": "காஷ்மீர் பனிச்சரிவு: குரேஸில் 65 பேர் உயிரிழப்பு - பேரழிவு குறித்த தகவல் வெளியாவதில் தாமதம் ஏன்?",
-          "source": "BBC தமிழ்",
-          "summary": "ஜம்மு காஷ்மீரின் குரேஸ் பகுதியில் ஏற்பட்ட பனிச்சரிவில் சிக்கி குறைந்தது 65 பேர் உயிரிழந்துள்ளனர். இந்தத் துயரச் சம்பவம் குறித்த தகவல் பல நாட்களுக்க…",
-          "url": "https://www.bbc.com/tamil/articles/c6rmm3gm41pxo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T06:20:11Z"
-        },
-        {
-          "title": "உலகம் முழுவதும் களைகட்டிய புத்தாண்டு கொண்டாட்டம்: புகைப்படத் தொகுப்பு",
-          "source": "BBC தமிழ்",
-          "summary": "உலகம் முழுவதும் இன்று புத்தாண்டு கொண்டாடப்படுகிறது. இந்த வேளையில் புத்தாண்டு கொண்டாட்டங்களும் களைகட்டியுள்ளன. பல நாடுகளில் மக்கள் பொது இடங்களில் கூ…",
-          "url": "https://www.bbc.com/tamil/articles/c68xx809xl12o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T05:50:49Z"
         }
       ]
     },
@@ -85,18 +113,60 @@
       "label": "Sri Lanka English",
       "videos": [
         {
-          "id": "news-bHZMFzowfwk",
+          "id": "news-QH2MvNfT-IA",
           "mode": "video",
-          "videoId": "bHZMFzowfwk",
+          "videoId": "QH2MvNfT-IA",
           "channelId": "UCgnFSj7jQffD5V5m05j4dPw",
           "channelName": "News 1st English",
-          "title": "🔴 LIVE  :  News 1st: Prime Time English News - 9 PM | (31-12-2026)",
+          "title": "🔴 LIVE  :  News 1st: Prime Time English News - 9 PM | (01-01-2027)",
           "label": "Prime Bulletin",
           "isMain": true,
-          "embedUrl": "https://www.youtube-nocookie.com/embed/bHZMFzowfwk?autoplay=1&rel=0&playsinline=1",
-          "watchUrl": "https://www.youtube.com/watch?v=bHZMFzowfwk",
-          "thumbnail": "https://i.ytimg.com/vi/bHZMFzowfwk/hqdefault.jpg",
-          "publishedAt": "2027-01-01T04:24:37+00:00"
+          "embedUrl": "https://www.youtube-nocookie.com/embed/QH2MvNfT-IA?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=QH2MvNfT-IA",
+          "thumbnail": "https://i.ytimg.com/vi/QH2MvNfT-IA/hqdefault.jpg",
+          "publishedAt": "2027-01-01T15:18:42+00:00"
+        },
+        {
+          "id": "news-lghHTYZQ5O8",
+          "mode": "video",
+          "videoId": "lghHTYZQ5O8",
+          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
+          "channelName": "Ada Derana English",
+          "title": "Ada Derana First At 9.00 - English News 01.01.2027 | Ada Derana",
+          "label": "Prime Bulletin",
+          "isMain": true,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/lghHTYZQ5O8?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=lghHTYZQ5O8",
+          "thumbnail": "https://i.ytimg.com/vi/lghHTYZQ5O8/hqdefault.jpg",
+          "publishedAt": "2027-01-01T17:54:10+00:00"
+        },
+        {
+          "id": "news-FWX2uGKYIRI",
+          "mode": "video",
+          "videoId": "FWX2uGKYIRI",
+          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
+          "channelName": "Ada Derana English",
+          "title": "Colombo witnesses massive crowds as people welcome dawn of 2027",
+          "label": "Latest Update",
+          "isMain": false,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/FWX2uGKYIRI?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=FWX2uGKYIRI",
+          "thumbnail": "https://i.ytimg.com/vi/FWX2uGKYIRI/hqdefault.jpg",
+          "publishedAt": "2027-01-01T17:12:25+00:00"
+        },
+        {
+          "id": "news-utRLbpgoOls",
+          "mode": "video",
+          "videoId": "utRLbpgoOls",
+          "channelId": "UCCK3OZi788Ok44K97WAhLKQ",
+          "channelName": "Ada Derana English",
+          "title": "Countries around the world welcome 2027 with spectacular fireworks celebrations",
+          "label": "Latest Update",
+          "isMain": false,
+          "embedUrl": "https://www.youtube-nocookie.com/embed/utRLbpgoOls?autoplay=1&rel=0&playsinline=1",
+          "watchUrl": "https://www.youtube.com/watch?v=utRLbpgoOls",
+          "thumbnail": "https://i.ytimg.com/vi/utRLbpgoOls/hqdefault.jpg",
+          "publishedAt": "2027-01-01T17:11:52+00:00"
         }
       ],
       "headlines": [
@@ -129,18 +199,18 @@
           "publishedAt": "2026-12-29T16:35:00Z"
         },
         {
-          "title": "Sri Lankan navy confirms island's rise as Indian Ocean drug hub - Nikkei Asia",
-          "source": "Sri Lanka News",
-          "summary": "Sri Lankan navy confirms island's rise as Indian Ocean drug hub Nikkei Asia",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc3FQN1FTel9pdVo4R0NSSU1sa1ZveVEwczBJTDJDVE96cjhobHRLZ2JzRkRPb2lRWUxaeUg4SFNEdDcyblU0S0VNVDBGSXJGXzNfY0F5RWpqRDBvc2VFLTlhMXg3THRBTWNpNGVDenRnc1pXUGJrbE9HNlpCd0c3TDRHVlc0R1Y0eWRieldjYWxlc0t1Y2dlcmJwM3NKY01oaWoyLTZDVE1mbXVDeWZYUw?oc=5",
-          "publishedAt": "2026-12-29T02:27:00Z"
-        },
-        {
           "title": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 - Al Jazeera",
           "source": "Sri Lanka News",
           "summary": "Kishan hits 82 as India beat Sri Lanka by 30 runs to seal T20 series 2-0 Al Jazeera",
           "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzhMR2lkczJqLTVlNWU4cXp1akZ2MTdIT2p1MU9rdzNqOW9MU0xYOWJDclB5eXdJbnZ4ekhfS0JfV250ZmJFWnNPWFF6TmQ0NVc4UjhCT3I0VkhpLUNtZnpEaUlvZTBXakdNS1B3MG40OG0zRFROcF84Mk84ZkZjTHIyRktvc2pXaS0tVVVxc2pzZkFkRjg4U3hmc3ppdmvSAaQBQVVfeXFMTXZwU2FWMlJvLXhHRndDNERYNVVabmFoY0dGYWVrVC1TamNYc1VlRUVtODZCaGgyOG9ldFc5czVYYWRNZjh3MFFVdjZKbDUxU19jNGppZHlic3BCNlVkMC11amdteFlJYVI1Nko3ZklpRENkck53NzgzVXZQVWtDZHJaWkVSQnZmNWV6OWh2ZTlrMjZIQUJWbERZRnZ2WFZuNEx4Ymg?oc=5",
-          "publishedAt": "2026-12-24T18:04:39Z"
+          "publishedAt": "2026-12-24T08:00:00Z"
+        },
+        {
+          "title": "Cyclone Kaani: Storm lashes Maldives after triggering floods in Sri Lanka - BBC",
+          "source": "Sri Lanka News",
+          "summary": "Cyclone Kaani: Storm lashes Maldives after triggering floods in Sri Lanka BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51Zk9ILV9vcGlGYjhFZlk0MTdkcnhhWjkyc1JKNFd6TEhGUGZZdldCMVFRbk5Va2hKRU9tRlZLTlo1dHgxMllLOXRvUGtSNEM0RHpNUGZ0WVpzSnM?oc=5",
+          "publishedAt": "2026-12-11T08:00:00Z"
         }
       ]
     },
@@ -159,7 +229,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/LuKwFajn37U?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=LuKwFajn37U",
           "thumbnail": "https://i.ytimg.com/vi/LuKwFajn37U/hqdefault.jpg",
-          "publishedAt": "2027-01-01T10:52:10.965726Z"
+          "publishedAt": "2027-01-01T21:47:41.797718Z"
         },
         {
           "id": "live-HvZt-nh9sGg",
@@ -172,7 +242,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/HvZt-nh9sGg?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
           "thumbnail": "https://i.ytimg.com/vi/HvZt-nh9sGg/hqdefault.jpg",
-          "publishedAt": "2027-01-01T10:52:11.035937Z"
+          "publishedAt": "2027-01-01T21:47:41.835386Z"
         },
         {
           "id": "live-gCNeDWCI0vo",
@@ -185,7 +255,7 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/gCNeDWCI0vo?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
           "thumbnail": "https://i.ytimg.com/vi/gCNeDWCI0vo/hqdefault.jpg",
-          "publishedAt": "2027-01-01T10:52:11.094061Z"
+          "publishedAt": "2027-01-01T21:47:41.870686Z"
         },
         {
           "id": "live-pykpO5kQJ98",
@@ -198,83 +268,111 @@
           "embedUrl": "https://www.youtube-nocookie.com/embed/pykpO5kQJ98?autoplay=1&rel=0&playsinline=1",
           "watchUrl": "https://www.youtube.com/watch?v=pykpO5kQJ98",
           "thumbnail": "https://i.ytimg.com/vi/pykpO5kQJ98/hqdefault.jpg",
-          "publishedAt": "2027-01-01T10:52:11.150873Z"
+          "publishedAt": "2027-01-01T21:47:41.907404Z"
         }
       ],
       "headlines": [
         {
-          "title": "More than 40 dead and dozens missing in Kashmir avalanche that buried village",
+          "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
           "source": "BBC World",
-          "summary": "The death toll is expected to go up as rescue operations at the remote village in Gurez valley enter the second day.",
-          "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T10:06:43Z"
+          "summary": "Local people were left to search for survivors on their own as mobile networks were down and roads blocked.",
+          "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T17:37:50Z"
         },
         {
-          "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+          "title": "Inside Havana shipyard targeted by US strikes",
           "source": "BBC World",
-          "summary": "President Trump accuses Iran of \"misbehaving\" after Tehran said it was \"locked and loaded\" to confront any new aggression.",
-          "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T06:13:43Z"
+          "summary": "BBC correspondent Will Grant sees inside the destroyed Cuban military facility and naval shipyard, days after a US strike.",
+          "url": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T17:12:38Z"
         },
         {
-          "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+          "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
           "source": "BBC World",
-          "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
-          "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T04:10:27Z"
+          "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
+          "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T18:18:02Z"
         },
         {
-          "title": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
+          "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
           "source": "BBC World",
-          "summary": "President Trump says he expects Castro family \"would be leaving\" Cuba and \"all options\" remain on the table.",
-          "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T10:41:37Z"
+          "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+          "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T20:09:27Z"
         },
         {
-          "title": "'The toughest year for Cubans' - BBC reports from Havana",
+          "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
           "source": "BBC World",
-          "summary": "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes.",
-          "url": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2026-12-31T21:09:02Z"
+          "summary": "As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
+          "url": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T15:21:46Z"
         },
         {
-          "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+          "title": "Staff temporarily pulled out of UK embassy in Iran, says Foreign Office",
           "source": "BBC World",
-          "summary": "Sutherland has previously denied the allegations, arguing he was acting in self-defence in the Hollywood incident.",
-          "url": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo?at_medium=RSS&at_campaign=rss",
-          "publishedAt": "2027-01-01T01:08:55Z"
+          "summary": "US President Donald Trump has said there was \"nothing imminent\" planned against Iran following reports he was considering renewed strikes against t…",
+          "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+          "publishedAt": "2027-01-01T20:52:08Z"
         }
       ]
     }
   ],
   "items": [
     {
-      "id": "news-YRjHqplqyo4",
+      "id": "news-jj4ji6dfWxg",
       "mode": "video",
-      "videoId": "YRjHqplqyo4",
+      "videoId": "jj4ji6dfWxg",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "தலதா மாளிகையில் வழிபாட்டில் ஈடுபட்ட ஜனாதிபதி",
-      "label": "Latest Update",
-      "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/YRjHqplqyo4?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=YRjHqplqyo4",
-      "thumbnail": "https://i.ytimg.com/vi/YRjHqplqyo4/hqdefault.jpg",
-      "publishedAt": "2027-01-01T09:54:55+00:00"
+      "title": "News 1st: Prime Time Tamil News - 10.00 PM | (01-01-2027) சக்தியின் இரவு 10.00 மணி பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/jj4ji6dfWxg?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=jj4ji6dfWxg",
+      "thumbnail": "https://i.ytimg.com/vi/jj4ji6dfWxg/hqdefault.jpg",
+      "publishedAt": "2027-01-01T16:22:08+00:00"
     },
     {
-      "id": "news-aURnZYEUYdI",
+      "id": "news-OFgEXedcRUw",
       "mode": "video",
-      "videoId": "aURnZYEUYdI",
+      "videoId": "OFgEXedcRUw",
       "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
       "channelName": "Shakthi TV · News 1st Tamil",
-      "title": "இலங்கை கிரிக்கெட் சட்டத்தில் திருத்தங்களை மேற்கொள்வதற்கான புதிய சட்டமூலம் வர்த்தமானியில் வெளியீடு",
+      "title": "News 1st: Prime Time Tamil News - 8 PM | (01-01-2027) சக்தியின் இரவு 8 மணி பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/OFgEXedcRUw?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=OFgEXedcRUw",
+      "thumbnail": "https://i.ytimg.com/vi/OFgEXedcRUw/hqdefault.jpg",
+      "publishedAt": "2027-01-01T14:04:39+00:00"
+    },
+    {
+      "id": "news-AQK1g-_VnMQ",
+      "mode": "video",
+      "videoId": "AQK1g-_VnMQ",
+      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+      "channelName": "Shakthi TV · News 1st Tamil",
+      "title": "News 1st: Breakfast News Tamil | (01-01-2027) சக்தியின் காலைநேர பிரதான செய்திகள்",
+      "label": "Prime Bulletin",
+      "isMain": true,
+      "embedUrl": "https://www.youtube-nocookie.com/embed/AQK1g-_VnMQ?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=AQK1g-_VnMQ",
+      "thumbnail": "https://i.ytimg.com/vi/AQK1g-_VnMQ/hqdefault.jpg",
+      "publishedAt": "2027-01-01T13:18:21+00:00"
+    },
+    {
+      "id": "news-sJPErxkysCU",
+      "mode": "video",
+      "videoId": "sJPErxkysCU",
+      "channelId": "UCJpM66ypgqDMT-buL1ALuLA",
+      "channelName": "Shakthi TV · News 1st Tamil",
+      "title": "TOP TEN NEWS",
       "label": "Latest Update",
       "isMain": false,
-      "embedUrl": "https://www.youtube-nocookie.com/embed/aURnZYEUYdI?autoplay=1&rel=0&playsinline=1",
-      "watchUrl": "https://www.youtube.com/watch?v=aURnZYEUYdI",
-      "thumbnail": "https://i.ytimg.com/vi/aURnZYEUYdI/hqdefault.jpg",
-      "publishedAt": "2027-01-01T09:17:13+00:00"
+      "embedUrl": "https://www.youtube-nocookie.com/embed/sJPErxkysCU?autoplay=1&rel=0&playsinline=1",
+      "watchUrl": "https://www.youtube.com/watch?v=sJPErxkysCU",
+      "thumbnail": "https://i.ytimg.com/vi/sJPErxkysCU/hqdefault.jpg",
+      "publishedAt": "2027-01-01T17:24:35+00:00"
     }
   ]
 }
