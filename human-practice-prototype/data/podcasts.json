@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T12:18:24.120Z",
+  "updatedAt": "2027-01-01T12:47:25.838Z",
   "maxEpisodesPerShow": 10,
   "shows": [
     {
@@ -91,7 +91,7 @@
       "language": "ta",
       "feedUrl": "https://anchor.fm/s/11ba408dc/podcast/rss",
       "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg",
-      "episodeCount": 9
+      "episodeCount": 10
     },
     {
       "id": "jkrishnamurti-tamil",
@@ -104,6 +104,51 @@
     }
   ],
   "episodes": [
+    {
+      "id": "pod-plum-village-way-out-is-in-d72e5a1a9a",
+      "showId": "plum-village-way-out-is-in",
+      "show": "The Way Out Is In",
+      "publisher": "Plum Village",
+      "language": "en",
+      "title": "AI and Being Human (Episode #122)",
+      "description": "If you wish to support our podcast, please follow this link. Thank you! Welcome to a new episode of The Way Out Is In: The Zen Art of Living, a podcast series mirroring Zen Master Thich Nhat Hanh’s deep teachings of Buddhist philosophy: a…",
+      "durationSec": 6435,
+      "durationLabel": "1:47:15",
+      "pubDate": "2026-12-31",
+      "pubDateIso": "2026-12-31T23:00:00.000Z",
+      "audioUrl": "https://episodes.castos.com/655b5f2e685f74-04154040/2724066/c1e-8p8z9b89ro4i4v607-1pp150qnu0v9-swsbpf.mp3",
+      "artwork": "https://plumvillage.org/wp-content/uploads/2022/12/The-Way-Out-Is-In-Podcast-Cover-big-compressed-extra.jpg"
+    },
+    {
+      "id": "pod-patanjali-yoga-tamil-cdf9f1a4ea",
+      "showId": "patanjali-yoga-tamil",
+      "show": "கர்ம & பதஞ்சலி யோகம் · Simple Tamil Yoga",
+      "publisher": "Theja Sublime · Tamil Yoga",
+      "language": "ta",
+      "title": "பக்தி யோகம் அத்தியாயம் 3: ஆன்மீக சாட்சாத்காரம், பக்தி யோகத்தின் நோக்கம் - 1 ஜனவரி 2027",
+      "description": "இந்த எபிசோடில், மீராவும் அர்ஜுனும் அதே தொடரை பக்தி யோகம் அத்தியாயம் 3 உடன் தொடர்ந்து, பக்தி யோகத்தின் நோக்கமான ஆன்மீக சாட்சாத்காரத்தை எளிய வார்த்தைகளில் விளக்குகிறார்கள். இது தொடரின் அடுத்த பாதை, புதிய புத்தகம் அல்ல. மீராவும் அர்ஜுனும் AI…",
+      "durationSec": 531,
+      "durationLabel": "8:51",
+      "pubDate": "2026-12-31",
+      "pubDateIso": "2026-12-31T21:53:25.000Z",
+      "audioUrl": "https://anchor.fm/s/11ba408dc/podcast/play/132740146/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-31%2Fedf0612e-5abd-465e-88de-214cc7bf98d4.mp3",
+      "artwork": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/47487023/47487023-1798352742594-fb58de942eeae8.jpg"
+    },
+    {
+      "id": "pod-abc-all-in-the-mind-fef4b12dea",
+      "showId": "abc-all-in-the-mind",
+      "show": "ABC: All in the Mind",
+      "publisher": "ABC Radio National",
+      "language": "en",
+      "title": "Can I become a morning person in 30 days?",
+      "description": "For one month, our reporter Petria set her alarm for 5am. She wanted to find out if she could get more time to herself by getting up earlier. Welcome to The Experiment, our series where we try lifestyle changes and mental health hacks to…",
+      "durationSec": 1776,
+      "durationLabel": "29:36",
+      "pubDate": "2026-12-31",
+      "pubDateIso": "2026-12-31T13:00:00.000Z",
+      "audioUrl": "https://mediacore-live-production.akamaized.net/audio/02/r9/Z/jq.mp3",
+      "artwork": "https://live-production.wcms.abc-cdn.net.au/05877918dfce9bc9729e285af13f3ad3.png?src"
+    },
     {
       "id": "pod-abc-soul-search-e6aa8cd95c",
       "showId": "abc-soul-search",
@@ -1050,21 +1095,6 @@
       "artwork": "https://plumvillage.org/wp-content/uploads/2022/12/The-Way-Out-Is-In-Podcast-Cover-big-compressed-extra.jpg"
     },
     {
-      "id": "pod-abc-all-in-the-mind-25ca535c1a",
-      "showId": "abc-all-in-the-mind",
-      "show": "ABC: All in the Mind",
-      "publisher": "ABC Radio National",
-      "language": "en",
-      "title": "What self-help advice is actually useful?",
-      "description": "Today, we're making sense of the tips, tricks and treatments that the self-help landscape has to offer. So whether you're keen to try exposure therapy, tackle your need for validation or restructure your thinking, we'll unpack the…",
-      "durationSec": 1776,
-      "durationLabel": "29:36",
-      "pubDate": "2026-10-09",
-      "pubDateIso": "2026-10-09T05:30:00.000Z",
-      "audioUrl": "https://mediacore-live-production.akamaized.net/audio/02/p8/Z/cc.mp3",
-      "artwork": "https://live-production.wcms.abc-cdn.net.au/df7fc48365276d911a5ded73d368860b.jpg?src"
-    },
-    {
       "id": "pod-heart-wisdom-jack-kornfield-6634b3e808",
       "showId": "heart-wisdom-jack-kornfield",
       "show": "Heart Wisdom with Jack Kornfield",
@@ -1213,21 +1243,6 @@
       "pubDateIso": "2026-08-28T01:40:00.000Z",
       "audioUrl": "https://pscrb.fm/rss/p/rss.art19.com/episodes/19db5d64-2980-43de-abe8-558f3f293246.mp3?rss_browser=BAhJIhxIZWFydENsZWFyLVBvZGNhc3QtU3luYwY6BkVU--e017754b862e08c21111af9c4bba34270e3a63b3",
       "artwork": "https://content.production.cdn.art19.com/images/b8/cd/bc/08/b8cdbc08-ece4-4faa-b575-2a5e48f87f12/fb4d2788b60be43321e405a763f9a9e1bd7769d23d293a482c5135ee2896c9b107cfe18cd339967532491894b6630f4b95596ab57106f7fca7c4d143f9bf749a.jpeg"
-    },
-    {
-      "id": "pod-plum-village-way-out-is-in-b986e3693a",
-      "showId": "plum-village-way-out-is-in",
-      "show": "The Way Out Is In",
-      "publisher": "Plum Village",
-      "language": "en",
-      "title": "Dharma and Business (Episode #112)",
-      "description": "If you wish to support our podcast, please follow this link. Thank you! Welcome to a new episode of The Way Out Is In: The Zen Art of Living, a podcast series mirroring Zen Master Thich Nhat Hanh’s deep teachings of Buddhist philosophy: a…",
-      "durationSec": 7357,
-      "durationLabel": "2:02:37",
-      "pubDate": "2026-08-13",
-      "pubDateIso": "2026-08-13T22:00:00.000Z",
-      "audioUrl": "https://episodes.castos.com/655b5f2e685f74-04154040/2566984/c1e-d3j95fozxnxs0znvo-0v447mwzbzwo-uue3ol.mp3",
-      "artwork": "https://plumvillage.org/wp-content/uploads/2022/12/The-Way-Out-Is-In-Podcast-Cover-big-compressed-extra.jpg"
     },
     {
       "id": "pod-yours-positively-tamil-fc38343287",
